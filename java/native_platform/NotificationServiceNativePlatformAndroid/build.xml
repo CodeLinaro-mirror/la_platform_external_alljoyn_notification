@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  Copyright 2013, Qualcomm Innovation Center, Inc.
+ 
+  All rights reserved.
+  This file is licensed under the 3-clause BSD license in the NOTICE.txt file for this project. 
+  A copy of the 3-clause BSD license is found at: http://opensource.org/licenses/BSD-3-Clause. 
+ 
+  Unless required by applicable law or agreed to in writing, 
+  software distributed under the license is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the license for the specific language governing permissions and limitations under the license.
+-->
+ 
+ <project name="NSNativePlatformAndr" basedir="." default="jar">
+     <property name="src.dir"     value="src" />
+     <property name="libs.dir"    value="libs"/>
+     <property name="compilelib.dir" value="compilelib"/>
+     <property name="build.dir"   value="build"/>
+     <property name="classes.dir" value="${build.dir}/classes" />
+     <property name="deploy.dir"  value="${build.dir}/deploy" />
+     
+     <property name="commons.dir" value="../NotificationServiceCommons/" />
+     <property name="commons.ant" value="${commons.dir}/build.xml"/> 
+     
+     <property name="notifsrvc.dir" value="../NotificationService" />
+     <property name="notifsrvc.ant" value="${notifsrvc.dir}/build.xml"/> 
+     
+     <!-- FOR DEV ONLY  -->
+     <property name="andrsample.dir.lib" value="../NotificationServiceBasicSample/libs/"/>
+     <property name="andrsample_ui.dir.lib" value="../NotificationServiceUISample/libs/"/>
+     <!-- ***** -->
+     
+     <target name="clean">
+         <echo message="Cleaning ${ant.project.name} ${build.dir} directory..."/>
+         <delete dir="${build.dir}" includeemptydirs="true" quiet="true"/>
+         
+         <echo message="Calling commons ant to cleanup on ${commons.ant}"/>
+         <ant antfile="${commons.ant}" target="clean" inheritAll="false"/>
+         
+         <echo message="Calling NotificationService ant to cleanup on ${notifsrvc.ant}"/>
+         <ant antfile="${notifsrvc.ant}" target="clean" inheritAll="false"/>
+     </target>
+     
+     <target name="init" depends="clean">
+         <echo message="${ant.project.name} Starting init..."/>
+         <echo message="${ant.project.name} Create build directory"/>
+         <mkdir dir="${build.dir}"/>
+         <echo message="${ant.project.name} Create ${classes.dir} directory"/>
+         <mkdir dir="${classes.dir}"/>
+         <echo message="${ant.project.name} Create ${deploy.dir} directory"/>
+         <mkdir dir="${deploy.dir}"/>         
+         
+         <echo message="${ant.project.name} Copy all content of ${libs.dir} into ${deploy.dir}"/>           
+         <copy todir="${deploy.dir}" >
+                <!-- We don't want to provide android native JARs as a part of our own deploy,
+                     therefor we filter them out
+                -->
+               <fileset dir="${libs.dir}" excludes= "android*" />
+         </copy>                         
+     </target>  
+     
+    <target name="compile" depends="init" description="Compiles the code">
+         <echo message="${ant.project.name} starting compilation..."/>
+         
+         <echo message="Calling Commons ${commons.ant} to create jar" />
+         <ant antfile="${commons.ant}" target="jar" inheritAll="false"/>
+        
+         <echo message="${ant.project.name} Copying all jars from commons ${commons.dir}/${deploy.dir} into ${ant.project.name} ${deploy.dir}" />
+         <copy todir="${deploy.dir}" >
+              <fileset dir="${commons.dir}/${deploy.dir}" includes="**/*"/>
+         </copy>
+         
+         <!-- 
+            In order to compile NotificationService project we need to provide it with 
+            our native AJ JAR and NSCommons to prevent it being compiled twice.
+            First of all we call NotificationService init command to create the folders tree.
+            Afterwards we take from NotificationService/deploy all its JARs
+          -->
+         <echo message="${ant.project.name} Calling NotificationService ${notifsrvc.ant} init to create build folders tree" />
+         <ant antfile="${notifsrvc.ant}" target="init" inheritAll="false"/>
+          
+         <echo message="${ant.project.name} Copying AllJoyn.JAR and NSCommons jars to the ${notifsrvc.dir}/${build.dir}/libs" />
+         <copy todir="${notifsrvc.dir}/${build.dir}/libs" >
+              <fileset dir="${deploy.dir}" includes="*alljoyn*,*Commons.jar"/>
+         </copy>
+         <echo message="${ant.project.name} Calling NotificationService ${notifsrvc.ant} to create JAR" />
+         <ant antfile="${notifsrvc.ant}" target="jar" inheritAll="false"/>
+         
+         <echo message="${ant.project.name} Copying all jars from NotificationService ${notifsrvc.dir}/${deploy.dir} into ${ant.project.name} ${deploy.dir}"/>
+         <copy todir="${deploy.dir}" >
+              <fileset dir="${notifsrvc.dir}/${deploy.dir}" includes="**/*"/>
+         </copy>        
+         
+          <path id="classpath">
+                <fileset dir="${deploy.dir}" includes="**/*.jar"/>
+                <!--
+                    Since we filtered out android native JARs  we still need to add them to the classpath
+                 -->
+                <fileset dir="${libs.dir}" includes="android*"/>
+                <fileset dir="${compilelib.dir}" includes="**/*.jar"/>
+          </path>
+         
+         <echo message="${ant.project.name} Compile project"/>
+         <!--
+            We don't want to compile android classes with its dependencies.
+            Compile just com.iskoot.ioe.... package. 
+          -->
+         <javac source="1.6" target="1.6" srcdir="${src.dir}/com/iskoot" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
+     </target>
+
+     <target name="jar" depends="compile">               
+          <echo message="${ant.project.name} Creates compiled JAR file"/>
+          <jar destfile="${deploy.dir}/${ant.project.name}.jar" basedir="${classes.dir}" />
+          
+          <echo message="${ant.project.name} Creates source JAR file. *** FOR PRODUCTION ? *** "/>
+          <jar destfile="${deploy.dir}/${ant.project.name}_src.jar" basedir="${src.dir}" />
+     </target>
+     
+     <!--
+        For DEV only, copies all the content of ${deploy.dir} to ${andrsample.dir.lib} 
+      -->
+     <target name="load_basic_sample">
+         <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample.dir.lib}"/>
+         <copy todir="${andrsample.dir.lib}" >
+              <fileset dir="${deploy.dir}" includes="**/*"/>
+         </copy>        
+     </target>
+     
+     <target name="load_ui_sample">
+         <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample_ui.dir.lib}"/>
+         <copy todir="${andrsample_ui.dir.lib}" >
+              <fileset dir="${deploy.dir}" includes="**/*"/>
+         </copy>        
+     </target>
+ </project>
