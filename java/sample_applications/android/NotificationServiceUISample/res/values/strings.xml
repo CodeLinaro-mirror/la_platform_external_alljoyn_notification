@@ -21,6 +21,7 @@
     <string name="rich_audio">Audio</string>
     <string name="url_rich">URL</string>
     <string name="content_rich">Content</string>
+    <string name="cps_obj">CPS OBJ</string>
     
     <string name="title_activity_display_message">DisplayMessageActivity</string>
       

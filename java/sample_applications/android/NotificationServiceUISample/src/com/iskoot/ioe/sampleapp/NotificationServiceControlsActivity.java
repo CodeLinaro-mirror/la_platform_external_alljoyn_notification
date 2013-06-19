@@ -120,15 +120,19 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	private Button deleteButton;
 
 	/**
-	 * Reference to icon rich content radio button
+	 * Reference to icon rich content check box
 	 */
 	private CheckBox iconRichCheck;
 	
 	/**
-	 * Reference to audio rich content radio button
+	 * Reference to audio rich content check box
 	 */
 	private CheckBox audioRichCheck;
 	
+	/**
+	 * Reference to CPS object path check box
+	 */
+	private CheckBox cpsObjPath;
 	
 	/**
 	 * Producer related Layouts
@@ -231,11 +235,15 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		consumerChbId.setOnClickListener(this);
 		producerChbId.setOnClickListener(this);
 		
-		//set the rich content of icon & audio radio buttons
+		//set the rich content of icon & audio checkbox id's
 		audioRichCheck = (CheckBox) findViewById(R.id.chb_audio);
 		iconRichCheck  = (CheckBox) findViewById(R.id.chb_icon);	
 		audioRichCheck.setOnClickListener(this);
 		iconRichCheck.setOnClickListener(this);
+		
+		//set the CPS obj path checkbox id's
+		cpsObjPath = (CheckBox) findViewById(R.id.chb_cpsPath);
+		cpsObjPath.setOnClickListener(this);
 		
 		//set the lstv_1 ListView id's
 		lstv1Id = (ListView) findViewById(R.id.lstv_1);
@@ -446,6 +454,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 					setProducerLayout(false);
 					iconRichCheck.setChecked(false);
 					audioRichCheck.setChecked(false);
+					cpsObjPath.setChecked(false);
 					myApp.stopSender();
 				}
 				break;
@@ -496,9 +505,10 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		setProducerLayout(false);
 		setConsumerLayout(false);
 		
-		//Uncheck radio buttons
+		//Uncheck check boxes
 		iconRichCheck.setChecked(false);
 		audioRichCheck.setChecked(false);
+		cpsObjPath.setChecked(false);
 		
 		shutdownButton.setEnabled(false);
 
@@ -610,6 +620,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		
 		boolean isIcon    = false;
 		boolean isAudio   = false;
+		boolean isCps     = false;
 		
 		//Check richContent
 		if ( audioRichCheck.isChecked() ) {
@@ -620,9 +631,13 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 			Log.d(TAG, "RichContent selected to be sent - ICON");
 			isIcon = true;
 		}
+		if ( cpsObjPath.isChecked() ){
+			Log.d(TAG, "CPS object path selected to be sent");
+			isCps = true;
+		}
 		
 		//====  SEND A MESSAGE  ====//
-		myApp.send(msgType, text, customArgs, ttl, isIcon, isAudio);
+		myApp.send(msgType, text, customArgs, ttl, isIcon, isAudio, isCps);
 		
 		//clean text areas
 		msg1Id.setText(""); // content of message1
@@ -634,6 +649,9 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		//clear rich checkboxs
 		iconRichCheck.setChecked(false);
 		audioRichCheck.setChecked(false);
+		
+		//clear cps check box
+		cpsObjPath.setChecked(false);
 		
 	}//grabSendControl	
 	

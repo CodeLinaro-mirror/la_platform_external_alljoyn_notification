@@ -76,6 +76,12 @@ public class IoeNotificationApplication extends Application implements Notificat
 	
 	
 	/**
+	 * controlPanalSErvice object path
+	 */
+	private static final String CPS_OBJ_PATH = "/CPS/OBJ/PATH";
+	
+	
+	/**
 	 * App name
 	 */
 	private String appName = "";
@@ -213,7 +219,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * @param textList		    holds text and language
 	 * @param ttl               Notification message ttl
 	 */
-	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio) {
+	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio, boolean isCps) {
 		Log.d(TAG, "Received send, executing");
 		
 		if(notificationSender != null) {
@@ -234,11 +240,14 @@ public class IoeNotificationApplication extends Application implements Notificat
 				}
 			}
 			
-			//just put it in for testing for now..
-			String cpsOcjectPath = "/CPS/OBJ/PATH";
+			String cpsObjPath = null;
+			if (isCps) {
+				cpsObjPath = CPS_OBJ_PATH; 
+			}
+			
 			
 			try {
-					notificationSender.send(NotificationMessageType.valueOf(messageType), textList, ttl, customAttributes, richIconUrl, audioUrl, cpsOcjectPath);
+					notificationSender.send(NotificationMessageType.valueOf(messageType), textList, ttl, customAttributes, richIconUrl, audioUrl, cpsObjPath);
 			} catch (NotificationServiceException nse) {
 				Log.e(TAG,"Failed to send notification error: " + nse.getMessage());
 				showToast("Failed to send notification");
