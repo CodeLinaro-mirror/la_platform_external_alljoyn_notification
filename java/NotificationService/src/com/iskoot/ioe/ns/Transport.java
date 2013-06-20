@@ -299,9 +299,10 @@ class Transport implements AnnouncementListener{
 		//Save the basic rule of receiving session less signals
 		signalReceiverMatchRule = new StringBuilder(NOTIF_SLS_BASIC_RULE);
 		
+		isSuperAgentFound = new AtomicBoolean(false);
+		
 		if ( isNeedSearchSA ) {
 			logger.debug(TAG, "Need to search for SuperAgent, register SuperAgent signal receiver , announcement receiver and then Producer signal receiver");
-			isSuperAgentFound = new AtomicBoolean(false);
 			
 			fromSuperAgentChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH); 
 			if ( !registerSignalHandlerChannel(logger, fromSuperAgentChannel, NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH, NotificationTransportSuperAgent.IF_NAME) ) {

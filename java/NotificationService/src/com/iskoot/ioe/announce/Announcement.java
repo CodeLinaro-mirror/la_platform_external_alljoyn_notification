@@ -39,6 +39,6 @@ public interface Announcement extends BusObject {
 	 * @param objectDescriptions Descriptions of the BusObjects that make up the service 
 	 * @param serviceMetadata Service specific key/value pairs
 	 */
-	@BusSignal(signature = "qqara{sv}")
+	@BusSignal(signature = "qqa(oas)a{sv}")
 	public void Announce(int version, int port, BusObjectDescription[] objectDescriptions, Map<String, Variant> serviceMetadata);
 }
