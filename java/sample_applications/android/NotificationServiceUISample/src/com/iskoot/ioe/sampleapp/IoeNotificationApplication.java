@@ -286,9 +286,9 @@ public class IoeNotificationApplication extends Application implements Notificat
 			Log.d(TAG, "Rich audio URL: '" + richAudioUrl + "'");
 		}	
 		
-		String cpsOcjectPath = notification.getCpsObjectPath();
-		if (cpsOcjectPath != null){
-			Log.d(TAG, "CPS Object Path: '" + cpsOcjectPath +"'");
+		String responseObjectPath = notification.getResponseObjectPath();
+		if (responseObjectPath != null){
+			Log.d(TAG, "Control Panel Service response Object Path: '" + responseObjectPath +"'");
 		}
 		 
 		renderNotification(notification.getMessageType().toString(), notification.getText(), richIconUrl, richAudioUrl);
