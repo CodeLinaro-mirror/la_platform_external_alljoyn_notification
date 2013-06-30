@@ -201,8 +201,8 @@ class PayloadAdapter {
 				}
 				
 				NotificationImpl notif = new NotificationImpl();
-				notif.setProtoVersion(protoVersion);
-				notif.setmsgId(msgId);
+				notif.setVersion(protoVersion);
+				notif.setMessageId(msgId);
 				notif.setDeviceId(deviceId);
 				notif.setDeviceName(deviceName);
 				notif.setSender(sender);
@@ -251,9 +251,9 @@ class PayloadAdapter {
 							break;
 						}
 						case CPS_OBJECT_PATH: {
-							String cpsObjectPatch = vObj.getObject(String.class);
-							logger.debug(TAG, "Received CPS object path: '" + cpsObjectPatch + "'");
-							notif.setCpsObjectPath(cpsObjectPatch);
+							String responseObjectPath = vObj.getObject(String.class);
+							logger.debug(TAG, "Received Control Panel Service object path: '" + responseObjectPath + "'");
+							notif.setResponseObjectPath(responseObjectPath);
 							break;
 						}
 						

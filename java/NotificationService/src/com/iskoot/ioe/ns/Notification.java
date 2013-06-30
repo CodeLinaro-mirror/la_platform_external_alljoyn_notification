@@ -98,9 +98,9 @@ public interface Notification {
 	public List<NotificationText> getText();
 	
 	/**
-	 * Returns the CPS object path if it was sent with the Notification.
+	 * Returns the Control Panel Service object path if it was sent with the Notification.
 	 * @return
 	 */
-	public String getCpsObjectPath();
+	public String getResponseObjectPath();
 	
 }//Notification

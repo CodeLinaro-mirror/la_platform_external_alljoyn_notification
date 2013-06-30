@@ -26,14 +26,14 @@ import java.util.UUID;
 class NotificationImpl implements Notification{
 	          
 	/**
-	 * SDK version
+	 * version
 	 */
-	private int protoVersion;		
+	private int version;		
 	
 	/**
 	 * Notification Id
 	 */
-	private int msgId;				
+	private int messageId;				
 	
 	/**
 	 * Notification message type
@@ -61,7 +61,7 @@ class NotificationImpl implements Notification{
 	private String deviceId;	
 			
 	/**
-	 * Sender Id
+	 * Sender Id - name of sending bus 
 	 */
 	private String sender;
 	
@@ -86,9 +86,9 @@ class NotificationImpl implements Notification{
 	private List<RichAudioUrl> richAudioUrl;
 	
 	/**
-	 * CPS object path
+	 * Control Panel Service object path
 	 */
-	private String cpsObjectPath;
+	private String responseObjectPath;
 	
 	
 	/**
@@ -99,7 +99,7 @@ class NotificationImpl implements Notification{
 	/**
 	 * Constructor
 	 * NotificationImpl object 
-	 * @param protoVersion SDK version
+	 * @param version message signature version
 	 * @param msgId Notification Id
 	 * @param messageType Notification message type
 	 * @param deviceName device name
@@ -110,9 +110,9 @@ class NotificationImpl implements Notification{
 	 * @param customAttributes map of customized array variables
 	 * @param text list of NotificationText objects
 	 */
-	public NotificationImpl(int protoVersion, int msgId, NotificationMessageType messageType, String deviceName, String deviceId, String sender, String appName, UUID appId, Map<String, String> customAttributes, List<NotificationText> text){
-		this.protoVersion	  =  protoVersion;
-		this.msgId	          =	 msgId;
+	public NotificationImpl(int version, int msgId, NotificationMessageType messageType, String deviceName, String deviceId, String sender, String appName, UUID appId, Map<String, String> customAttributes, List<NotificationText> text){
+		this.version	      =  version;
+		this.messageId	          =	 msgId;
 		this.messageType	  =	 messageType;
 		this.deviceName       =  deviceName;
 		this.deviceId         =  deviceId;
@@ -128,7 +128,7 @@ class NotificationImpl implements Notification{
 	 */
 	@Override
 	public int getVersion() {
-		return protoVersion;
+		return version;
 	}
 
 	/**
@@ -171,6 +171,9 @@ class NotificationImpl implements Notification{
 		return deviceId;
 	}
 
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getSenderBusName()
+	 */
 	@Override
 	public String getSenderBusName() {
 		return sender;
@@ -197,7 +200,7 @@ class NotificationImpl implements Notification{
 	 */
 	@Override
 	public int getMessageId() {
-		return msgId;
+		return messageId;
 	}
 
 	/**
@@ -217,27 +220,27 @@ class NotificationImpl implements Notification{
 	}	
 	
 	/**
-	 * @see com.iskoot.ioe.ns.Notification#getCpsObjectPAth
+	 * @see com.iskoot.ioe.ns.Notification#getResponseObjectPath()
 	 */
 	@Override
-	public String getCpsObjectPath() {
-		return cpsObjectPath;
+	public String getResponseObjectPath() {
+		return responseObjectPath;
 	}
 	
 	/**
-	 * Set protocol version
-	 * @param protoVersion
+	 * Set message signature version
+	 * @param version
 	 */
-	public void setProtoVersion(int protoVersion) {
-		this.protoVersion = protoVersion;
+	public void setVersion(int version) {
+		this.version = version;
 	}
 	
 	/**
-	 * Set notification Id
-	 * @param msgId
+	 * Set message Id
+	 * @param messageId
 	 */
-	public void setmsgId(int msgId) {
-		this.msgId = msgId;
+	public void setMessageId(int messageId) {
+		this.messageId = messageId;
 	}
 	
 	/**
@@ -321,11 +324,11 @@ class NotificationImpl implements Notification{
 	}
 
 	/**
-	 * Set cpsObjectPath
-	 * @param cpsObjectPath
+	 * Set Control Panel Service Object Path
+	 * @param responseObjectPath
 	 */
-	public void setCpsObjectPath(String cpsObjectPath) {
-		this.cpsObjectPath = cpsObjectPath;
+	public void setResponseObjectPath(String responseObjectPath) {
+		this.responseObjectPath = responseObjectPath;
 	}
 
 }//NotificationImpl
