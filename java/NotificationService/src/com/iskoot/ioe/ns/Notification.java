@@ -26,10 +26,10 @@ import java.util.UUID;
 public interface Notification {
 
 	/**
-	 * Returns the SDK version
+	 * Returns the message signature version
 	 * @return
 	 */
-	public int getProtoVersion();
+	public int getVersion();
 	
 	/**
 	 * Returns the notification ID
@@ -71,7 +71,7 @@ public interface Notification {
 	 * Returns the sender ID
 	 * @return
 	 */
-	public String getSender();
+	public String getSenderBusName();
 	
 	/**
 	 * Returns the rich notification icon URL if it was sent with the Notification.

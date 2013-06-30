@@ -265,7 +265,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	@Override
 	public void receive(Notification notification) {
 		
-		Log.d(TAG, String.format("Received new Notification, Id: '%d', MessageType: '%s', DeviceId: '%s', DeviceName: '%s', Sender: '%s', AppId: '%s', AppName: '%s', CustomAttributes: '%s', FirstMsg: '%s'", notification.getMessageId(), notification.getMessageType(), notification.getDeviceId(), notification.getDeviceName(), notification.getSender(), notification.getAppId().toString(), notification.getAppName(), notification.getCustomAttributes().toString(), notification.getText().get(0).getText()));
+		Log.d(TAG, String.format("Received new Notification, Id: '%d', MessageType: '%s', DeviceId: '%s', DeviceName: '%s', Sender: '%s', AppId: '%s', AppName: '%s', CustomAttributes: '%s', FirstMsg: '%s'", notification.getMessageId(), notification.getMessageType(), notification.getDeviceId(), notification.getDeviceName(), notification.getSenderBusName(), notification.getAppId().toString(), notification.getAppName(), notification.getCustomAttributes().toString(), notification.getText().get(0).getText()));
 
 		String notifAppName = notification.getAppName();
 		//If received notification application name isn't equals to my application name, ignore the notification

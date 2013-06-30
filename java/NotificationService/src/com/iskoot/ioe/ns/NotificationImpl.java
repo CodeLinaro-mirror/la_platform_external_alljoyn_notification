@@ -124,10 +124,10 @@ class NotificationImpl implements Notification{
 	}
 	
 	/**
-	 * @see com.iskoot.ioe.ns.Notification#getProtoVersion()
+	 * @see com.iskoot.ioe.ns.Notification#getVersion()
 	 */
 	@Override
-	public int getProtoVersion() {
+	public int getVersion() {
 		return protoVersion;
 	}
 
@@ -172,7 +172,7 @@ class NotificationImpl implements Notification{
 	}
 
 	@Override
-	public String getSender() {
+	public String getSenderBusName() {
 		return sender;
 	}
 	
