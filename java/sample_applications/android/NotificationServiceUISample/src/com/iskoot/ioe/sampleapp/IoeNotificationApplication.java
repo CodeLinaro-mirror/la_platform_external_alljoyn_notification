@@ -39,7 +39,6 @@ import com.iskoot.ioe.ns.NotificationReceiver;
 import com.iskoot.ioe.ns.NotificationSender;
 import com.iskoot.ioe.ns.NotificationService;
 import com.iskoot.ioe.ns.NotificationServiceException;
-import com.iskoot.ioe.ns.NotificationServiceFactory;
 import com.iskoot.ioe.ns.NotificationText;
 import com.iskoot.ioe.ns.RichAudioUrl;
 
@@ -122,13 +121,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 		platformArgs = new HashMap<String, Object>();
 		String contextName = Context.class.getName();
 		platformArgs.put(contextName, this);
-		try {
-			notificationService = NotificationServiceFactory.createService();
-		} catch (NotificationServiceException nse) {
-			Log.e(TAG,"Failed on createService - Notification service is down error: " + nse.getMessage());
-			showToast("Notification service is down");
-			vibrate();
-		}
+		notificationService = NotificationService.getInstance();
 	}//onCreate
 
 	/**

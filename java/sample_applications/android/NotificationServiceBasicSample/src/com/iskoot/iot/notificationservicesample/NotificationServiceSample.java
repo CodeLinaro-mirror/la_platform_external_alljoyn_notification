@@ -37,7 +37,6 @@ import com.iskoot.ioe.ns.NotificationReceiver;
 import com.iskoot.ioe.ns.NotificationSender;
 import com.iskoot.ioe.ns.NotificationService;
 import com.iskoot.ioe.ns.NotificationServiceException;
-import com.iskoot.ioe.ns.NotificationServiceFactory;
 import com.iskoot.ioe.ns.NotificationText;
 import com.iskoot.ioe.ns.RichAudioUrl;
 
@@ -65,11 +64,8 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		setContentView(R.layout.activity_notification_service_sample);
 		
 		//Initialize NotificationService
-		try {
-			nService = NotificationServiceFactory.createService();
-		} catch (NotificationServiceException nse) {
-			Log.e(TAG, "Unable to start NotificationService, Error: " + nse.getMessage());
-		}
+		nService = NotificationService.getInstance();
+		
 		
 		// Set platform args
 		platformArgs = new HashMap<String, Object>();
