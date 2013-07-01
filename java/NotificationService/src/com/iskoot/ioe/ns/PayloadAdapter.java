@@ -131,9 +131,9 @@ class PayloadAdapter {
 		if ( responseObjectPath != null ) {
 			logger.debug(TAG, "Preparing to sendCPS Ocject Path...");			
 			attributes.put(ArgumentKey.RESPONSE_OBJECT_PATH.ID, new Variant(responseObjectPath, "s"));
-		}//if :: richNotificationContainer
+		}//if :: responseObjectPath	
 		
-		//Wrap customAttributes into attributes
+		//Process customAttributes
 		if ( customAttributes != null ) {
 			logger.debug(TAG, "Preparing customAttributes...");
 			
@@ -149,6 +149,10 @@ class PayloadAdapter {
 			}//for :: customAttributes
 			
 		}//if :: customAttributes
+		else {
+			// Create an empty customAttributes to prevent sending NULL
+			customAttributes = new HashMap<String, String>();
+		}
 		
 		//Prepare TransportNotificationText array
 		int i = 0;
