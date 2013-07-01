@@ -25,7 +25,7 @@ import com.iskoot.ioe.ns.commons.NativePlatform;
 import com.iskoot.ioe.ns.commons.NativePlatformFactory;
 import com.iskoot.ioe.ns.commons.NativePlatformFactoryException;
 
-/* 
+/** 
  * NotificationSenderImpl. Creates object of the NotificationSenderImpl class
  */
 class NotificationSenderImpl implements NotificationSender {
@@ -88,65 +88,12 @@ class NotificationSenderImpl implements NotificationSender {
 			throw new NotificationServiceException("Failed to create Notification Service: " + npfe.getMessage());
 		}
 	}
-	
-
-	
-	/**
-	 * @see com.iskoot.ioe.ns.NotificationSender#send(com.iskoot.ioe.ns.NotificationMessageType, java.util.List, boolean, int)
-	 */
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl) throws NotificationServiceException {
-		send(messageType, text, ttl, null, null, null, null);
-	}//send
-
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, String richIconUrl) throws NotificationServiceException {
-		send(messageType, text, ttl, null, richIconUrl, null, null);		
-	} //send
-
-
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, List<RichAudioUrl> richAudioUrl) throws NotificationServiceException {
-		send(messageType, text, ttl, null, null, richAudioUrl, null);		
-	} //send
-
-
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl) throws NotificationServiceException {
-		send(messageType, text, ttl, null, richIconUrl, richAudioUrl, null);
-	} //send
 
 	/**
-	 * @see com.iskoot.ioe.ns.NotificationSender#send(com.iskoot.ioe.ns.NotificationMessageType, java.util.List, int, java.util.Map)
+	 * @see com.iskoot.ioe.ns.NotificationSender#send()
 	 */
 	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, Map<String, String> customAttributes) throws NotificationServiceException {
-		send(messageType, text, ttl, customAttributes, null, null, null);
-	}//send
-		
-
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, Map<String, String> customAttributes, String richIconUrl) throws NotificationServiceException {
-		send(messageType, text, ttl, customAttributes, richIconUrl, null, null);
-	}//send
-
-
-
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, Map<String, String> customAttributes, List<RichAudioUrl> richAudioUrl) throws NotificationServiceException {
-		send(messageType, text, ttl, customAttributes, null, richAudioUrl, null);
-	} //send
-
-
-	/**
-	 * @see com.iskoot.ioe.ns.NotificationSender#send(com.iskoot.ioe.ns.NotificationMessageType, java.util.List, int, java.util.Map, com.iskoot.ioe.ns.RichNotificationContent)
-	 */
-	@Override
-	public void send(NotificationMessageType messageType, List<NotificationText> text, int ttl, Map<String, String> customAttributes, String richIconUrl, List<RichAudioUrl> richAudioUrl, String cpsOcjectPath) throws NotificationServiceException {
-		if( messageType == null || text == null || text.size() == 0 ){
-			throw new NotificationServiceException("MessageType and text parameters must be set");	
-		}
-		
+	public void send(Notification notification, int ttl) throws NotificationServiceException {
 		GenericLogger logger = nativePlatform.getNativeLogger();
 		
 		if ( ttl < MESSAGE_TTL_LL || ttl > MESSAGE_TTL_UL ) {
@@ -154,15 +101,21 @@ class NotificationSenderImpl implements NotificationSender {
 			throw new NotificationServiceException("The allowed TTL range is between '" + MESSAGE_TTL_LL + "' and '" + MESSAGE_TTL_UL + "'");
 		}
 		
+		NotificationMessageType messageType  = notification.getMessageType();
+		List<NotificationText> text          = notification.getText();
+		List<RichAudioUrl> richAudioUrl      = notification.getRichAudioUrl();
+		Map<String, String> customAttributes = notification.getCustomAttributes();
+		String richIconUrl                   = notification.getRichIconUrl();
+		String responseObjectPath            = notification.getResponseObjectPath();
+		
 		String audioUrl = null;
 		if (richAudioUrl != null && richAudioUrl.size() > 0) {
 			audioUrl = richAudioUrl.get(0).getUrl();
 		}
 		
 		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + "'");
-		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, cpsOcjectPath);
+		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, responseObjectPath);
 	}//send
-
 	
 	/**
 	 * @see com.iskoot.ioe.ns.NotificationSender#deleteLastMsg(com.iskoot.ioe.ns.NotificationMessageType)
@@ -175,9 +128,12 @@ class NotificationSenderImpl implements NotificationSender {
 		Transport.getInstance().deleteLastMessage(messageType);
 	}//deleteLastMsg
 
-
+	/**
+	 * Convert from UUID object into a byte array
+	 * @param uuid
+	 * @return byte array
+	 */
     private byte[] uuidToByteArray(UUID uuid) {
-
     	long msUuid = uuid.getMostSignificantBits();
     	long lsUuid = uuid.getLeastSignificantBits();
     	byte[] byteArrayUuid = new byte[16];
@@ -190,8 +146,8 @@ class NotificationSenderImpl implements NotificationSender {
     	}
 
     	return byteArrayUuid;
+    }//uuidToByteArray
 
-    }
 
 
 }//NotificationSenderImpl

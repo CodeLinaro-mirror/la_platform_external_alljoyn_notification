@@ -20,87 +20,288 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/* 
- * An interface to be implemented by all the Notification dependent classes
+/**
+ * The Notification that is sent over the network
  */
-public interface Notification {
+public class Notification {
+	          
+	/**
+	 * version
+	 */
+	private int version;		
+	
+	/**
+	 * Notification Id
+	 */
+	private int messageId;				
+	
+	/**
+	 * Notification message type
+	 */
+	private NotificationMessageType messageType;	
+	
+	/**
+	 * App name
+	 */
+	private String appName;		
+	
+	/**
+	 * App Id
+	 */
+	private UUID appId;	
+	
+	/**
+	 * Device name
+	 */
+	private String deviceName;		
+	
+	/**
+	 * Device Id
+	 */
+	private String deviceId;	
+			
+	/**
+	 * Sender Id - name of sending bus 
+	 */
+	private String sender;
+	
+	/**
+	 * Map of customized array variable
+	 */
+	private Map<String, String> customAttributes;		
+	
+	/**
+	 * list of NotificationText objects
+	 */
+	private List<NotificationText> text;			
+	
+	/**
+	 * Rich notification icon URL
+	 */
+	private String richIconUrl;
+	
+	/**
+	 * Rich notification content receiver
+	 */
+	private List<RichAudioUrl> richAudioUrl;
+	
+	/**
+	 * Control Panel Service object path
+	 */
+	private String responseObjectPath;
+	
+	/**
+	 * Constructor
+	 * @param messageType The type the sent or received Notification
+	 * @param text The list of text messages to be sent or received
+	 */
+	public Notification(NotificationMessageType messageType, List<NotificationText> text) throws NotificationServiceException {
+		setMessageType(messageType);
+		setText(text);
+	}//Notification
 
 	/**
-	 * Returns the message signature version
-	 * @return
+	 * @see com.iskoot.ioe.ns.Notification#getVersion()
 	 */
-	public int getVersion();
+	public int getVersion() {
+		return version;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getMessageType()
+	 */
+	public NotificationMessageType getMessageType() {
+		return messageType;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getAppName()
+	 */
+	public String getAppName() {
+		return appName;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getAppId()
+	 */
+	public UUID getAppId() {
+		return appId;
+	}
 	
 	/**
-	 * Returns the notification ID
-	 * @return
+	 * @see com.iskoot.ioe.ns.Notification#getDeviceName()
 	 */
-	public int getMessageId();
+	public String getDeviceName() {
+		return deviceName;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getDeviceId()
+	 */
+	public String getDeviceId() {
+		return deviceId;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getSenderBusName()
+	 */
+	public String getSenderBusName() {
+		return sender;
+	}
 	
 	/**
-	 * Returns the message type
-	 * @return
+	 * @see com.iskoot.ioe.ns.Notification#getCustomAttributes()
 	 */
-	public NotificationMessageType getMessageType();
+	public Map<String, String> getCustomAttributes() {
+		return customAttributes;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getText()
+	 */
+	public List<NotificationText> getText() {
+		return text;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getMessageId()
+	 */
+	public int getMessageId() {
+		return messageId;
+	}
+
+	/**
+	 * @see com.iskoot.ioe.ns.Notification#getRichIconUrl()
+	 */
+	public String getRichIconUrl() {
+		return richIconUrl;
+	}
 	
 	/**
-	 * Returns the app Name
-	 * @return
+	 * @see com.iskoot.ioe.ns.Notification#getRichAudioUrl()
 	 */
-	public String getAppName();
+	public List<RichAudioUrl> getRichAudioUrl() {
+		return richAudioUrl;
+	}	
 	
 	/**
-	 * Returns the app ID
-	 * @return
+	 * @see com.iskoot.ioe.ns.Notification#getResponseObjectPath()
 	 */
-	public UUID getAppId();
+	public String getResponseObjectPath() {
+		return responseObjectPath;
+	}
 	
 	/**
-	 * Returns the device Name
-	 * @return
+	 * Set notification message type
+	 * @param messageType
+	 * @throws NotificationServiceException Is thrown if the message type is NULL
 	 */
-	public String getDeviceName();
+	public void setMessageType(NotificationMessageType messageType) throws NotificationServiceException {
+		if ( messageType == null ) {
+			throw new NotificationServiceException("MessageType must be set");
+		}
+		this.messageType = messageType;
+	}//setMessageType
 	
 	/**
-	 * Returns the device ID
-	 * @return
+	 * Set customAttributes map
+	 * @param customAttributes
 	 */
-	public String getDeviceId();
+	public void setCustomAttributes(Map<String, String> customAttributes) {
+		this.customAttributes = customAttributes;
+	}
 	
 	/**
-	 * Returns the sender ID
-	 * @return
+	 * Set list of NotificationText
+	 * @param text Is thrown if the text is NULL or is empty
 	 */
-	public String getSenderBusName();
+	public void setText(List<NotificationText> text) throws NotificationServiceException {
+		if ( text == null || text.size() == 0 ) {
+			throw new NotificationServiceException("The text argument must be set and not to be an empty list");
+		}
+		this.text = text;
+	}//setText
+
+	/**
+	 * Set richNotificationContainer
+	 * @param richNotificationContainer
+	 */
+	public void setRichIconUrl(String richIconUrl) {
+		this.richIconUrl = richIconUrl;
+	}
 	
 	/**
-	 * Returns the rich notification icon URL if it was sent with the Notification.
-	 * @return
+	 * Set richNotificationContainer
+	 * @param richNotificationContainer
 	 */
-	public String getRichIconUrl();
+	public void setRichAudioUrl(List<RichAudioUrl> richAudioUrl) {
+		this.richAudioUrl = richAudioUrl;
+	}
+
+	/**
+	 * Set Control Panel Service Object Path
+	 * @param responseObjectPath
+	 */
+	public void setResponseObjectPath(String responseObjectPath) {
+		this.responseObjectPath = responseObjectPath;
+	}
+
+	//=======================================//
 	
 	/**
-	 * Returns the rich notification audio URL if it was sent with the Notification.
-	 * @return
+	 * Set message signature version
+	 * @param version
 	 */
-	public List<RichAudioUrl> getRichAudioUrl();
+	void setVersion(int version) {
+		this.version = version;
+	}
+		
+	/**
+	 * Set message Id
+	 * @param messageId
+	 */
+	void setMessageId(int messageId) {
+		this.messageId = messageId;
+	}
 	
 	/**
-	 * Returns a map of customized array variables
-	 * @return
+	 * Set app name
+	 * @param appName
 	 */
-	public Map<String, String> getCustomAttributes();
+	void setAppName(String appName) {
+		this.appName = appName;
+	}
 	
 	/**
-	 * Returns a list of NotificationText objects
-	 * @return
+	 * Set unique Id
+	 * @param appId
 	 */
-	public List<NotificationText> getText();
+	void setAppId(UUID appId) {
+		this.appId = appId;
+	}
 	
 	/**
-	 * Returns the Control Panel Service object path if it was sent with the Notification.
-	 * @return
+	 * Set device name
+	 * @param appName
 	 */
-	public String getResponseObjectPath();
+	void setDeviceName(String deviceName) {
+		this.deviceName = deviceName;
+	}
 	
-}//Notification
+	/**
+	 * Set device Id
+	 * @param deviceId
+	 */
+	void setDeviceId(String deviceId) {
+		this.deviceId = deviceId;
+	}
+	
+	/**
+	 * Set sender Id
+	 * @param sender
+	 */
+	void setSender(String sender) {
+		this.sender = sender;
+	}
+	
+}//NotificationImpl

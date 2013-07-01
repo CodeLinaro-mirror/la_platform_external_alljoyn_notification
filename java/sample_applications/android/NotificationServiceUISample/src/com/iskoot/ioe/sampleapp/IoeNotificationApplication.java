@@ -72,13 +72,13 @@ public class IoeNotificationApplication extends Application implements Notificat
 	/**
 	 * Rich content icon URL
 	 */
-	private static final String ICON_URL 	      = "http://richIcon.com?go=iskoot";
+	private static final String ICON_URL 	     = "http://richIcon.com?go=iskoot";
 	
 	
 	/**
-	 * controlPanalSErvice object path
+	 * controlPanalService object path
 	 */
-	private static final String CPS_OBJ_PATH = "/CPS/OBJ/PATH";
+	private static final String RESP_OBJ_PATH    = "/CPS/OBJ/PATH";
 	
 	
 	/**
@@ -219,7 +219,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * @param textList		    holds text and language
 	 * @param ttl               Notification message ttl
 	 */
-	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio, boolean isCps) {
+	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio, boolean isRespObjPath) {
 		Log.d(TAG, "Received send, executing");
 		
 		if(notificationSender != null) {
@@ -240,14 +240,21 @@ public class IoeNotificationApplication extends Application implements Notificat
 				}
 			}
 			
-			String cpsObjPath = null;
-			if (isCps) {
-				cpsObjPath = CPS_OBJ_PATH; 
+			String respObjPathStr = null;
+			if (isRespObjPath) {
+				respObjPathStr = RESP_OBJ_PATH; 
 			}
 			
 			
 			try {
-					notificationSender.send(NotificationMessageType.valueOf(messageType), textList, ttl, customAttributes, richIconUrl, audioUrl, cpsObjPath);
+				    Notification notif = new Notification(NotificationMessageType.valueOf(messageType), textList);
+				    notif.setCustomAttributes(customAttributes);
+				    notif.setRichIconUrl(richIconUrl);
+				    notif.setRichAudioUrl(audioUrl);
+				    notif.setResponseObjectPath(respObjPathStr);
+				    
+					notificationSender.send(notif, ttl);
+					
 			} catch (NotificationServiceException nse) {
 				Log.e(TAG,"Failed to send notification error: " + nse.getMessage());
 				showToast("Failed to send notification");

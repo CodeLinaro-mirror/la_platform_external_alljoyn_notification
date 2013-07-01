@@ -39,7 +39,7 @@ class PayloadAdapter {
 		RICH_NOTIFICATION_AUDIO_URL(1),
 		RICH_NOTIFICATION_ICON_OBJECT_PATH(2),
 		RICH_NOTIFICATION_AUDIO_OBJECT_PATH(3),
-		CPS_OBJECT_PATH(4)
+		RESPONSE_OBJECT_PATH(4)
 		;
 
 		/**
@@ -94,10 +94,10 @@ class PayloadAdapter {
 	 * @param ttl Notification message TTL
 	 * @param richIconUrl may be null
 	 * @param richAudioUrl list by language may be null
-	 * @param cpsOcjectPath CPS object path
+	 * @param responseObjectPath CPS object path
 	 * @throws NotificationServiceException
 	 */
-	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String cpsOcjectPath) throws NotificationServiceException {
+	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String responseObjectPath) throws NotificationServiceException {
 		GenericLogger logger;
 		
 		try {
@@ -110,10 +110,11 @@ class PayloadAdapter {
 		
 		//Prepare attributes Map
 		Map<Integer, Variant> attributes = new HashMap<Integer, Variant>();
+		
 		if ( richIconUrl != null ) {
 			logger.debug(TAG, "Preparing to send richIconUrl...");			
 			attributes.put(ArgumentKey.RICH_NOTIFICATION_ICON_URL.ID, new Variant(richIconUrl, "s"));
-		}//if :: richNotificationContainer
+		}//if :: richIconUrl
 		
 		if ( richAudioUrl != null ) {
 			logger.debug(TAG, "Preparing to send richAudioUrl...");			
@@ -125,11 +126,11 @@ class PayloadAdapter {
 				++u;
 			}
 			attributes.put(ArgumentKey.RICH_NOTIFICATION_AUDIO_URL.ID, new Variant(audioUrl, "ar"));
-		}//if :: richNotificationContainer
+		}//if :: richAudioUrl
 		
-		if ( cpsOcjectPath != null ) {
+		if ( responseObjectPath != null ) {
 			logger.debug(TAG, "Preparing to sendCPS Ocject Path...");			
-			attributes.put(ArgumentKey.CPS_OBJECT_PATH.ID, new Variant(cpsOcjectPath, "s"));
+			attributes.put(ArgumentKey.RESPONSE_OBJECT_PATH.ID, new Variant(responseObjectPath, "s"));
 		}//if :: richNotificationContainer
 		
 		//Wrap customAttributes into attributes
@@ -190,6 +191,21 @@ class PayloadAdapter {
 		try {
 				GenericLogger logger = NativePlatformFactory.getPlatformObject().getNativeLogger();
 				logger.debug(TAG, "Received notification Id: '" + msgId + "', parsing...");
+
+				// Decode message type
+				NotificationMessageType msgType = NotificationMessageType.getMsgTypeById(messageType); 
+				if ( msgType == null ) {
+					throw new NotificationServiceException("Received unknown message type id: '" + messageType + "'");
+				}
+				
+				//Build List of NotificationText
+				List<NotificationText> textList = new LinkedList<NotificationText>();
+				for (TransportNotificationText trNt : text) {
+					textList.add(new NotificationText(trNt.language, trNt.text));
+				}				
+				
+				// Create the Notification object
+				Notification notif = new Notification(msgType, textList);
 				
 				//convert appId received as a byte[] to a string
 				UUID appId = byteArrayToUUID(bAppId);
@@ -200,7 +216,6 @@ class PayloadAdapter {
 			        throw new NotificationServiceException(msg);
 				}
 				
-				NotificationImpl notif = new NotificationImpl();
 				notif.setVersion(protoVersion);
 				notif.setMessageId(msgId);
 				notif.setDeviceId(deviceId);
@@ -208,14 +223,7 @@ class PayloadAdapter {
 				notif.setSender(sender);
 				notif.setAppId(appId);
 				notif.setAppName(appName);
-				
-				// Decode message type
-				NotificationMessageType msgType = NotificationMessageType.getMsgTypeById(messageType); 
-				if ( msgType == null ) {
-					throw new NotificationServiceException("Received unknown message type id: '" + messageType + "'");
-				}
-				notif.setMessageType(msgType);
-				
+								
 				//parse attributes
 				for ( Integer key : attributes.keySet() ) {
 					Variant vObj        = attributes.get(key);
@@ -250,9 +258,9 @@ class PayloadAdapter {
 						case RICH_NOTIFICATION_AUDIO_OBJECT_PATH: {
 							break;
 						}
-						case CPS_OBJECT_PATH: {
+						case RESPONSE_OBJECT_PATH: {
 							String responseObjectPath = vObj.getObject(String.class);
-							logger.debug(TAG, "Received Control Panel Service object path: '" + responseObjectPath + "'");
+							logger.debug(TAG, "Received a Response ObjectPath object path: '" + responseObjectPath + "'");
 							notif.setResponseObjectPath(responseObjectPath);
 							break;
 						}
@@ -260,18 +268,10 @@ class PayloadAdapter {
 					}//switch
 				}//for :: attributes
 				
+				logger.debug(TAG, "Set the custom attributes");
 				// set the custom attributes
 				notif.setCustomAttributes(customAttributes);				
 				
-				logger.debug(TAG, "Set the custom attributes, setting the text...");
-				
-				//Build List of NotificationText
-				List<NotificationText> textList = new LinkedList<NotificationText>();
-				for (TransportNotificationText trNt : text) {
-					textList.add(new NotificationText(trNt.language, trNt.text));
-				}
-				
-				notif.setText(textList);
 				Transport.getInstance().onReceivedNotification(notif);
 		}//try
 		catch (Exception e) {

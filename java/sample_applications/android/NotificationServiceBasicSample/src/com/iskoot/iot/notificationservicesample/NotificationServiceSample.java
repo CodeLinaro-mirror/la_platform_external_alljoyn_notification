@@ -32,7 +32,6 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.View;
 
-import com.iskoot.ioe.ns.Notification;
 import com.iskoot.ioe.ns.NotificationMessageType;
 import com.iskoot.ioe.ns.NotificationReceiver;
 import com.iskoot.ioe.ns.NotificationSender;
@@ -109,7 +108,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 	 * @see com.iskoot.ioe.ns.NotificationReceiver#receive(com.iskoot.ioe.ns.Notification)
 	 */
 	@Override
-	public void receive(Notification notification) {
+	public void receive(com.iskoot.ioe.ns.Notification notification) {
 		Log.d(TAG, "Notification of priority: '" + notification.getMessageType() + "' Received !!! ");
 		Log.d(TAG, "Messages:"); 
 		for ( NotificationText nt : notification.getText() ) {
@@ -133,7 +132,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			}	
 		} 
 		
-		}//receive
+	}//receive
 	
 	/**
 	 * Event handler invoked when delete button is pressed
@@ -202,15 +201,18 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			audioUrl.add(new RichAudioUrl("en", "http://iamaaudiourl.com?lang=en"));
 			audioUrl.add(new RichAudioUrl("he", "http://iamaaudiourl.com?lang=he"));
 			
-			
-			nSender.send(messageType, text, 600, customArgs, "http://iamaiconurl.com?go=iskoot");
+			com.iskoot.ioe.ns.Notification notif = new com.iskoot.ioe.ns.Notification(messageType, text);
+			notif.setCustomAttributes(customArgs);
+			notif.setRichIconUrl("http://iamaiconurl.com?go=iskoot");
+			nSender.send(notif, 600);
 			
 			text = new LinkedList<NotificationText>();
 			text.add(new NotificationText("en", "Fridge is closed"));
 			
-			
-			
-			nSender.send(NotificationMessageType.INFO, text, 600, customArgs, audioUrl);
+			notif = new com.iskoot.ioe.ns.Notification(NotificationMessageType.INFO, text);
+			notif.setCustomAttributes(customArgs);
+			notif.setRichAudioUrl(audioUrl);
+			nSender.send(notif, 600);
 			
 			//RichNotificationContainer richNotCont = new RichNotificationContainer("/fakePath", (short)123, nService.getBusAttachment().getUniqueName(), RichNotificationType.ICON);		
 			//nSender.send(messageType, text, 40, customArgs, richNotCont);
@@ -283,4 +285,6 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			Log.e(TAG, "NotificationService failed to shutdown, Error: " + nse.getMessage());
 		}
 	}//shutdown
+
+
 }
