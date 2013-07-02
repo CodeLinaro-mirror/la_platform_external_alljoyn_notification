@@ -25,8 +25,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.BusObject;
-import org.alljoyn.bus.PasswordManager;
-import org.alljoyn.bus.SessionOpts;
 import org.alljoyn.bus.Status;
 import org.alljoyn.bus.Variant;
 
@@ -73,18 +71,6 @@ class Transport implements AnnouncementListener{
 	private static final String NOTIF_SLS_BASIC_RULE        = "sessionless='t'";
 	
 	/**
-	 * The daemon should advertise itself "quietly" (directly to the calling port)
-	 * This is to reply directly to a TC looking for a daemon 
-	 */
-	private static final String DAEMON_NAME                 = "org.alljoyn.BusNode.IoeService";
-	
-	/**
-	 * The daemon should advertise itself "quietly" (directly to the calling port)
-	 * This is to reply directly to a TC looking for a daemon 
-	 */
-	private static final String DAEMON_QUIET_PREFIX         = "quiet@";
-	
-	/**
 	 * Reference to native platform object
 	 */
 	private NativePlatform nativePlatform;
@@ -93,12 +79,6 @@ class Transport implements AnnouncementListener{
 	 * Reference to BusAttachment object
 	 */
 	private BusAttachment busAttachment;
-	
-	/**
-	 * TRUE if the BusAttachment was created by the Transport, as an opposite to providing the Transport with 
-	 * the BusAttachment by the setBusAttachment() method 
-	 */
-	private boolean isSelfCreatedBusAttachment;
 	
 	/**
 	 * Reference to NotificationReceiver object
@@ -181,26 +161,6 @@ class Transport implements AnnouncementListener{
 	 * private constructor - to avoid creation of Transport object by other classes
 	 */
 	private Transport() {}//Constructor
-		
-	/**
-	 * Set busAttachment object
-	 * @param busAttachment
-	 */
-	public void setBusAttachment(BusAttachment busAttachment) throws NotificationServiceException {
-		GenericLogger logger = getLogger();
-		if ( this.busAttachment != null ) {
-			logger.error(TAG, "BusAttachment already exists, throws exception");
-			throw new NotificationServiceException("Bus attachment already exists, should be set once before call to initSend or initReceive");
-		}
-		if ( !busAttachment.isConnected() ) {
-			logger.error(TAG, "The received BusAttachment is not connected to the AllJoyn bus");
-			throw new NotificationServiceException("The Received BusAttachment is not connected to the AllJoyn bus");
-		}
-		
-		logger.debug(TAG, "Received BusAttachment setting it to be used later");
-		this.busAttachment          = busAttachment;
-		isSelfCreatedBusAttachment  = false;
-	}//setBusAttachment
 	
 	/**
 	 * Returns reference to the BusAttachment
@@ -227,34 +187,22 @@ class Transport implements AnnouncementListener{
 	}//setNotificationReceiver
 	
 	/**
-	 * @param platformArgs Map: Key is a fully qualified class name as returned by Class.getName(); 
-	 * <br>Value is an Object expected for the platform OS.
-	 * <br><br>
-	 * <b>For example:</b> <br>
-	 * For Android provide as key "android.content.Context" and "Context" object as a value
-	 * <br>
-	 * @return
+	 * @param bus The {@link BusAttachment} to be used by this {@link Transport} object
+	 * @throws NotificationServiceException Is thrown if failed to start the SenderTransport
 	 */
-	public boolean startSenderTransport(Map<String, Object> platformArgs) {
+	public void startSenderTransport(BusAttachment bus) throws NotificationServiceException {
 		GenericLogger logger;
-		try {
-			logger = getLogger();
-		}
-		catch (NotificationServiceException nse) {
-			return false;
-		}
-		
+		logger = getLogger();
+
 		if ( isSenderTransportCalled ) {
 			logger.debug(TAG, "Sender transport was started before, returning");
-			return true;
+			return;
 		}
 		
-		logger.debug(TAG, "Starting sender transport");
-
-		if ( !startAJ(logger, platformArgs) ) {
-			return false;
-		}
-				
+		//Store the received busAttachment or verify if already exists
+		saveBus(logger, bus);
+		
+		logger.debug(TAG, "Starting a sender transport");
 		
 		//Creating transportChannel objects
 		transportProducerChannels = new EnumMap<NotificationMessageType, TransportChannelObject>(NotificationMessageType.class);
@@ -266,43 +214,29 @@ class Transport implements AnnouncementListener{
 		catch (NotificationServiceException nse) {
 			logger.error(TAG, nse.getMessage());
 			stopSenderTransport(logger);            // We failed to create a channel, stopSenderTransport to allow recovery
-			return false;
+			throw nse;
 		}
 		
-		
 		isSenderTransportCalled = true;
-		return true;
 	}//startSenderTransport
 	
 	/**
-	 * @param platformArgs Map: Key is a fully qualified class name as returned by Class.getName(); 
-	 * <br>Value is an Object expected for the platform OS.
-	 * <br><br>
-	 * <b>For example:</b> <br>
-	 * For Android provide as key "android.content.Context" and "Context" object as a value
-	 * <br>
-	 * @return
+	 * @param bus The {@link BusAttachment} to be used by this {@link Transport} object
+	 * @throws NotificationServiceException Is thrown if failed to start the ReceiverTransport
 	 */
-	public boolean startReceiverTransport(Map<String, Object> platformArgs) {
+	public void startReceiverTransport(BusAttachment bus) throws NotificationServiceException {
 		GenericLogger logger;
-		try {
-			logger = getLogger();
-		}
-		catch (NotificationServiceException nse) {
-			return false;
-		}
+		logger = getLogger();
 		
 		if ( isReceiverTransportCalled ) {
 			logger.debug(TAG, "Receiver transport was started before, returning");
-			return true;
+			return;
 		}
+		
+		saveBus(logger, bus);
 		
 		logger.debug(TAG, "Starting receiver transport");
 
-		if ( !startAJ(logger, platformArgs) ) {
-			return false;
-		}
-		
 		//Save the basic rule of receiving session less signals
 		signalReceiverMatchRule = new StringBuilder(NOTIF_SLS_BASIC_RULE);
 		
@@ -313,17 +247,17 @@ class Transport implements AnnouncementListener{
 			
 			fromSuperAgentChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH); 
 			if ( !registerSignalHandlerChannel(logger, fromSuperAgentChannel, NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH, NotificationTransportSuperAgent.IF_NAME) ) {
-				logger.error(TAG, "Failed to register SuperAgent signal handler");
-				return false;
+				logger.error(TAG, "Failed to register a SuperAgent signal handler");
+				throw new NotificationServiceException("Failed to register a SuperAgent signal handler");
 			}
 			
 			fromSuperAgentAnnounce = new AnnouncementReceiver();
 			fromSuperAgentAnnounce.registerListener(this);
 			if ( !registerObjectAndSetSignalHandler(logger, Announcement.IF_NAME, ANNOUNCE_SIGNAL_NAME, getAnnouncmentSignalMethod(logger), fromSuperAgentAnnounce, AnnouncementReceiver.SERVICE_PATH)) {
-				logger.error(TAG, "Failed to register SuperAgent announce signal handler");
+				logger.error(TAG, "Failed to register a SuperAgent announce signal handler");
 				stopReceiverTransport(logger);
-				return false;
-			}			
+				throw new NotificationServiceException("Failed to register a SuperAgent announce signal handler");
+			}
 
 		}//if :: isNeedSearchSA
 		
@@ -331,8 +265,8 @@ class Transport implements AnnouncementListener{
 		fromProducerChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_PRODUCER_RECEIVER_PATH);
 		
 		if ( !registerSignalHandlerChannel(logger, fromProducerChannel, NotificationTransportConsumer.FROM_PRODUCER_RECEIVER_PATH, NOTIF_PRODUCER_IFNAME) ) {
-			logger.error(TAG, "Failed to register Producer signal handler");
-			return false;
+			logger.error(TAG, "Failed to register a Producer signal handler");
+			throw new NotificationServiceException("Failed to register a Producer signal handler");
 		}
 		
 		//signalReceiverMatchRule.append(",interface='" + NOTIF_PRODUCER_IFNAME + "'");
@@ -344,14 +278,13 @@ class Transport implements AnnouncementListener{
 		else {			
 			logger.error(TAG, "Failed to add match rule: '" + matchRuleStr + "', signal handler not established");
 			stopReceiverTransport(logger);
-			return false;
+			throw new NotificationServiceException("Failed to call AddMatch: '" + matchRuleStr + "'");
 		}
 		
 		//Initialize the receiver pool of threads 
 		receiverPool = new TransportReceiverPoolManager();
 		
 		isReceiverTransportCalled = true;
-		return true;
 	}//startReceiverTransport
 
 	/**
@@ -423,7 +356,6 @@ class Transport implements AnnouncementListener{
 		transportProducerChannels.get(messageType).deleteNotification();
 	}//deleteLastMessage
 
-	
 	/**
 	 * Received notification, call the notification receiver callback to return it
 	 * @param notificaion
@@ -558,17 +490,6 @@ class Transport implements AnnouncementListener{
 		logger.debug(TAG, "Shutdown called, stopping sender and receiver transports");
 		stopSenderTransport(logger);
 		stopReceiverTransport(logger);
-		
-		if ( isSelfCreatedBusAttachment ) {
-			logger.debug(TAG, "Disconnecting BusAttachment");
-			busAttachment.disconnect();
-			
-			logger.debug(TAG, "Releasing all the resources");
-			busAttachment.release();
-			logger.debug(TAG, "After release call");
-			isSelfCreatedBusAttachment = false;
-		}
-			
 		busAttachment = null;
 	}//shutdown
 	
@@ -613,21 +534,39 @@ class Transport implements AnnouncementListener{
 		return nativePlatform.getNativeLogger();
 	}//getLogger
 	
-	/**
-	 * Returns sessionOpts object
-	 * @return
-	 */
-	public SessionOpts getSessionOpts() {
-		SessionOpts sessionOpts   = new SessionOpts();
-	    sessionOpts.traffic       = SessionOpts.TRAFFIC_MESSAGES;   // Use reliable message-based communication to move data between session endpoints
-	    sessionOpts.isMultipoint  = false;                          // A session is multi-point if it can be joined multiple times 
-	    sessionOpts.proximity     = SessionOpts.PROXIMITY_ANY;      // Holds the proximity for this SessionOpt
-	    sessionOpts.transports    = SessionOpts.TRANSPORT_ANY;      // Holds the allowed transports for this SessionOpt
-	    return sessionOpts;
-	}
 	
 	//********************* PRIVATE METHODS *********************//
 
+	/**
+	 * Stores the {@link BusAttachment} if it's not already exists and is connected to the Bus<br>
+	 * If the {@link BusAttachment} already exists, checks whether the received {@link BusAttachment} is the same
+	 * as the existent one. If not the {@link NotificationServiceException} is thrown 
+	 * @param logger
+	 * @param bus
+	 * @throws NotificationServiceException
+	 */
+	private void saveBus(GenericLogger logger, BusAttachment bus) throws NotificationServiceException {
+		
+		if ( bus == null ) {
+			logger.error(TAG, "Received a NULL BusAttachment");
+			throw new NotificationServiceException("Received a not initialized BusAttachment");
+		}
+		
+		if ( this.busAttachment == null ) {
+			if ( !bus.isConnected() ) {
+				logger.error(TAG, "Received a BusAttachment that is not connected to the AJ Bus");
+				throw new NotificationServiceException("Received a BusAttachment that is not connected to the AJ bus");
+			}
+			logger.info(TAG, "BusAttachment is stored successfully");
+			this.busAttachment = bus;
+		}
+		else if ( !this.busAttachment.getUniqueName().equals(bus.getUniqueName()) ) {
+			logger.error(TAG, "NotificationService received a new BusAttachment: '" + bus.getUniqueName() + "', while previously initialized with a BusAttachment: '" + busAttachment.getUniqueName() + "'");
+			throw new NotificationServiceException("BusAttachment already exists");
+		}
+		
+	}//saveBus
+	
 	/**
 	 * Register channel object to receive Notification signals 
 	 * @param logger
@@ -664,100 +603,6 @@ class Transport implements AnnouncementListener{
 			}
 		}
 	}//setNativePlatform
-		
-	/**
-	 * Calls native platform to perform initial settings
-	 * @param isLoadLib Whether native needs to load an AJ library
-	 * @param platformArgs Native platform configuration args
-	 * @return Returns TRUE if configuration succeeded, otherwise FALSE
-	 */
-	private boolean performInitialSettings(boolean isLoadLib, Map<String, Object> platformArgs) {
-		try {
-			nativePlatform.performInitialSettings(platformArgs, isLoadLib);
-			return true;
-		}
-		catch (NativePlatformFactoryException npfe) {
-			return false;
-		}
-	}//configureNativePlatform
-	
-	/**
-	 * Creates busAttachments and connects to bus
-	 * @param logger
-	 * @param platformArgs
-	 * @return boolean TRUE if AJ started successfully
-	 */
-	private boolean startAJ(GenericLogger logger, Map<String, Object> platformArgs) {		
-		if ( busAttachment != null ) {
-			logger.debug(TAG, "BusAttachment already exists");
-			logger.debug(TAG, "Using bus attachment: '" + busAttachment.getUniqueName() + " '");
-			// Possibly we still need to perform initial settings for certain platform
-			// that doesn't perform just AJ library loading
-			return performInitialSettings(false, platformArgs) ? true : false;
-		}
-		
-		//BusAttachment == null
-		boolean retVal = true;
-		//native platform initial settings - load AJ lib
-		if ( !performInitialSettings(true, platformArgs) ) {
-			logger.error(TAG, "Failed to perform initial settings");
-			retVal = false;
-		}
-		else {
-			logger.debug(TAG, "No BusAttachment found, creating and trying to connect");
-			busAttachment = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
-			
-			//TODO redesigning - remove log rows
-			//busAttachment.setDaemonDebug("ALL", 7);
-			//busAttachment.setLogLevels("ALLJOYN=7");
-			//busAttachment.setLogLevels("ALL=7");
-			//busAttachment.useOSLogging(true);
-			
-			//setting the password for the daemon to allow thin clients to connect
-			logger.debug(TAG, "Setting daemon password");
-			Status pasStatus = PasswordManager.setCredentials("ALLJOYN_PIN_KEYX", "000000");
-			
-			
-			if ( pasStatus != Status.OK ) {
-				logger.error(TAG, "Failed to set password for daemon, Error: " + pasStatus);
-			}
-			
-			Status conStatus = busAttachment.connect(); 
-			if ( conStatus != Status.OK ) {
-				logger.error(TAG, "Failed connect to bus, Error: " + conStatus);
-				retVal = false;
-			}
-			
-			//Advertise the daemon so that the thin client can find it
-			advertiseDaemon(logger);
-			
-			isSelfCreatedBusAttachment = true;
-		}
-		
-		logger.debug(TAG, "Using bus attachment: '" + busAttachment.getUniqueName() + " '");
-		return retVal;
-	}//createAttachmentAndConnect
-	
-	/**
-	 * Advertise the daemon so that the thin client can find it
-	 * @param logger
-	 */
-	private void advertiseDaemon(GenericLogger logger) {
-		//request the name	
-		int flag = BusAttachment.ALLJOYN_REQUESTNAME_FLAG_DO_NOT_QUEUE;
-		Status reqStatus = busAttachment.requestName(DAEMON_NAME, flag);
-		if (reqStatus == Status.OK) {
-			//advertise the name with a quite prefix for TC to find it
-			Status adStatus = busAttachment.advertiseName(DAEMON_QUIET_PREFIX + DAEMON_NAME, SessionOpts.TRANSPORT_ANY);
-			if (adStatus != Status.OK){
-				busAttachment.releaseName(DAEMON_NAME);
-				logger.debug(TAG, "failed to advertise daemon name " + DAEMON_NAME);
-			}
-			else{
-				logger.debug(TAG, "Succefully advertised daemon name " + DAEMON_NAME);
-			}
-		}	
-	}
 
 	/**
 	 * Register bus object that is intended to be signal handler

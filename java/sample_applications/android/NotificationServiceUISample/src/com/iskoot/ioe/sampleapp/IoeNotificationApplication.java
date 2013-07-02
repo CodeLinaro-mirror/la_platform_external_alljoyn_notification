@@ -16,16 +16,20 @@
 
 package com.iskoot.ioe.sampleapp;
 
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.alljoyn.bus.BusAttachment;
+import org.alljoyn.bus.PasswordManager;
+import org.alljoyn.bus.SessionOpts;
+import org.alljoyn.bus.Status;
+import org.alljoyn.bus.alljoyn.DaemonInit;
+
 import android.app.Application;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.media.RingtoneManager;
 import android.os.Vibrator;
@@ -45,15 +49,44 @@ import com.iskoot.ioe.ns.RichAudioUrl;
 public class IoeNotificationApplication extends Application implements NotificationReceiver {
 	private static final String TAG = "ioe" + IoeNotificationApplication.class.getSimpleName();
 	
+     static {
+	     System.loadLibrary("alljoyn_java");
+	 }   
+	 	
+     /** 
+      * The daemon should advertise itself "quietly" (directly to the calling port)
+      * This is to reply directly to a TC looking for a daemon 
+      */  
+     private static final String DAEMON_NAME                 = "org.alljoyn.BusNode.IoeService";
+     
+     /** 
+      * The daemon should advertise itself "quietly" (directly to the calling port)
+      * This is to reply directly to a TC looking for a daemon 
+      */  
+     private static final String DAEMON_QUIET_PREFIX         = "quiet@";
+ 
+     /** 
+      * The daemon authentication method
+      */  
+     private static final String DAEMON_AUTH                 = "ALLJOYN_PIN_KEYX";
+ 
+     private static final String DAEMON_PWD                  = "000000";
+
+     /**
+      * The {@link BusAttachment} to be used by the {@link NotificationService}
+      */
+     private BusAttachment bus;
+
+     
 	/**
 	 * App Id
 	 */
-	private static final UUID APP_ID   =  UUID.randomUUID();;
+	private static final UUID APP_ID        =  UUID.randomUUID();;
 	
 	/**
 	 * Device Name
 	 */
-	private static final String DEVICE_NAME   = "deviceName-Droid-XYZ";
+	private static final String DEVICE_NAME = "deviceName-Droid-XYZ";
 
 	
 	/**
@@ -95,12 +128,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * Reference to NotificationSender object
 	 */
 	private NotificationSender notificationSender;
-	
-	/**
-	 * Android platformArgs
-	 */
-	private Map<String, Object> platformArgs;
-	
+		
 	/**
 	 * Gets TRUE if the application running on the BG
 	 */
@@ -117,10 +145,16 @@ public class IoeNotificationApplication extends Application implements Notificat
 	@Override	
 	public void onCreate() {
 		super.onCreate();
+		
+		try {
+			Log.i(TAG, "Initializing AllJoyn");
+			prepareAJ();
+		} catch (NotificationServiceException nse) {
+			 Log.e(TAG, "Failed to initialize AllJoyn, Error: '" + nse.getMessage() + "'");
+             return;
+		}
+		
 		Log.i(TAG,"Starting IoeNotificationApplication: calling createService");
-		platformArgs = new HashMap<String, Object>();
-		String contextName = Context.class.getName();
-		platformArgs.put(contextName, this);
 		notificationService = NotificationService.getInstance();
 	}//onCreate
 
@@ -162,7 +196,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startSender() {
 		try {
-			notificationSender = notificationService.initSend(DEVICE_ID, DEVICE_NAME, APP_ID, appName, platformArgs);
+			notificationSender = notificationService.initSend(bus, DEVICE_ID, DEVICE_NAME, APP_ID, appName);
 		}  catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
 			showToast("You must enter a app name to start the app");
@@ -177,7 +211,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startReceiver() {
 		try {
-			notificationService.initReceive(this, platformArgs);
+			notificationService.initReceive(bus, this);
 		} catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startReceiver - can't present notifications error: " + nse.getMessage());
 			showToast("Failed to start receiver");
@@ -403,4 +437,63 @@ public class IoeNotificationApplication extends Application implements Notificat
             notificationManager.notify(1, notification);
      }//showNotification
 
+    
+    //================================================//
+    
+    /**
+     * Performs all the preparation before starting the service
+     */
+    private void prepareAJ() throws NotificationServiceException {
+        //Create my own BusAttachment
+        DaemonInit.PrepareDaemon(this);
+
+        Log.d(TAG, "Create the BusAttachment");
+        bus = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
+
+        //TODO redesigning - remove log rows
+        //busAttachment.setDaemonDebug("ALL", 7);
+        //busAttachment.setLogLevels("ALLJOYN=7");
+        //busAttachment.setLogLevels("ALL=7");
+        //busAttachment.useOSLogging(true);
+
+        //setting the password for the daemon to allow thin clients to connect
+        Log.d(TAG, "Setting daemon password");
+        Status pasStatus = PasswordManager.setCredentials(DAEMON_AUTH, DAEMON_PWD);
+
+        if ( pasStatus != Status.OK ) {
+            Log.e(TAG, "Failed to set password for daemon, Error: " + pasStatus);
+        }
+
+        Status conStatus = bus.connect();
+        if ( conStatus != Status.OK ) {
+            Log.e(TAG, "Failed connect to bus, Error: '" + conStatus + "'");
+            throw new NotificationServiceException("Failed connect to bus, Error: '" + conStatus + "'");
+        }
+
+        //Advertise the daemon so that the thin client can find it
+        advertiseDaemon();
+    }//prepareAJ
+
+    /**
+     * Advertise the daemon so that the thin client can find it
+     * @param logger
+     */
+   private void advertiseDaemon() throws NotificationServiceException {
+       //request the name   
+       int flag = BusAttachment.ALLJOYN_REQUESTNAME_FLAG_DO_NOT_QUEUE;
+       Status reqStatus = bus.requestName(DAEMON_NAME, flag);
+        if (reqStatus == Status.OK) {
+            //advertise the name with a quite prefix for TC to find it
+            Status adStatus = bus.advertiseName(DAEMON_QUIET_PREFIX + DAEMON_NAME, SessionOpts.TRANSPORT_ANY);
+            if (adStatus != Status.OK){
+                bus.releaseName(DAEMON_NAME); 
+                Log.e(TAG, "Failed to advertise daemon name " + DAEMON_NAME + ", Error: '" + adStatus + "'"); 
+                throw new NotificationServiceException("Failed to advertise daemon name '" + DAEMON_NAME + "', Error: '" + adStatus + "'"); 
+            } 
+            else{ 
+                Log.d(TAG, "Succefully advertised daemon name " + DAEMON_NAME); 
+            }
+        }
+    }//advertiseDaemon
+    
 }//IoeNotificationApplication

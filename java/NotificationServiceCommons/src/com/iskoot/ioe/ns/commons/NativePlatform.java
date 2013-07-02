@@ -16,22 +16,8 @@
 
 package com.iskoot.ioe.ns.commons;
 
-import java.util.Map;
 
 public interface NativePlatform {
-	
-	/**
-	 * Used to perform initial settings for NativePlatform dependent object
-	 * @param platformArgs Map: Key is a fully qualified class name as returned by Class.getName(); 
-	 * <br>Value is an Object expected for the platform OS.
-	 * <br><br>
-	 * <b>For example:</b> <br>
-	 * For Android provide as key "android.content.Context" and "Context" object as a value
-	 * <br>
-	 * @param isNeedLoadLib Flag whether we need to load the AJ notive code library
-	 * @throws NativePlatformFactoryException if failed to perform the native platform relevant settings
-	 */
-	public void performInitialSettings(Map<String, Object> platformArgs, boolean isNeedLoadLib) throws NativePlatformFactoryException;
 	
 	/**
 	 * Returns reference to GenericLogger object

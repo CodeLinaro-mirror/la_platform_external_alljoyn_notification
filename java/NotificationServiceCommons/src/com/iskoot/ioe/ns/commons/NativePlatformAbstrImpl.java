@@ -17,10 +17,6 @@
 package com.iskoot.ioe.ns.commons;
 
 public abstract class NativePlatformAbstrImpl implements NativePlatform {
-	/**
-	 * If true no need to load native AJ library again
-	 */
-	protected static boolean isLibLoaded;
 	
 	/**
 	 * Reference to logger
@@ -39,21 +35,6 @@ public abstract class NativePlatformAbstrImpl implements NativePlatform {
 	 */
 	protected abstract void createLogger();
 	
-	/**
-	 * Check whether we need to load the native AJ library. 
-	 * If the library wasn't loaded before and we requested to load it
-	 * @param isNeedLoadLib 
-	 * @return TRUE if need to load native AJ library otherwise FALSE
-	 */
-	protected boolean isNeedLoadLib(boolean isNeedLoadLib) {
-		if ( !isLibLoaded && isNeedLoadLib ) {
-			return true;
-		}
-		else {
-			return false;
-		}
-	}//isNeedLoadLib
-
 	/**
 	 * @see com.iskoot.ioe.ns.commons.NativePlatform#getNativeLogger()
 	 */

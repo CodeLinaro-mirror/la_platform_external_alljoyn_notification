@@ -16,7 +16,6 @@
 
 package com.iskoot.ioe.ns;
 
-import java.util.Map;
 import java.util.UUID;
 
 import org.alljoyn.bus.BusAttachment;
@@ -66,32 +65,17 @@ public class NotificationService  {
 	}//getInstance
 	
 	/**
-	 * Create bus attachment or enable bus attachment creation for third part programmers 
-	 * @param busAttachment
-	 * @throws NotificationServiceException if the busAttachment is already exists
-	 */
-	public void initBus(BusAttachment busAttachment) throws NotificationServiceException {
-		init();
-		transport.setBusAttachment(busAttachment);
-	}
-	
-	/**
 	 * Establishes the notification sender service to later allow sending notifications 
 	 * See {@link NotificationSender}
+	 * @param bus The {@link BusAttachment} to be used by the service
 	 * @param deviceId device Id
 	 * @param deviceNAme device name
 	 * @param appId App ID
-	 * @param appName App name	
-	 * @param platformArgs Map: Key is a fully qualified class name as returned by Class.getName(); 
-	 * <br>Value is an Object expected for the platform OS.
-	 * <br><br>
-	 * <b>For example:</b> <br>
-	 * For Android provide as key "android.content.Context" and "Context" object as a value
-	 * <br>
+	 * @param appName App name
 	 * @return NotificationSender Object
 	 * @throws NotificationServiceException if a malfunction occurred on building NotificationService
 	 */
-	public NotificationSender initSend(String deviceId, String deviceName, UUID appId, String appName, Map<String, Object> platformArgs) throws NotificationServiceException {
+	public NotificationSender initSend(BusAttachment bus, String deviceId, String deviceName, UUID appId, String appName) throws NotificationServiceException {
 		init();
 		
 		GenericLogger logger = nativePlatform.getNativeLogger();
@@ -117,10 +101,7 @@ public class NotificationService  {
 		}	
 			
 		logger.debug(TAG, "Init Send invoked, calling Transport");
-		boolean transportStartRes = transport.startSenderTransport(platformArgs);
-		if ( !transportStartRes ){
-			throw new NotificationServiceException("Failed to start Notification Service");
-		}
+		transport.startSenderTransport(bus);
 		
 		logger.debug(TAG, "Creating and returning NotificationSender");
 		return new NotificationSenderImpl(deviceId, deviceName,appId, appName);
@@ -129,16 +110,11 @@ public class NotificationService  {
 	/**
 	 * Establishes the notification receiver service to later receive notifications. 
 	 * See {@link NotificationReceiver}
+	 * @param bus The {@link BusAttachment} to be used by the service
 	 * @param receiver
-	 * @param platformArgs Map: Key is a fully qualified class name as returned by Class.getName(); 
-	 * <br>Value is an Object expected for the platform OS.
-	 * <br><br>
-	 * <b>For example:</b> <br>
-	 * For Android provide as key "android.content.Context" and "Context" object as a value
-	 * <br>
 	 * @throws NotificationServiceException if a malfunction occurred on building NotificationService
 	 */
-	public void initReceive(NotificationReceiver receiver, Map<String, Object> platformArgs) throws NotificationServiceException {
+	public void initReceive(BusAttachment bus, NotificationReceiver receiver) throws NotificationServiceException {
 		init();
 		
 		GenericLogger logger = nativePlatform.getNativeLogger();
@@ -146,11 +122,9 @@ public class NotificationService  {
 		if ( receiver == null ) {
 			throw new NotificationServiceException("NotificationReceiver interface should be implemented in order to receive notifications, received null pointer");
 		}
+		
 		transport.setNotificationReceiver(receiver);
-		boolean transportStartRes = transport.startReceiverTransport(platformArgs);
-		if ( !transportStartRes ){
-			throw new NotificationServiceException("Failed to start Notification Service");
-		}
+		transport.startReceiverTransport(bus);
 	}//initReceive
 
 	/**

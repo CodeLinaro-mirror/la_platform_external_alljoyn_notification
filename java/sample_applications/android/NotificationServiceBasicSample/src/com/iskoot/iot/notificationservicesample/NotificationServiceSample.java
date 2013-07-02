@@ -23,10 +23,12 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.alljoyn.bus.BusAttachment;
+import org.alljoyn.bus.PasswordManager;
+import org.alljoyn.bus.SessionOpts;
+import org.alljoyn.bus.Status;
 import org.alljoyn.bus.alljoyn.DaemonInit;
 
 import android.app.Activity;
-import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -42,6 +44,34 @@ import com.iskoot.ioe.ns.RichAudioUrl;
 
 public class NotificationServiceSample extends Activity implements NotificationReceiver {
 	private static final String TAG = "ioe" + NotificationServiceSample.class.getSimpleName(); 
+
+	static {
+		System.loadLibrary("alljoyn_java");
+	}
+
+	/**
+	 * The daemon should advertise itself "quietly" (directly to the calling port)
+	 * This is to reply directly to a TC looking for a daemon 
+	 */
+	private static final String DAEMON_NAME                 = "org.alljoyn.BusNode.IoeService";
+	
+	/**
+	 * The daemon should advertise itself "quietly" (directly to the calling port)
+	 * This is to reply directly to a TC looking for a daemon 
+	 */
+	private static final String DAEMON_QUIET_PREFIX         = "quiet@";
+
+	/**
+	 * The daemon authentication method
+	 */
+	private static final String DAEMON_AUTH                 = "ALLJOYN_PIN_KEYX";
+	
+	private static final String DAEMON_PWD                  = "000000";
+	
+	/**
+	 * The {@link BusAttachment} to be used by the {@link NotificationService}
+	 */
+	private BusAttachment bus;
 	
 	/**
 	 * Reference to NotificationService
@@ -53,11 +83,6 @@ public class NotificationServiceSample extends Activity implements NotificationR
 	 */
 	private NotificationSender nSender;
 	
-	/**
-	 * Android OS NotificationService args
-	 */
-	private Map<String, Object> platformArgs;
-		
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -65,15 +90,16 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		
 		//Initialize NotificationService
 		nService = NotificationService.getInstance();
+		try {
+			prepareAJ();
+		} catch (NotificationServiceException nse) {
+			Log.e(TAG, "Failed to initialize AllJoyn, Error: '" + nse.getMessage() + "'");
+			return;
+		}
 		
-		
-		// Set platform args
-		platformArgs = new HashMap<String, Object>();
-		platformArgs.put(Context.class.getName(), this);
-		//platformArgs.put(Context.class.getName(), null);
-		
-		startSender(false);
+		startSender();
 		startReceiver();
+		startSender();
 		
 		send(NotificationMessageType.EMERGENCY);
 		
@@ -95,8 +121,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.activity_notification_service_sample,
-				menu);
+		getMenuInflater().inflate(R.menu.activity_notification_service_sample, menu);
 		return true;
 	}
 	
@@ -148,26 +173,15 @@ public class NotificationServiceSample extends Activity implements NotificationR
 	 * Starts sender functionality
 	 * @param buildAttachment TRUE whether to build my own bus attachment
 	 */
-	private void startSender(boolean buildAttachment) {
+	private void startSender() {
 		if ( nService == null ) {
 			Log.e(TAG, "NotificationService wasn't initialized");
 			return;
 		}
 		
 		try {
-			if ( buildAttachment ) {
-				//Create my own BusAttachment
-				Log.d(TAG, "Create my own attachment");
-				System.loadLibrary("alljoyn_java");
-				DaemonInit.PrepareDaemon(this);
-				BusAttachment myAttachment = new BusAttachment("TestAttachment");
-				myAttachment.connect();
-				//Set busAttachment to service
-				nService.initBus(myAttachment);
-			}
 			UUID appId = UUID.randomUUID();
-			nSender = nService.initSend("4564fdghdf", "DoorChecker", appId, "Freezer", platformArgs);
-			
+			nSender = nService.initSend(bus, "4564fdghdf", "DoorChecker", appId, "Freezer");
 		}//try
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService sender failed, Error: " + nse.getMessage());
@@ -227,7 +241,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			return;
 		}
 		try {
-			nService.initReceive(this, platformArgs);
+			nService.initReceive(bus, this);
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService receiver failed, Error: " + nse.getMessage());
@@ -258,6 +272,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			Log.e(TAG, "NotificationService wasn't initialized");
 			return;
 		}
+		
 		try {
 			nService.stopReceiver();
 		}
@@ -283,4 +298,61 @@ public class NotificationServiceSample extends Activity implements NotificationR
 	}//shutdown
 
 
+	//============================================//
+	
+	/**
+	 * Performs all the preparation before starting the service 
+	 */
+	private void prepareAJ() throws NotificationServiceException {
+		//Create my own BusAttachment
+		DaemonInit.PrepareDaemon(this);
+		
+		Log.d(TAG, "Create the BusAttachment");
+		bus = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
+		
+		//TODO redesigning - remove log rows
+		//busAttachment.setDaemonDebug("ALL", 7);
+		//busAttachment.setLogLevels("ALLJOYN=7");
+		//busAttachment.setLogLevels("ALL=7");
+		//busAttachment.useOSLogging(true);
+		
+		//setting the password for the daemon to allow thin clients to connect
+		Log.d(TAG, "Setting daemon password");
+		Status pasStatus = PasswordManager.setCredentials(DAEMON_AUTH, DAEMON_PWD);
+		
+		if ( pasStatus != Status.OK ) {
+			Log.e(TAG, "Failed to set password for daemon, Error: " + pasStatus);
+		}
+		
+		Status conStatus = bus.connect(); 
+		if ( conStatus != Status.OK ) {
+			Log.e(TAG, "Failed connect to bus, Error: '" + conStatus + "'");
+			throw new NotificationServiceException("Failed connect to bus, Error: '" + conStatus + "'");
+		}
+		
+		//Advertise the daemon so that the thin client can find it
+		advertiseDaemon();
+	}//prepareAJ
+
+    /**
+	 * Advertise the daemon so that the thin client can find it
+	 * @param logger
+	 */
+   private void advertiseDaemon() throws NotificationServiceException {
+	   //request the name	
+       int flag = BusAttachment.ALLJOYN_REQUESTNAME_FLAG_DO_NOT_QUEUE;
+	   Status reqStatus = bus.requestName(DAEMON_NAME, flag);
+	    if (reqStatus == Status.OK) {
+		    //advertise the name with a quite prefix for TC to find it
+			Status adStatus = bus.advertiseName(DAEMON_QUIET_PREFIX + DAEMON_NAME, SessionOpts.TRANSPORT_ANY);
+			if (adStatus != Status.OK){
+				bus.releaseName(DAEMON_NAME);
+				Log.e(TAG, "Failed to advertise daemon name " + DAEMON_NAME + ", Error: '" + adStatus + "'");
+				throw new NotificationServiceException("Failed to advertise daemon name '" + DAEMON_NAME + "', Error: '" + adStatus + "'");
+			}
+			else{
+				Log.d(TAG, "Succefully advertised daemon name " + DAEMON_NAME);
+			}
+		}	
+	}//advertiseDaemon
 }
