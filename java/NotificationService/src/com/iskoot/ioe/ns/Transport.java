@@ -95,12 +95,18 @@ class Transport implements AnnouncementListener{
 	private BusAttachment busAttachment;
 	
 	/**
+	 * TRUE if the BusAttachment was created by the Transport, as an opposite to providing the Transport with 
+	 * the BusAttachment by the setBusAttachment() method 
+	 */
+	private boolean isSelfCreatedBusAttachment;
+	
+	/**
 	 * Reference to NotificationReceiver object
 	 */
 	private NotificationReceiver notificationReceiver;
 	
 	/**
-	 * TRUE means we need to look for the SuperAgent
+	 * TRUE if we need to look for the SuperAgent
 	 */
 	private boolean isNeedSearchSA    = true;
 	
@@ -192,7 +198,8 @@ class Transport implements AnnouncementListener{
 		}
 		
 		logger.debug(TAG, "Received BusAttachment setting it to be used later");
-		this.busAttachment = busAttachment;
+		this.busAttachment          = busAttachment;
+		isSelfCreatedBusAttachment  = false;
 	}//setBusAttachment
 	
 	/**
@@ -258,7 +265,7 @@ class Transport implements AnnouncementListener{
 		}
 		catch (NotificationServiceException nse) {
 			logger.error(TAG, nse.getMessage());
-			stopSenderTransport();            // We failed to create a channel, stopSenderTransport to allow recovery
+			stopSenderTransport(logger);            // We failed to create a channel, stopSenderTransport to allow recovery
 			return false;
 		}
 		
@@ -548,29 +555,21 @@ class Transport implements AnnouncementListener{
 			throw new NotificationServiceException("No BusAttachment defined, can't execute shutdown");
 		}
 		
-		logger.debug(TAG, "Shutdown called");
-		logger.debug(TAG, "Disconnecting BusAttachment");
-		busAttachment.disconnect();
+		logger.debug(TAG, "Shutdown called, stopping sender and receiver transports");
+		stopSenderTransport(logger);
+		stopReceiverTransport(logger);
 		
-		logger.debug(TAG, "Releasing all the resources");
-		busAttachment.release();
-		logger.debug(TAG, "After release call");
-		
-		busAttachment     	      = null;
-		transportProducerChannels = null;
-		fromProducerChannel       = null;
-		fromSuperAgentChannel     = null;
-		fromSuperAgentAnnounce    = null;
-		isSuperAgentFound         = null;
-		signalReceiverMatchRule   = null;
-		
-		if ( receiverPool != null ) {
-			receiverPool.shutdown();
-			receiverPool = null;
+		if ( isSelfCreatedBusAttachment ) {
+			logger.debug(TAG, "Disconnecting BusAttachment");
+			busAttachment.disconnect();
+			
+			logger.debug(TAG, "Releasing all the resources");
+			busAttachment.release();
+			logger.debug(TAG, "After release call");
+			isSelfCreatedBusAttachment = false;
 		}
-		
-		isSenderTransportCalled   = false;
-		isReceiverTransportCalled = false;
+			
+		busAttachment = null;
 	}//shutdown
 	
 	/**
@@ -584,8 +583,9 @@ class Transport implements AnnouncementListener{
 			logger.error(TAG, "Sender service wasn't started");
 			throw new NotificationServiceException("Sender service wasn't started");
 		}
+		
 		logger.debug(TAG, "Stopping sender transport");
-		stopSenderTransport();
+		stopSenderTransport(logger);
 	}//stopSender
 	
 	/**
@@ -705,7 +705,7 @@ class Transport implements AnnouncementListener{
 		}
 		else {
 			logger.debug(TAG, "No BusAttachment found, creating and trying to connect");
-			busAttachment    = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
+			busAttachment = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
 			
 			//TODO redesigning - remove log rows
 			//busAttachment.setDaemonDebug("ALL", 7);
@@ -727,8 +727,11 @@ class Transport implements AnnouncementListener{
 				logger.error(TAG, "Failed connect to bus, Error: " + conStatus);
 				retVal = false;
 			}
+			
 			//Advertise the daemon so that the thin client can find it
-			advertiseDaemon(logger);		
+			advertiseDaemon(logger);
+			
+			isSelfCreatedBusAttachment = true;
 		}
 		
 		logger.debug(TAG, "Using bus attachment: '" + busAttachment.getUniqueName() + " '");
@@ -838,9 +841,12 @@ class Transport implements AnnouncementListener{
 	 * Looping through transportProducerChannels and calls clean on the TransportObjectUtil
 	 * then set transportProducerChannels to NULL and isSenderTransportCalled to false
 	 */
-	private void stopSenderTransport() {
-		for (NotificationMessageType pr : transportProducerChannels.keySet()) {			
-			transportProducerChannels.get(pr).clean(busAttachment);
+	private void stopSenderTransport(GenericLogger logger) {
+		logger.debug(TAG, "Stopping SenderTransport");
+		if ( transportProducerChannels != null ) {
+			for (NotificationMessageType pr : transportProducerChannels.keySet()) {			
+				transportProducerChannels.get(pr).clean(busAttachment);
+			}
 		}
 		
 		transportProducerChannels = null;
@@ -879,18 +885,20 @@ class Transport implements AnnouncementListener{
 			fromProducerChannel = null;
 		}
 		
-		String currentMatchRule = signalReceiverMatchRule.toString();
-		logger.debug(TAG, "Removing signal MatchRule: " + currentMatchRule);
-		busAttachment.removeMatch(currentMatchRule);
-		
-		signalReceiverMatchRule   = null;
-		isReceiverTransportCalled = false;
+		if ( signalReceiverMatchRule != null  ) {
+			String currentMatchRule = signalReceiverMatchRule.toString();
+			logger.debug(TAG, "Removing signal MatchRule: " + currentMatchRule);
+			busAttachment.removeMatch(currentMatchRule);
+			signalReceiverMatchRule   = null;
+		}
 		
 		if ( receiverPool != null ) {
 			logger.debug(TAG, "Shutting down the Receiver Thread Pool");
 			receiverPool.shutdown();
 			receiverPool = null;
 		}
+		
+		isReceiverTransportCalled = false;
 	}//stopReceiverTransport
 	
 }//Transport
