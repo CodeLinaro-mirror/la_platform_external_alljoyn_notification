@@ -82,7 +82,7 @@ class Transport implements AnnouncementListener{
 	 * The daemon should advertise itself "quietly" (directly to the calling port)
 	 * This is to reply directly to a TC looking for a daemon 
 	 */
-	private static final String DAEMON_QUIET_PREFIX= "quiet@";
+	private static final String DAEMON_QUIET_PREFIX         = "quiet@";
 	
 	/**
 	 * Reference to native platform object
@@ -299,7 +299,7 @@ class Transport implements AnnouncementListener{
 		//Save the basic rule of receiving session less signals
 		signalReceiverMatchRule = new StringBuilder(NOTIF_SLS_BASIC_RULE);
 		
-		isSuperAgentFound = new AtomicBoolean(false);
+		isSuperAgentFound       = new AtomicBoolean(false);
 		
 		if ( isNeedSearchSA ) {
 			logger.debug(TAG, "Need to search for SuperAgent, register SuperAgent signal receiver , announcement receiver and then Producer signal receiver");
@@ -314,6 +314,7 @@ class Transport implements AnnouncementListener{
 			fromSuperAgentAnnounce.registerListener(this);
 			if ( !registerObjectAndSetSignalHandler(logger, Announcement.IF_NAME, ANNOUNCE_SIGNAL_NAME, getAnnouncmentSignalMethod(logger), fromSuperAgentAnnounce, AnnouncementReceiver.SERVICE_PATH)) {
 				logger.error(TAG, "Failed to register SuperAgent announce signal handler");
+				stopReceiverTransport(logger);
 				return false;
 			}			
 
@@ -862,7 +863,9 @@ class Transport implements AnnouncementListener{
 			busAttachment.unregisterBusObject(fromSuperAgentChannel);
 			fromSuperAgentChannel = null;
 			isSuperAgentFound     = null;
-			
+		}
+		
+		if( fromSuperAgentAnnounce != null ) {
 			logger.debug(TAG, "Unregister from Announcement signal handler and bus object");
 			busAttachment.unregisterSignalHandler(fromSuperAgentAnnounce, getAnnouncmentSignalMethod(logger));
 			busAttachment.unregisterBusObject(fromSuperAgentAnnounce);
@@ -883,8 +886,11 @@ class Transport implements AnnouncementListener{
 		signalReceiverMatchRule   = null;
 		isReceiverTransportCalled = false;
 		
-		receiverPool.shutdown();
-		receiverPool = null;
+		if ( receiverPool != null ) {
+			logger.debug(TAG, "Shutting down the Receiver Thread Pool");
+			receiverPool.shutdown();
+			receiverPool = null;
+		}
 	}//stopReceiverTransport
 	
 }//Transport
