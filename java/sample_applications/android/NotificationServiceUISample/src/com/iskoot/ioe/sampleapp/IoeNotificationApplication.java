@@ -97,11 +97,6 @@ public class IoeNotificationApplication extends Application implements Notificat
 
 
 	/**
-	 * Vibration duration, milliseconds
-	 */
-	private static final long VIBRATION_DURATION = 1500;
-
-	/**
 	 * Rich content icon URL
 	 */
 	private static final String ICON_URL 	     = "http://richIcon.com?go=iskoot";
@@ -133,6 +128,11 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * Gets TRUE if the application running on the BG
 	 */
 	private boolean isBackground;
+	
+	/**
+	 * Vibration duration, milliseconds
+	 */
+	private static final long VIBRATION_DURATION = 1500;
 
 	/**
 	 * UI Activity 
@@ -199,7 +199,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 			notificationSender = notificationService.initSend(bus, DEVICE_ID, DEVICE_NAME, APP_ID, appName);
 		}  catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
-			showToast("You must enter a app name to start the app");
+			showToast("Failed to start sender");
 			vibrate();
 			Log.d(TAG, "Set the UI as shutdown");
 			myActiv.onShutdownClicked(false);
@@ -303,7 +303,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 
 		String notifAppName = notification.getAppName();
 		//If received notification application name isn't equals to my application name, ignore the notification
-		if ( !notifAppName.equals(appName) ) {
+		if ( (!notifAppName.equals(appName)) && (!appName.equals("DISPLAY_ALL"))) {
 			Log.d(TAG, "The received Message Id: '" + notification.getMessageId() +  "', belongs to app: '" + notifAppName + "', my app is '" + appName + "', ignoring");
 			return;
 		}
@@ -450,7 +450,7 @@ public class IoeNotificationApplication extends Application implements Notificat
         Log.d(TAG, "Create the BusAttachment");
         bus = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);
 
-        //TODO redesigning - remove log rows
+        //For verbose AJ logging use the following lines
         //busAttachment.setDaemonDebug("ALL", 7);
         //busAttachment.setLogLevels("ALLJOYN=7");
         //busAttachment.setLogLevels("ALL=7");

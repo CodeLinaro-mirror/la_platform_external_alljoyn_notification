@@ -439,8 +439,12 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	 */
 	public void onCheckboxClicked(View buttonView) {
 		CheckBox chkBoxBtn = (CheckBox)buttonView;
-		
 		String appNameStr = appName.getText().toString();
+		//for testers who don't want the app to filter notifications on the app name
+		if (appNameStr.equals("")) {
+			appNameStr = "DISPLAY_ALL";
+			Log.d(TAG, "No app name passed in setting to DISPLAY_ALL");
+		}
 		myApp.setAppName(appNameStr);
 		
 		switch ( buttonView.getId() ) {
