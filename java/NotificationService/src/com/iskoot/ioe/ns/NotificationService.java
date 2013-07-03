@@ -154,18 +154,18 @@ public class NotificationService  {
 	 * Stops notification sender service
 	 * @throws NotificationServiceException Throws if the service wasn't started previously 
 	 */
-	public void stopSender() throws NotificationServiceException {
+	public void shutdownSender() throws NotificationServiceException {
 		init();
-		transport.stopSender();
+		transport.shutdownSender();
 	}//stopSender
 
 	/**
 	 * Stops notification receiver service
 	 * @throws NotificationServiceException Throws if the service wasn't started previously 
 	 */
-	public void stopReceiver() throws NotificationServiceException {
+	public void shutdownReceiver() throws NotificationServiceException {
 		init();
-		transport.stopReceiver();
+		transport.shutdownReceiver();
 	}//stopReceiver
 
 	//=========================================================//

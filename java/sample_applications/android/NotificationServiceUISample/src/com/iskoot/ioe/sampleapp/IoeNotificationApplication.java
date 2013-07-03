@@ -350,7 +350,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	public void stopSender() {
 		Log.d(TAG, "Stopping sender service");
 		try {
-			notificationService.stopSender();
+			notificationService.shutdownSender();
 		}
 		catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on stopping the sender service, Error: " + nse.getMessage());
@@ -365,7 +365,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	public void stopReceiver() {
 		Log.d(TAG, "Stopping receiver service");
 		try {
-			notificationService.stopReceiver();
+			notificationService.shutdownReceiver();
 		}
 		catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on stopping the receiver service, Error: " + nse.getMessage());

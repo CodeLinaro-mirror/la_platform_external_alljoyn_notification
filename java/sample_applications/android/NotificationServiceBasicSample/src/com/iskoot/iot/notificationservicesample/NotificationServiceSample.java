@@ -257,7 +257,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			return;
 		}
 		try {
-			nService.stopSender();
+			nService.shutdownSender();
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService failed to stop sender, Error: " + nse.getMessage());
@@ -274,7 +274,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		}
 		
 		try {
-			nService.stopReceiver();
+			nService.shutdownReceiver();
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService failed to stop receiver, Error: " + nse.getMessage());

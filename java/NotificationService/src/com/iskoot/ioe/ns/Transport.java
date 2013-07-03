@@ -497,7 +497,7 @@ class Transport implements AnnouncementListener{
 	 * Verifies that sender transport was started, then calls stopSenderTransport() 
 	 * @throws NotificationServiceException
 	 */
-	public void stopSender() throws NotificationServiceException {
+	public void shutdownSender() throws NotificationServiceException {
 		GenericLogger logger = getLogger();
 		
 		if ( !isSenderTransportCalled ) {
@@ -513,7 +513,7 @@ class Transport implements AnnouncementListener{
 	 * Verifies that receiver transport was started, then calls stopReceiverTransport()
 	 * @throws NotificationServiceException
 	 */
-	public void stopReceiver() throws NotificationServiceException {
+	public void shutdownReceiver() throws NotificationServiceException {
 		GenericLogger logger = getLogger();
 		
 		if ( !isReceiverTransportCalled ) {
