@@ -46,6 +46,7 @@ import com.iskoot.ioe.ns.NotificationServiceException;
 import com.iskoot.ioe.ns.NotificationText;
 import com.iskoot.ioe.ns.RichAudioUrl;
 
+
 public class IoeNotificationApplication extends Application implements NotificationReceiver {
 	private static final String TAG = "ioe" + IoeNotificationApplication.class.getSimpleName();
 	
@@ -196,6 +197,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startSender() {
 		try {
+	//		AboutService aboutService = AboutService.getInstance();
 			notificationSender = notificationService.initSend(bus, DEVICE_ID, DEVICE_NAME, APP_ID, appName);
 		}  catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
@@ -212,6 +214,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	public void startReceiver() {
 		try {
 			notificationService.initReceive(bus, this);
+			bus.addMatch("sessionless='t',type='error'");
 		} catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startReceiver - can't present notifications error: " + nse.getMessage());
 			showToast("Failed to start receiver");

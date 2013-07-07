@@ -68,7 +68,8 @@ class Transport implements AnnouncementListener{
 	/**
 	 * The basic addMatch rule to receive session less signals(SLS) 
 	 */
-	private static final String NOTIF_SLS_BASIC_RULE        = "sessionless='t'";
+	private static final String NOTIF_SLS_BASIC_RULE        = "type='signal'";
+	//private static final String NOTIF_SLS_BASIC_RULE        = "sessionless='t'";
 	
 	/**
 	 * Reference to native platform object

@@ -242,6 +242,7 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		}
 		try {
 			nService.initReceive(bus, this);
+			bus.addMatch("sessionless='t',type='error'");
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService receiver failed, Error: " + nse.getMessage());
