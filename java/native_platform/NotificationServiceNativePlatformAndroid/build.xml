@@ -106,17 +106,15 @@
          <echo message="${ant.project.name} Compile project"/>
          <!--
             We don't want to compile android classes with its dependencies.
-            Compile just com.iskoot.ioe.... package. 
+            Compile just org.alljoyn.ioe.... package. 
           -->
-          <javac source="1.6" target="1.6" srcdir="${src.dir}/com/iskoot" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
+          <javac source="1.6" target="1.6" srcdir="${src.dir}/org/alljoyn" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
      </target>
 
      <target name="jar" depends="compile">               
           <echo message="${ant.project.name} Creates compiled JAR file"/>
           <jar destfile="${deploy.dir}/${ant.project.name}.jar" basedir="${classes.dir}" />
-          
-          <echo message="${ant.project.name} Creates source JAR file. *** FOR PRODUCTION ? *** "/>
-          <jar destfile="${deploy.dir}/${ant.project.name}_src.jar" basedir="${src.dir}" />
+         
      </target>
      
      <!--
