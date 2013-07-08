@@ -21,6 +21,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.alljoyn.about.AboutKeys;
+import org.alljoyn.about.AboutService;
+import org.alljoyn.about.AboutServiceImpl;
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.PasswordManager;
 import org.alljoyn.bus.SessionOpts;
@@ -34,6 +37,8 @@ import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
 import org.alljoyn.ns.RichAudioUrl;
+import org.alljoyn.services.common.storage.PropertyStore;
+import org.alljoyn.services.common.storage.PropertyStoreImpl;
 
 import android.app.Application;
 import android.app.NotificationManager;
@@ -44,8 +49,6 @@ import android.os.Vibrator;
 import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import android.widget.Toast;
-
-import org.alljoyn.ns.sampleapp.R;
 
 
 public class IoeNotificationApplication extends Application implements NotificationReceiver {
@@ -78,6 +81,11 @@ public class IoeNotificationApplication extends Application implements Notificat
       * The {@link BusAttachment} to be used by the {@link NotificationService}
       */
      private BusAttachment bus;
+     
+     /**
+      * About service
+      */
+     private AboutService m_aboutService;
 
      
 	/**
@@ -198,7 +206,31 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startSender() {
 		try {
-	//		AboutService aboutService = AboutService.getInstance();
+			m_aboutService = AboutServiceImpl.getInstance();
+			
+			//////start about 
+			PropertyStore propertyStoreImpl = new PropertyStoreImpl(this);
+			propertyStoreImpl.setValue(AboutKeys.ABOUT_DEVICE_ID, DEVICE_ID, "en");
+            propertyStoreImpl.setValue(AboutKeys.ABOUT_DEVICE_NAME, DEVICE_NAME, "en");
+            propertyStoreImpl.setValue(AboutKeys.ABOUT_APP_ID, APP_ID , "en");
+            propertyStoreImpl.setValue(AboutKeys.ABOUT_APP_NAME, appName , "en");
+            
+            PropertyStore m_propertyStore = propertyStoreImpl;
+            try {
+                   m_aboutService.startAboutServer((short)1080, this.getApplicationInfo().name, m_propertyStore, bus);
+            }
+            catch (Exception e)
+            {
+                   Log.e(TAG, "AboutConfigService failed, Error: " + e.getMessage());
+            }
+            m_aboutService.addObjectDescription("Rachel", "/Rachel"); // to add another interface to announcement.
+
+            m_aboutService.announce();
+		
+			
+			////////end about
+			
+            //notificationSender = notificationService.initSend(bus, propertyStoreImpl);
 			notificationSender = notificationService.initSend(bus, DEVICE_ID, DEVICE_NAME, APP_ID, appName);
 		}  catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
