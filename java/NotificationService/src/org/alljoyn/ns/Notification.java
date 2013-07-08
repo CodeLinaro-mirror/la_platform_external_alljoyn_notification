@@ -31,7 +31,7 @@ public class Notification {
 	private int version;		
 	
 	/**
-	 * Notification Id
+	 * Notification message Id
 	 */
 	private int messageId;				
 	
@@ -92,7 +92,7 @@ public class Notification {
 	
 	/**
 	 * Constructor
-	 * @param messageType The type the sent or received Notification
+	 * @param messageType The type of the sent or received Notification
 	 * @param text The list of text messages to be sent or received
 	 */
 	public Notification(NotificationMessageType messageType, List<NotificationText> text) throws NotificationServiceException {
@@ -217,7 +217,7 @@ public class Notification {
 	 */
 	public void setText(List<NotificationText> text) throws NotificationServiceException {
 		if ( text == null || text.size() == 0 ) {
-			throw new NotificationServiceException("The text argument must be set and not to be an empty list");
+			throw new NotificationServiceException("The text argument must be set and may not be an empty list");
 		}
 		this.text = text;
 	}//setText
@@ -273,7 +273,7 @@ public class Notification {
 	}
 	
 	/**
-	 * Set unique Id
+	 * Set app Id
 	 * @param appId
 	 */
 	void setAppId(UUID appId) {

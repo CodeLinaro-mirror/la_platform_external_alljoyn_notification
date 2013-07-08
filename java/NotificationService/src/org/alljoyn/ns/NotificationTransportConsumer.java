@@ -62,11 +62,11 @@ class NotificationTransportConsumer implements NotificationTransport, Notificati
 	}
 
 	/**
-	 * This method will be called by the AJ bus when a notification will be received
-	 * @see org.alljoyn.ns.NotificationTransport#notify(int, java.lang.String, java.util.Map, org.alljoyn.ns.TransportNotificationText[])
+	 * This method will be called by the AJ bus when a notification is received
+	 * @see org.alljoyn.ns.NotificationTransport#notify(int, int, short, String, String, byte[], String, Map, Map, TransportNotificationText[])
 	 */
 	@Override
-	public void notify(int protoVersion, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text) {
+	public void notify(int version, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text) {
 		GenericLogger logger        = null;
 		Transport transport         = Transport.getInstance();
 		BusAttachment busAttachment = transport.getBusAttachment();
@@ -80,12 +80,12 @@ class NotificationTransportConsumer implements NotificationTransport, Notificati
 			//If super agent still not found and we received signal in the SuperAgent object
 			//then handle such signal appropriately
 			if ( !transport.getIsSuperAgentFound() && FROM_SUPERAGENT_RECEIVER_PATH.equals(servicePath) ) {
-				logger.debug(TAG, "The received notification id: '" + msgId + "' is a first SuperAgent notification, remove producer handling and handle current received message");
+				logger.debug(TAG, "The received message id: '" + msgId + "' is the first we received from a SuperAgent, remove producer handling and handle current received message");
 				transport.onReceivedFirstSuperAgentNotification(sender);
 			}
 			
 			logger.debug(TAG, "Forwarding the received notification id: '" + msgId + "' to PayloadAdapter");
-			PayloadAdapter.receivePayload(protoVersion, msgId, sender, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
+			PayloadAdapter.receivePayload(version, msgId, sender, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
 		} catch (NotificationServiceException nse) {
 			logger.error(TAG, "Failed to read the received notification, Error: " + nse.getMessage());
 		}

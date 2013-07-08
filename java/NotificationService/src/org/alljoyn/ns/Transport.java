@@ -69,7 +69,6 @@ class Transport implements AnnouncementListener{
 	 * The basic addMatch rule to receive session less signals(SLS) 
 	 */
 	private static final String NOTIF_SLS_BASIC_RULE        = "type='signal'";
-	//private static final String NOTIF_SLS_BASIC_RULE        = "sessionless='t'";
 	
 	/**
 	 * Reference to native platform object
@@ -244,7 +243,7 @@ class Transport implements AnnouncementListener{
 		isSuperAgentFound       = new AtomicBoolean(false);
 		
 		if ( isNeedSearchSA ) {
-			logger.debug(TAG, "Need to search for SuperAgent, register SuperAgent signal receiver , announcement receiver and then Producer signal receiver");
+			logger.debug(TAG, "Need to search for SuperAgent, register SuperAgent signal receiver, announcement receiver and then Producer signal receiver");
 			
 			fromSuperAgentChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH); 
 			if ( !registerSignalHandlerChannel(logger, fromSuperAgentChannel, NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH, NotificationTransportSuperAgent.IF_NAME) ) {
@@ -290,7 +289,7 @@ class Transport implements AnnouncementListener{
 
 	/**
 	 * Called when we need to send a signal
-	 * @param protoVersion SDK version
+	 * @param version The version of the message signature
 	 * @param msgId notification Id the id of the sent signal
 	 * @param messageType  The message type of the sent message
 	 * @param deviceId Device id
@@ -303,7 +302,7 @@ class Transport implements AnnouncementListener{
 	 * @param ttl Notification message TTL 
 	 * @throws NotificationServiceException
 	 */
-	public void sendNotification(int protoVersion, int msgId, NotificationMessageType messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes,TransportNotificationText[] text, int ttl) throws NotificationServiceException {
+	public void sendNotification(int version, int msgId, NotificationMessageType messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes,TransportNotificationText[] text, int ttl) throws NotificationServiceException {
 		GenericLogger logger;
 		try {
 			logger = getLogger();
@@ -320,7 +319,7 @@ class Transport implements AnnouncementListener{
 			return;
 		}
 		//send this notification to the correct object based on messageType
-		transportProducerChannels.get(messageType).sendNotification(protoVersion,
+		transportProducerChannels.get(messageType).sendNotification(version,
 																	msgId,																	
 																	messageType.getTypeId(),
 																	deviceId,
@@ -353,12 +352,12 @@ class Transport implements AnnouncementListener{
 			throw new NotificationServiceException("Notification service is not running, can't delete message");
 		}
 		
-  		//delete the last message that is in this messageType
+  		//delete the last message of this messageType
 		transportProducerChannels.get(messageType).deleteNotification();
 	}//deleteLastMessage
 
 	/**
-	 * Received notification, call the notification receiver callback to return it
+	 * Received notification, call the notification receiver callback to pass the notification
 	 * @param notificaion
 	 */
 	public void onReceivedNotification(final Notification notification) {
@@ -391,7 +390,7 @@ class Transport implements AnnouncementListener{
 	}//onReceivedNotification
 	
 	/**
-	 * Called on receiving an Announcement signal
+	 * Called on received an Announcement signal
 	 */
 	@Override
 	public void onReceivedAnnouncement(int version, int port, BusObjectDescription[] objectDescriptions, Map<String, Variant> serviceMetadata) {
@@ -407,7 +406,7 @@ class Transport implements AnnouncementListener{
 		BusAttachment busAttachment = transport.getBusAttachment();
 		busAttachment.enableConcurrentCallbacks();
 		
-		//if SA is already found no need in parsing this announcement		
+		//if SA is already found no need to parse this announcement		
 		if (isSuperAgentFound.get()) {
 		    return;	
 		}
@@ -425,10 +424,10 @@ class Transport implements AnnouncementListener{
 	}
 	
 	/**
-	 * When received first Notification from SuperAgent:
+	 * When first Notification from SuperAgent is received:
 	 * 1. Unregister producer signal handler
 	 * 2. remove existing match rule
-	 * 3. add match rule only of SuperAgent 
+	 * 3. add match rule only of this SuperAgent 
 	 */
 	public void onReceivedFirstSuperAgentNotification(String superAgentUniqueName) {
 		GenericLogger logger;
@@ -459,12 +458,8 @@ class Transport implements AnnouncementListener{
 		String previousRule = signalReceiverMatchRule.toString();
 		signalReceiverMatchRule.setLength(0);
 		
-		//TODO redesign
 		//Build the new signal receiving match rule
 		signalReceiverMatchRule.append(NOTIF_SLS_BASIC_RULE)
-							 //  .append(",interface='")
-							 //  .append(NOTIF_SUPER_AGENT_IFNAME)
-							 //  .append("',sender='")              
 							   .append(",sender='")
 							   .append(superAgentUniqueName)
 							   .append("'");
@@ -606,7 +601,7 @@ class Transport implements AnnouncementListener{
 	}//setNativePlatform
 
 	/**
-	 * Register bus object that is intended to be signal handler
+	 * Register bus object that is intended to be a signal handler
 	 * @param logger
 	 * @param ifName Interface name that signal handler object belongs to
 	 * @param signalName 
@@ -640,7 +635,7 @@ class Transport implements AnnouncementListener{
 		Method  retMethod;
 		try {
 			retMethod = NotificationTransport.class.getMethod(NOTIF_SIGNAL_NAME,
-														      Integer.TYPE,   				      // protoVersion
+														      Integer.TYPE,   				      // version
 														      Integer.TYPE,   			          // msgId,														      
 														      Short.TYPE,	 				      // messageType,
 														      String.class,                       // deviceId,
@@ -709,7 +704,7 @@ class Transport implements AnnouncementListener{
 		logger.debug(TAG, "Stopping ReceiverTransport");
 
 		if ( fromSuperAgentChannel != null ) {
-			logger.debug(TAG, "We had to search for SuperAgent, cleaning up...");
+			logger.debug(TAG, "Searched for a SuperAgent, cleaning up...");
 			logger.debug(TAG, "Unregister from SuperAgent signal handler and bus object");
 			busAttachment.unregisterSignalHandler(fromSuperAgentChannel, getNotificationConsumerSignalMethod(logger));
 			busAttachment.unregisterBusObject(fromSuperAgentChannel);

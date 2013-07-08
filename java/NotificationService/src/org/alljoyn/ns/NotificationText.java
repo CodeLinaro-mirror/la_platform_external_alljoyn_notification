@@ -24,7 +24,7 @@ public class NotificationText {
 
 	/**
 	 * Reference to language string <br>
-	 * The language must comply IETF standard 
+	 * The language must comply with the IETF standard 
 	 */
 	private String language;
 	
@@ -40,7 +40,7 @@ public class NotificationText {
 	
 	/**
 	 * Constructor
-	 * @param The language must comply IETF standard 
+	 * @param The language must comply with the IETF standard 
 	 * @param text the notification text
 	 * @throws NotificationServiceException Thrown if language is null text is null or empty
 	 */
@@ -50,7 +50,7 @@ public class NotificationText {
 	}
 
 	/**
-	 * @return String Returns notification language. The language must comply IETF standard 
+	 * @return String Returns notification language. The language must comply with the IETF standard 
 	 */
 	public String getLanguage() {
 		return language;
@@ -58,7 +58,7 @@ public class NotificationText {
 	
 	/**
 	 * Set the language
-	 * @param language The language must comply IETF standard 
+	 * @param language The language must comply with the IETF standard 
 	 * @throws NotificationServiceException Thrown if language is null
 	 */
 	public void setLanguage(String language) throws NotificationServiceException {

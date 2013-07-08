@@ -27,7 +27,7 @@ import org.alljoyn.ns.commons.NativePlatformFactoryException;
 
 
 /** 
- * NotificationSenderImpl. Creates object of the NotificationSenderImpl class
+ * NotificationSenderImpl. Creates an object of the NotificationSenderImpl class
  */
 class NotificationSenderImpl implements NotificationSender {
 	private static final String TAG = "ioe" + NotificationSenderImpl.class.getSimpleName();

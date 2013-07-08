@@ -50,10 +50,10 @@ class NotificationTransportProducer implements NotificationTransport {
 	
 	/**
 	 * Use this method to send session less signals
-	 * @see org.alljoyn.ns.NotificationTransport#notify(int, int, java.util.Map, org.alljoyn.ns.TransportNotificationText[])
+	 * @see org.alljoyn.ns.NotificationTransport#notify(int, int, short, String, String, byte[], String, Map, Map, TransportNotificationText[])
 	 */
 	@Override
-	public void notify(int protoVersion, int msgId,
+	public void notify(int version, int msgId,
 			short messageType, String deviceId, String deviceName, byte[] appId, String appName,
 			Map<Integer, Variant> attributes,
 			Map<String, String> customAttributes,

@@ -19,19 +19,19 @@ package org.alljoyn.ns;
 import org.alljoyn.bus.annotation.Position;
 
 /* 
- * The utility class used to wrap NotificationText object into format of TransportNotificationText that 
+ * The utility class used to wrap RichAudioUrl object into format of TransportRichAudioUrl that 
  * is sent over AJ network
  */
 public class TransportRichAudioUrl {
 	
 	/**
-	 * Text language
+	 * Url language
 	 */
 	@Position(0)
 	public String language;
 	
 	/**
-	 * Message text
+	 * Message url
 	 */
 	@Position(1)
 	public String url;
@@ -52,7 +52,7 @@ public class TransportRichAudioUrl {
 	}
 
 	/**
-	 * Creates object of TransportNotificationText from NotificationText object
+	 * Creates object of TransportRichAudioUrl from RichAudioUrl object
 	 * @param richAudioUrl reference to TransportRichAudioUrl object
 	 * @return TransportRichAudioUrl
 	 */

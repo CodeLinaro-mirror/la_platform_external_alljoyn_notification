@@ -83,8 +83,7 @@ class PayloadAdapter {
 	private static int msgId = (int)(Math.random()*10000);
 	
 	/**
-	 * Convert the sent data into the format of {@link NotificationTransport#notify(int, int, String, short, String, String, String, String, Map, Map, TransportNotificationText[])
-	 * @param deviceId device Id
+	 * Convert the sent data into the format of {@link NotificationTransport#notify(int, int, short, String, String, byte[], String, Map, Map, TransportNotificationText[])
 	 * @param deviceName device name
 	 * @param appId app Id
 	 * @param appName app name
@@ -162,7 +161,7 @@ class PayloadAdapter {
 			++i;
 		}
 		
-		Transport.getInstance().sendNotification(NotificationService.PROTO_VERSION,
+		Transport.getInstance().sendNotification(NotificationService.VERSION,
 												 genMsgId(),
 												 messageType,
 												 deviceId,
@@ -178,7 +177,7 @@ class PayloadAdapter {
 	
 	/**
 	 * Convert the received data into the format of {@link Notification} object
-	 * @param protoVersion protoVersion SDK version
+	 * @param version The version of the message signature
 	 * @param msgId notifId notification Id
 	 * @param sender The unique name of the sender end point, may be used for session establishment
 	 * @param messageType Message type id
@@ -191,7 +190,7 @@ class PayloadAdapter {
 	 * @param text List of NotificationText objects
 	 * @throws NotificationServiceException if failed to parse the received notification 
 	 */
-	public static void receivePayload(int protoVersion, int msgId, String sender, short messageType, String deviceId, String deviceName, byte[] bAppId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text) throws NotificationServiceException {
+	public static void receivePayload(int version, int msgId, String sender, short messageType, String deviceId, String deviceName, byte[] bAppId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text) throws NotificationServiceException {
 		try {
 				GenericLogger logger = NativePlatformFactory.getPlatformObject().getNativeLogger();
 				logger.debug(TAG, "Received notification Id: '" + msgId + "', parsing...");
@@ -220,7 +219,7 @@ class PayloadAdapter {
 			        throw new NotificationServiceException(msg);
 				}
 				
-				notif.setVersion(protoVersion);
+				notif.setVersion(version);
 				notif.setMessageId(msgId);
 				notif.setDeviceId(deviceId);
 				notif.setDeviceName(deviceName);
@@ -294,6 +293,11 @@ class PayloadAdapter {
 		return  ++msgId;
 	}
 	
+	/**
+	 * Convert the byte array to a UUID
+	 * @param bAppId
+	 * @return UUID
+	 */
     private static UUID byteArrayToUUID(byte[] bAppId) {
 
     	long msUuid = 0;

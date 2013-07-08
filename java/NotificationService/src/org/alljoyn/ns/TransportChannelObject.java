@@ -94,7 +94,7 @@ class TransportChannelObject {
 	
 	/**
 	 * Called when we need to send a signal
-	 * @param protoVersion ProtoVersion SDK version
+	 * @param version The version of the message signature
 	 * @param msgId Notification Id the id of the sent signal
 	 * @param messageType Message type id
 	 * @param deviceId Device id
@@ -107,16 +107,16 @@ class TransportChannelObject {
 	 * @param ttl Notification message TTL
 	 * @throws NotificationServiceException
 	 */
-	public void sendNotification(int protoVersion, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text, int ttl) throws NotificationServiceException {
+	public void sendNotification(int version, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text, int ttl) throws NotificationServiceException {
 		GenericLogger logger = nativePlatform.getNativeLogger();
-		logger.debug(TAG, "Sending notification message for messageType: '" + messageType + "' notification id: '" + msgId + "', ttl: '" + ttl + "'");
+		logger.debug(TAG, "Sending notification message for messageType: '" + messageType + "' message id: '" + msgId + "', ttl: '" + ttl + "'");
 		emitter.setTimeToLive(ttl);		   	    
 		NotificationTransport transportChannel = emitter.getInterface(NotificationTransport.class);
 		
 		try {
-			transportChannel.notify(protoVersion, msgId, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
+			transportChannel.notify(version, msgId, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
 			lastMsgSerialId = emitter.getMessageContext().serial;
-			logger.debug(TAG, "The message sent successfully messageType: '" + messageType + "' notification id: '" + msgId + "' SerialId: '" + lastMsgSerialId + "'");
+			logger.debug(TAG, "The message was sent successfully. messageType: '" + messageType + "' message id: '" + msgId + "' SerialId: '" + lastMsgSerialId + "'");
 		}
 		catch (Exception e) {
 			logger.error(TAG, "Failed to call notify to send notification");

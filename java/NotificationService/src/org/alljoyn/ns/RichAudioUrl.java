@@ -42,7 +42,7 @@ public class RichAudioUrl {
 	 * Constructor
 	 * @param The language must comply IETF standard 
 	 * @param url the rich notification audio url
-	 * @throws NotificationServiceException Thrown if language is null text is null or empty
+	 * @throws NotificationServiceException Thrown if language is null url is null or empty
 	 */
 	public RichAudioUrl(String language, String url) throws NotificationServiceException {
 		setLanguage(language);
@@ -76,16 +76,16 @@ public class RichAudioUrl {
 	}
 	
 	/**
-	 * Set the notification text
-	 * @param url the notification text
-	 * @throws NotificationServiceException Thrown if text is null or is empty
+	 * Set the notification url
+	 * @param url the notification url
+	 * @throws NotificationServiceException Thrown if url is null or is empty
 	 */
 	public void setUrl(String url) throws NotificationServiceException {
 		if ( url == null || "".equals(url) ) {
 			throw new NotificationServiceException("audio url is undefined");
 		}
 		this.url = url;
-	}//setText
+	}//setUrl
 	
 	
 }//RichNotificationAudioUrl

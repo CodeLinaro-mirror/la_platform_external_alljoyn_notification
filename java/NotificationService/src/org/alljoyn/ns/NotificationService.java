@@ -38,9 +38,9 @@ public class NotificationService  {
 	private static final NotificationService SELF = new NotificationService();
 	
 	/**
-	 * SDK version
+	 * The version of the message signature
 	 */
-	public static final int PROTO_VERSION = 1;
+	public static final int VERSION = 1;
 	
 	/**
 	 * Reference to transport object

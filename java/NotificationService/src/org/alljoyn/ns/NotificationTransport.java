@@ -31,8 +31,8 @@ interface NotificationTransport extends BusObject {
 	
 	/**
 	 * Use the method to send or receive AJ session less signal
-	 * @param protoVersion protoVersion The SDK version we use
-	 * @param msgId The notification id
+	 * @param version The version of the message signature 
+	 * @param msgId The notification message id
 	 * @param messageType Notification message type id
 	 * @param deviceId Device Id
 	 * @param deviceName Device Name
@@ -43,5 +43,5 @@ interface NotificationTransport extends BusObject {
 	 * @param text Array of NotificationText objects
 	 */
 	@BusSignal(signature = "qiqssaysa{iv}a{ss}ar")
-	public void notify(int protoVersion, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text); 
+	public void notify(int version, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text); 
 }
