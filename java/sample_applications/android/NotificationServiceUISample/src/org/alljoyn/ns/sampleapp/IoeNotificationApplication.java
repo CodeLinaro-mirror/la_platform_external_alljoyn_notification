@@ -217,13 +217,13 @@ public class IoeNotificationApplication extends Application implements Notificat
             
             PropertyStore m_propertyStore = propertyStoreImpl;
             try {
-                   m_aboutService.startAboutServer((short)1080, this.getApplicationInfo().name, m_propertyStore, bus);
+                   m_aboutService.startAboutServer((short)1080, m_propertyStore, bus);
             }
             catch (Exception e)
             {
                    Log.e(TAG, "AboutConfigService failed, Error: " + e.getMessage());
             }
-            m_aboutService.addObjectDescription("Rachel", "/Rachel"); // to add another interface to announcement.
+           // m_aboutService.addObjectDescription("Rachel", "/Rachel"); // to add another interface to announcement.
 
             m_aboutService.announce();
 		
