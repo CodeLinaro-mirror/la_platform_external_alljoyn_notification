@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import org.alljoyn.about.AboutService;
 import org.alljoyn.about.AboutServiceImpl;
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.BusObject;
@@ -203,6 +204,13 @@ class Transport implements AnnouncementHandler {
 			stopSenderTransport(logger);            // We failed to create a channel, stopSenderTransport to allow recovery
 			throw nse;
 		}
+		
+		//announce the producer via the About service
+		AboutService aboutService = AboutServiceImpl.getInstance();
+		for (String objPath : NotificationTransportProducer.getServicePath().values()) {
+			aboutService.addObjectDescription(objPath, new String[] {NotificationTransport.IF_NAME});
+		}	
+	    aboutService.announce();
 		
 		isSenderTransportCalled = true;
 	}//startSenderTransport

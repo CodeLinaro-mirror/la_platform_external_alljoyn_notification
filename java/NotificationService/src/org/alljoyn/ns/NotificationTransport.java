@@ -23,11 +23,13 @@ import org.alljoyn.bus.Variant;
 import org.alljoyn.bus.annotation.BusInterface;
 import org.alljoyn.bus.annotation.BusSignal;
 
-/* 
+/** 
  * The interface used to send and receive "session less" notification signals  
  */
-@BusInterface (name = "org.alljoyn.Notification")
+@BusInterface (name = NotificationTransport.IF_NAME)
 interface NotificationTransport extends BusObject {
+	
+	public static final String IF_NAME = "org.alljoyn.Notification"; 
 	
 	/**
 	 * Use the method to send or receive AJ session less signal
