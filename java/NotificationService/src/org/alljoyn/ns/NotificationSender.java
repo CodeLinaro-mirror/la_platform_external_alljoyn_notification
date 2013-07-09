@@ -16,22 +16,153 @@
 
 package org.alljoyn.ns;
 
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
-/**
- * An interface to be implemented by all the NotificationSender dependent classes
+import org.alljoyn.about.AboutKeys;
+import org.alljoyn.ns.commons.GenericLogger;
+import org.alljoyn.ns.commons.NativePlatform;
+import org.alljoyn.ns.commons.NativePlatformFactory;
+import org.alljoyn.ns.commons.NativePlatformFactoryException;
+import org.alljoyn.services.common.storage.PropertyStore;
+import org.alljoyn.services.common.storage.PropertyStore.Filter;
+import org.alljoyn.services.common.utils.Property;
+
+
+/** 
+ * The class is used to trigger sending a notification
  */
-public interface NotificationSender {
+public class NotificationSender {
+	private static final String TAG = "ioe" + NotificationSender.class.getSimpleName();
 	
+	/**
+	 * The TTL low limit in seconds  
+	 */
+	private static final int MESSAGE_TTL_LL = 30;
+	
+	/**
+	 * The TTL upper limit in seconds
+	 */
+	private static final int MESSAGE_TTL_UL = 43200;
+		
+	/**
+	 * Reference to native platform object
+	 */
+	private NativePlatform nativePlatform;
+
+	/**
+	 * Service configuration properties
+	 */
+	private PropertyStore propertyStore;
+	
+	/**
+	 * Constructor
+	 * @param propertyStore Service configuration {@link PropertyStore}
+	 * @throws NotificationServiceException
+	 */
+	public NotificationSender(PropertyStore propertyStore) throws NotificationServiceException {
+		this.propertyStore = propertyStore;
+		
+		try {
+			nativePlatform       = NativePlatformFactory.getPlatformObject();
+			GenericLogger logger = nativePlatform.getNativeLogger();
+			logger.info(TAG,  "Notification Sender created");
+		} catch (NativePlatformFactoryException npfe) {
+			throw new NotificationServiceException("Failed to create Notification Service: " + npfe.getMessage());
+		}
+	}
+
 	/**
 	 * Send the Notification message
 	 * @param notification The notification object to be sent
 	 */
-	public void send(Notification notification, int ttl) throws NotificationServiceException;
-	
+	public void send(Notification notification, int ttl) throws NotificationServiceException {
+		GenericLogger logger = nativePlatform.getNativeLogger();
+		
+		if ( ttl < MESSAGE_TTL_LL || ttl > MESSAGE_TTL_UL ) {
+			logger.error(TAG, "The allowed TTL range is between '" + MESSAGE_TTL_LL + "' and '" + MESSAGE_TTL_UL + "'");
+			throw new NotificationServiceException("The allowed TTL range is between '" + MESSAGE_TTL_LL + "' and '" + MESSAGE_TTL_UL + "'");
+		}
+		
+		//get a map of the configuration parameters 
+   	    Map<String, Object> config = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
+   	    
+   	    String deviceId   = (String)config.get(AboutKeys.ABOUT_DEVICE_ID);
+   	    if ( deviceId == null || deviceId.length() == 0 ) {
+   	    	logger.error(TAG, "The DeviceId is NULL or empty");
+   	    	throw new NotificationServiceException("The DeviceId is not set in the PropertyStore");
+   	    }
+   	    
+   	    String deviceName = (String)config.get(AboutKeys.ABOUT_DEVICE_NAME);
+   	    if ( deviceName == null || deviceName.length() == 0 ) {
+   	    	logger.error(TAG, "The DeviceName is NULL or empty");
+   	    	throw new NotificationServiceException("The DeviceName is not set in the PropertyStore");
+   	    }
+		
+   	    Object appIdObj   = config.get(AboutKeys.ABOUT_APP_ID);
+   	    if ( !(appIdObj instanceof UUID) ) {
+   	    	logger.error(TAG, "The AppId is NULL or not a UUID object as expected");
+   	    	throw new NotificationServiceException("The AppId is NULL or not an instance of UUID");
+   	    }
+   	    byte[] appId      = uuidToByteArray((UUID)appIdObj);
+   	    
+   	    String appName    = (String)config.get(AboutKeys.ABOUT_APP_NAME); 
+   	    if ( appName == null || appName.length() == 0 ) {
+   	    	logger.error(TAG, "The AppName is NULL or empty");
+   	    	throw new NotificationServiceException("The AppName is not set in the PropertyStore");
+   	    }
+   	    
+		NotificationMessageType messageType  = notification.getMessageType();
+		List<NotificationText> text          = notification.getText();
+		List<RichAudioUrl> richAudioUrl      = notification.getRichAudioUrl();
+		Map<String, String> customAttributes = notification.getCustomAttributes();
+		String richIconUrl                   = notification.getRichIconUrl();
+		String responseObjectPath            = notification.getResponseObjectPath();
+		
+		String audioUrl = null;
+		if (richAudioUrl != null && richAudioUrl.size() > 0) {
+			audioUrl = richAudioUrl.get(0).getUrl();
+		}
+		
+		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + "'");
+		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, responseObjectPath);
+	}//send
+
 	/**
 	 * Delete the last message by a given message type
 	 * @param messageType
 	 * @throws NotificationServiceException if message type was not defined
+	 */	
+	public void deleteLastMsg(NotificationMessageType messageType) throws NotificationServiceException  {
+		if(messageType == null ) {
+			throw new NotificationServiceException("MessageType parameter must be set");
+		}
+		Transport.getInstance().deleteLastMessage(messageType);
+	}//deleteLastMsg
+
+	
+	
+	/**
+	 * Convert from UUID object into a byte array
+	 * @param uuid
+	 * @return byte array
 	 */
-	public void deleteLastMsg(NotificationMessageType messageType) throws NotificationServiceException;
-}//NotificationSender
+    private byte[] uuidToByteArray(UUID uuid) {
+    	long msUuid = uuid.getMostSignificantBits();
+    	long lsUuid = uuid.getLeastSignificantBits();
+    	byte[] byteArrayUuid = new byte[16];
+
+    	for (int i = 0; i < 8; i++) {
+    		byteArrayUuid[i] = (byte) (msUuid >>> 8 * (7 - i));
+    	}
+    	for (int i = 8; i < 16; i++) {
+    		byteArrayUuid[i] = (byte) (lsUuid >>> 8 * (7 - i));
+    	}
+
+    	return byteArrayUuid;
+    }//uuidToByteArray
+
+
+
+}//NotificationSenderImpl

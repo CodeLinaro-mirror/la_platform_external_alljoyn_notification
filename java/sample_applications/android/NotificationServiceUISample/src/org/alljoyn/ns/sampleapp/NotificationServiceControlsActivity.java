@@ -444,8 +444,8 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		String appNameStr = appName.getText().toString();
 		//for testers who don't want the app to filter notifications on the app name
 		if (appNameStr.equals("")) {
-			appNameStr = "DISPLAY_ALL";
-			Log.d(TAG, "No app name passed in setting to DISPLAY_ALL");
+			appNameStr = IoeNotificationApplication.DEFAULT_APP_NAME;
+			Log.d(TAG, "No app name passed in setting to: '" + appNameStr + "'");
 		}
 		myApp.setAppName(appNameStr);
 		

@@ -23,10 +23,7 @@ import java.util.Map;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import org.alljoyn.announce.Announcement;
-import org.alljoyn.announce.AnnouncementListener;
-import org.alljoyn.announce.AnnouncementReceiver;
-import org.alljoyn.announce.BusObjectDescription;
+import org.alljoyn.about.AboutServiceImpl;
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.BusObject;
 import org.alljoyn.bus.Status;
@@ -35,9 +32,11 @@ import org.alljoyn.ns.commons.GenericLogger;
 import org.alljoyn.ns.commons.NativePlatform;
 import org.alljoyn.ns.commons.NativePlatformFactory;
 import org.alljoyn.ns.commons.NativePlatformFactoryException;
+import org.alljoyn.services.common.AnnouncementHandler;
+import org.alljoyn.services.common.BusObjectDescription;
 
 
-class Transport implements AnnouncementListener{
+class Transport implements AnnouncementHandler {
 	
 	private static final String TAG = "ioe" + Transport.class.getSimpleName(); 
 	
@@ -52,12 +51,6 @@ class Transport implements AnnouncementListener{
 	 * Used to receive session less signals directly from producer (without Super Agent) 
 	 */
 	private static final String NOTIF_PRODUCER_IFNAME 	    = "org.alljoyn.Notification";
-	
-		
-	/**
-	 * The name of the announcement signal
-	 */
-	private static final String ANNOUNCE_SIGNAL_NAME        = "Announce";
 	
 	/**
 	 * The name of the notification signal
@@ -131,12 +124,6 @@ class Transport implements AnnouncementListener{
 	 * Receives and handles session less signals from Super Agent
 	 */
 	private NotificationTransport fromSuperAgentChannel; 
-	
-	/**
-	 * Notification transport super agent announcement
-	 * Receives and handles session less signals from Super Agent
-	 */
-	private AnnouncementReceiver fromSuperAgentAnnounce;
 	
 	/**
 	 * The addMatch rule we used to receive signals
@@ -245,31 +232,26 @@ class Transport implements AnnouncementListener{
 		if ( isNeedSearchSA ) {
 			logger.debug(TAG, "Need to search for SuperAgent, register SuperAgent signal receiver, announcement receiver and then Producer signal receiver");
 			
+			//Register to receive signals directly from SA
 			fromSuperAgentChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH); 
 			if ( !registerSignalHandlerChannel(logger, fromSuperAgentChannel, NotificationTransportConsumer.FROM_SUPERAGENT_RECEIVER_PATH, NotificationTransportSuperAgent.IF_NAME) ) {
 				logger.error(TAG, "Failed to register a SuperAgent signal handler");
 				throw new NotificationServiceException("Failed to register a SuperAgent signal handler");
 			}
 			
-			fromSuperAgentAnnounce = new AnnouncementReceiver();
-			fromSuperAgentAnnounce.registerListener(this);
-			if ( !registerObjectAndSetSignalHandler(logger, Announcement.IF_NAME, ANNOUNCE_SIGNAL_NAME, getAnnouncmentSignalMethod(logger), fromSuperAgentAnnounce, AnnouncementReceiver.SERVICE_PATH)) {
-				logger.error(TAG, "Failed to register a SuperAgent announce signal handler");
-				stopReceiverTransport(logger);
-				throw new NotificationServiceException("Failed to register a SuperAgent announce signal handler");
-			}
-
+			//Register to receive announcements from SA
+			logger.debug(TAG, "Registering AnnouncementReceiver");
+			AboutServiceImpl.getInstance().addAnnouncementHandler(this);
 		}//if :: isNeedSearchSA
 		
+		//Register to receive signals directly from Producers
 		logger.debug(TAG, "Registering to receive signals from producers");
 		fromProducerChannel = new NotificationTransportConsumer(NotificationTransportConsumer.FROM_PRODUCER_RECEIVER_PATH);
-		
 		if ( !registerSignalHandlerChannel(logger, fromProducerChannel, NotificationTransportConsumer.FROM_PRODUCER_RECEIVER_PATH, NOTIF_PRODUCER_IFNAME) ) {
 			logger.error(TAG, "Failed to register a Producer signal handler");
 			throw new NotificationServiceException("Failed to register a Producer signal handler");
 		}
 		
-		//signalReceiverMatchRule.append(",interface='" + NOTIF_PRODUCER_IFNAME + "'");
 		String matchRuleStr = signalReceiverMatchRule.toString();
 		Status status       = busAttachment.addMatch(matchRuleStr);
 		if ( status == Status.OK ) {
@@ -393,7 +375,7 @@ class Transport implements AnnouncementListener{
 	 * Called on received an Announcement signal
 	 */
 	@Override
-	public void onReceivedAnnouncement(int version, int port, BusObjectDescription[] objectDescriptions, Map<String, Variant> serviceMetadata) {
+	public void onAnnouncement(String serviceName, short port, BusObjectDescription[] objectDescriptions, Map<String, Object> serviceMetadata) {
 		GenericLogger logger;
 		try {
 			logger = getLogger();
@@ -403,25 +385,34 @@ class Transport implements AnnouncementListener{
 		    return;
 		}
 		
-		BusAttachment busAttachment = transport.getBusAttachment();
 		busAttachment.enableConcurrentCallbacks();
 		
 		//if SA is already found no need to parse this announcement		
 		if (isSuperAgentFound.get()) {
 		    return;	
 		}
-		for (BusObjectDescription bod: objectDescriptions){
-			logger.debug(TAG, "Received announcement signal");
+		
+		logger.debug(TAG, "Received announcement signal");
+		
+		//Iterate over the BusDescription objects and search for those from SA
+		for (BusObjectDescription bod: objectDescriptions) {
 			for (String ifName: bod.interfaces){
-				if (NotificationTransportSuperAgent.IF_NAME.equals(ifName)){
+				if ( NotificationTransportSuperAgent.IF_NAME.equals(ifName) ) {
 					logger.debug(TAG, "Received announcement signal from SA, setting isSuperAgentFound to true");
 					isSuperAgentFound.set(true);
 					onReceivedFirstSuperAgentNotification(busAttachment.getMessageContext().sender);
 					return;
 				}
-			}
-		}
-	}
+			}//for::interfaces
+		}//for::BusObjectDescription
+	}//onReceivedAnnouncement
+
+	/**
+	 * @see org.alljoyn.services.common.AnnouncementHandler#onDeviceLost(java.lang.String)
+	 */
+	@Override
+	public void onDeviceLost(String arg0) {}
+
 	
 	/**
 	 * When first Notification from SuperAgent is received:
@@ -447,13 +438,10 @@ class Transport implements AnnouncementListener{
 		
 		logger.debug(TAG, "Unregister fromProducer bus object");
 		busAttachment.unregisterBusObject(fromProducerChannel);
+		fromProducerChannel = null;
 		
 		logger.debug(TAG, "Unregister Announcment signal handler");
-		busAttachment.unregisterSignalHandler(fromSuperAgentAnnounce, getAnnouncmentSignalMethod(logger));
-		
-		logger.debug(TAG, "Unregister announcment bus object");
-		busAttachment.unregisterBusObject(fromSuperAgentAnnounce);
-		fromSuperAgentAnnounce.removeListener(this);
+		AboutServiceImpl.getInstance().removeAnnouncementHandler(this);
 		
 		String previousRule = signalReceiverMatchRule.toString();
 		signalReceiverMatchRule.setLength(0);
@@ -656,29 +644,6 @@ class Transport implements AnnouncementListener{
 	}//getNotificationTransportSignalMethod
 	
 	/**
-	 * Returns reflection of {@link NotificationTransport#notify} method
-	 * Used to register signal handler dynamically (without signal annotation on the method) 
-	 * @return Method object or NULL if failed to retrieve
-	 */
-	private Method getAnnouncmentSignalMethod(GenericLogger logger) {
-		Method  retMethod;
-		try {
-			retMethod = Announcement.class.getMethod(ANNOUNCE_SIGNAL_NAME,
-														Integer.TYPE,				  // version
-														Integer.TYPE,                 // port
-													    BusObjectDescription[].class, // objectDescriptions																								
-														Map.class		 			  // serviceMetadata
-			);
-		}
-		catch(Exception ex) {
-			logger.error(TAG, "Failed to get a reflection for the signal method: '" + ANNOUNCE_SIGNAL_NAME + "', Error: " + ex.getMessage());
-			return null;
-		}
-		
-		return retMethod;
-	}//getAnnouncmentSignalMethod
-	
-	/**
 	 * Looping through transportProducerChannels and calls clean on the TransportObjectUtil
 	 * then set transportProducerChannels to NULL and isSenderTransportCalled to false
 	 */
@@ -712,12 +677,8 @@ class Transport implements AnnouncementListener{
 			isSuperAgentFound     = null;
 		}
 		
-		if( fromSuperAgentAnnounce != null ) {
-			logger.debug(TAG, "Unregister from Announcement signal handler and bus object");
-			busAttachment.unregisterSignalHandler(fromSuperAgentAnnounce, getAnnouncmentSignalMethod(logger));
-			busAttachment.unregisterBusObject(fromSuperAgentAnnounce);
-			fromSuperAgentAnnounce = null;
-		}
+		logger.debug(TAG, "Remove the AnnouncementReceiver");
+		AboutServiceImpl.getInstance().removeAnnouncementHandler(this);
 		
 		if ( fromProducerChannel != null ) {
 			logger.debug(TAG, "Unregister from Producer signal handler and bus object");

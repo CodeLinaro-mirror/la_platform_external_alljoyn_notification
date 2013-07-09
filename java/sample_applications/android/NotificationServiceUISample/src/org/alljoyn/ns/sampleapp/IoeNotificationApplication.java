@@ -19,7 +19,6 @@ package org.alljoyn.ns.sampleapp;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 import org.alljoyn.about.AboutKeys;
 import org.alljoyn.about.AboutService;
@@ -38,7 +37,9 @@ import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
 import org.alljoyn.ns.RichAudioUrl;
 import org.alljoyn.services.common.storage.PropertyStore;
+import org.alljoyn.services.common.storage.PropertyStore.Filter;
 import org.alljoyn.services.common.storage.PropertyStoreImpl;
+import org.alljoyn.services.common.utils.Property;
 
 import android.app.Application;
 import android.app.NotificationManager;
@@ -85,26 +86,12 @@ public class IoeNotificationApplication extends Application implements Notificat
      /**
       * About service
       */
-     private AboutService m_aboutService;
-
+     private AboutService aboutService;
      
-	/**
-	 * App Id
-	 */
-	private static final UUID APP_ID        =  UUID.randomUUID();;
-	
 	/**
 	 * Device Name
 	 */
-	private static final String DEVICE_NAME = "deviceName-Droid-XYZ";
-
-	
-	/**
-	 * Device Id
-	 */
-	private static final String DEVICE_ID   = "deviceID-Droid-XYZ";
-
-
+	private static final String DEVICE_NAME      = "deviceName-Droid-XYZ";
 
 	/**
 	 * Rich content icon URL
@@ -117,6 +104,10 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	private static final String RESP_OBJ_PATH    = "/CPS/OBJ/PATH";
 	
+	/**
+	 * For testers who don't want the app to filter notifications on the app name
+	 */
+	public static final String DEFAULT_APP_NAME  = "DISPLAY_ALL";
 	
 	/**
 	 * App name
@@ -140,6 +131,16 @@ public class IoeNotificationApplication extends Application implements Notificat
 	private boolean isBackground;
 	
 	/**
+	 * Set to TRUE when the NotificationSender is started
+	 */
+	private boolean isSenderStarted;
+	
+	/**
+	 * Set to TRUE when the NotificationReceiver is started
+	 */
+	private boolean isReceiverStarted;
+	
+	/**
 	 * Vibration duration, milliseconds
 	 */
 	private static final long VIBRATION_DURATION = 1500;
@@ -155,16 +156,11 @@ public class IoeNotificationApplication extends Application implements Notificat
 	@Override	
 	public void onCreate() {
 		super.onCreate();
-		
-		try {
-			Log.i(TAG, "Initializing AllJoyn");
-			prepareAJ();
-		} catch (NotificationServiceException nse) {
-			 Log.e(TAG, "Failed to initialize AllJoyn, Error: '" + nse.getMessage() + "'");
-             return;
-		}
-		
 		Log.i(TAG,"Starting IoeNotificationApplication: calling createService");
+		aboutService = AboutServiceImpl.getInstance();
+
+		//Create my own BusAttachment
+        DaemonInit.PrepareDaemon(this);
 		notificationService = NotificationService.getInstance();
 	}//onCreate
 
@@ -206,32 +202,33 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startSender() {
 		try {
-			m_aboutService = AboutServiceImpl.getInstance();
+			
+			if ( bus == null ) {
+				Log.i(TAG, "Initializing AllJoyn");
+				prepareAJ();
+			}
 			
 			//////start about 
-			PropertyStore propertyStoreImpl = new PropertyStoreImpl(this);
-			propertyStoreImpl.setValue(AboutKeys.ABOUT_DEVICE_ID, DEVICE_ID, "en");
-            propertyStoreImpl.setValue(AboutKeys.ABOUT_DEVICE_NAME, DEVICE_NAME, "en");
-            propertyStoreImpl.setValue(AboutKeys.ABOUT_APP_ID, APP_ID , "en");
-            propertyStoreImpl.setValue(AboutKeys.ABOUT_APP_NAME, appName , "en");
-            
-            PropertyStore m_propertyStore = propertyStoreImpl;
-            try {
-                   m_aboutService.startAboutServer((short)1080, m_propertyStore, bus);
-            }
-            catch (Exception e)
-            {
-                   Log.e(TAG, "AboutConfigService failed, Error: " + e.getMessage());
-            }
-           // m_aboutService.addObjectDescription("Rachel", "/Rachel"); // to add another interface to announcement.
-
-            m_aboutService.announce();
-		
+			PropertyStore propertyStore = new PropertyStoreImpl(this);
+            Map<String, Object> config  = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
 			
+			String deviceName = (String)config.get(AboutKeys.ABOUT_DEVICE_NAME);
+	   	    if ( deviceName == null || deviceName.length() == 0 ) {
+	   	    	propertyStore.setValue(AboutKeys.ABOUT_DEVICE_NAME, DEVICE_NAME, Property.NO_LANGUAGE);
+	   	    }
+	   	    
+	        propertyStore.setValue(AboutKeys.ABOUT_APP_NAME, appName, Property.NO_LANGUAGE);
+	   	    
+            try {
+                aboutService.startAboutServer((short)1080, propertyStore, bus);
+            }
+            catch (Exception e) {
+                Log.e(TAG, "AboutConfigService failed, Error: " + e.getMessage());
+            }
 			////////end about
 			
-            //notificationSender = notificationService.initSend(bus, propertyStoreImpl);
-			notificationSender = notificationService.initSend(bus, DEVICE_ID, DEVICE_NAME, APP_ID, appName);
+            notificationSender = notificationService.initSend(bus, propertyStore);
+            isSenderStarted    = true;
 		}  catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
 			showToast("Failed to start sender");
@@ -246,14 +243,27 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	public void startReceiver() {
 		try {
+			
+			if ( bus == null ) {
+				Log.i(TAG, "Initializing AllJoyn");
+				prepareAJ();
+			}
+			
+			aboutService.startAboutClient(bus);
+			
 			notificationService.initReceive(bus, this);
 			bus.addMatch("sessionless='t',type='error'");
+			isReceiverStarted = true;
 		} catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startReceiver - can't present notifications error: " + nse.getMessage());
 			showToast("Failed to start receiver");
 			vibrate();
-			//TODO: if failed - uncheck consumer and consumer layout should be false
-		}		
+		}
+		catch (Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to start the NotificationReceiver, Error: '" + e.getMessage() + "'");
+			showToast("Failed to start the NotificationReceiver");
+			vibrate();
+		}
 	}//startReceiver
 	
 	/**
@@ -339,7 +349,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 
 		String notifAppName = notification.getAppName();
 		//If received notification application name isn't equals to my application name, ignore the notification
-		if ( (!notifAppName.equals(appName)) && (!appName.equals("DISPLAY_ALL"))) {
+		if ( (!notifAppName.equals(appName)) && (!appName.equals(DEFAULT_APP_NAME))) {
 			Log.d(TAG, "The received Message Id: '" + notification.getMessageId() +  "', belongs to app: '" + notifAppName + "', my app is '" + appName + "', ignoring");
 			return;
 		}
@@ -387,11 +397,16 @@ public class IoeNotificationApplication extends Application implements Notificat
 		Log.d(TAG, "Stopping sender service");
 		try {
 			notificationService.shutdownSender();
+			aboutService.stopAboutServer();
+			isSenderStarted = false;
 		}
 		catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on stopping the sender service, Error: " + nse.getMessage());
 			showToast("Failed to stop Notification sender service");
 			vibrate();
+		}
+		catch(Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to stop the NotificationSender, Error: '" + e.getMessage() + "'");
 		}
 	}//stopSender
 	
@@ -402,10 +417,17 @@ public class IoeNotificationApplication extends Application implements Notificat
 		Log.d(TAG, "Stopping receiver service");
 		try {
 			notificationService.shutdownReceiver();
+			AboutServiceImpl.getInstance().stopAboutClient();
+			isReceiverStarted = false;
 		}
 		catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on stopping the receiver service, Error: " + nse.getMessage());
-			showToast("Failed to stop Notification receiver service");
+			showToast("Failed to stop the Notification receiver service");
+			vibrate();
+		}
+		catch(Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to stop the NotificationReceiver");
+			showToast("Failed to stop the Notification receiver service");
 			vibrate();
 		}
 	}//stopReceiver
@@ -417,11 +439,27 @@ public class IoeNotificationApplication extends Application implements Notificat
 		Log.d(TAG, "Received shutdown, executing");
 		try {
 			notificationService.shutdown();
+			
+			if ( isSenderStarted ) {
+				aboutService.stopAboutServer();
+			}
+			if ( isReceiverStarted ) {
+				aboutService.stopAboutClient();
+			}
+			
+			bus.release();
+			bus = null;
 			Log.d(TAG, "Shutdown was done");
+			
+			isReceiverStarted = false;
+			isSenderStarted   = false;
 		} catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on shutting down the service, Error: " + nse.getMessage());
 			showToast("Failed to stop Notification Service");
 			vibrate();
+		}
+		catch (Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to shutdown the NotificationService");
 		}
 	}//shutdown
 	
@@ -480,8 +518,6 @@ public class IoeNotificationApplication extends Application implements Notificat
      * Performs all the preparation before starting the service
      */
     private void prepareAJ() throws NotificationServiceException {
-        //Create my own BusAttachment
-        DaemonInit.PrepareDaemon(this);
 
         Log.d(TAG, "Create the BusAttachment");
         bus = new BusAttachment("NotificationService", BusAttachment.RemoteMessage.Receive);

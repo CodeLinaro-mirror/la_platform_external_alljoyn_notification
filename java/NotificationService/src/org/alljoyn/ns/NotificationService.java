@@ -16,13 +16,12 @@
 
 package org.alljoyn.ns;
 
-import java.util.UUID;
-
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.ns.commons.GenericLogger;
 import org.alljoyn.ns.commons.NativePlatform;
 import org.alljoyn.ns.commons.NativePlatformFactory;
 import org.alljoyn.ns.commons.NativePlatformFactoryException;
+import org.alljoyn.services.common.storage.PropertyStore;
 
 
 /**
@@ -68,43 +67,24 @@ public class NotificationService  {
 	 * Establishes the notification sender service to later allow sending notifications 
 	 * See {@link NotificationSender}
 	 * @param bus The {@link BusAttachment} to be used by the service
-	 * @param deviceId device Id
-	 * @param deviceNAme device name
-	 * @param appId App ID
-	 * @param appName App name
-	 * @return NotificationSender Object
-	 * @throws NotificationServiceException if a malfunction occurred on building NotificationService
+	 * @param propertyStore Service configuration {@link PropertyStore}
+	 * @return {@link NotificationSender}
+	 * @throws NotificationServiceException Is thrown if an error occurred during the sender initialization 
 	 */
-	public NotificationSender initSend(BusAttachment bus, String deviceId, String deviceName, UUID appId, String appName) throws NotificationServiceException {
+	public NotificationSender initSend(BusAttachment bus, PropertyStore propertyStore) throws NotificationServiceException {
 		init();
 		
 		GenericLogger logger = nativePlatform.getNativeLogger();
-		
-		if ( appId == null ) {
-			logger.error(TAG, "The appId must be set");
-			throw new NotificationServiceException("appId must be set");
+
+		if ( propertyStore == null ) {
+			throw new NotificationServiceException("PropertyStore is NULL");
 		}
 		
-		if ( appName == null || "".equals(appName) ) {
-			logger.error(TAG, "The appName must be set");
-			throw new NotificationServiceException("appName must be set");
-		}	
-		
-		if ( deviceId == null || "".equals(deviceId) ) {
-			logger.error(TAG, "The deviceId must be set");
-			throw new NotificationServiceException("uniqueId must be set");
-		}
-		
-		if ( deviceName == null || "".equals(deviceName) ) {
-			logger.error(TAG, "The deviceName must be set");
-			throw new NotificationServiceException("deviceName must be set");
-		}	
-			
 		logger.debug(TAG, "Init Send invoked, calling Transport");
 		transport.startSenderTransport(bus);
 		
 		logger.debug(TAG, "Creating and returning NotificationSender");
-		return new NotificationSenderImpl(deviceId, deviceName,appId, appName);
+		return new NotificationSender(propertyStore);
 	}//initSend
 
 	/**

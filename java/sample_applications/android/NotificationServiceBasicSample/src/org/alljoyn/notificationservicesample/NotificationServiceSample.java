@@ -20,8 +20,9 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
+import org.alljoyn.about.AboutKeys;
+import org.alljoyn.about.AboutServiceImpl;
 import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.PasswordManager;
 import org.alljoyn.bus.SessionOpts;
@@ -34,14 +35,16 @@ import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
 import org.alljoyn.ns.RichAudioUrl;
+import org.alljoyn.services.common.storage.PropertyStore;
+import org.alljoyn.services.common.storage.PropertyStore.Filter;
+import org.alljoyn.services.common.storage.PropertyStoreImpl;
+import org.alljoyn.services.common.utils.Property;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.View;
-
-import org.alljoyn.notificationservicesample.R;
 
 public class NotificationServiceSample extends Activity implements NotificationReceiver {
 	private static final String TAG = "ioe" + NotificationServiceSample.class.getSimpleName(); 
@@ -181,8 +184,22 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		}
 		
 		try {
-			UUID appId = UUID.randomUUID();
-			nSender = nService.initSend(bus, "4564fdghdf", "DoorChecker", appId, "Freezer");
+			
+			//////start about 
+			PropertyStore propertyStore = new PropertyStoreImpl(this);
+			Map<String, Object> config  = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
+			
+			String deviceName = (String)config.get(AboutKeys.ABOUT_DEVICE_NAME);
+	   	    if ( deviceName == null || deviceName.length() == 0 ) {
+	   	    	propertyStore.setValue(AboutKeys.ABOUT_DEVICE_NAME, "DoorChecker", "en");
+	   	    }
+	   	    
+	   	    String appName    = (String)config.get(AboutKeys.ABOUT_APP_NAME); 
+	   	    if ( appName == null || appName.length() == 0 ) {
+		        propertyStore.setValue(AboutKeys.ABOUT_APP_NAME, "Freezer" , "en");
+	   	    }
+			
+			nSender = nService.initSend(bus, propertyStore);
 		}//try
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService sender failed, Error: " + nse.getMessage());
@@ -242,11 +259,15 @@ public class NotificationServiceSample extends Activity implements NotificationR
 			return;
 		}
 		try {
+			AboutServiceImpl.getInstance().startAboutClient(bus);
 			nService.initReceive(bus, this);
 			bus.addMatch("sessionless='t',type='error'");
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService receiver failed, Error: " + nse.getMessage());
+		}
+		catch(Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to start a NotificationReceiver");
 		}
 	}//startReceiver
 	
@@ -277,9 +298,13 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		
 		try {
 			nService.shutdownReceiver();
+			AboutServiceImpl.getInstance().stopAboutClient();
 		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService failed to stop receiver, Error: " + nse.getMessage());
+		}
+		catch(Exception e) {
+			Log.e(TAG, "Unexpected error occurred, failed to stop the NotificationReceiver");
 		}
 	}//stopReceiver
 	
