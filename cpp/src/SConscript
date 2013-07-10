@@ -1,0 +1,72 @@
+#******************************************************************************
+# Copyright 2013, Qualcomm Innovation Center, Inc.
+#
+#    All rights reserved.
+#    This file is licensed under the 3-clause BSD license in the NOTICE.txt
+#    file for this project. A copy of the 3-clause BSD license is found at:
+#
+#        http://opensource.org/licenses/BSD-3-Clause. 
+#
+#    Unless required by applicable law or agreed to in writing, software
+#    distributed under the license is distributed on an "AS IS" BASIS,
+#    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#    See the license for the specific language governing permissions and
+#    limitations under the license.
+#*****************************************************************************
+
+Import('env')
+import os.path
+local_env = env.Clone()
+target_name = 'notificationService'
+obj_dir = 'obj'
+# Sources
+internal_srcs = [
+
+    'NotificationConstants.cc',
+    'NotificationTransport.cc',
+    'NotificationTransportConsumer.cc',
+    'NotificationTransportProducer.cc',
+    'NotificationTransportSuperAgent.cc',
+    'Transport.cc',
+    'NotificationAnnounceListener.cc',
+    'PayloadAdapter.cc'
+]
+
+external_srcs = [
+
+    'NotificationService.cc',
+    'NotificationSender.cc',
+    'GenericLogger.cc',
+    'Notification.cc',
+    'NotificationEnums.cc',
+    'NotificationReceiver.cc',
+    'NotificationText.cc',
+    'NSLogger.cc',
+    'RichAudioUrl.cc'
+
+]
+
+srcs = [
+
+    internal_srcs,
+    external_srcs,
+
+]
+# Dynamic Library
+objs = []
+for file in Flatten(srcs):
+    file_without_suffix = os.path.splitext(file)[0]
+    objs += local_env.SharedObject(target = obj_dir + '/' + file_without_suffix, source = file)
+
+# Add static libraries into this local environment, if any
+if local_env.has_key('STATIC_LIBS'):
+    local_env.Append(LIBS = [
+                              os.path.basename(f) for f in local_env.subst(local_env['STATIC_LIBS'])
+                            ])
+    local_env.Append(LIBPATH = [
+                              os.path.dirname(f) for f in local_env.subst(local_env['STATIC_LIBS'])
+                            ])
+
+notification_lib = local_env.SharedLibrary(target = target_name, source = objs)
+
+Return ('notification_lib')
