@@ -223,16 +223,16 @@ public class Notification {
 	}//setText
 
 	/**
-	 * Set richNotificationContainer
-	 * @param richNotificationContainer
+	 * Set the icon url for displaying rich content
+	 * @param richIconUrl 
 	 */
 	public void setRichIconUrl(String richIconUrl) {
 		this.richIconUrl = richIconUrl;
 	}
 	
 	/**
-	 * Set richNotificationContainer
-	 * @param richNotificationContainer
+	 * Set audio url to send rich content
+	 * @param richAudioUrl - A list of url per language
 	 */
 	public void setRichAudioUrl(List<RichAudioUrl> richAudioUrl) {
 		this.richAudioUrl = richAudioUrl;

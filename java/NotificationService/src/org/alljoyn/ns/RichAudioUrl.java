@@ -40,8 +40,8 @@ public class RichAudioUrl {
 	
 	/**
 	 * Constructor
-	 * @param The language must comply IETF standard 
-	 * @param url the rich notification audio url
+	 * @param language - The language must comply IETF standard 
+	 * @param url - rich notification audio url
 	 * @throws NotificationServiceException Thrown if language is null url is null or empty
 	 */
 	public RichAudioUrl(String language, String url) throws NotificationServiceException {

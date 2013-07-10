@@ -40,7 +40,7 @@ public class NotificationText {
 	
 	/**
 	 * Constructor
-	 * @param The language must comply with the IETF standard 
+	 * @param language The language must comply with the IETF standard 
 	 * @param text the notification text
 	 * @throws NotificationServiceException Thrown if language is null text is null or empty
 	 */

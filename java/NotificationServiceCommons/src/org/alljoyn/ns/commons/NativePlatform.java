@@ -21,7 +21,6 @@ public interface NativePlatform {
 	
 	/**
 	 * Returns reference to GenericLogger object
-	 * @return
 	 */
 	public GenericLogger getNativeLogger();
 	

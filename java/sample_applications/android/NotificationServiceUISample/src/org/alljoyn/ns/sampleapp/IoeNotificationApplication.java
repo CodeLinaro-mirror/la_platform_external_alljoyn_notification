@@ -447,6 +447,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 				aboutService.stopAboutClient();
 			}
 			
+			bus.disconnect();
 			bus.release();
 			bus = null;
 			Log.d(TAG, "Shutdown was done");
