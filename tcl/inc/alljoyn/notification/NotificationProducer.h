@@ -1,0 +1,254 @@
+/******************************************************************************
+ * Copyright 2013, Qualcomm Innovation Center, Inc.
+ *
+ *    All rights reserved.
+ *    This file is licensed under the 3-clause BSD license in the NOTICE.txt
+ *    file for this project. A copy of the 3-clause BSD license is found at:
+ *
+ *        http://opensource.org/licenses/BSD-3-Clause.
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the license is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the license for the specific language governing permissions and
+ *    limitations under the license.
+ ******************************************************************************/
+
+/*! \addtogroup PRODUCER Notification Producer
+ *
+ * @{
+ * \details Functions and variables that assist in writing Notification Producers
+ * \example ProducerSample.c
+ */
+
+#ifndef NOTIFICATIONPRODUCER_H_
+#define NOTIFICATIONPRODUCER_H_
+
+#include "Services_Common.h"
+
+/*!
+   \brief Constant for messageType  parameter to \ref SetNotification
+ */
+#define EMERGENCY 0
+
+/*!
+   \brief Constant for messageType  parameter to \ref SetNotification
+ */
+#define WARNING   1
+
+/*!
+   \brief Constant for messageType  parameter to \ref SetNotification
+ */
+#define INFO      2
+
+/*!
+   \brief Constant to help in constructing the array of AllJoyn objects
+ */
+#define NUM_NOTIFICATION_PRODUCER_OBJECTS 3
+
+/*!
+   \brief Get Property event for Emergency NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define EMERGENCY_NOTIFICATION_GET_PROPERTY AJ_APP_MESSAGE_ID(0 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_GET)
+
+/*!
+   \brief Get Property event for Warning NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define WARNING_NOTIFICATION_GET_PROPERTY   AJ_APP_MESSAGE_ID(1 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_GET)
+
+/*!
+   \brief Get Property event for Info NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define INFO_NOTIFICATION_GET_PROPERTY      AJ_APP_MESSAGE_ID(2 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_GET)
+
+/*!
+   \brief Set Property event for Emergency NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define EMERGENCY_NOTIFICATION_SET_PROPERTY AJ_APP_MESSAGE_ID(0 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_SET)
+
+/*!
+   \brief Set Property event for Warning NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define WARNING_NOTIFICATION_SET_PROPERTY   AJ_APP_MESSAGE_ID(1 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_SET)
+
+/*!
+   \brief Set Property event for Info NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define INFO_NOTIFICATION_SET_PROPERTY      AJ_APP_MESSAGE_ID(2 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 0, AJ_PROP_SET)
+
+/*!
+   \brief Get Version event for Emergency NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define GET_EMERGENCY_NOTIFICATION_VERSION_PROPERTY AJ_APP_PROPERTY_ID(0 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 1, 1)
+
+/*!
+   \brief Get Version event for Warning NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define GET_WARNING_NOTIFICATION_VERSION_PROPERTY   AJ_APP_PROPERTY_ID(1 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 1, 1)
+
+/*!
+   \brief Get Version event for Info NotificationService object
+   \details
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+ */
+#define GET_INFO_NOTIFICATION_VERSION_PROPERTY      AJ_APP_PROPERTY_ID(2 + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 1, 1)
+
+/*!
+   \brief Length of the AppID field
+ */
+#define UUID_LENGTH 16
+
+/*!
+   \brief The object path on which "Emergency" type notifications are sent
+ */
+extern const char ServicePathEmergency[];
+
+/*!
+   \brief The object path on which "warning" type notifications are sent
+ */
+extern const char ServicePathWarning[];
+
+/*!
+   \brief The object path on which "Info" type notifications are sent
+ */
+extern const char ServicePathInfo[];
+
+/*!
+   \brief AllJoyn interface for the NotificationService
+ */
+extern const AJ_InterfaceDescription NSInterfaces[];
+
+/*!
+   \brief AllJoyn objects exposed by the NotificationProducer
+ */
+#define NOTIFICATION_PRODUCER_APPOBJECTS \
+    { ServicePathEmergency,  NSInterfaces }, \
+    { ServicePathWarning,    NSInterfaces }, \
+    { ServicePathInfo,       NSInterfaces },
+
+/*!
+   \brief AllJoyn objects announced by the NotificationProducer
+ */
+#define NOTIFICATION_ANNOUNCEOBJECTS  \
+    { ServicePathEmergency,  NSInterfaces }, \
+    { ServicePathWarning,    NSInterfaces }, \
+    { ServicePathInfo,       NSInterfaces },
+
+/*!
+   \brief Generic structure for key=value
+ */
+struct keyValue {
+    /*!
+       \brief The key
+     */
+    char*key;
+
+    /*!
+       \brief The value
+     */
+    char*value;
+};
+
+/*!
+   \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
+   \param messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY
+   \param numCustomAttributes number of custom Attributs
+   \param customAttributes Custom attributs
+   \param numTexts number of versions of the notification text
+   \param texts The text of the notificaiton, one entry per language
+   \param numAudioUrls The number of audio URLs sent
+   \param richAudioUrls The audio URLs, one per language
+   \param richIconUrl A URL for an icon to be displayed along with the notification
+   \param controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object
+   \param ttl TTL (in seconds) for how long this notification will persist on the bus
+   \return AJ_Status
+ */
+extern AJ_Status SetNotification(uint16_t messageType,
+                                 int8_t numCustomAttributes,
+                                 struct keyValue customAttributes[],
+                                 int8_t numTexts,
+                                 struct keyValue texts[],
+                                 int8_t numAudioUrls,
+                                 struct keyValue richAudioUrls[],
+                                 const char* richIconUrl,
+                                 const char* controlPanelServiceObjectPath,
+                                 uint16_t ttl);
+
+/*!
+   \brief Send the notifications previously set with \ref SetNotification
+   \return AJ_Status
+ */
+extern AJ_Status SendNotifications();
+
+/*!
+   \brief Instruct the AllJoyn bus to remove last message of the specified message type from the bus
+   \details
+   Effectively, this overrides the ttl parameter in the \ref SetNotification function
+   \param messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY
+   \return AJ_Status
+ */
+extern AJ_Status DeleteLastMsg(uint16_t messageType);
+
+/*!
+   \brief Implementation of GetProperty functionality for the notification objects
+   \details
+   Use this function to respond to Get Property events as a callback function passed to AJ_BusPropGet
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+   \param replyMsg The reply message that will be sent
+   \param propId The identifier of the property field
+   \param context For internal use
+   \return AJ_Status
+ */
+extern AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+
+/*!
+   \brief Implementation of SetProperty functionality for the notification objects
+   \details
+   Use this function to respond to Set Property events as a callback function passed to AJ_BusPropSet
+   \dontinclude ProducerSample.c
+   \skip switch (msg->msgId)
+   \until }
+   \param replyMsg The reply message that will be sent
+   \param propId The identifier of the property field
+   \param context For internal use
+   \return AJ_Status
+ */
+extern AJ_Status SetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+
+#endif /* NOTIFICATIONPRODUCER_H_ */

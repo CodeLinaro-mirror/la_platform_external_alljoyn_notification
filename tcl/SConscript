@@ -1,0 +1,49 @@
+#*****************************************************************************
+# Copyright 2013, Qualcomm Innovation Center, Inc.
+#
+#    All rights reserved.
+#    This file is licensed under the 3-clause BSD license in the NOTICE.txt
+#    file for this project. A copy of the 3-clause BSD license is found at:
+#
+#        http://opensource.org/licenses/BSD-3-Clause.
+#
+#    Unless required by applicable law or agreed to in writing, software
+#    distributed under the license is distributed on an "AS IS" BASIS,
+#    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#    See the license for the specific language governing permissions and
+#    limitations under the license.
+#*****************************************************************************
+
+about_root_default       = '../../about/tcl/AboutConfigService'
+integration_root_default = '../../integration/tcl/ServiceSample'
+import os
+Import('iskoot_env')
+
+vars = Variables()
+vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
+vars.Add('INTEGRATION_ROOT', 'Root directory of Integrated service', integration_root_default)
+vars.Update(iskoot_env)
+
+Help(vars.GenerateHelpText(iskoot_env))
+
+if not iskoot_env.has_key('INTEGRATION_ROOT'):
+    print "Mandatory parameter 'INTEGRATION_ROOT' not found; aborting.\n"
+    exit(1)
+if not os.path.isfile(iskoot_env['INTEGRATION_ROOT'] + '/SConscript'):
+    print "SConscript in 'INTEGRATION_ROOT=" + iskoot_env['INTEGRATION_ROOT'] + "' not found; aborting.\n"
+    exit(1)
+
+# a flag to tell integration service not to build its executable, but rather
+# to return to us build parameters and info for us to build here.
+iskoot_env['INDIV_BUILD'] = 1
+# convert locations to absolute
+iskoot_env['ABOUT_ROOT_FROM_COMPONENT']       = str(iskoot_env.Dir('$ABOUT_ROOT'))
+iskoot_env['INTEGRATION_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$INTEGRATION_ROOT'))
+
+# a sub environment for the notification apps, so they won't taint the main environment 
+# with defines and include dirs 
+notification_env = iskoot_env.Clone()
+Export('notification_env')
+
+for appdir in ['NotificationConsumer', 'NotificationProducer', 'test']:
+    notification_env.SConscript(appdir + '/SConscript')
