@@ -308,18 +308,24 @@ class Transport implements AnnouncementHandler {
 			logger.debug(TAG, "In stopSending mode NOT sending notification!!!");
 			return;
 		}
+		
+		TransportChannelObject transportChannel = transportProducerChannels.get(messageType);
+		if ( transportChannel == null ) {
+			throw new NotificationServiceException("Received an unknown message type: '" + messageType + "', can't find a transport channel to send the notification");
+		}
+		
 		//send this notification to the correct object based on messageType
-		transportProducerChannels.get(messageType).sendNotification(version,
-																	msgId,																	
-																	messageType.getTypeId(),
-																	deviceId,
-																	deviceName,
-																	appId,
-																	appName,												
-																	attributes,
-																	customAttributes,
-																	text,
-																	ttl
+		transportChannel.sendNotification(version,
+									      msgId,																	
+									      messageType.getTypeId(),
+										  deviceId,
+										  deviceName,
+										  appId,
+										  appName,												
+										  attributes,
+										  customAttributes,
+										  text,
+										  ttl
 	    );
 	}//sendNotification
 
@@ -342,8 +348,13 @@ class Transport implements AnnouncementHandler {
 			throw new NotificationServiceException("Notification service is not running, can't delete message");
 		}
 		
+		TransportChannelObject transportChannel = transportProducerChannels.get(messageType);
+		if ( transportChannel == null ) {
+			throw new NotificationServiceException("Received an unknown message type: '" + messageType + "', can't find a transport channel to delete the notification");
+		}
+		
   		//delete the last message of this messageType
-		transportProducerChannels.get(messageType).deleteNotification();
+		transportChannel.deleteNotification();
 	}//deleteLastMessage
 
 	/**
@@ -571,7 +582,12 @@ class Transport implements AnnouncementHandler {
 	private boolean registerSignalHandlerChannel (GenericLogger logger, NotificationTransport receiverChannel, String receiverChannelServicePath, String signalHandlerIfName) {
 		logger.debug(TAG, "Registering signal handler for interface: '" + signalHandlerIfName + "' servicePath: " + receiverChannelServicePath);
 
-		boolean regRes = registerObjectAndSetSignalHandler(logger, signalHandlerIfName, NOTIF_SIGNAL_NAME, getNotificationConsumerSignalMethod(logger), receiverChannel, receiverChannelServicePath);
+		Method handlerMethod = getNotificationConsumerSignalMethod(logger);
+		if ( handlerMethod == null ) {
+			return false;
+		}
+		
+		boolean regRes = registerObjectAndSetSignalHandler(logger, signalHandlerIfName, NOTIF_SIGNAL_NAME, handlerMethod, receiverChannel, receiverChannelServicePath);
 
 		if ( !regRes ) {
 			stopReceiverTransport(logger);       // Stop receiver transport to allow later recovery
@@ -645,7 +661,7 @@ class Transport implements AnnouncementHandler {
 		}
 		catch(Exception ex) {
 			logger.error(TAG, "Failed to get a reflection for the signal method: '" + NOTIF_SIGNAL_NAME + "', Error: " + ex.getMessage());
-			return null;
+			retMethod = null;
 		}
 		
 		return retMethod;

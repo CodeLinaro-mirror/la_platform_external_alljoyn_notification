@@ -62,7 +62,7 @@ public class NotificationText {
 	 * @throws NotificationServiceException Thrown if language is null
 	 */
 	public void setLanguage(String language) throws NotificationServiceException {
-		if (language == null || "".equals(language) ) {
+		if ( language == null || language.length() == 0 ) {
 			throw new NotificationServiceException("Language is undefined");
 		}
 		this.language = language;
@@ -81,7 +81,7 @@ public class NotificationText {
 	 * @throws NotificationServiceException Thrown if text is null or is empty
 	 */
 	public void setText(String text) throws NotificationServiceException {
-		if ( text == null || "".equals(text) ) {
+		if ( text == null || text.length() == 0 ) {
 			throw new NotificationServiceException("Text is undefined");
 		}
 		this.text = text;

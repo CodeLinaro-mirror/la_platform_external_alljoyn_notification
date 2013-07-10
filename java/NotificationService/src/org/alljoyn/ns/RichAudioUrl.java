@@ -62,7 +62,7 @@ public class RichAudioUrl {
 	 * @throws NotificationServiceException Thrown if language is null
 	 */
 	public void setLanguage(String language) throws NotificationServiceException {
-		if (language == null || "".equals(language) ) {
+		if (language == null || language.length() == 0 ) {
 			throw new NotificationServiceException("Language is undefined");
 		}
 		this.language = language;
@@ -81,7 +81,7 @@ public class RichAudioUrl {
 	 * @throws NotificationServiceException Thrown if url is null or is empty
 	 */
 	public void setUrl(String url) throws NotificationServiceException {
-		if ( url == null || "".equals(url) ) {
+		if ( url == null || url.length() == 0 ) {
 			throw new NotificationServiceException("audio url is undefined");
 		}
 		this.url = url;

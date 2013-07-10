@@ -22,6 +22,7 @@ import org.alljoyn.bus.BusAttachment;
 import org.alljoyn.bus.Variant;
 import org.alljoyn.ns.commons.GenericLogger;
 import org.alljoyn.ns.commons.NativePlatformFactory;
+import org.alljoyn.ns.commons.NativePlatformFactoryException;
 
 
 /*
@@ -67,30 +68,34 @@ class NotificationTransportConsumer implements NotificationTransport, Notificati
 	 */
 	@Override
 	public void notify(int version, int msgId, short messageType, String deviceId, String deviceName, byte[] appId, String appName, Map<Integer, Variant> attributes, Map<String, String> customAttributes, TransportNotificationText[] text) {
-		GenericLogger logger        = null;
+		
 		Transport transport         = Transport.getInstance();
 		BusAttachment busAttachment = transport.getBusAttachment();
 		busAttachment.enableConcurrentCallbacks();
 		
 		try {
-			logger         	    = NativePlatformFactory.getPlatformObject().getNativeLogger();
-			String sender = busAttachment.getMessageContext().sender;
-			logger.debug(TAG, "Received notification from: '" + sender + "' by '" + servicePath + "' object, notification id: '" + msgId + "', handling");
 			
-			//If super agent still not found and we received signal in the SuperAgent object
-			//then handle such signal appropriately
-			if ( !transport.getIsSuperAgentFound() && FROM_SUPERAGENT_RECEIVER_PATH.equals(servicePath) ) {
-				logger.debug(TAG, "The received message id: '" + msgId + "' is the first we received from a SuperAgent, remove producer handling and handle current received message");
-				transport.onReceivedFirstSuperAgentNotification(sender);
+			GenericLogger logger = NativePlatformFactory.getPlatformObject().getNativeLogger();
+			
+			try {
+				String sender = busAttachment.getMessageContext().sender;
+				logger.debug(TAG, "Received notification from: '" + sender + "' by '" + servicePath + "' object, notification id: '" + msgId + "', handling");
+				
+				//If super agent still not found and we received signal in the SuperAgent object
+				//then handle such signal appropriately
+				if ( !transport.getIsSuperAgentFound() && FROM_SUPERAGENT_RECEIVER_PATH.equals(servicePath) ) {
+					logger.debug(TAG, "The received message id: '" + msgId + "' is the first we received from a SuperAgent, remove producer handling and handle current received message");
+					transport.onReceivedFirstSuperAgentNotification(sender);
+				}
+				
+				logger.debug(TAG, "Forwarding the received notification id: '" + msgId + "' to PayloadAdapter");
+				PayloadAdapter.receivePayload(version, msgId, sender, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
+			} catch (NotificationServiceException nse) {
+				logger.error(TAG, "Failed to read the received notification, Error: " + nse.getMessage());
 			}
-			
-			logger.debug(TAG, "Forwarding the received notification id: '" + msgId + "' to PayloadAdapter");
-			PayloadAdapter.receivePayload(version, msgId, sender, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, text);
-		} catch (NotificationServiceException nse) {
-			logger.error(TAG, "Failed to read the received notification, Error: " + nse.getMessage());
 		}
-		catch (Exception e) {  
-			System.err.println(TAG + ": Unexpected error occured: " + e.getMessage());
+		catch (NativePlatformFactoryException npfe) {
+			System.err.println(TAG + ": Unexpected error occured: " + npfe.getMessage());
 		}
 	}//notify
 

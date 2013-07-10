@@ -99,7 +99,7 @@ public class NativePlatformFactory {
 	 * @param className
 	 */
 	private static NativePlatform getClassInstance(String className) throws NativePlatformFactoryException {
-		NativePlatform nativePlatformObj = null;
+		NativePlatform nativePlatformObj;
 		try {
 			@SuppressWarnings("unchecked")
 			Class<NativePlatform> nativePlatformClass = (Class<NativePlatform>) Class.forName(className);
