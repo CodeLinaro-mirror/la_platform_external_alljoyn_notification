@@ -22,8 +22,7 @@
 # sample usage:
 # scons VARIANT=debug TARG=linux WS=off AJ_TCL_ROOT=../ajtcl
 
-ajtcl_root_default = '../../../3rdParty/trunk/ajtcl'
-# ajtcl_root_default = '../../../ajtcl'        #GIT
+ajtcl_root_default = '../../../ajtcl'
 
 vars = Variables()
 import os
@@ -46,8 +45,7 @@ if env['WS'] != 'off' and not env.GetOption('clean'):
     env['uncrustify_cfg'] = File(env['AJ_TCL_ROOT'] + '/ajuncrustify.cfg').abspath
 
     import sys
-    bin_dir = env['AJ_TCL_ROOT'] + '/../alljoyn/utils/build_core/tools/bin'
-#     bin_dir = env['AJ_TCL_ROOT'] + '/../build_core/tools/bin'   #GIT
+    bin_dir = env['AJ_TCL_ROOT'] + '/../build_core/tools/bin'
     sys.path.append(bin_dir)
     import whitespace
 

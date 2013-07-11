@@ -18,7 +18,7 @@
 #define PRODUCERSAMPLE_H_
 
 #include "alljoyn.h"
-#include "NotificationProducer.h"
+#include "alljoyn/notification/NotificationProducer.h"
 
 /*
  * Common Functions for Combined Services

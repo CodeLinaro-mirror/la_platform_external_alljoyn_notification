@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationProducer.h"
+#include "alljoyn/notification/NotificationProducer.h"
 #include "aj_crypto.h"
 #include "aj_debug.h"
 

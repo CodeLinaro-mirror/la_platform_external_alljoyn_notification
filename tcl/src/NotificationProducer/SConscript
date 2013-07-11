@@ -32,17 +32,8 @@ source_files = [
 # Producer define string, in case others need it (such as
 # Notification test apps?) 
 notification_env['PRODUCER_DEFINE_STRING'] = ['NOTIFICATION_SERVICE_PRODUCER']
-
-notification_env['PRODUCER_INCLUDE_DIRS'] =  [
-                     Dir('.'),
-                     Dir('target/inc'),
-                     Dir('target/' + notification_env['TARG']),
-                 ]
 # clone this env so as not to taint other Notification apps
 iskoot_local_env = notification_env.Clone()
-
-# add local include dir's in the current private environment.
-iskoot_local_env.Append(CPPPATH = '$PRODUCER_INCLUDE_DIRS')
 
 iskoot_local_env.Append(CPPDEFINES = '$PRODUCER_DEFINE_STRING')
 
@@ -62,7 +53,7 @@ if not notification_env.has_key('INDIV_BUILD'):
 # integration and About components
 iskoot_local_env['APP_OBJ_SUFFIX'] = '_nsp'
 cpppath, integrated_objs = SConscript(iskoot_local_env['INTEGRATION_ROOT_FROM_COMPONENT'] + '/SConscript', {'env': iskoot_local_env})
-iskoot_local_env.Append(CPPPATH = cpppath)
+iskoot_local_env.AppendUnique(CPPPATH = cpppath)
 
 iskoot_local_env.Program(target = target_name, 
 			source = [

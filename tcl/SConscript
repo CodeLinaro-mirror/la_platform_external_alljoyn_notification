@@ -43,7 +43,13 @@ iskoot_env['INTEGRATION_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$INTEGRATION
 # a sub environment for the notification apps, so they won't taint the main environment 
 # with defines and include dirs 
 notification_env = iskoot_env.Clone()
+
+notification_env['INCLUDE_DIRS'] =  [
+                     '#inc',
+                     '#inc/target/' + notification_env['TARG'],
+                 ]
+notification_env.Append(CPPPATH = notification_env['INCLUDE_DIRS'])
 Export('notification_env')
 
-for appdir in ['NotificationConsumer', 'NotificationProducer', 'test']:
-    notification_env.SConscript(appdir + '/SConscript')
+for appdir in ['NotificationConsumer', 'NotificationProducer']:
+    notification_env.SConscript("src/" + appdir + '/SConscript')

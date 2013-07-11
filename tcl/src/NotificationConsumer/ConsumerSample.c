@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "ConsumerSample.h"
-#include "sample_util.h"
+#include "alljoyn/notification/ConsumerSample.h"
+#include "alljoyn/notification/consumer_sample_util.h"
 
 static int8_t superAgentMode = 1;
 

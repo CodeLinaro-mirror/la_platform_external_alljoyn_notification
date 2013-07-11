@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "ProducerSample.h"
-#include "sample_util.h"
+#include "alljoyn/notification/ProducerSample.h"
+#include "alljoyn/notification/producer_sample_util.h"
 
 #define NUM_CUSTOMS 2
 #define NUM_TEXTS   2

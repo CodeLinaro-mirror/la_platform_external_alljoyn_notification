@@ -22,9 +22,9 @@
 #include "aj_target.h"
 #include "aj_status.h"
 #include <stdlib.h>
-#include "NotificationConsumer.h"
-#include "ConsumerSample.h"
-#include "sample_util.h"
+#include "alljoyn/notification/NotificationConsumer.h"
+#include "alljoyn/notification/ConsumerSample.h"
+#include "alljoyn/notification/consumer_sample_util.h"
 
 /**
  * A function that allows us to enter InputMode

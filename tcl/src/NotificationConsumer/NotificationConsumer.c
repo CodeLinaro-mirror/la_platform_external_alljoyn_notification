@@ -19,7 +19,7 @@
 #define _GNU_SOURCE
 #endif
 
-#include "NotificationConsumer.h"
+#include "alljoyn/notification/NotificationConsumer.h"
 #include "aj_debug.h"
 
 /**

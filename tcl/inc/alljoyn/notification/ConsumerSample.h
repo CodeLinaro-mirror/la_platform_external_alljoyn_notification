@@ -18,7 +18,7 @@
 #define CONSUMERSAMPLE_H_
 
 #include "alljoyn.h"
-#include "NotificationConsumer.h"
+#include "alljoyn/notification/NotificationConsumer.h"
 
 /**
  * Initialize the Notification Service
