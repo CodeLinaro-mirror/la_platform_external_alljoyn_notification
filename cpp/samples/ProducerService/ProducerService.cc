@@ -1,0 +1,348 @@
+/******************************************************************************
+ * Copyright 2013, Qualcomm Innovation Center, Inc.
+ *
+ *    All rights reserved.
+ *    This file is licensed under the 3-clause BSD license in the NOTICE.txt
+ *    file for this project. A copy of the 3-clause BSD license is found at:
+ *
+ *        http://opensource.org/licenses/BSD-3-Clause.
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the license is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the license for the specific language governing permissions and
+ *    limitations under the license.
+ ******************************************************************************/
+
+#include <iostream>
+#include <sstream>
+#include <cstdio>
+#include <signal.h>
+#include "NotificationService.h"
+#include "NotificationSender.h"
+#include "NotificationEnums.h"
+#include "NotificationText.h"
+#include "RichAudioUrl.h"
+#include "GenericLogger.h"
+#include "../common/PropertyStoreImpl.h"
+#include "../common/NotificationServiceSampleUtil.h"
+
+#ifdef USE_SAMPLE_LOGGER
+#include "../common/SampleLogger.h"
+#endif
+
+#define SERVICE_PORT 900
+
+using namespace ajn;
+using namespace qcc;
+
+enum states {
+    BeginNewNotification,
+    SetDeviceId,
+    SetDeviceName,
+    SetAppId,
+    SetAppName,
+    SetMsgType,
+    CheckForNewMsg,
+    SetMsgLang,
+    SetMsgText,
+    CheckForCustomAttributes,
+    SetCustomKey,
+    SetCustomVal,
+    CheckForRichIconUrl,
+    SetRichIconUrl,
+    CheckForNewRichAudioUrl,
+    SetRichAudioUrlLang,
+    SetRichAudioUrlUrl,
+    SetControlPanelServiceObjectPath,
+    SetTTL,
+    SetSleepTime,
+    EndNotification,
+};
+
+bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app_id, qcc::String& app_name, NotificationMessageType& messageType,
+              std::vector<NotificationText>& vecMessages, std::map<const char*, const char*>& customAttributes, qcc::String& richIconUrl,
+              std::vector<RichAudioUrl>& richAudioUrl, uint16_t& ttl, int32_t& sleepTime, qcc::String& controlPanelServiceObjectPath)
+{
+    int32_t state = BeginNewNotification;
+    std::string input;
+    qcc::String tempLang = "";
+    qcc::String tempText = "";
+    qcc::String tempUrl = "";
+    qcc::String tempKey;
+    qcc::String defaultDeviceId = "defaultDeviceId";
+    qcc::String defaultDeviceName = "defaultDeviceName";
+    qcc::String defaultAppId = "2826752ae35c416a82bcef272c55eace";
+    qcc::String defaultAppName = "defaultAppName";
+    qcc::String defaultLang = "en";
+    qcc::String defaultText = "Using the default text.";
+    qcc::String defaultRichAudioUrl = "http://myRichContentAudioUrl.wv";
+    qcc::String defaultRichIconUrl = "http://myRichContentIconUrl.jpg";
+    uint16_t defaultTTL = 30;
+    qcc::String defaultControlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
+
+    std::cout << "Enter in new notification info:" << std::endl;
+    std::cout << "Enter in device id or press 'enter' to use default:" << std::endl;
+    state = SetDeviceId;
+
+    getline(std::cin, input);
+
+    while (!std::cin.eof()) {
+        switch (state) {
+
+        case SetDeviceId:
+            device_id = input.length() ? input.c_str() : defaultDeviceId;
+            std::cout << "Enter in device name or press 'enter' to use default:" << std::endl;
+            state = SetDeviceName;
+            break;
+
+        case SetDeviceName:
+            device_name = input.length() ? input.c_str() : defaultDeviceName;
+            std::cout << "Enter in application id or press 'enter' to use default:" << std::endl;
+            state = SetAppId;
+            break;
+
+        case SetAppId:
+            app_id = input.length() ? input.c_str() : defaultAppId;
+            std::cout << "Enter in application name or press 'enter' to use default:" << std::endl;
+            state = SetAppName;
+            break;
+
+        case SetAppName:
+            app_name = input.length() ? input.c_str() : defaultAppName;
+            std::cout << "Enter in message type (0,1,2) or press 'enter' to use default:" << std::endl;
+            state = SetMsgType;
+            break;
+
+        case SetMsgType:
+            // If atoi fails message type will hold a 0 which is fine in this case
+            messageType = input.length() ? (NotificationMessageType)atoi(input.c_str()) : NotificationMessageType(INFO);
+            // We require to send at least one message
+            std::cout << "Enter in message language (ex: en_US) or press 'enter' to use default and move to message text:" << std::endl;
+            state = SetMsgLang;
+            break;
+
+        case CheckForNewMsg:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in message language (ex: en_US) or press 'enter' to use default and move to message text:" << std::endl;
+                state = SetMsgLang;
+            } else   {
+                std::cout << "Do you want to enter a set of custom Attributes? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForCustomAttributes;
+            }
+            break;
+
+        case SetMsgLang:
+            // Currently allowing an empty value for the language so no need to check the value
+            tempLang = input.length() ? input.c_str() : defaultLang;
+            std::cout << "Enter in message text or press 'enter' to use default and move on to custom Attributes:" << std::endl;
+            state = SetMsgText;
+            break;
+
+        case SetMsgText:
+        {
+            tempText = input.length() ? input.c_str() : defaultText;
+            // It is possible for both the language and text to be empty
+            NotificationText textToSend(tempLang.c_str(), tempText.c_str());
+            vecMessages.push_back(textToSend);
+            tempLang = "";
+            tempText = "";
+            std::cout << "Do you want to enter a new message? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForNewMsg;
+            break;
+        }
+
+        case CheckForCustomAttributes:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in custom attribute key or press 'enter' to continue:" << std::endl;
+                state = SetCustomKey;
+            } else   {
+                std::cout << "Do you want to enter a rich content icon url? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForRichIconUrl;
+            }
+            break;
+
+        case SetCustomKey:
+            tempKey = input.c_str();
+            std::cout << "Enter in custom attribute value or press 'enter' to continue:" << std::endl;
+            state = SetCustomVal;
+            break;
+
+        case SetCustomVal:
+            customAttributes[tempKey.c_str()] = input.c_str();
+            std::cout << "Do you want to enter another set of custom attributes? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForCustomAttributes;
+            break;
+
+        case CheckForRichIconUrl:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in a url for rich icon or press 'enter' to use default:" << std::endl;
+                state = SetRichIconUrl;
+            } else   {
+                std::cout << "Do you want to enter rich audio content icon? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForNewRichAudioUrl;
+            }
+            break;
+
+        case SetRichIconUrl:
+            richIconUrl = input.length() ? input.c_str() : defaultRichIconUrl;
+            std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForNewRichAudioUrl;
+            break;
+
+
+        case CheckForNewRichAudioUrl:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in a language (ex: en_US) for the audio content or press 'enter' to use default and move to url text:" << std::endl;
+                state = SetRichAudioUrlLang;
+            } else   {
+                std::cout << "Enter in the ControlPanelService object path or press 'enter' to use default:" << std::endl;
+                state = SetControlPanelServiceObjectPath;
+            }
+            break;
+
+        case SetRichAudioUrlLang:
+            // Currently allowing an empty value for the language so no need to check the value
+            tempLang = input.length() ? input.c_str() : defaultLang;
+            std::cout << "Enter in a url for audio content or press 'enter' to use default and move on to set ttl:" << std::endl;
+            state = SetRichAudioUrlUrl;
+            break;
+
+        case SetRichAudioUrlUrl:
+        {
+            tempUrl = input.length() ? input.c_str() : defaultRichAudioUrl;
+            // It is possible for both the language and text to be empty
+            RichAudioUrl audioContent(tempLang.c_str(), tempUrl.c_str());
+            richAudioUrl.push_back(audioContent);
+            tempLang = "";
+            tempText = "";
+            std::cout << "Do you want to enter another rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForNewRichAudioUrl;
+            break;
+        }
+
+        case SetControlPanelServiceObjectPath:
+            controlPanelServiceObjectPath = input.length() ? input.c_str() : defaultControlPanelServiceObjectPath;
+            std::cout << "Enter in TTL of message in seconds or press 'enter' to use default:" << std::endl;
+            state = SetTTL;
+            break;
+
+        case SetTTL:
+            ttl = input.length() ? atoi(input.c_str()) : defaultTTL;
+            std::cout << "Enter in sleep time between messages (in milliseconds) or press 'enter' to end notification:" << std::endl;
+            state = SetSleepTime;
+            break;
+
+        case SetSleepTime:
+            if (input.size() > 0) {
+                sleepTime = (atoi(input.c_str()) / 1000);
+            } else   {
+                sleepTime = 0;
+            }
+            return true;
+        }
+        getline(std::cin, input);
+    }
+    return false;
+}
+
+void signal_callback_handler(int32_t signum)
+{
+    std::cout << "Program Finished" << std::endl;
+    exit(signum);
+}
+
+int32_t main()
+{
+    PropertyStoreImpl* propertyStoreImpl;
+    // Allow CTRL+C to end application
+    signal(SIGINT, signal_callback_handler);
+
+    // Initialize Service object
+    NotificationService* prodService = NotificationService::getInstance();
+
+#ifdef USE_SAMPLE_LOGGER
+    /* Optionally implement your own logger and instantiate it here */
+    SampleLogger* myLogger = new SampleLogger();
+    prodService->setLogger(myLogger);
+#endif
+
+    // change loglevel to debug:
+    //prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
+
+    std::cout << "Begin Producer Application. (Press CTRL+C to end application)" << std::endl;
+
+    BusAttachment* bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
+    if (bus == NULL) {
+        std::cout << "Could not initialize BusAttachment." << std::endl;
+        return 1;
+    }
+
+    //Run in loop until press enter
+    while (1) {
+        qcc::String device_id, device_name;
+        qcc::String app_id, app_name;
+        qcc::String richIconUrl = "";
+        qcc::String controlPanelServiceObjectPath = "";
+        NotificationMessageType messageType;
+        std::vector<NotificationText> vecMessages;
+        std::map<const char*, const char*> customAttributes;
+        std::vector<RichAudioUrl> richAudioUrl;
+
+        uint16_t ttl;
+        int32_t sleepTime;
+        QStatus status;
+
+        if (!getInput(device_id, device_name, app_id, app_name, messageType, vecMessages, customAttributes,
+                      richIconUrl, richAudioUrl, ttl, sleepTime, controlPanelServiceObjectPath))
+            break;
+
+        propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
+        status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, SERVICE_PORT);
+        if (status != ER_OK) {
+            std::cout << "Could not register bus object." << std::endl;
+            return 1;
+        }
+        NotificationSender* Sender = prodService->initSend(bus, propertyStoreImpl);
+        if (!Sender) {
+            std::cout << "Could not initialize the sender" << std::endl;
+            continue;
+        }
+        Notification notification(messageType, vecMessages);
+        notification.setCustomAttributes(customAttributes);
+        notification.setRichAudioUrl(richAudioUrl);
+        notification.setRichIconUrl(richIconUrl.c_str());
+        notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
+        if (Sender->send(notification, ttl) != ER_OK) {
+            std::cout << "Could not send the message successfully" << std::endl;
+            continue;
+        }
+
+        std::cout << "Notification sent " << std::endl;
+
+        NotificationServiceSampleUtil::aboutServiceDestory();
+        if (propertyStoreImpl)
+            delete (propertyStoreImpl);
+
+        sleep(sleepTime);
+    }
+
+    std::cout << "Exiting the application deletes the bus connection." << std::endl;
+    std::cout << "Waiting 10 seconds before exiting to allow the client to receive messages." << std::endl;
+    sleep(10);
+
+    //clean up
+    prodService->shutdown();
+#ifdef USE_SAMPLE_LOGGER
+    if (myLogger)
+        delete myLogger;
+#endif
+    NotificationServiceSampleUtil::aboutServiceDestory();
+    if (propertyStoreImpl)
+        delete (propertyStoreImpl);
+    if (bus)
+        delete bus;
+    std::cout << "Goodbye!" << std::endl;
+    return 0;
+
+}
