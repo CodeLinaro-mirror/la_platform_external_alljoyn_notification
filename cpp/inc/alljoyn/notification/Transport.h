@@ -84,10 +84,9 @@ class Transport {
     /**
      * Begin listening to found SuperAgent
      * @param senderId
-     * @param fromAnnouncement
      * @return status - success/failure
      */
-    QStatus listenToSuperAgent(const char* senderId, bool fromAnnouncement);
+    QStatus listenToSuperAgent(const char* senderId);
 
     /**
      * Send Notification

@@ -59,11 +59,6 @@ class NotificationTransportSuperAgent : public NotificationTransport {
      * Boolean to indicate if this is the first time the SuperAgent called back
      */
     bool m_IsFirstSuperAgent;
-
-    /**
-     * Boolean to indicate if we should clean up the AnnouncementListener
-     */
-    bool m_CleanupAnnouncement;
 };
 
 #endif /* NOTIFICATIONTRANSPORTSUPERAGENT_H_ */

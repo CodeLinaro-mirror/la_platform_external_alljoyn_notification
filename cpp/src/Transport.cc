@@ -19,6 +19,7 @@
 #include "PayloadAdapter.h"
 #include "NotificationService.h"
 #include "alljoyn/about/AboutServiceApi.h"
+#include "alljoyn/about/AnnouncementRegistrar.h"
 
 using namespace ajn;
 using namespace services;
@@ -207,16 +208,14 @@ QStatus Transport::listenForAnnouncements()
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
     m_AnnounceListener = new NotificationAnnounceListener();
 
-    AnnounceHandlerApi* announceHandler = AnnounceHandlerApi::getInstance();
-    if (announceHandler == NULL) {
+    QStatus status;
+    status = AnnouncementRegistrar::RegisterAnnounceHandler(*m_Bus, *m_AnnounceListener);
+    if (status != ER_OK) {
         if (logger)
             logger->warn(TAG, "Could not create AnnouncementListener. AnnounceHandlerApi not initialized");
         cleanupAnnouncementListener();
-        return ER_BUS_OBJECT_NOT_REGISTERED;
     }
-
-    announceHandler->AddAnnounceListener(m_AnnounceListener);
-    return ER_OK;
+    return status;
 }
 
 QStatus Transport::startReceiverTransport(BusAttachment* bus)
@@ -323,7 +322,7 @@ QStatus Transport::startReceiverTransport(BusAttachment* bus)
     return status;
 }
 
-QStatus Transport::listenToSuperAgent(const char* senderId, bool fromAnnouncement)
+QStatus Transport::listenToSuperAgent(const char* senderId)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
     QStatus status = ER_OK;
@@ -343,8 +342,7 @@ QStatus Transport::listenToSuperAgent(const char* senderId, bool fromAnnouncemen
         }
         cleanupTransportConsumer(true);
 
-        if (!fromAnnouncement)
-            cleanupAnnouncementListener(true);
+        cleanupAnnouncementListener(true);
 
         String AJ_SA_ADD_MATCH = "sender='" + String(senderId) + "'";
 
@@ -439,13 +437,7 @@ void Transport::cleanupAnnouncementListener(bool unregister)
 
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
     if (unregister) {
-        AnnounceHandlerApi* announcementHandler = AnnounceHandlerApi::getInstance();
-        if (announcementHandler == NULL) {
-            if (logger)
-                logger->warn(TAG, "Could not remove announcement listener");
-        } else           {
-            announcementHandler->RemoveAnnounceListener(m_AnnounceListener);
-        }
+    	AnnouncementRegistrar::UnRegisterAnnounceHandler(*m_Bus, *m_AnnounceListener);
     }
     delete m_AnnounceListener;
     m_AnnounceListener = 0;
