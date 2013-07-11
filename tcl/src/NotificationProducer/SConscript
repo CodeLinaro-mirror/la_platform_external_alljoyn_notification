@@ -48,21 +48,21 @@ notification_env['PRODUCER_COMMON_OBJS'] = iskoot_local_env.Object(common_source
 
 local_objs.append(notification_env['PRODUCER_COMMON_OBJS'])
 
-# if we are called as part of integration, then
+# if we are called as part of services server sample, then
 # add the service's DEFINE in the parent environment and return now:
 if not notification_env.has_key('INDIV_BUILD'):
 	define_string = notification_env['PRODUCER_DEFINE_STRING']
 	Return('define_string', 'local_objs')
 
 # we are called as part of Notification build, which needs 
-# integration and About components
+# server sample and About components
 iskoot_local_env['APP_OBJ_SUFFIX'] = '_nsp'
-cpppath, integrated_objs = SConscript(iskoot_local_env['INTEGRATION_ROOT_FROM_COMPONENT'] + '/SConscript', {'env': iskoot_local_env})
+cpppath, serversample_objs = SConscript(iskoot_local_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] + '/SConscript', {'env': iskoot_local_env})
 iskoot_local_env.AppendUnique(CPPPATH = cpppath)
 
 iskoot_local_env.Program(target = target_name, 
 			source = [
     			local_objs,
                 iskoot_local_env['aj_obj'],
-                integrated_objs,
+                serversample_objs,
 			])

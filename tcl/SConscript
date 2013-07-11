@@ -15,30 +15,30 @@
 #*****************************************************************************
 
 about_root_default       = '../../about/tcl/AboutConfigService'
-integration_root_default = '../../../applications/sample_apps/tcl/ServerSample'
+serversample_root_default = '../../../applications/sample_apps/tcl/ServerSample'
 import os
 Import('iskoot_env')
 
 vars = Variables()
 vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
-vars.Add('INTEGRATION_ROOT', 'Root directory of Integrated service', integration_root_default)
+vars.Add('SERVERSAMPLE_ROOT', 'Root directory of services server sample', serversample_root_default)
 vars.Update(iskoot_env)
 
 Help(vars.GenerateHelpText(iskoot_env))
 
-if not iskoot_env.has_key('INTEGRATION_ROOT'):
-    print "Mandatory parameter 'INTEGRATION_ROOT' not found; aborting.\n"
+if not iskoot_env.has_key('SERVERSAMPLE_ROOT'):
+    print "Mandatory parameter 'SERVERSAMPLE_ROOT' not found; aborting.\n"
     exit(1)
-if not os.path.isfile(iskoot_env['INTEGRATION_ROOT'] + '/SConscript'):
-    print "SConscript in 'INTEGRATION_ROOT=" + iskoot_env['INTEGRATION_ROOT'] + "' not found; aborting.\n"
+if not os.path.isfile(iskoot_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
+    print "SConscript in 'SERVERSAMPLE_ROOT=" + iskoot_env['SERVERSAMPLE_ROOT'] + "' not found; aborting.\n"
     exit(1)
 
-# a flag to tell integration service not to build its executable, but rather
+# a flag to tell services server sample not to build its executable, but rather
 # to return to us build parameters and info for us to build here.
 iskoot_env['INDIV_BUILD'] = 1
 # convert locations to absolute
 iskoot_env['ABOUT_ROOT_FROM_COMPONENT']       = str(iskoot_env.Dir('$ABOUT_ROOT'))
-iskoot_env['INTEGRATION_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$INTEGRATION_ROOT'))
+iskoot_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$SERVERSAMPLE_ROOT'))
 
 # a sub environment for the notification apps, so they won't taint the main environment 
 # with defines and include dirs 
