@@ -66,7 +66,7 @@ static void InitMessages()
 /**
  * Initialize service
  */
-void Notification_Init()
+void Producer_Init()
 {
     Notification_SetupEnv(&inputMode);
     InitMessages();
