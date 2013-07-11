@@ -20,49 +20,4 @@
 #include "alljoyn.h"
 #include "alljoyn/notification/NotificationConsumer.h"
 
-/**
- * Initialize the Notification Service
- */
-void Consumer_Init();
-
-/**
- * Start the Consumer Service
- */
-AJ_Status Consumer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected);
-
-/**
- * Function called after service connects
- * @param bus
- */
-void Consumer_ConnectedHandler(AJ_BusAttachment* bus);
-
-/**
- * If idle, do work
- * @param bus
- */
-void Consumer_IdleConnectedHandler(AJ_BusAttachment* bus);
-
-/**
- * Process the message received
- * @param bus
- * @param msg
- * @param msgStatus
- * @return status - was message handled
- */
-Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg, AJ_Status*msgStatus);
-
-/**
- * Notify that the session was accepted
- * @param sessionId
- * @param senderBusName
- * @return status - was message handled
- */
-Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName);
-
-/**
- * Finish Consumer - called when bus disconnects
- * @param bus
- */
-void Consumer_Finish(AJ_BusAttachment* bus);
-
 #endif /* CONSUMERSAMPLE_H_ */

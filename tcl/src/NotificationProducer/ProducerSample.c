@@ -68,7 +68,7 @@ static void InitMessages()
  */
 void Producer_Init()
 {
-    Notification_SetupEnv(&inputMode);
+	Producer_SetupEnv(&inputMode);
     InitMessages();
 }
 

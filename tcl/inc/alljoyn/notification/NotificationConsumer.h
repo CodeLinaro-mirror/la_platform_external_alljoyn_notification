@@ -80,6 +80,68 @@ extern AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, co
 extern AJ_Status HandleNotifyMsgObj(AJ_Message* msg);
 
 /**
+ * GetNotificationProperty
+ * @param replyMsg
+ * @param propId
+ * @param context
+ * @return the Alljoyn status
+ */
+extern AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+
+/**
+ * SetNotificationProperty
+ * @param replyMsg
+ * @param propId
+ * @param context
+ * @return the Alljoyn status
+ */
+extern AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+
+/*
+ * Functions that the application needs to implement
+ */
+
+/**
+ * Initialize the Notification Service
+ */
+void Consumer_Init();
+
+/**
+ * Start the Consumer Service
+ */
+AJ_Status Consumer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected);
+
+/**
+ * Function called after service connects
+ * @param bus
+ */
+void Consumer_ConnectedHandler(AJ_BusAttachment* bus);
+
+
+/**
+ * If idle, do work
+ * @param bus
+ */
+void Consumer_IdleConnectedHandler(AJ_BusAttachment* bus);
+
+/**
+ * Process the message received
+ * @param bus
+ * @param msg
+ * @param msgStatus
+ * @return status - was message handled
+ */
+Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg, AJ_Status*msgStatus);
+
+/**
+ * Notify that the session was accepted
+ * @param sessionId
+ * @param senderBusName
+ * @return status - was message handled
+ */
+Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName);
+
+/**
  * HandleNotify implemented by the application
  * @param protoVer
  * @param messageId
@@ -116,22 +178,10 @@ extern AJ_Status HandleNotify(uint16_t protoVer,
                               );
 
 /**
- * GetNotificationProperty
- * @param replyMsg
- * @param propId
- * @param context
- * @return the Alljoyn status
+ * Finish Consumer - called when bus disconnects
+ * @param bus
  */
-extern AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
-
-/**
- * SetNotificationProperty
- * @param replyMsg
- * @param propId
- * @param context
- * @return the Alljoyn status
- */
-extern AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+void Consumer_Finish(AJ_BusAttachment* bus);
 
 #endif /* NOTIFICATIONCONSUMER_H_ */
 
