@@ -27,7 +27,7 @@ using namespace nsConsts;
 NotificationTransportSuperAgent::NotificationTransportSuperAgent(
     BusAttachment* bus, String const& servicePath, QStatus& status, bool isFirstSuperAgent)  :
     NotificationTransport(bus, servicePath, status, AJ_SA_INTERFACE_NAME, TAG_TRANSPORT_SUPERAGENT),
-    m_IsFirstSuperAgent(isFirstSuperAgent), m_CleanupAnnouncement(true)
+    m_IsFirstSuperAgent(isFirstSuperAgent)
 {
     if (status != ER_OK)
         return;
@@ -58,17 +58,12 @@ void NotificationTransportSuperAgent::handleSignal(const InterfaceDescription::M
         const char* messageSender = msg->GetSender();
         Transport* transport = Transport::getInstance();
 
-        if (transport->listenToSuperAgent(messageSender, false) != ER_OK) {
+        if (transport->listenToSuperAgent(messageSender) != ER_OK) {
             if (logger)
                 logger->warn(TAG, "Could not listen to SuperAgent");
             m_IsFirstSuperAgent = true;     //so that we try again
             return;
         }
-    } else if (m_CleanupAnnouncement)   {
-        Transport* transport = Transport::getInstance();
-        transport->cleanupAnnouncementListener(true);
-        m_CleanupAnnouncement = false;
-    }
 
     if (logger) {
         String sender = msg->GetSender();

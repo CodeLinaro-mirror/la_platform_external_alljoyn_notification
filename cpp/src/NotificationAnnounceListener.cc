@@ -25,7 +25,7 @@ using namespace nsConsts;
 using namespace ajn::services;
 
 NotificationAnnounceListener::NotificationAnnounceListener() :
-    AnnounceHandlerApi::AnnounceListener(), m_IgnoreAnnounce(false), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)
+		AnnounceHandler(), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)
 {
 
 }
@@ -37,9 +37,6 @@ NotificationAnnounceListener::~NotificationAnnounceListener()
 
 void NotificationAnnounceListener::Announce(int version, int port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData)
 {
-    if (m_IgnoreAnnounce)
-        return;
-
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
     if (logger)
         logger->debug(TAG, "Received Announce Signal");
@@ -53,8 +50,7 @@ void NotificationAnnounceListener::Announce(int version, int port, const char* b
                 if (logger)
                     logger->debug(TAG, "Received announce of superAgent interface");
 
-                if (Transport::getInstance()->listenToSuperAgent(busName, true) == ER_OK) {
-                    m_IgnoreAnnounce = true;
+                if (Transport::getInstance()->listenToSuperAgent(busName) == ER_OK) {
                     if (logger)
                         logger->info(TAG, "Filtering for SuperAgent messages");
                 }

@@ -17,13 +17,13 @@
 #ifndef NOTIFICATIONANNOUNCELISTENER_H_
 #define NOTIFICATIONANNOUNCELISTENER_H_
 
-#include "alljoyn/about/AnnounceHandlerApi.h"
+#include "alljoyn/about/AnnounceHandler.h"
 
 /**
  * Notification Transport SuperAgent. Used to Create the SuperAgent Interface
  * on the receiver side and register a signal handler to receive the notify signals
  */
-class NotificationAnnounceListener : public ajn::services::AnnounceHandlerApi::AnnounceListener {
+class NotificationAnnounceListener : public ajn::services::AnnounceHandler {
 
   public:
 
@@ -34,11 +34,6 @@ class NotificationAnnounceListener : public ajn::services::AnnounceHandlerApi::A
     void Announce(int version, int port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData);
 
   private:
-
-    /**
-     * Once in superAgent mode can ignore Announcements
-     */
-    bool m_IgnoreAnnounce;
 
     /**
      * Tag used for logging
