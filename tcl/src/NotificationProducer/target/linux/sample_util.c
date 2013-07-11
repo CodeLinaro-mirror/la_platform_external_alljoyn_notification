@@ -56,7 +56,7 @@ char*NS_GetLine(char*str, size_t num, void*fp)
     return p;
 }
 
-void Notification_SetupEnv(int8_t* inputMode)
+void Producer_SetupEnv(int8_t* inputMode)
 {
     char* value = getenv("INPUT_MODE");
     if (value)
