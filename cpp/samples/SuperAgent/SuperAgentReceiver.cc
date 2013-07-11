@@ -15,9 +15,9 @@
  ******************************************************************************/
 
 #include "SuperAgentReceiver.h"
-#include "NotificationText.h"
-#include "NotificationConstants.h"
-#include "PayloadAdapter.h"
+#include "alljoyn/notification/NotificationText.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/PayloadAdapter.h"
 #include <iostream>
 #include <sstream>
 #include <algorithm>

@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONTRANSPORTSUPERAGENT_H_
 #define NOTIFICATIONTRANSPORTSUPERAGENT_H_
 
-#include "NotificationTransport.h"
+#include "alljoyn/notification/NotificationTransport.h"
 
 /**
  * Notification Transport SuperAgent. Used to Create the SuperAgent Interface

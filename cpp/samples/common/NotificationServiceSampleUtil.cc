@@ -15,9 +15,9 @@
  ******************************************************************************/
 
 #include <algorithm>
-#include "NotificationServiceSampleUtil.h"
+#include "../common/NotificationServiceSampleUtil.h"
 #include "alljoyn/about/AboutServiceApi.h"
-#include "alljoyn/about/AnnounceHandlerApi.h"
+#include "alljoyn/about/AnnouncementRegistrar.h"
 
 using namespace ajn;
 using namespace services;
@@ -99,9 +99,10 @@ void NotificationServiceSampleUtil::aboutServiceDestory()
 
 QStatus NotificationServiceSampleUtil::prepareAboutClient(BusAttachment*bus)
 {
-    AnnounceHandlerApi::Init(*bus);
-    AnnounceHandlerApi* announceHandler = AnnounceHandlerApi::getInstance();
-    return announceHandler->Register();
+//    AnnounceHandlerApi::Init(*bus);
+//    AnnouncementRegistrar::Init(*bus);
+//    AnnouncementRegistrar* announceHandler = AnnouncementRegistrar::getInstance();
+//    return announceHandler->Register();
 }
 
 QStatus NotificationServiceSampleUtil::addSessionlessMatch(BusAttachment*bus)
@@ -111,7 +112,7 @@ QStatus NotificationServiceSampleUtil::addSessionlessMatch(BusAttachment*bus)
 
 void NotificationServiceSampleUtil::aboutClientDestory()
 {
-    if (AnnounceHandlerApi::getInstance())
-        AnnounceHandlerApi::getInstance()->Unregister();
-    AnnounceHandlerApi::DestroyInstance();
+//    if (AnnouncementRegistrar::getInstance())
+//        AnnouncementRegistrar::getInstance()->Unregister();
+//    AnnouncementRegistrar::DestroyInstance();
 }

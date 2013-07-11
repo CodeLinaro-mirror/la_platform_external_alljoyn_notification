@@ -15,10 +15,11 @@
 Import('env')
 
 TESTAPP_DIRS = [
-                 'ProducerService',
-                 'ConsumerService',
-                 'TestService',
-                 'SuperAgent',
+                'ConsumerService',
+                'ProducerBasic',
+                'ProducerService',
+                'TestService',
+                'SuperAgent',
                ]
 
 env['COMMON_DIR'] = '../common'

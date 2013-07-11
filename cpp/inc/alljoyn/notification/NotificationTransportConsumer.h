@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONTRANSPORTCONSUMER_H_
 #define NOTIFICATIONTRANSPORTCONSUMER_H_
 
-#include "NotificationTransport.h"
+#include "alljoyn/notification/NotificationTransport.h"
 #include <queue>
 #include <pthread.h>
 

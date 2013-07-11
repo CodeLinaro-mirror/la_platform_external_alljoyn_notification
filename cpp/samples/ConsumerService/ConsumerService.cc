@@ -17,11 +17,11 @@
 #include <iostream>
 #include <sstream>
 #include <signal.h>
-#include "NotificationService.h"
-#include "GenericLogger.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/GenericLogger.h"
 #include "../common/NotificationReceiverTestImpl.h"
 #include "../common/NotificationServiceSampleUtil.h"
-#include "alljoyn/about/AnnounceHandlerApi.h"
+#include "alljoyn/about/AnnouncementRegistrar.h"
 
 #ifdef USE_SAMPLE_LOGGER
 #include "../common/SampleLogger.h"

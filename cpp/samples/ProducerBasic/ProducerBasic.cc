@@ -16,14 +16,14 @@
 
 #include <algorithm>
 #include <iostream>
-#include "NotificationService.h"
-#include "NotificationSender.h"
-#include "NotificationText.h"
-#include "RichAudioUrl.h"
-#include "NotificationEnums.h"
-#include "GenericLogger.h"
-#include "../../common/NotificationServiceSampleUtil.h"
-#include "../../common/PropertyStoreImpl.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/NotificationSender.h"
+#include "alljoyn/notification/NotificationText.h"
+#include "alljoyn/notification/RichAudioUrl.h"
+#include "alljoyn/notification/NotificationEnums.h"
+#include "alljoyn/notification/GenericLogger.h"
+#include "../common/NotificationServiceSampleUtil.h"
+#include "../common/PropertyStoreImpl.h"
 #include "alljoyn/about/AboutServiceApi.h"
 
 #ifdef USE_SAMPLE_LOGGER

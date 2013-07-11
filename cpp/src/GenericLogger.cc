@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "GenericLogger.h"
+#include "alljoyn/notification/GenericLogger.h"
 
 
 void GenericLogger::debug(qcc::String const& Tag, qcc::String const& logText)

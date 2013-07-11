@@ -19,9 +19,9 @@
 
 #include <vector>
 #include <map>
-#include "NotificationText.h"
-#include "NotificationEnums.h"
-#include "RichAudioUrl.h"
+#include "alljoyn/notification/NotificationText.h"
+#include "alljoyn/notification/NotificationEnums.h"
+#include "alljoyn/notification/RichAudioUrl.h"
 
 /**
  * The Notification Class is used to send and receive Notifications

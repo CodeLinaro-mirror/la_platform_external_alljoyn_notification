@@ -15,8 +15,8 @@
  ******************************************************************************/
 
 #include "NotificationReceiverTestImpl.h"
-#include "NotificationText.h"
-#include "RichAudioUrl.h"
+#include "alljoyn/notification/NotificationText.h"
+#include "alljoyn/notification/RichAudioUrl.h"
 #include <iostream>
 #include <sstream>
 #include <algorithm>

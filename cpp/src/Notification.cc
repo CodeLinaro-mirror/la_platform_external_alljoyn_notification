@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "Notification.h"
-#include "NotificationService.h"
+#include "alljoyn/notification/Notification.h"
+#include "alljoyn/notification/NotificationService.h"
 
 using namespace qcc;
 

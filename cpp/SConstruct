@@ -15,14 +15,14 @@
 
 import os
 
-#if ARGUMENTS.get('OS') != 'openwrt':
-#    # include the core
-#    env = SConscript('../../../build_core/SConscript')
-#else:
-#    env = Environment()
-#    Export('env')
+if ARGUMENTS.get('OS') != 'openwrt':
+    # include the core
+    env = SConscript('../../../build_core/SConscript')
+else:
+    env = Environment()
+    Export('env')
 
-env = Environment()
-Export('env')
+# env = Environment()
+# Export('env')
 # Add/remove projects from build
 env.SConscript('SConscript')

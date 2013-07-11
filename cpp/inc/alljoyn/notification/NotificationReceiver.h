@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONRECEIVER_H_
 #define NOTIFICATIONRECEIVER_H_
 
-#include "Notification.h"
+#include "alljoyn/notification/Notification.h"
 
 /**
  * An Abstract class with function receive. The implementation of this class

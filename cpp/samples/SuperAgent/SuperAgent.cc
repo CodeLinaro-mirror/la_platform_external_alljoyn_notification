@@ -17,10 +17,10 @@
 #include <iostream>
 #include <sstream>
 #include <signal.h>
-#include "NotificationService.h"
+#include "alljoyn/notification/NotificationService.h"
 #include "SuperAgentReceiver.h"
-#include "NotificationConstants.h"
-#include "Transport.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/Transport.h"
 #include "../common/SampleLogger.h"
 #include "../common/NotificationServiceSampleUtil.h"
 #include "../common/PropertyStoreImpl.h"

@@ -18,12 +18,12 @@
 #include <sstream>
 #include <cstdio>
 #include <signal.h>
-#include "NotificationService.h"
-#include "NotificationSender.h"
-#include "NotificationEnums.h"
-#include "NotificationText.h"
-#include "RichAudioUrl.h"
-#include "GenericLogger.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/NotificationSender.h"
+#include "alljoyn/notification/NotificationEnums.h"
+#include "alljoyn/notification/NotificationText.h"
+#include "alljoyn/notification/RichAudioUrl.h"
+#include "alljoyn/notification/GenericLogger.h"
 #include "../common/PropertyStoreImpl.h"
 #include "../common/NotificationServiceSampleUtil.h"
 

@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NSLogger.h"
-#include "NotificationService.h"
+#include "alljoyn/notification/NSLogger.h"
+#include "alljoyn/notification/NotificationService.h"
 
 using namespace qcc;
 
