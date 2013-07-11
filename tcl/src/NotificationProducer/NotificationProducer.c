@@ -107,7 +107,7 @@ AJ_Status SetNotification(uint16_t messageType,
         return AJ_ERR_DISALLOWED;
     }
 
-    if (messageType < 0 || messageType >= NUM_MESSAGE_TYPES) {
+    if (messageType >= NUM_MESSAGE_TYPES) {
         AJ_Printf("Could not Set Notification - MessageType is not valid\n");
         return AJ_ERR_DISALLOWED;
     }
@@ -310,7 +310,7 @@ AJ_Status DeleteLastMsg(uint16_t messageType)
     AJ_Printf("In DeleteLastMsg\n");
     AJ_Status status;
 
-    if (messageType < 0 || messageType >= NUM_MESSAGE_TYPES) {
+    if (messageType >= NUM_MESSAGE_TYPES) {
         AJ_Printf("Could not delete Notification - MessageType is not valid\n");
         return AJ_ERR_DISALLOWED;
     }
