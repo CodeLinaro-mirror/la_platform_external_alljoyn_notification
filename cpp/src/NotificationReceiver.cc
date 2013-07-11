@@ -14,5 +14,5 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationReceiver.h"
+#include "alljoyn/notification/NotificationReceiver.h"
 

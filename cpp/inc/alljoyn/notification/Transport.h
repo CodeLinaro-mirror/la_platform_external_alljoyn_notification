@@ -20,14 +20,14 @@
 //#include <iostream>
 #include <map>
 #include "alljoyn/BusAttachment.h"
-#include "NotificationReceiver.h"
-#include "NotificationEnums.h"
-#include "NotificationConstants.h"
-#include "NotificationTransportProducer.h"
-#include "NotificationTransportConsumer.h"
-#include "NotificationTransportSuperAgent.h"
-#include "NotificationAnnounceListener.h"
-#include "NotificationConstants.h"
+#include "alljoyn/notification/NotificationReceiver.h"
+#include "alljoyn/notification/NotificationEnums.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/NotificationTransportProducer.h"
+#include "alljoyn/notification/NotificationTransportConsumer.h"
+#include "alljoyn/notification/NotificationTransportSuperAgent.h"
+#include "alljoyn/notification/NotificationAnnounceListener.h"
+#include "alljoyn/notification/NotificationConstants.h"
 
 /**
  * Class Used for all Transport related tasks including initializing and shutting

@@ -14,15 +14,15 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationAnnounceListener.h"
-#include "NotificationConstants.h"
-#include "NotificationService.h"
-#include "Transport.h"
+#include "alljoyn/notification/NotificationAnnounceListener.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/Transport.h"
 
 using namespace ajn;
 using namespace qcc;
 using namespace nsConsts;
-using namespace ajn::services;
+using namespace services;
 
 NotificationAnnounceListener::NotificationAnnounceListener() :
 		AnnounceHandler(), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)

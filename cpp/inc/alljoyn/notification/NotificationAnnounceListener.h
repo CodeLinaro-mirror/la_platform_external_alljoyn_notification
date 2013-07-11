@@ -18,6 +18,7 @@
 #define NOTIFICATIONANNOUNCELISTENER_H_
 
 #include "alljoyn/about/AnnounceHandler.h"
+#include "alljoyn/about/AnnouncementRegistrar.h"
 
 /**
  * Notification Transport SuperAgent. Used to Create the SuperAgent Interface

@@ -17,9 +17,9 @@
 #ifndef NOTIFICATIONTRANSPORTPRODUCER_H_
 #define NOTIFICATIONTRANSPORTPRODUCER_H_
 
-#include "NotificationTransport.h"
-#include "NotificationConstants.h"
-#include "NotificationEnums.h"
+#include "alljoyn/notification/NotificationTransport.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/NotificationEnums.h"
 
 /**
  * Notification Transport Producer. Used to Create the Notification Interface

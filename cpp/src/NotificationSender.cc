@@ -14,12 +14,12 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationSender.h"
-#include "NotificationService.h"
-#include "GenericLogger.h"
-#include "PayloadAdapter.h"
-#include "Transport.h"
-#include "NotificationConstants.h"
+#include "alljoyn/notification/NotificationSender.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/GenericLogger.h"
+#include "alljoyn/notification/PayloadAdapter.h"
+#include "alljoyn/notification/Transport.h"
+#include "alljoyn/notification/NotificationConstants.h"
 
 using namespace qcc;
 using namespace nsConsts;

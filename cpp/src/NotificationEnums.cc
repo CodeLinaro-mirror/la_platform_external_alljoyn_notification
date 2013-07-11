@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationEnums.h"
+#include "alljoyn/notification/NotificationEnums.h"
 
 const qcc::String MessageTypeUtil::MESSAGE_TYPE_STRINGS[3] = { "emergency", "warning", "info" };
 

@@ -18,8 +18,8 @@
 #define SUPERAGENT_RECEIVER_H_
 
 #include <vector>
-#include "NotificationReceiver.h"
-#include "Notification.h"
+#include "alljoyn/notification/NotificationReceiver.h"
+#include "alljoyn/notification/Notification.h"
 
 /**
  * Class that will receive Notifications and pass them on in the superAgent interface.

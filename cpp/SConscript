@@ -12,11 +12,15 @@
 #    See the license for the specific language governing permissions and
 #    limitations under the license.
 
-AJ_root_default     = '../../../3rdParty/trunk/alljoyn'
+AJ_root_default     = '../../../alljoyn_core'
 
-ABOUT_root_default= '../AboutConfigFeature/CPP'
+ABOUT_root_default= '../../about/cpp'
 
 import os
+import subprocess
+import sys
+import time
+
 Import('env')
 vars = Variables()
 vars.Add(EnumVariable('OS', 'Target OS', 'linux', allowed_values=('linux', 'openwrt'), ignorecase=2))
@@ -59,12 +63,15 @@ if ARGUMENTS.get('OS') == 'openwrt':
         # determine location of alljoyn logging-related header files - release or debug:
         env['AJ_ROOT'] = Glob(env['STAGING_DIR'] + '/../../build_dir/*/alljoyn*/build/openwrt/openwrt/*/dist/cpp')[0]
 else:
-    vars.Add(PathVariable('AJ_ROOT', 'The path to alljoyn software', AJ_root_default, PathVariable.PathIsDir))
+    vars.Add(PathVariable('AJ_ROOT', 'The path to alljoyn software (alljoyn_core)', AJ_root_default, PathVariable.PathIsDir))
     vars.Add(PathVariable('ABOUT_ROOT', 'The path to alljoyn about software', ABOUT_root_default, PathVariable.PathIsDir))
     vars.Update(env)
-    #if not env.has_key('_ALLJOYNCORE_'):             
-    #                        env.SConscript('../../../alljoyn_core/SConscript')
-    #sys.path.append('../../../build_core/tools/scons')
+    if not env.has_key('_ALLJOYNCORE_'):             
+        env.SConscript('../../../alljoyn_core/SConscript')
+    sys.path.append('../../../build_core/tools/scons')
+
+# build alljoyn_c
+#     env.SConscript('../../../alljoyn_c/SConscript')
     
     if(not(env.has_key('BULLSEYE_BIN'))):
         print('BULLSEYE_BIN not specified')
@@ -120,8 +127,8 @@ if env['OS'] == 'linux':
                            NS_INCLUDE_DIRS,
                            '$AJ_ROOTPATH' +  '/inc',
                            # includes for notification service logger utility:
-                           '$AJ_ROOTPATH' + '/inc/logger_include/common/inc',
-                           '$AJ_ROOTPATH' + '/inc/logger_include/dist/inc/alljoyn',
+#                            '$AJ_ROOTPATH' + '/inc/logger_include/common/inc',
+#                            '$AJ_ROOTPATH' + '/inc/logger_include/dist/inc/alljoyn',
                            '$ABOUT_ROOTPATH' + '/inc',
                            '$LIBXML2_BASE',
                           ])
@@ -135,7 +142,9 @@ if env['OS'] == 'linux':
                            '-Wno-deprecated'
                           ])
     LIBS_FOR_SAMPLES     = ['alljoyn_c']
-    LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH' +  '/lib']
+#     LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH' +  '/lib']
+    LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH/../build/${OS}/${CPU}/${VARIANT}/dist/c/lib']
+
     env.Append(CPPDEFINES = [
                              'QCC_OS_GROUP_POSIX',
                              'QCC_OS_LINUX',
@@ -201,10 +210,10 @@ env.Append(LIBS = [
                   ])
 
 # Sample programs
-returnValue += env.Install('$NS_DIST_DIR', env.SConscript('test/samples/SConscript'))
+returnValue += env.Install('$NS_DIST_DIR', env.SConscript('samples/SConscript'))
 
 # Test programs
-returnValue += env.Install('$NS_DIST_DIR', env.SConscript('test/SConscript'))
+#returnValue += env.Install('$NS_DIST_DIR', env.SConscript('test/SConscript'))
 
 # Build docs
 #installDocs = env.SConscript('docs/SConscript')

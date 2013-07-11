@@ -14,10 +14,10 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationTransportProducer.h"
-#include "NotificationConstants.h"
-#include "NotificationService.h"
-#include "Transport.h"
+#include "alljoyn/notification/NotificationTransportProducer.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/Transport.h"
 #include "alljoyn/Message.h"
 
 using namespace nsConsts;

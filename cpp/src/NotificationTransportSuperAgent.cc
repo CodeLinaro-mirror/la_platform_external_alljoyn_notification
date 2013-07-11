@@ -14,11 +14,11 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationTransportSuperAgent.h"
-#include "NotificationConstants.h"
-#include "PayloadAdapter.h"
-#include "NotificationService.h"
-#include "Transport.h"
+#include "alljoyn/notification/NotificationTransportSuperAgent.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/PayloadAdapter.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/Transport.h"
 
 using namespace ajn;
 using namespace qcc;
@@ -64,6 +64,7 @@ void NotificationTransportSuperAgent::handleSignal(const InterfaceDescription::M
             m_IsFirstSuperAgent = true;     //so that we try again
             return;
         }
+    }
 
     if (logger) {
         String sender = msg->GetSender();

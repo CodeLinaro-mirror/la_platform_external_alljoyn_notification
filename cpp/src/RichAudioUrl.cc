@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "RichAudioUrl.h"
+#include "alljoyn/notification/RichAudioUrl.h"
 
 using namespace qcc;
 

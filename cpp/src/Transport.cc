@@ -14,10 +14,10 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "Transport.h"
-#include "NotificationConstants.h"
-#include "PayloadAdapter.h"
-#include "NotificationService.h"
+#include "alljoyn/notification/Transport.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/PayloadAdapter.h"
+#include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/about/AboutServiceApi.h"
 #include "alljoyn/about/AnnouncementRegistrar.h"
 

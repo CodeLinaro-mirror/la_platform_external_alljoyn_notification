@@ -17,11 +17,11 @@
 #include <stdio.h>
 #include <sstream>
 #include "alljoyn/MsgArg.h"
-#include "PayloadAdapter.h"
-#include "Transport.h"
-#include "Notification.h"
-#include "NotificationService.h"
-#include "NotificationConstants.h"
+#include "alljoyn/notification/PayloadAdapter.h"
+#include "alljoyn/notification/Transport.h"
+#include "alljoyn/notification/Notification.h"
+#include "alljoyn/notification/NotificationService.h"
+#include "alljoyn/notification/NotificationConstants.h"
 
 using namespace qcc;
 using namespace ajn;

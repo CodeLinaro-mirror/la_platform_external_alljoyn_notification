@@ -19,8 +19,8 @@
 
 #include "alljoyn/BusAttachment.h"
 #include "qcc/String.h"
-#include "GenericLogger.h"
-#include "PropertyStoreImpl.h"
+#include "alljoyn/notification/GenericLogger.h"
+#include "../common/PropertyStoreImpl.h"
 
 /**
  * Util class that creates a busAttachment, starts it and connects it

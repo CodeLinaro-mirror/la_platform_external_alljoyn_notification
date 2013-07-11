@@ -14,10 +14,10 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationTransportConsumer.h"
-#include "NotificationConstants.h"
-#include "PayloadAdapter.h"
-#include "NotificationService.h"
+#include "alljoyn/notification/NotificationTransportConsumer.h"
+#include "alljoyn/notification/NotificationConstants.h"
+#include "alljoyn/notification/PayloadAdapter.h"
+#include "alljoyn/notification/NotificationService.h"
 
 using namespace ajn;
 using namespace qcc;

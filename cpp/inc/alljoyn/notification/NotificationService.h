@@ -18,9 +18,9 @@
 #define NOTIFICATIONSERVICE_H_
 
 #include "alljoyn/BusAttachment.h"
-#include "GenericLogger.h"
-#include "NotificationReceiver.h"
-#include "NotificationSender.h"
+#include "alljoyn/notification/GenericLogger.h"
+#include "alljoyn/notification/NotificationReceiver.h"
+#include "alljoyn/notification/NotificationSender.h"
 #include "alljoyn/about/PropertyStore.h"
 
 /**
