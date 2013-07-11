@@ -14,11 +14,14 @@
  *    limitations under the license.
  ******************************************************************************/
 
+/***************************** svn revision information ************************
+ ** $LastChangedDate: 2013-07-09 13:41:28 +0300 (Tue, 09 Jul 2013) $
+ ** $Rev: 3823 $
+ *******************************************************************************/
+
 #ifndef SAMPLE_UTIL_H_
 #define SAMPLE_UTIL_H_
 
-#define GetNotificationFromUser(x) do { } while (0)
-#define Notification_SetupEnv(x) do { } while (0)
-#define PossiblyDeleteNotification(x) do { } while (0)
+#define Consumer_SetupEnv(x) do {} while(0)
 
 #endif /* SAMPLE_UTIL_H_ */
