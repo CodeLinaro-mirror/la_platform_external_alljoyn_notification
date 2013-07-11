@@ -44,11 +44,6 @@ iskoot_env['INTEGRATION_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$INTEGRATION
 # with defines and include dirs 
 notification_env = iskoot_env.Clone()
 
-notification_env['INCLUDE_DIRS'] =  [
-                     '#inc',
-                     '#inc/target/' + notification_env['TARG'],
-                 ]
-notification_env.Append(CPPPATH = notification_env['INCLUDE_DIRS'])
 Export('notification_env')
 
 for appdir in ['NotificationConsumer', 'NotificationProducer']:

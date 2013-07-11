@@ -32,6 +32,11 @@ source_files = [
 # Producer define string, in case others need it (such as
 # Notification test apps?) 
 notification_env['PRODUCER_DEFINE_STRING'] = ['NOTIFICATION_SERVICE_PRODUCER']
+notification_env['INCLUDE_DIRS'] =  [
+                     Dir('../../inc'),
+                     Dir('../../inc/target/' + notification_env['TARG']),
+                 ]
+notification_env.Append(CPPPATH = notification_env['INCLUDE_DIRS'])
 # clone this env so as not to taint other Notification apps
 iskoot_local_env = notification_env.Clone()
 
