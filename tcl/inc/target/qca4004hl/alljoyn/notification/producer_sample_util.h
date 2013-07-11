@@ -15,15 +15,15 @@
  ******************************************************************************/
 
 /***************************** svn revision information ************************
- ** $LastChangedDate: 2013-06-20 06:09:53 +0300 (Thu, 20 Jun 2013) $
- ** $Rev: 3442 $
- *******************************************************************************/
+** $LastChangedDate: 2013-06-20 06:09:53 +0300 (Thu, 20 Jun 2013) $
+** $Rev: 3442 $
+*******************************************************************************/
 
 #ifndef SAMPLE_UTIL_H_
 #define SAMPLE_UTIL_H_
 
-#define GetNotificationFromUser(x) do {} while(0)
-#define Producer_SetupEnv(x) do {} while(0)
-#define PossiblyDeleteNotification(x) do {} while(0)
+#define GetNotificationFromUser(x) do { } while (0)
+#define Producer_SetupEnv(x) do { } while (0)
+#define PossiblyDeleteNotification(x) do { } while (0)
 
 #endif /* SAMPLE_UTIL_H_ */

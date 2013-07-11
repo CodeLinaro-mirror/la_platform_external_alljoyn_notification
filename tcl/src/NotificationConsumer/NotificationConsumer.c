@@ -135,7 +135,7 @@ AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const cha
                 return status;
             }
         }
-    } else   {
+    } else {
         AJ_Printf("Running SetSignalRules with sender bus name.\n");
 
         AJ_Printf("Removing Notification match.\n");
@@ -219,7 +219,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
             if (status == AJ_ERR_NO_MORE) {
                 AJ_UnmarshalCloseContainer(msg, &attrbtArray);
                 break;
-            } else if (status)    {
+            } else if (status) {
                 break;
             }
 
@@ -251,7 +251,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
                     if (status == AJ_ERR_NO_MORE) {
                         AJ_UnmarshalCloseContainer(msg, &richAudioArray);
                         break;
-                    } else if (status)    {
+                    } else if (status) {
                         break;
                     }
 
@@ -289,7 +289,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
             if (status == AJ_ERR_NO_MORE) {
                 AJ_UnmarshalCloseContainer(msg, &customAttributeArray);
                 break;
-            } else if (status)    {
+            } else if (status) {
                 break;
             }
 
@@ -318,7 +318,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
             if (status == AJ_ERR_NO_MORE) {
                 AJ_UnmarshalCloseContainer(msg, &notTextArray);
                 break;
-            } else if (status)    {
+            } else if (status) {
                 break;
             }
 
@@ -340,7 +340,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 
     if (status && status != AJ_ERR_NO_MORE) {
         AJ_Printf("Handle Notification failed: '%s'\n", AJ_StatusText(status));
-    } else   {
+    } else {
         status = HandleNotify(protoVer, messageId, messageType, deviceId, deviceName, appId, appName,
                               numCustomAttributes, customAttributesRecd, numTexts, textsRecd, numRichAudioUrls, richAudiosRecd, richIconUrl, controlPanelServiceObjectPath);
     }

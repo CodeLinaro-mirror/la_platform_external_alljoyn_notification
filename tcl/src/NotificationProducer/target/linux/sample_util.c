@@ -41,7 +41,7 @@ char*NS_GetLine(char*str, size_t num, void*fp)
         size_t last = strlen(str) - 1;
         if (str[last] == '\n') {
             str[last] = '\0';
-        } else   {
+        } else {
             while (1) {
                 char tmp[num + 1];
                 char*t = fgets(tmp, num, fp);
