@@ -78,7 +78,8 @@ else:
     else:
         env.PrependENVPath('PATH', env.get('BULLSEYE_BIN'))
 
-env['NS_DIST_DIR'] = env.Dir('build')
+#env['NS_DIST_DIR'] = env.Dir('build')
+env['NS_DIST_DIR'] = env['DISTDIR'] + '/notification'
 
 Help(vars.GenerateHelpText(env))
 
@@ -216,8 +217,8 @@ returnValue += env.Install('$NS_DIST_DIR', env.SConscript('samples/SConscript'))
 #returnValue += env.Install('$NS_DIST_DIR', env.SConscript('test/SConscript'))
 
 # Build docs
-#installDocs = env.SConscript('docs/SConscript')
-#env.Depends(installDocs, env.Glob('*.h'));
-#returnValue += installDocs
+installDocs = env.SConscript('docs/SConscript')
+env.Depends(installDocs, env.Glob('*.h'));
+returnValue += installDocs
 
 Return('returnValue')
