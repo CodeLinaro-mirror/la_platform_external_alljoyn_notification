@@ -62,6 +62,8 @@ if ARGUMENTS.get('OS') == 'openwrt':
     if env['STAGING_DIR']:
         # determine location of alljoyn logging-related header files - release or debug:
         env['AJ_ROOT'] = Glob(env['STAGING_DIR'] + '/../../build_dir/*/alljoyn*/build/openwrt/openwrt/*/dist/cpp')[0]
+        env['AJ_ROOTPATH'] = str(Dir(env['AJ_ROOT']).abspath)
+        env['DISTDIR'] = 'build'
 else:
     vars.Add(PathVariable('AJ_ROOT', 'The path to alljoyn software (alljoyn_core)', AJ_root_default, PathVariable.PathIsDir))
     vars.Add(PathVariable('ABOUT_ROOT', 'The path to alljoyn about software', ABOUT_root_default, PathVariable.PathIsDir))
@@ -69,6 +71,12 @@ else:
     if not env.has_key('_ALLJOYNCORE_'):             
         env.SConscript('../../../alljoyn_core/SConscript')
     sys.path.append('../../../build_core/tools/scons')
+    if GetOption('help'):
+        env['AJ_ROOTPATH'] = ''
+        env['ABOUT_ROOTPATH'] = ''
+    else:
+        env['AJ_ROOTPATH'] = str(Dir(env['AJ_ROOT']).abspath)
+        env['ABOUT_ROOTPATH'] = str(Dir(env['ABOUT_ROOT']).abspath)
 
 # build alljoyn_c
 #     env.SConscript('../../../alljoyn_c/SConscript')
@@ -78,14 +86,9 @@ else:
     else:
         env.PrependENVPath('PATH', env.get('BULLSEYE_BIN'))
 
-Help(vars.GenerateHelpText(env))
+#env['NS_DIST_DIR'] = env.Dir('build')
 
-if GetOption('help'):
-    env['AJ_ROOTPATH'] = ''
-    env['ABOUT_ROOTPATH'] = ''
-else:
-    env['AJ_ROOTPATH'] = str(Dir(env['AJ_ROOT']).abspath)
-    env['ABOUT_ROOTPATH'] = str(Dir(env['ABOUT_ROOT']).abspath)
+Help(vars.GenerateHelpText(env))
 
 ################################
 #
@@ -121,7 +124,6 @@ notif_env = env.Clone()
 
 
 # print "\n\n notification/cpp/sconscript dump", notif_env.Dump('LIBS'), "\n\n"
-print "\n\n notification/cpp/sconscript LIBS", notif_env['LIBS'][0], notif_env['LIBS'][1], notif_env['LIBS'][2], "\n\n"
 # leave out of LIBS:
 # BundledDaemon.o LIBS[0]
 # libajdaemon.a LIBS[1]
@@ -129,9 +131,9 @@ print "\n\n notification/cpp/sconscript LIBS", notif_env['LIBS'][0], notif_env['
 # notif_env.Replace(LIBS = notif_env['LIBS'][2:])
 notif_env.Replace(LIBS = [])
 
-notif_env['NS_DIST_DIR'] =  notif_env['DISTDIR'] + '/notification'
+notif_env['NS_DIST_DIR'] = Dir(env.subst('$DISTDIR') + '/notification')
 NS_INCLUDE_DIRS  = [
-                       str(env.Dir('inc').abspath),
+                       str(Dir('inc').abspath),
                    ]
 if notif_env['OS'] == 'linux':
     notif_env.Append(CPPPATH = [
@@ -166,11 +168,11 @@ elif notif_env['OS'] == 'openwrt':
     notif_env.Append(CPPPATH = [
                            NS_INCLUDE_DIRS,
                            # for qcc/Debug.h
-                           '$AJ_ROOTPATH' + '/../../../../../../common/inc',
+                           notif_env['AJ_ROOTPATH'] + '/../../../../../../common/inc',
                            # for Status.h
                            '$STAGING_DIR' + '/usr/include/alljoyn',
-                       
                           ])
+    print "\n\n      CPPPATH", notif_env['CPPPATH'], "\n\n"
     notif_env.Append(CXXFLAGS = [
                             #  scons env already contains:
                             #  TARGET_CFLAGS=-Os -pipe -mips32r2 -mtune=74kc -fno-caller-saves -freorder-blocks \ 
@@ -204,7 +206,11 @@ Export('notif_env')
 returnValue = []
 # Notification library
 libs = notif_env.SConscript('src/SConscript') # src/libnotificationService.so
-aboutlibs = notif_env.SConscript(notif_env['ABOUT_ROOTPATH'] + '/src/SConscript', {'env': notif_env}) # returns about lib
+if ARGUMENTS.get('OS') == 'openwrt':
+    aboutlibs = ['alljoyn_about']
+else:
+    aboutlibs = notif_env.SConscript(notif_env['ABOUT_ROOTPATH'] + '/src/SConscript', {'env': notif_env}) # returns about lib
+
 
 notif_service_lib = notif_env.Install('$NS_DIST_DIR', libs)
 returnValue += notif_service_lib # build/libnotificationService.so
@@ -212,9 +218,7 @@ returnValue += notif_service_lib # build/libnotificationService.so
 notif_env.Append(LIBPATH = [
                         notif_env['NS_DIST_DIR'],
                         LIBPATHS_FOR_SAMPLES,
-                        notif_env['ABOUT_ROOTPATH'] + '/src',
                      ])
-print "\n\n\n    LIBPATH", notif_env['LIBPATH'], "\n\n\n" 
 
 notif_env.Append(LIBS = [
                     # link with the Notification library, stripping leading paths
@@ -223,6 +227,11 @@ notif_env.Append(LIBS = [
                     os.path.basename(str(aboutlibs[0])),
                   ])
 
+if ARGUMENTS.get('OS') != 'openwrt':
+    notif_env.Append(LIBPATH = [
+        env['ABOUT_ROOTPATH'] + '/src',
+        ])
+
 # Sample programs
 returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('samples/SConscript'))
 
@@ -230,8 +239,8 @@ returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('samples/S
 #returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('test/SConscript'))
 
 # Build docs
-#installDocs = notif_env.SConscript('docs/SConscript')
-#notif_env.Depends(installDocs, notif_env.Glob('*.h'));
-#returnValue += installDocs
+installDocs = notif_env.SConscript('docs/SConscript')
+notif_env.Depends(installDocs, notif_env.Glob('*.h'));
+returnValue += installDocs
 
 Return('returnValue')
