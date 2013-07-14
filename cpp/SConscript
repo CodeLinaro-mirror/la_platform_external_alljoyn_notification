@@ -78,9 +78,6 @@ else:
     else:
         env.PrependENVPath('PATH', env.get('BULLSEYE_BIN'))
 
-#env['NS_DIST_DIR'] = env.Dir('build')
-env['NS_DIST_DIR'] = env['DISTDIR'] + '/notification'
-
 Help(vars.GenerateHelpText(env))
 
 if GetOption('help'):
@@ -120,20 +117,34 @@ if env['WS'] != 'off' and not env.GetOption('clean'):
 #
 ################################
 
+notif_env = env.Clone()
+
+
+# print "\n\n notification/cpp/sconscript dump", notif_env.Dump('LIBS'), "\n\n"
+print "\n\n notification/cpp/sconscript LIBS", notif_env['LIBS'][0], notif_env['LIBS'][1], notif_env['LIBS'][2], "\n\n"
+# leave out of LIBS:
+# BundledDaemon.o LIBS[0]
+# libajdaemon.a LIBS[1]
+# since we want to build dynamically, using liballjoyn_c (which contains bundled daemon) 
+# notif_env.Replace(LIBS = notif_env['LIBS'][2:])
+notif_env.Replace(LIBS = [])
+
+notif_env['NS_DIST_DIR'] =  notif_env['DISTDIR'] + '/notification'
 NS_INCLUDE_DIRS  = [
-                       env.Dir('inc'),
+                       str(env.Dir('inc').abspath),
                    ]
-if env['OS'] == 'linux':
-    env.Append(CPPPATH = [
+if notif_env['OS'] == 'linux':
+    notif_env.Append(CPPPATH = [
                            NS_INCLUDE_DIRS,
                            '$AJ_ROOTPATH' +  '/inc',
                            # includes for notification service logger utility:
 #                            '$AJ_ROOTPATH' + '/inc/logger_include/common/inc',
 #                            '$AJ_ROOTPATH' + '/inc/logger_include/dist/inc/alljoyn',
-                           '$ABOUT_ROOTPATH' + '/inc',
+#                            '$ABOUT_ROOTPATH' + '/inc',
+                            notif_env['ABOUT_ROOTPATH'] + '/inc',
                            '$LIBXML2_BASE',
                           ])
-    env.Append(CXXFLAGS = [
+    notif_env.Append(CXXFLAGS = [
                            '-Wall',
                            '-g',
                            '-pipe',
@@ -144,15 +155,15 @@ if env['OS'] == 'linux':
                           ])
     LIBS_FOR_SAMPLES     = ['alljoyn_c']
 #     LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH' +  '/lib']
-    LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH/../build/${OS}/${CPU}/${VARIANT}/dist/c/lib']
+    LIBPATHS_FOR_SAMPLES = notif_env['AJ_ROOTPATH'] + '/../build/${OS}/${CPU}/${VARIANT}/dist/c/lib'
 
     env.Append(CPPDEFINES = [
                              'QCC_OS_GROUP_POSIX',
                              'QCC_OS_LINUX',
                              'QCC_CPU_X86',
                             ])
-elif env['OS'] == 'openwrt':
-    env.Append(CPPPATH = [
+elif notif_env['OS'] == 'openwrt':
+    notif_env.Append(CPPPATH = [
                            NS_INCLUDE_DIRS,
                            # for qcc/Debug.h
                            '$AJ_ROOTPATH' + '/../../../../../../common/inc',
@@ -160,7 +171,7 @@ elif env['OS'] == 'openwrt':
                            '$STAGING_DIR' + '/usr/include/alljoyn',
                        
                           ])
-    env.Append(CXXFLAGS = [
+    notif_env.Append(CXXFLAGS = [
                             #  scons env already contains:
                             #  TARGET_CFLAGS=-Os -pipe -mips32r2 -mtune=74kc -fno-caller-saves -freorder-blocks \ 
                             # -fhonour-copts -Wno-error=unused-but-set-variable -msoft-float -fPIC
@@ -181,29 +192,31 @@ elif env['OS'] == 'openwrt':
     # set the static libraries to link into the notification library. 
     # (currently, the liballjoyn library is available as static only.)
     # it is not to be linked with the samples, so we don't 'env.Append' it as LIBS here.
-    env['STATIC_LIBS']   = [
+    notif_env['STATIC_LIBS']   = [
                             '$STAGING_DIR' + '/usr/lib/liballjoyn.a',
                            ]
-    env.Append(CPPDEFINES = [
+    notif_env.Append(CPPDEFINES = [
                              'QCC_OS_GROUP_POSIX',
                              'QCC_OS_LINUX',
                              #'NDEBUG', # uncomment NDEBUG for release mode 
                             ])
+Export('notif_env')
 returnValue = []
 # Notification library
-libs = env.SConscript('src/SConscript') # src/libnotificationService.so
-aboutlibs = env.SConscript(env['ABOUT_ROOTPATH'] + '/src/SConscript') # returns about lib
+libs = notif_env.SConscript('src/SConscript') # src/libnotificationService.so
+aboutlibs = notif_env.SConscript(notif_env['ABOUT_ROOTPATH'] + '/src/SConscript', {'env': notif_env}) # returns about lib
 
-notif_service_lib = env.Install('$NS_DIST_DIR', libs)
+notif_service_lib = notif_env.Install('$NS_DIST_DIR', libs)
 returnValue += notif_service_lib # build/libnotificationService.so
 
-env.Append(LIBPATH = [
-                        '$NS_DIST_DIR',
+notif_env.Append(LIBPATH = [
+                        notif_env['NS_DIST_DIR'],
                         LIBPATHS_FOR_SAMPLES,
-                        env['ABOUT_ROOTPATH'] + '/src',
+                        notif_env['ABOUT_ROOTPATH'] + '/src',
                      ])
+print "\n\n\n    LIBPATH", notif_env['LIBPATH'], "\n\n\n" 
 
-env.Append(LIBS = [
+notif_env.Append(LIBS = [
                     # link with the Notification library, stripping leading paths
                     os.path.basename(str(notif_service_lib[0])),
                     LIBS_FOR_SAMPLES,
@@ -211,14 +224,14 @@ env.Append(LIBS = [
                   ])
 
 # Sample programs
-returnValue += env.Install('$NS_DIST_DIR', env.SConscript('samples/SConscript'))
+returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('samples/SConscript'))
 
 # Test programs
-#returnValue += env.Install('$NS_DIST_DIR', env.SConscript('test/SConscript'))
+#returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('test/SConscript'))
 
 # Build docs
-installDocs = env.SConscript('docs/SConscript')
-env.Depends(installDocs, env.Glob('*.h'));
-returnValue += installDocs
+#installDocs = notif_env.SConscript('docs/SConscript')
+#notif_env.Depends(installDocs, notif_env.Glob('*.h'));
+#returnValue += installDocs
 
 Return('returnValue')
