@@ -37,9 +37,6 @@ SampleLogger* myLogger;
 
 void signal_callback_handler(int32_t signum)
 {
-    // clean up
-    NotificationServiceSampleUtil::aboutClientDestory();
-
     if (conService)
         conService->shutdown();
     if (Receiver)
@@ -91,11 +88,6 @@ int32_t main()
         return 1;
     }
     QStatus status;
-    status = NotificationServiceSampleUtil::prepareAboutClient(busAttachment);
-    if (status != ER_OK) {
-        std::cout << "Could not initialize AboutClient." << std::endl;
-        return 1;
-    }
 
     status = conService->initReceive(busAttachment, Receiver);
     if (status != ER_OK) {

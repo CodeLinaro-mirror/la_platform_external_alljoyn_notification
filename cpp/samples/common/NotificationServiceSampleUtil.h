@@ -67,24 +67,11 @@ class NotificationServiceSampleUtil {
     static void aboutServiceDestory();
 
     /**
-     * static method that prepares the AboutClientApi Instance
-     * @param bus
-     * @return status - success/fail
-     */
-    static QStatus prepareAboutClient(ajn::BusAttachment*bus);
-
-    /**
      * adds appropriate addMatch to Consumer application
      * @param bus
      * @return status - success/fail
      */
     static QStatus addSessionlessMatch(ajn::BusAttachment*bus);
-
-    /**
-     * static method aboutClientDestory
-     * @return void
-     */
-    static void aboutClientDestory();
 
   private:
 
