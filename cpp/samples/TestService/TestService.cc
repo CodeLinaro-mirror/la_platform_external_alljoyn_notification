@@ -473,7 +473,7 @@ void signal_callback_handler(int32_t signum)
 {
     // clean up
     if (Service) {
-    	if (origLogger)
+        if (origLogger)
             Service->setLogger(origLogger);
         Service->shutdown();
     }
@@ -496,13 +496,13 @@ bool checkRequiredSteps(TestFunction& test, TestFunction*testFunctions, int32_t*
         if ((reqSteps_it->compare("Service") == 0) && (!Service)) {
             std::cout << "Action not allowed.  Cannot run '" << test.functionName.c_str() << "' without creating a service first (createservice)" << std::endl;
             return false;
-        } else if ((reqSteps_it->compare("Sender") == 0) && (!didInitSend))       {
+        } else if ((reqSteps_it->compare("Sender") == 0) && (!didInitSend)) {
             std::cout << "Action not allowed.  Cannot run '" << test.functionName.c_str() << "' without initializing a sender." << std::endl;
             qcc::String preReqApi = "initsend";
             if (functionExists(preReqApi, testFunctions,  functionIndex))
                 Usage(testFunctions, preReqApi, functionIndex);
             return false;
-        } else if ((reqSteps_it->compare("vecMessages") == 0) && (!vecMessages.size()))   {
+        } else if ((reqSteps_it->compare("vecMessages") == 0) && (!vecMessages.size())) {
             std::cout << "Cannot send message.  Missing mandatory parameter message text." << std::endl;
             qcc::String preReqApi = "setmsg";
             if (functionExists(preReqApi, testFunctions, functionIndex))

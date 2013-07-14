@@ -127,7 +127,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             if (input.compare("y") == 0) {
                 std::cout << "Enter in message language (ex: en_US) or press 'enter' to use default and move to message text:" << std::endl;
                 state = SetMsgLang;
-            } else   {
+            } else {
                 std::cout << "Do you want to enter a set of custom Attributes? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForCustomAttributes;
             }
@@ -157,7 +157,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             if (input.compare("y") == 0) {
                 std::cout << "Enter in custom attribute key or press 'enter' to continue:" << std::endl;
                 state = SetCustomKey;
-            } else   {
+            } else {
                 std::cout << "Do you want to enter a rich content icon url? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForRichIconUrl;
             }
@@ -179,7 +179,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             if (input.compare("y") == 0) {
                 std::cout << "Enter in a url for rich icon or press 'enter' to use default:" << std::endl;
                 state = SetRichIconUrl;
-            } else   {
+            } else {
                 std::cout << "Do you want to enter rich audio content icon? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForNewRichAudioUrl;
             }
@@ -196,7 +196,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             if (input.compare("y") == 0) {
                 std::cout << "Enter in a language (ex: en_US) for the audio content or press 'enter' to use default and move to url text:" << std::endl;
                 state = SetRichAudioUrlLang;
-            } else   {
+            } else {
                 std::cout << "Enter in the ControlPanelService object path or press 'enter' to use default:" << std::endl;
                 state = SetControlPanelServiceObjectPath;
             }
@@ -237,7 +237,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
         case SetSleepTime:
             if (input.size() > 0) {
                 sleepTime = (atoi(input.c_str()) / 1000);
-            } else   {
+            } else {
                 sleepTime = 0;
             }
             return true;

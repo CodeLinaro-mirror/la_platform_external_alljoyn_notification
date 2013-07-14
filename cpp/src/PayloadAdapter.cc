@@ -108,11 +108,11 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
 
         if (key.compare("DeviceId") == 0) {
             deviceIdArg = *variant;
-        } else if (key.compare("DeviceName") == 0)   {
+        } else if (key.compare("DeviceName") == 0) {
             deviceNameArg = *variant;
-        } else if (key.compare("AppId") == 0)   {
+        } else if (key.compare("AppId") == 0) {
             appIdArg = *variant;
-        } else if (key.compare("AppName") == 0)   {
+        } else if (key.compare("AppName") == 0) {
             appNameArg = *variant;
         }
     }

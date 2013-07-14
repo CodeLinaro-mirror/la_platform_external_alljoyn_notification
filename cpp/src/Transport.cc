@@ -168,7 +168,7 @@ QStatus Transport::startSenderTransport(BusAttachment* bus, bool startSuperAgent
 
             aboutService->AddObjectDescription(AJ_PRODUCER_SERVICE_PATH_PREFIX +
                                                MessageTypeUtil::getMessageTypeString(messageTypeIndx), interfaces);
-        } else   {
+        } else {
             m_Producers[messageTypeIndx] = new NotificationTransportProducer(m_Bus,
                                                                              AJ_PRODUCER_SERVICE_PATH_PREFIX + MessageTypeUtil::getMessageTypeString(messageTypeIndx), status);
 
@@ -437,7 +437,7 @@ void Transport::cleanupAnnouncementListener(bool unregister)
         return;
 
     if (unregister) {
-    	AnnouncementRegistrar::UnRegisterAnnounceHandler(*m_Bus, *m_AnnounceListener);
+        AnnouncementRegistrar::UnRegisterAnnounceHandler(*m_Bus, *m_AnnounceListener);
     }
     delete m_AnnounceListener;
     m_AnnounceListener = 0;
