@@ -14,7 +14,7 @@
 #    limitations under the license.
 #*****************************************************************************
 
-about_root_default       = '../../about/tcl/AboutConfigService'
+about_root_default        = '../../about/tcl'
 serversample_root_default = '../../../applications/sample_apps/tcl/ServerSample'
 import os
 Import('iskoot_env')
