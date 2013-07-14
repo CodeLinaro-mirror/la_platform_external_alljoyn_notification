@@ -27,7 +27,7 @@
 #include "alljoyn/about/AboutServiceApi.h"
 
 #ifdef USE_SAMPLE_LOGGER
-#include "../../common/SampleLogger.h"
+#include "../common/SampleLogger.h"
 #endif
 
 using namespace qcc;
@@ -74,7 +74,7 @@ int32_t main()
     prodService->setLogger(myLogger);
 #endif
     // change loglevel to debug:
-    //prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
+    // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
 
     BusAttachment* bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
     if (bus == NULL) {

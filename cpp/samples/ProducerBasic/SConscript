@@ -36,7 +36,7 @@ common_source_files = ['NotificationServiceSampleUtil.cc' ,
 
 # do we need to compile with sample logger?
 if int(ARGUMENTS.get('USE_SAMPLE_LOGGER', use_sample_logger_default)):
-    common_source_files.append('../../common/SampleLogger.cc')
+    common_source_files.append('../common/SampleLogger.cc')
     local_env.Append(CPPDEFINES = 'USE_SAMPLE_LOGGER')
     # compile common files (using sample logger) into a separate obj directory:
     common_obj_dir = sl_obj_dir
