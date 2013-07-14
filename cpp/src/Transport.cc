@@ -367,6 +367,7 @@ QStatus Transport::listenToSuperAgent(const char* senderId)
 
         if (logger)
             logger->info(TAG, "Added Super Agent successfully");
+        std::cout << "NOTE: Starting to run in SuperAgent Mode" << std::endl;
         return status;
     } while (0);
 
@@ -435,7 +436,6 @@ void Transport::cleanupAnnouncementListener(bool unregister)
     if (!m_AnnounceListener)
         return;
 
-    GenericLogger* logger = NotificationService::getInstance()->getLogger();
     if (unregister) {
     	AnnouncementRegistrar::UnRegisterAnnounceHandler(*m_Bus, *m_AnnounceListener);
     }

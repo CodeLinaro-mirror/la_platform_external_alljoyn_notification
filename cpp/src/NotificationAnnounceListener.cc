@@ -46,6 +46,10 @@ void NotificationAnnounceListener::Announce(int version, int port, const char* b
         std::vector<qcc::String>::const_iterator interfaceIter;
 
         for (interfaceIter = interfaces.begin(); interfaceIter != interfaces.end(); ++interfaceIter) {
+
+        	logger->debug(TAG, "Received announce of interface " + *interfaceIter +
+        			" for objectpath " + it->first);
+
             if (0 == interfaceIter->compare(AJ_SA_INTERFACE_NAME)) {
                 if (logger)
                     logger->debug(TAG, "Received announce of superAgent interface");
