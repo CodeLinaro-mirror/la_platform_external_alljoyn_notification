@@ -78,8 +78,6 @@ int32_t main()
     // change loglevel to debug:
     //conService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
 
-    conService->setLogLevel(Log::LEVEL_DEBUG);
-
     Receiver = new NotificationReceiverTestImpl();
 
     // Set the list of applications this receiver should receive notifications from
