@@ -25,7 +25,7 @@ using namespace nsConsts;
 using namespace qcc;
 
 NotificationAnnounceListener::NotificationAnnounceListener() :
-		AnnounceHandler(), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)
+    AnnounceHandler(), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)
 {
 
 }
@@ -47,8 +47,8 @@ void NotificationAnnounceListener::Announce(int version, int port, const char* b
 
         for (interfaceIter = interfaces.begin(); interfaceIter != interfaces.end(); ++interfaceIter) {
 
-        	logger->debug(TAG, "Received announce of interface " + *interfaceIter +
-        			" for objectpath " + it->first);
+            logger->debug(TAG, "Received announce of interface " + *interfaceIter +
+                          " for objectpath " + it->first);
 
             if (0 == interfaceIter->compare(AJ_SA_INTERFACE_NAME)) {
                 if (logger)

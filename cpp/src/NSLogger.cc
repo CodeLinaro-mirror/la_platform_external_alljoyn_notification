@@ -145,7 +145,7 @@ void NSLogger::RegisterCallBack(GenericLogger* newLogger)
     // arrange for AJ logging to come back to us, for redirection to the logger instance
     if (newLogger == m_initialLogger) {
         QCC_RegisterOutputFile(stderr);
-    } else   {
+    } else {
         QCC_RegisterOutputCallback(&NSLogger::GenericLoggerCallBack, stderr);         // stderr or NULL?
     }
 }

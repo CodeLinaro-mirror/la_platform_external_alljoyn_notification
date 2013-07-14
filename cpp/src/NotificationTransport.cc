@@ -36,9 +36,9 @@ NotificationTransport::NotificationTransport(ajn::BusAttachment* bus,
         intf->AddSignal(AJ_SIGNAL_METHOD.c_str(), AJ_NOTIFY_PARAMS.c_str(), AJ_NOTIFY_PARAM_NAMES.c_str(), 0);
         intf->AddProperty(AJ_PROPERTY_VERSION.c_str(), AJPARAM_UINT16.c_str(), PROP_ACCESS_READ);
         intf->Activate();
-    } else if (status == ER_BUS_IFACE_ALREADY_EXISTS)   {
+    } else if (status == ER_BUS_IFACE_ALREADY_EXISTS) {
         intf = (InterfaceDescription*) bus->GetInterface(interfaceName.c_str());
-    } else   {
+    } else {
         if (logger)
             logger->warn(TAG, "Could not create interface");
         return;

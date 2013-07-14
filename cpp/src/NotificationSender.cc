@@ -48,7 +48,7 @@ QStatus NotificationSender::send(Notification const& notification, uint16_t ttl)
         if (logger)
             logger->warn(TAG, "There must be at least one notification defined");
         return ER_BAD_ARG_1;
-    } else if ((TTL_MIN > ttl) || (ttl  > TTL_MAX))   { // ttl value is not in range
+    } else if ((TTL_MIN > ttl) || (ttl  > TTL_MAX)) {   // ttl value is not in range
         if (logger)
             logger->warn(TAG, "TTL sent is not a valid TTL value");
         return ER_BAD_ARG_2;
