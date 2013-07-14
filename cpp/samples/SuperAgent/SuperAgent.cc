@@ -46,7 +46,8 @@ void signal_callback_handler(int32_t signum)
 {
     // Alljoyn may try and print other log messages even after shutdown
     // We do not want them to try and call our logger callback
-    conService->setLogger(origLogger);
+	if (origLogger)
+        conService->setLogger(origLogger);
     // clean up
     NotificationServiceSampleUtil::aboutServiceDestory();
     if (propertyStoreImpl)

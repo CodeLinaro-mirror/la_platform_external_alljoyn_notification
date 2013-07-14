@@ -41,7 +41,7 @@ NotificationSender* Sender = 0;
 NotificationReceiverTestImpl* Receiver = 0;
 
 SampleLogger* myLogger = 0;
-GenericLogger* origLogger;
+GenericLogger* origLogger = 0;
 BusAttachment* testBus = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
 NotificationMessageType messageType =  UNSET;
@@ -472,7 +472,8 @@ void signal_callback_handler(int32_t signum)
 {
     // clean up
     if (Service) {
-        Service->setLogger(origLogger);
+    	if (origLogger)
+            Service->setLogger(origLogger);
         Service->shutdown();
     }
     if (Receiver)

@@ -50,10 +50,7 @@ void NotificationAnnounceListener::Announce(int version, int port, const char* b
                 if (logger)
                     logger->debug(TAG, "Received announce of superAgent interface");
 
-                if (Transport::getInstance()->listenToSuperAgent(busName) == ER_OK) {
-                    if (logger)
-                        logger->info(TAG, "Filtering for SuperAgent messages");
-                }
+                Transport::getInstance()->listenToSuperAgent(busName);
                 return;
             }
         }

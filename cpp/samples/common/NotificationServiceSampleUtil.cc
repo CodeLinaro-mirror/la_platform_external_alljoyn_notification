@@ -97,22 +97,8 @@ void NotificationServiceSampleUtil::aboutServiceDestory()
     return;
 }
 
-QStatus NotificationServiceSampleUtil::prepareAboutClient(BusAttachment*bus)
-{
-//    AnnounceHandlerApi::Init(*bus);
-//    AnnouncementRegistrar::Init(*bus);
-//    AnnouncementRegistrar* announceHandler = AnnouncementRegistrar::getInstance();
-//    return announceHandler->Register();
-}
-
 QStatus NotificationServiceSampleUtil::addSessionlessMatch(BusAttachment*bus)
 {
     return bus->AddMatch("sessionless='t',type='error'");
 }
 
-void NotificationServiceSampleUtil::aboutClientDestory()
-{
-//    if (AnnouncementRegistrar::getInstance())
-//        AnnouncementRegistrar::getInstance()->Unregister();
-//    AnnouncementRegistrar::DestroyInstance();
-}
