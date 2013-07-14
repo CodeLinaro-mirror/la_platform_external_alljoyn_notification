@@ -247,6 +247,12 @@ QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
         notificationArgs[8] = customAttributesArg;
         notificationArgs[9] = notificationTextArg;
 
+        std::stringstream sMessageId;
+        sMessageId << messageId;
+        String messageIdStr = sMessageId.str().c_str();
+        if (logger)
+            logger->info(TAG, "Attempting to send messageId: " + messageIdStr);
+
         Transport* transport = Transport::getInstance();
         return transport->sendNotification(messageType, notificationArgs, ttl);
     } while (0);
