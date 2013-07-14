@@ -14,9 +14,9 @@
 #    limitations under the license.
 #*****************************************************************************
 
-Import('env')
+Import('notif_env')
 import os.path
-local_env = env.Clone()
+local_env = notif_env.Clone()
 target_name = 'notificationService'
 obj_dir = 'obj'
 # Sources
