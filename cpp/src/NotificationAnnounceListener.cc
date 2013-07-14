@@ -20,9 +20,9 @@
 #include "alljoyn/notification/Transport.h"
 
 using namespace ajn;
-using namespace qcc;
-using namespace nsConsts;
 using namespace services;
+using namespace nsConsts;
+using namespace qcc;
 
 NotificationAnnounceListener::NotificationAnnounceListener() :
 		AnnounceHandler(), TAG(TAG_NOTIFICATION_ANNOUNCE_LISTENER)

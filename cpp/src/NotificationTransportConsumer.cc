@@ -20,8 +20,9 @@
 #include "alljoyn/notification/NotificationService.h"
 
 using namespace ajn;
-using namespace qcc;
+using namespace services;
 using namespace nsConsts;
+using namespace qcc;
 
 NotificationTransportConsumer::NotificationTransportConsumer(
     BusAttachment* bus, String const& servicePath, QStatus& status) :

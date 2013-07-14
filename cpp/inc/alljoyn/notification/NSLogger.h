@@ -22,6 +22,9 @@
 #include <qcc/Debug.h>
 #include <qcc/Log.h>
 
+namespace ajn {
+namespace services {
+
 /**
  * Logger implementation of Generic Logger
  * This is the default logger of the service
@@ -131,5 +134,7 @@ class NSLogger : public GenericLogger {
      */
     static Log::LogLevel m_defaultLogLevel;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NSLOGGER_H_ */

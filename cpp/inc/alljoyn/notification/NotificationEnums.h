@@ -19,6 +19,9 @@
 
 #include "qcc/String.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Enum to describe Message type levels
  */
@@ -71,6 +74,8 @@ class MessageTypeUtil {
      */
     MessageTypeUtil() { };
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONENUMS_H_ */
 

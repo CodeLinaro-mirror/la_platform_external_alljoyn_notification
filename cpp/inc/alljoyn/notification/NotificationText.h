@@ -19,6 +19,9 @@
 
 #include "qcc/String.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Class NotificationText is used to represent the actual text message of the notification
  * Made up of language and text values
@@ -75,5 +78,7 @@ class NotificationText {
      */
     qcc::String m_Text;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONTEXT_H_ */

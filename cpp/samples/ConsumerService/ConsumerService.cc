@@ -27,6 +27,9 @@
 #include "../common/SampleLogger.h"
 #endif
 
+using namespace ajn;
+using namespace services;
+
 NotificationService* conService = 0;
 NotificationReceiverTestImpl* Receiver = 0;
 ajn::BusAttachment* busAttachment = 0;

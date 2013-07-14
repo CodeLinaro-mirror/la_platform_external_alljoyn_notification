@@ -18,8 +18,9 @@
 #include "alljoyn/notification/NotificationConstants.h"
 #include "alljoyn/notification/NotificationService.h"
 
-using namespace nsConsts;
 using namespace ajn;
+using namespace services;
+using namespace nsConsts;
 using namespace qcc;
 
 NotificationTransport::NotificationTransport(ajn::BusAttachment* bus,

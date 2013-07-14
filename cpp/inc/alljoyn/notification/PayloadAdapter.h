@@ -27,6 +27,9 @@
 #include "alljoyn/notification/NotificationEnums.h"
 #include "alljoyn/about/PropertyStore.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * PayloadAdapter - a class used to prepare the payload from variables to alljoyn message parameters
  * and unpack the alljoyn message parameters into the individual variables
@@ -132,6 +135,8 @@ class PayloadAdapter {
      */
     static qcc::String TAG;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* PAYLOADADAPTER_H_ */
 

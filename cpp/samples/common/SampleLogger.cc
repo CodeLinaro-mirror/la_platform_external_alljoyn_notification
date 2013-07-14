@@ -17,6 +17,9 @@
 #include "SampleLogger.h"
 #include <stdio.h>
 
+using namespace ajn;
+using namespace services;
+
 SampleLogger::SampleLogger() : m_logLevel(Log::LEVEL_DEBUG)
 {
 

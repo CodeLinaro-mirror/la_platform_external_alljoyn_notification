@@ -34,6 +34,7 @@
 #define SERVICE_PORT 900
 
 using namespace ajn;
+using namespace services;
 using namespace qcc;
 
 enum states {

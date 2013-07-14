@@ -27,7 +27,7 @@
  * Receives list of applications to filter by and will only forward notifications
  * from those applications
  */
-class SuperAgentReceiver : public NotificationReceiver {
+class SuperAgentReceiver : public ajn::services::NotificationReceiver {
   public:
 
     /**
@@ -45,7 +45,7 @@ class SuperAgentReceiver : public NotificationReceiver {
      * superAgent interface
      * @param notification
      */
-    void receive(Notification const& notification);
+    void receive(ajn::services::Notification const& notification);
 
     /**
      * receive a list of applications to filter by and set the filter

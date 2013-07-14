@@ -21,10 +21,10 @@
 #include "alljoyn/notification/Transport.h"
 #include "alljoyn/notification/NotificationConstants.h"
 
-using namespace qcc;
-using namespace nsConsts;
 using namespace ajn;
 using namespace services;
+using namespace nsConsts;
+using namespace qcc;
 
 NotificationSender::NotificationSender(PropertyStore* propertyStore) :
     m_PropertyStore(propertyStore), TAG(TAG_NOTSENDER)

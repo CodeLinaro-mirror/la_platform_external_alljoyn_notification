@@ -21,6 +21,9 @@
 #include "alljoyn/notification/NotificationConstants.h"
 #include "alljoyn/notification/NotificationEnums.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Notification Transport Producer. Used to Create the Notification Interface
  * on the producers side and send the notify signals
@@ -68,5 +71,7 @@ class NotificationTransportProducer : public NotificationTransport {
     uint32_t m_SerialNumber;
 
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONTRANSPORTPRODUCER_H_ */

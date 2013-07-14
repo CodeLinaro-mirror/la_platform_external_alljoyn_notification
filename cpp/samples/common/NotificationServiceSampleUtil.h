@@ -33,7 +33,7 @@ class NotificationServiceSampleUtil {
      * @param logger
      * @return the busattachment created. NULL if failed
      */
-    static ajn::BusAttachment* prepareBusAttachment(GenericLogger* logger = 0);
+    static ajn::BusAttachment* prepareBusAttachment(ajn::services::GenericLogger* logger = 0);
 
     /**
      * static method preparePropertyStore

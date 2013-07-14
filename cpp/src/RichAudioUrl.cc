@@ -16,6 +16,8 @@
 
 #include "alljoyn/notification/RichAudioUrl.h"
 
+using namespace ajn;
+using namespace services;
 using namespace qcc;
 
 RichAudioUrl::RichAudioUrl(String const& language, String const& url)

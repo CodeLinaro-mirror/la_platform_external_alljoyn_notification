@@ -26,7 +26,7 @@
  * Receives list of applications to filter by and will only display notifications
  * from those applications
  */
-class NotificationReceiverTestImpl : public NotificationReceiver {
+class NotificationReceiverTestImpl : public ajn::services::NotificationReceiver {
   public:
 
     /**
@@ -43,7 +43,7 @@ class NotificationReceiverTestImpl : public NotificationReceiver {
      * Receive - function that receives a notification
      * @param notification
      */
-    void receive(Notification const& notification);
+    void receive(ajn::services::Notification const& notification);
 
     /**
      * receive a list of applications to filter by and set the filter

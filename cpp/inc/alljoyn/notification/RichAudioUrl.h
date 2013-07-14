@@ -19,6 +19,9 @@
 
 #include "qcc/String.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Class to store RichAudio urls, a url per language
  */
@@ -73,5 +76,7 @@ class RichAudioUrl {
      */
     qcc::String m_Url;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* RICHAUDIOURL_H_ */

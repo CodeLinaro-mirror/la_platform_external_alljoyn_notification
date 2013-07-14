@@ -20,6 +20,9 @@
 #include "alljoyn/about/AnnounceHandler.h"
 #include "alljoyn/about/AnnouncementRegistrar.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Notification Transport SuperAgent. Used to Create the SuperAgent Interface
  * on the receiver side and register a signal handler to receive the notify signals
@@ -41,5 +44,7 @@ class NotificationAnnounceListener : public ajn::services::AnnounceHandler {
      */
     qcc::String TAG;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONANNOUNCELISTENER_H_ */

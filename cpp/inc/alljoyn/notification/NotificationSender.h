@@ -23,6 +23,9 @@
 #include "alljoyn/Status.h"
 #include "alljoyn/about/PropertyStore.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * The class used to send Notifications or delete the last sent Notification
  */
@@ -70,5 +73,7 @@ class NotificationSender {
      */
     qcc::String TAG;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONSENDER_H_ */

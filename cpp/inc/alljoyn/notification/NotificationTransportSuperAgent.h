@@ -19,6 +19,9 @@
 
 #include "alljoyn/notification/NotificationTransport.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Notification Transport SuperAgent. Used to Create the SuperAgent Interface
  * on the receiver side and register a signal handler to receive the notify signals
@@ -60,5 +63,7 @@ class NotificationTransportSuperAgent : public NotificationTransport {
      */
     bool m_IsFirstSuperAgent;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONTRANSPORTSUPERAGENT_H_ */
