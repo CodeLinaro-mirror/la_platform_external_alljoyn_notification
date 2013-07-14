@@ -32,8 +32,9 @@
 
 #define SERVICE_PORT 900
 
-using namespace qcc;
 using namespace ajn;
+using namespace services;
+using namespace qcc;
 
 // Global members
 NotificationService* Service = 0;

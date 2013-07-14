@@ -23,6 +23,9 @@
 #include "alljoyn/notification/NotificationSender.h"
 #include "alljoyn/about/PropertyStore.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * Notification Service class. Used to initialize and shutdown the service
  */
@@ -150,5 +153,7 @@ class NotificationService {
      */
     qcc::String TAG;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONSERVICE_H_ */

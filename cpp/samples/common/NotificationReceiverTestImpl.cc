@@ -21,6 +21,8 @@
 #include <sstream>
 #include <algorithm>
 
+using namespace ajn;
+using namespace services;
 using namespace qcc;
 
 NotificationReceiverTestImpl::NotificationReceiverTestImpl() {

@@ -24,7 +24,7 @@
  * An example of a Logger class implementing the Generic Logger
  * This class will write the log line to the screen
  */
-class SampleLogger : public GenericLogger {
+class SampleLogger : public ajn::services::GenericLogger {
   public:
 
     /**
@@ -42,13 +42,13 @@ class SampleLogger : public GenericLogger {
      * @param logLevel
      * @return previous loglevel
      */
-    Log::LogLevel setLogLevel(Log::LogLevel logLevel);
+    ajn::services::Log::LogLevel setLogLevel(ajn::services::Log::LogLevel logLevel);
 
     /**
      * Get the current logLevel
      * @return current logLevel
      */
-    Log::LogLevel getLogLevel();
+    ajn::services::Log::LogLevel getLogLevel();
 
     /**
      * log in debug mode assuming current loglevel is debug
@@ -90,7 +90,7 @@ class SampleLogger : public GenericLogger {
     /**
      * current log level
      */
-    Log::LogLevel m_logLevel;
+    ajn::services::Log::LogLevel m_logLevel;
 };
 
 #endif /* TESTLOGGER_H_ */

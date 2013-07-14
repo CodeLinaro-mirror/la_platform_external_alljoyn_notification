@@ -20,8 +20,9 @@
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/Transport.h"
 
-using namespace ajn;
 using namespace qcc;
+using namespace ajn;
+using namespace services;
 using namespace nsConsts;
 
 NotificationTransportSuperAgent::NotificationTransportSuperAgent(

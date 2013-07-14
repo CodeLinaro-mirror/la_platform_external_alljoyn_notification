@@ -21,6 +21,9 @@
 #include "alljoyn/BusObject.h"
 #include "alljoyn/InterfaceDescription.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * A class implementing the BusObject used to create the Notification interface
  * and register it on the bus
@@ -74,5 +77,7 @@ class NotificationTransport : public ajn::BusObject {
      */
     qcc::String TAG;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONTRANSPORT_H_ */

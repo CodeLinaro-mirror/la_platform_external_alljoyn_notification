@@ -50,6 +50,9 @@ using namespace ajn;
 #define URL2 "http://url2.com"
 #define SERVICE_PORT 900
 
+using namespace ajn;
+using namespace services;
+
 void exitApp(NotificationService* prodService)
 {
     // Clean up

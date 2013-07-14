@@ -16,6 +16,8 @@
 
 #include "alljoyn/notification/GenericLogger.h"
 
+using namespace ajn;
+using namespace services;
 
 void GenericLogger::debug(qcc::String const& Tag, qcc::String const& logText)
 {

@@ -23,6 +23,9 @@
 #include "alljoyn/notification/NotificationEnums.h"
 #include "alljoyn/notification/RichAudioUrl.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * The Notification Class is used to send and receive Notifications
  */
@@ -269,6 +272,8 @@ class Notification {
     const char* m_ControlPanelServiceObjectPath;
 
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATION_H_ */
 

@@ -21,6 +21,9 @@
 #include <queue>
 #include <pthread.h>
 
+namespace ajn {
+namespace services {
+
 /**
  * Notification Transport Consumer. Used to Create the Notification Interface
  * on the receiver side and register a signal handler to receive the notify signals
@@ -91,5 +94,7 @@ class NotificationTransportConsumer : public NotificationTransport {
      */
     void ReceiverThread();
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONTRANSPORTCONSUMER_H_ */

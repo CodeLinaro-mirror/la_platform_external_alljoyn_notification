@@ -19,7 +19,10 @@
 
 #include "qcc/String.h"
 
+namespace ajn {
+namespace services {
 namespace Log {
+
 /**
  * LogLevel enum for log level filtering
  */
@@ -30,7 +33,8 @@ enum LogLevel {
     LEVEL_INFO  = 4,            //!< LEVEL_INFO
     LEVEL_DEBUG = 5,            //!< LEVEL_DEBUG
 };
-}
+} //namespace Log
+
 /**
  * Abstract class GenericLogger can be overridden to allow custom logging
  * Logging functions are debug, info, warn, error and fatal
@@ -131,5 +135,7 @@ class GenericLogger {
      */
     virtual Log::LogLevel getLogLevel() = 0;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* GENERICLOGGER_H_ */

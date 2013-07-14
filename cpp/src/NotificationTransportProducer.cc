@@ -20,8 +20,9 @@
 #include "alljoyn/notification/Transport.h"
 #include "alljoyn/Message.h"
 
-using namespace nsConsts;
 using namespace ajn;
+using namespace services;
+using namespace nsConsts;
 using namespace qcc;
 
 NotificationTransportProducer::NotificationTransportProducer(BusAttachment* bus,

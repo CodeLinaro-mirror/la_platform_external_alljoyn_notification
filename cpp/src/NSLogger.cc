@@ -17,6 +17,8 @@
 #include "alljoyn/notification/NSLogger.h"
 #include "alljoyn/notification/NotificationService.h"
 
+using namespace ajn;
+using namespace services;
 using namespace qcc;
 
 #define CALLBACKTAG "AllJoynInternal"

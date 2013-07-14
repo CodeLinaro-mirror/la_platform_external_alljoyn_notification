@@ -22,8 +22,10 @@
 #include <sstream>
 #include <algorithm>
 
-using namespace qcc;
+using namespace ajn;
+using namespace services;
 using namespace nsConsts;
+using namespace qcc;
 
 SuperAgentReceiver::SuperAgentReceiver() {
 

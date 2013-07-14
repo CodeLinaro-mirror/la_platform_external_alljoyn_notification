@@ -31,6 +31,8 @@
 #define DEVICE_NAME "superAgentDeviceName"
 #define SERVICE_PORT 900
 
+using namespace ajn;
+using namespace services;
 using namespace nsConsts;
 
 NotificationService* conService = 0;

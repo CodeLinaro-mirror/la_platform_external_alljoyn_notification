@@ -16,6 +16,8 @@
 
 #include "alljoyn/notification/NotificationText.h"
 
+using namespace ajn;
+using namespace services;
 using namespace qcc;
 
 NotificationText::NotificationText(String const& language, String const& text)

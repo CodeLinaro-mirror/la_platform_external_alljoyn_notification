@@ -19,6 +19,9 @@
 
 #include "alljoyn/notification/Notification.h"
 
+namespace ajn {
+namespace services {
+
 /**
  * An Abstract class with function receive. The implementation of this class
  * can be passed in to the initReceive function and will be the callback for
@@ -44,5 +47,7 @@ class NotificationReceiver {
      */
     virtual void receive(Notification const& notification) = 0;
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* NOTIFICATIONRECEIVER_H_ */

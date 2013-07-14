@@ -24,7 +24,10 @@
  */
 #define CHECK(x) if ((status = x))  { break; }
 
+namespace ajn {
+namespace services {
 namespace nsConsts {
+
 static const qcc::String BUS_NAME = "NotificationService";
 
 static const uint16_t TTL_MIN = 30;
@@ -79,6 +82,11 @@ static const qcc::String AJ_NOTIFY_PARAMS = AJPARAM_UINT16 + AJPARAM_INT + AJPAR
 static const qcc::String AJ_NOTIFY_PARAM_NAMES = "version, notificationId, messageType, deviceId, deviceName, appId, appName, attributes, customAttributes, notificationText";
 static const qcc::String AJ_SESSIONLESS_MATCH = "sessionless='t'";
 static const qcc::String AJ_SA_INTERFACE_NAME = "org.alljoyn.Notification.Superagent";
-};
+
+} //namespace nsConsts
+} //namespace services
+} //namespace ajn
+
+
 #endif /* NOTIFICATIONCONSTANTS_H_ */
 

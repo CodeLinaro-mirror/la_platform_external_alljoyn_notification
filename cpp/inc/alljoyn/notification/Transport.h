@@ -17,7 +17,6 @@
 #ifndef TRANSPORT_H_
 #define TRANSPORT_H_
 
-//#include <iostream>
 #include <map>
 #include "alljoyn/BusAttachment.h"
 #include "alljoyn/notification/NotificationReceiver.h"
@@ -28,6 +27,9 @@
 #include "alljoyn/notification/NotificationTransportSuperAgent.h"
 #include "alljoyn/notification/NotificationAnnounceListener.h"
 #include "alljoyn/notification/NotificationConstants.h"
+
+namespace ajn {
+namespace services {
 
 /**
  * Class Used for all Transport related tasks including initializing and shutting
@@ -243,5 +245,7 @@ class Transport {
     qcc::String TAG;
 
 };
+} //namespace services
+} //namespace ajn
 
 #endif /* TRANSPORT_H_ */
