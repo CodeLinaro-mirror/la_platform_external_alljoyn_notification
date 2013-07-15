@@ -214,7 +214,7 @@ bool setControlPanelServiceObjectPath(std::map<qcc::String, qcc::String>& params
     return true;
 }
 
-bool stopSender(std::map<qcc::String, qcc::String>& params)
+bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 {
     NotificationServiceSampleUtil::aboutServiceDestory();
     if (propertyStoreImpl)
@@ -254,7 +254,7 @@ bool shutdown(std::map<qcc::String, qcc::String>& params)
     return true;
 }
 
-bool stopReceiver(std::map<qcc::String, qcc::String>& params)
+bool shutdownReceiver(std::map<qcc::String, qcc::String>& params)
 {
     Service->shutdownReceiver();
     std::cout << "service receiver stopped" << std::endl;
@@ -367,23 +367,23 @@ void createListOfFunctions(TestFunction*testFunctions)
 
     i++;
     checkNumFunctions(&i);
-    // stopsender
-    testFunctions[i].functionName  = "stopsender";
+    // shutdownSender
+    testFunctions[i].functionName  = "shutdownSender";
     testFunctions[i].usage = testFunctions[i].functionName;
-    testFunctions[i].activateTest = stopSender;
+    testFunctions[i].activateTest = shutdownSender;
     testFunctions[i].requiredSteps.push_back("Service");
 
     i++;
     checkNumFunctions(&i);
-    // stopreceiver
-    testFunctions[i].functionName  = "stopreceiver";
+    // shutdownReceiver
+    testFunctions[i].functionName  = "shutdownReceiver";
     testFunctions[i].usage = testFunctions[i].functionName;
-    testFunctions[i].activateTest = stopReceiver;
+    testFunctions[i].activateTest = shutdownReceiver;
     testFunctions[i].requiredSteps.push_back("Service");
 
     i++;
     checkNumFunctions(&i);
-    // stopreceiver
+    // deletelastmsg
     testFunctions[i].functionName  = "deletelastmsg";
     testFunctions[i].usage = testFunctions[i].functionName + " type=<0,1,2>";
     testFunctions[i].activateTest = deleteLastMsg;
