@@ -48,3 +48,8 @@ Export('notification_env')
 
 for appdir in ['NotificationConsumer', 'NotificationProducer']:
     notification_env.SConscript("src/" + appdir + '/SConscript')
+
+# Build docs
+installDocs = notification_env.SConscript('docs/SConscript')
+notification_env.Depends(installDocs, notification_env.Glob('*.h'));
+# returnValue += installDocs
