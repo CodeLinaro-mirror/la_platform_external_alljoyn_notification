@@ -157,7 +157,7 @@ if notif_env['OS'] == 'linux':
                           ])
     LIBS_FOR_SAMPLES     = ['alljoyn_c']
 #     LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH' +  '/lib']
-    LIBPATHS_FOR_SAMPLES = notif_env['AJ_ROOTPATH'] + '/../build/${OS}/${CPU}/${VARIANT}/dist/c/lib'
+    LIBPATHS_FOR_SAMPLES = notif_env['AJ_ROOTPATH'] + '/../alljoyn_c/build/${OS}/${CPU}/${VARIANT}/dist/c/lib'
 
     env.Append(CPPDEFINES = [
                              'QCC_OS_GROUP_POSIX',
