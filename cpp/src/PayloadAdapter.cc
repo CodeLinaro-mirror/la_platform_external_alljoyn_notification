@@ -36,7 +36,7 @@ QStatus PayloadAdapter::sendPayload(const char* deviceId, const char* deviceName
                                     const char* appId, const char* appName,
                                     NotificationMessageType messageType,
                                     std::vector<NotificationText> const&  notificationText,
-                                    std::map<const char*, const char*> const& customAttributes,
+                                    std::map<qcc::String, qcc::String> const& customAttributes,
                                     uint16_t ttl,
                                     std::vector<RichAudioUrl> const& richAudioUrl,
                                     const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId)
@@ -67,7 +67,7 @@ QStatus PayloadAdapter::sendPayload(const char* deviceId, const char* deviceName
 QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
                                     NotificationMessageType messageType,
                                     std::vector<NotificationText> const&  notificationText,
-                                    std::map<const char*, const char*> const& customAttributes,
+                                    std::map<qcc::String, qcc::String> const& customAttributes,
                                     uint16_t ttl,
                                     std::vector<RichAudioUrl> const& richAudioUrl,
                                     const char* richIconUrl, const char* controlPanelServiceObjectPath)
@@ -126,7 +126,7 @@ QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
                                     MsgArg appIdArg, MsgArg appNameArg,
                                     NotificationMessageType messageType,
                                     std::vector<NotificationText> const&  notificationText,
-                                    std::map<const char*, const char*> const& customAttributes,
+                                    std::map<qcc::String, qcc::String> const& customAttributes,
                                     uint16_t ttl,
                                     std::vector<RichAudioUrl> const& richAudioUrl,
                                     const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId)
@@ -202,10 +202,10 @@ QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
 
         int32_t customAttrIndx = 0;
         std::vector<MsgArg> sendCustomAttributes(customAttributes.size());
-        std::map<const char*, const char*>::const_iterator cAiter;
+        std::map<qcc::String, qcc::String>::const_iterator cAiter;
         for (cAiter = customAttributes.begin(); cAiter != customAttributes.end(); cAiter++) {
             CHECK(sendCustomAttributes[customAttrIndx++].Set(AJPARAM_DICT_STR_STR.c_str(),
-                                                             cAiter->first, cAiter->second));
+                                                             cAiter->first.c_str(), cAiter->second.c_str()));
         }
         if (status != ER_OK)
             break;
@@ -446,7 +446,7 @@ void PayloadAdapter::receivePayload(Message& msg)
 
         MsgArg*customAttributesEntries;
         size_t customAttributesNum;
-        std::map<const char*, const char*> customAttributes;
+        std::map<qcc::String, qcc::String> customAttributes;
 
         CHECK(customAttributesArg->Get(AJPARAM_ARR_DICT_STR_STR.c_str(), &customAttributesNum, &customAttributesEntries));
 
@@ -459,7 +459,7 @@ void PayloadAdapter::receivePayload(Message& msg)
                     logger->warn(TAG, "Can not Unmarshal this Custom Attribute argument");
                 break;
             }
-            customAttributes.insert(std::pair<char*, char*>(key, StringVal));
+            customAttributes.insert(std::pair<qcc::String, qcc::String>(key, StringVal));
         }
 
         if (status != ER_OK)
