@@ -54,8 +54,6 @@ std::map<qcc::String, qcc::String> customAttributes;
 bool didInitSend = false;
 uint16_t ttl = 0;
 int32_t sleepTime;
-static const qcc::String AJ_SESSIONLESS_MATCH = "sessionless='t'";
-static const qcc::String AJ_TYPE_ERROR_MATCH = "type='error'";
 
 void resetParams()
 {
@@ -181,10 +179,7 @@ bool initReceive(std::map<qcc::String, qcc::String>& params)
     }
 
     QStatus status = ER_OK;
-
-    qcc::String CONSUMER_ADD_MATCH = AJ_SESSIONLESS_MATCH + "," + AJ_TYPE_ERROR_MATCH;
-    status = testBus->AddMatch(CONSUMER_ADD_MATCH.c_str());
-
+    status = NotificationServiceSampleUtil::addSessionlessMatch(testBus);
     if (status != ER_OK) {
         std::cout << "Could not add sessionless match." << std::endl;
         return false;
