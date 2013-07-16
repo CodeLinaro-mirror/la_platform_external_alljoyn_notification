@@ -309,6 +309,13 @@ int32_t main()
             std::cout << "Could not initialize the sender" << std::endl;
             continue;
         }
+        
+        status = NotificationServiceSampleUtil::aboutServiceAnnounce();
+        if (status != ER_OK) {
+            std::cout << "Could not announce." << std::endl;
+            return 1;
+        }
+        
         Notification notification(messageType, vecMessages);
         notification.setCustomAttributes(customAttributes);
         notification.setRichAudioUrl(richAudioUrl);
