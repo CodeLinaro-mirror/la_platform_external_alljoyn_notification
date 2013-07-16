@@ -71,10 +71,12 @@ void resetParams()
 bool createService(std::map<qcc::String, qcc::String>& params)
 {
     // Initialize Service object and sent it Notification Receiver object
-    testBus = NotificationServiceSampleUtil::prepareBusAttachment();
-    if (testBus == NULL) {
-        std::cout << "Could not initialize BusAttachment." << std::endl;
-        return 1;
+	if (!testBus) {
+        testBus = NotificationServiceSampleUtil::prepareBusAttachment();
+        if (testBus == NULL) {
+            std::cout << "Could not initialize BusAttachment." << std::endl;
+            return 1;
+        }
     }
     Service = NotificationService::getInstance();
     origLogger = Service->getLogger();
@@ -229,8 +231,10 @@ bool shutdown(std::map<qcc::String, qcc::String>& params)
 {
     // clean up
     NotificationServiceSampleUtil::aboutServiceDestory();
-    if (propertyStoreImpl)
-        delete (propertyStoreImpl);
+    if (propertyStoreImpl) {
+        delete propertyStoreImpl;
+        propertyStoreImpl = 0;
+    }
 
     if (Service) {
         Service->shutdown();
