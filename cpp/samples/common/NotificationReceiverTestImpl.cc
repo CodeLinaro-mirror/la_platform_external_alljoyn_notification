@@ -56,10 +56,10 @@ void NotificationReceiverTestImpl::receive(Notification const& notification) {
 
         // Print out any other parameters sent in
         std::cout << "Other parameters included:" << std::endl;
-        std::map<const char*, const char*> customAttributes = notification.getCustomAttributes();
+        std::map<qcc::String, qcc::String> customAttributes = notification.getCustomAttributes();
 
-        for (std::map<const char*, const char*>::const_iterator customAttributes_it = customAttributes.begin(); customAttributes_it != customAttributes.end(); ++customAttributes_it) {
-            std::cout << customAttributes_it->first << '\t' << customAttributes_it->second << std::endl;
+        for (std::map<qcc::String, qcc::String>::const_iterator customAttributes_it = customAttributes.begin(); customAttributes_it != customAttributes.end(); ++customAttributes_it) {
+            std::cout << customAttributes_it->first.c_str() << '\t' << customAttributes_it->second.c_str() << std::endl;
         }
 
         if (notification.getControlPanelServiceObjectPath())

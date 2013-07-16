@@ -62,7 +62,7 @@ enum states {
 };
 
 bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app_id, qcc::String& app_name, NotificationMessageType& messageType,
-              std::vector<NotificationText>& vecMessages, std::map<const char*, const char*>& customAttributes, qcc::String& richIconUrl,
+              std::vector<NotificationText>& vecMessages, std::map<qcc::String, qcc::String>& customAttributes, qcc::String& richIconUrl,
               std::vector<RichAudioUrl>& richAudioUrl, uint16_t& ttl, int32_t& sleepTime, qcc::String& controlPanelServiceObjectPath)
 {
     int32_t state = BeginNewNotification;
@@ -170,7 +170,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             break;
 
         case SetCustomVal:
-            customAttributes[tempKey.c_str()] = input.c_str();
+            customAttributes[tempKey] = input.c_str();
             std::cout << "Do you want to enter another set of custom attributes? (press 'y' for yes or anything else for no)" << std::endl;
             state = CheckForCustomAttributes;
             break;
@@ -287,7 +287,7 @@ int32_t main()
         qcc::String controlPanelServiceObjectPath = "";
         NotificationMessageType messageType;
         std::vector<NotificationText> vecMessages;
-        std::map<const char*, const char*> customAttributes;
+        std::map<qcc::String, qcc::String> customAttributes;
         std::vector<RichAudioUrl> richAudioUrl;
 
         uint16_t ttl;

@@ -50,7 +50,7 @@ class Notification {
     Notification(int32_t messageId, NotificationMessageType messageType,
                  const char* deviceId, const char* deviceName,
                  const char* appId, const char* appName,
-                 const char* sender, std::map<const char*, const char*> const& customAttributes,
+                 const char* sender, std::map<qcc::String, qcc::String> const& customAttributes,
                  std::vector<NotificationText> const& notificationText,
                  std::vector<RichAudioUrl> const& richAudioUrl,
                  const char* richIconUrl, const char* controlPanelServiceObjectPath);
@@ -103,7 +103,7 @@ class Notification {
      * Get the map of customAttributes
      * @return customAttributes
      */
-    const std::map<const char*, const char*>& getCustomAttributes() const;
+    const std::map<qcc::String, qcc::String>& getCustomAttributes() const;
 
     /**
      * Get the Message Id
@@ -171,7 +171,7 @@ class Notification {
      * @param customAttributes
      */
     void setCustomAttributes(
-        const std::map<const char*, const char*>& customAttributes);
+        const std::map<qcc::String, qcc::String>& customAttributes);
 
     /**
      * Set the deviceId of the Notification
@@ -249,7 +249,7 @@ class Notification {
     /**
      * The Notification's map of Custom Attributs
      */
-    std::map<const char*, const char*> m_CustomAttributes;
+    std::map<qcc::String, qcc::String> m_CustomAttributes;
 
     /**
      * The Notification's vector of Notification Texts

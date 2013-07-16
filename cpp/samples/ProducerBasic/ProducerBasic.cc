@@ -113,7 +113,7 @@ int32_t main()
     vecMessages.push_back(textToSend2);
 
     // Add variable parameters
-    std::map<const char*, const char*> customAttributes;
+    std::map<qcc::String, qcc::String> customAttributes;
     customAttributes[KEY1] = VAL1;
     customAttributes[KEY2] = VAL2;
 

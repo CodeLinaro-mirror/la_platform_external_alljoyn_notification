@@ -24,7 +24,7 @@ using namespace qcc;
 Notification::Notification(int32_t messageId,
                            NotificationMessageType messageType, const char* deviceId, const char* deviceName,
                            const char* appId, const char* appName, const char* sender,
-                           std::map<const char*, const char*> const& customAttributes,
+                           std::map<qcc::String, qcc::String> const& customAttributes,
                            std::vector<NotificationText> const& notificationText,
                            std::vector<RichAudioUrl> const& richAudioUrl,
                            const char* richIconUrl, const char* controlPanelServiceObjectPath) :
@@ -69,7 +69,7 @@ const char* Notification::getAppName() const
     return m_AppName;
 }
 
-const std::map<const char*, const char*>& Notification::getCustomAttributes() const
+const std::map<qcc::String, qcc::String>& Notification::getCustomAttributes() const
 {
     return m_CustomAttributes;
 }
@@ -123,7 +123,7 @@ void Notification::setControlPanelServiceObjectPath(
 }
 
 void Notification::setCustomAttributes(
-    const std::map<const char*, const char*>& customAttributes) {
+    const std::map<qcc::String, qcc::String>& customAttributes) {
     m_CustomAttributes = customAttributes;
 }
 

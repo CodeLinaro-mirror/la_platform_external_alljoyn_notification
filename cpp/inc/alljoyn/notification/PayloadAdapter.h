@@ -63,7 +63,7 @@ class PayloadAdapter {
     static QStatus sendPayload(ajn::services::PropertyStore* propertyStore,
                                NotificationMessageType messageType,
                                std::vector<NotificationText> const&  notificationText,
-                               std::map<const char*, const char*> const& customAttributes,
+                               std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
                                std::vector<RichAudioUrl> const&  richAudioUrl,
                                const char* richIconUrl, const char* controlPanelServiceObjectPath);
@@ -87,7 +87,7 @@ class PayloadAdapter {
                                const char* appId, const char* appName,
                                NotificationMessageType messageType,
                                std::vector<NotificationText> const&  notificationText,
-                               std::map<const char*, const char*> const& customAttributes,
+                               std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
                                std::vector<RichAudioUrl> const&  richAudioUrl,
                                const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId);
@@ -120,7 +120,7 @@ class PayloadAdapter {
                                ajn::MsgArg appIdArg, ajn::MsgArg appNameArg,
                                NotificationMessageType messageType,
                                std::vector<NotificationText> const&  notificationText,
-                               std::map<const char*, const char*> const& customAttributes,
+                               std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
                                std::vector<RichAudioUrl> const&  richAudioUrl,
                                const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId);

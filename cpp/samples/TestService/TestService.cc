@@ -50,7 +50,7 @@ std::vector<NotificationText> vecMessages;
 std::vector<RichAudioUrl> richAudioUrl;
 const char* richIconUrl = 0;
 const char* controlPanelServiceObjectPath = 0;
-std::map<const char*, const char*> customAttributes;
+std::map<qcc::String, qcc::String> customAttributes;
 bool didInitSend = false;
 uint16_t ttl = 0;
 int32_t sleepTime;
