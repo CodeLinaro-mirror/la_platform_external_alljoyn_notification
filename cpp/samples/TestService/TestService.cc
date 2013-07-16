@@ -73,6 +73,11 @@ void resetParams()
 bool createService(std::map<qcc::String, qcc::String>& params)
 {
     // Initialize Service object and sent it Notification Receiver object
+    testBus = NotificationServiceSampleUtil::prepareBusAttachment();
+    if (testBus == NULL) {
+        std::cout << "Could not initialize BusAttachment." << std::endl;
+        return 1;
+    }
     Service = NotificationService::getInstance();
     origLogger = Service->getLogger();
     std::cout << "Service Created" << std::endl;
@@ -591,12 +596,6 @@ int32_t main(int32_t argc, char* argv[])
 
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
-
-    testBus = NotificationServiceSampleUtil::prepareBusAttachment();
-    if (testBus == NULL) {
-        std::cout << "Could not initialize BusAttachment." << std::endl;
-        return 1;
-    }
 
     while (1) {
         std::cout << "> ";
