@@ -79,15 +79,30 @@ PropertyStoreImpl* NotificationServiceSampleUtil::preparePropertyStore(qcc::Stri
 
 QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, uint16_t port)
 {
+	if (!bus)
+		return ER_BAD_ARG_1;
+
+	if (!propertyStoreImpl)
+		return ER_BAD_ARG_2;
+
     AboutServiceApi::Init(*bus, *propertyStoreImpl);
     AboutServiceApi* aboutService = AboutServiceApi::getInstance();
-    aboutService->Register(port);
+    if (!aboutService)
+    	return ER_BUS_NOT_ALLOWED;
+
+    QStatus status = aboutService->Register(port);
+    if (status != ER_OK)
+    	return status;
+
     return (bus->RegisterBusObject(*aboutService));
 }
 
 QStatus NotificationServiceSampleUtil::aboutServiceAnnounce()
 {
     AboutServiceApi* aboutService = AboutServiceApi::getInstance();
+    if (!aboutService)
+    	return ER_BUS_NOT_ALLOWED;
+
     return (aboutService->Announce());
 }
 
@@ -99,6 +114,9 @@ void NotificationServiceSampleUtil::aboutServiceDestory()
 
 QStatus NotificationServiceSampleUtil::addSessionlessMatch(BusAttachment*bus)
 {
+	if (!bus)
+		return ER_BAD_ARG_1;
+
     return bus->AddMatch("sessionless='t',type='error'");
 }
 
