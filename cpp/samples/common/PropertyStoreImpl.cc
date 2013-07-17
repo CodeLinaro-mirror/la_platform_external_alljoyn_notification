@@ -42,7 +42,7 @@ QStatus PropertyStoreImpl::ReadAll(const char* languageTag, Filter filter, MsgAr
             defaultLanguage.assign(temp);
         }
 
-        int announceArgCount = 0;
+        int16_t announceArgCount = 0;
         std::multimap<qcc::String, PropertyStoreProperty>::const_iterator it;
         for (it = internalMultimap.begin(); it != internalMultimap.end(); ++it) {
             qcc::String key = it->first;
@@ -63,7 +63,7 @@ QStatus PropertyStoreImpl::ReadAll(const char* languageTag, Filter filter, MsgAr
         all.SetOwnershipFlags(MsgArg::OwnsArgs, true);
     }   else if (filter == READ) {
         MsgArg* argsReadData = new MsgArg[internalMultimap.size()];
-        int readArgCount = 0;
+        int16_t readArgCount = 0;
         std::multimap<qcc::String, PropertyStoreProperty>::const_iterator it;
         for (it = internalMultimap.begin(); it != internalMultimap.end(); ++it) {
             qcc::String key = it->first;
