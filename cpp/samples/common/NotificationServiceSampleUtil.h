@@ -52,7 +52,7 @@ class NotificationServiceSampleUtil {
      * @param port
      * @return Qstatus
      */
-    static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, int port);
+    static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, uint16_t port);
 
     /**
      * static method aboutServiceAnnounce

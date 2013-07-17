@@ -77,7 +77,7 @@ PropertyStoreImpl* NotificationServiceSampleUtil::preparePropertyStore(qcc::Stri
     return (propertyStoreImpl);
 }
 
-QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, int port)
+QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, uint16_t port)
 {
     AboutServiceApi::Init(*bus, *propertyStoreImpl);
     AboutServiceApi* aboutService = AboutServiceApi::getInstance();

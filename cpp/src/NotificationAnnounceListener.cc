@@ -35,7 +35,7 @@ NotificationAnnounceListener::~NotificationAnnounceListener()
 
 }
 
-void NotificationAnnounceListener::Announce(int version, int port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData)
+void NotificationAnnounceListener::Announce(int32_t version, int32_t port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
     if (logger)
