@@ -22,6 +22,8 @@ Import('iskoot_env')
 vars = Variables()
 vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
 vars.Add('SERVERSAMPLE_ROOT', 'Root directory of services server sample', serversample_root_default)
+vars.Add(EnumVariable('DOCS', 'Output doc type', 'none', allowed_values=('none', 'pdf', 'html', 'dev', 'chm', 'sandcastle')))
+
 vars.Update(iskoot_env)
 
 Help(vars.GenerateHelpText(iskoot_env))
@@ -50,6 +52,8 @@ for appdir in ['NotificationConsumer', 'NotificationProducer']:
     notification_env.SConscript("src/" + appdir + '/SConscript')
 
 # Build docs
-installDocs = notification_env.SConscript('docs/SConscript')
+# notification_env.Tool('doxygen', toolpath=['tools/scons'])
+notification_env.Tool('doxygen', toolpath=['../../../build_core/tools/scons'])
+installDocs = notification_env.SConscript('docs/SConscript', {'env': notification_env})
 notification_env.Depends(installDocs, notification_env.Glob('*.h'));
 # returnValue += installDocs
