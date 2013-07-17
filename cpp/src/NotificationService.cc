@@ -59,9 +59,14 @@ uint16_t NotificationService::getVersion()
 
 NotificationSender* NotificationService::initSend(BusAttachment* bus, PropertyStore* store)
 {
+    if (!bus) {
+        if (logger) logger->warn(TAG, "BusAttachment cannot be NULL");
+        return NULL;
+    }
+
     if (!store) {
         if (logger) logger->warn(TAG, "PropertyStore cannot be NULL");
-        return 0;
+        return NULL;
     }
 
     Transport* transport = Transport::getInstance();
