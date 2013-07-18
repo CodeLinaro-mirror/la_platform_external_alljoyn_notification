@@ -28,7 +28,7 @@
 
   <user>dbus</user>
   <tcp>
-    <property router_advertisement_prefix="org.alljoyn.BusNode.tsahi"/>
+    <property router_advertisement_prefix="org.alljoyn.BusNode"/>
   </tcp>
 
 
