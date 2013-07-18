@@ -168,20 +168,6 @@ extern const AJ_InterfaceDescription NSInterfaces[];
     { ServicePathWarning,    NSInterfaces }, \
     { ServicePathInfo,       NSInterfaces },
 
-/*!
-   \brief Generic structure for key=value
- */
-struct keyValue {
-    /*!
-       \brief The key
-     */
-    char*key;
-
-    /*!
-       \brief The value
-     */
-    char*value;
-};
 
 /*!
    \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
