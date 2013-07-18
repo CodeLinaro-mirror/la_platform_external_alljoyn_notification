@@ -38,6 +38,12 @@ NotificationTransport::NotificationTransport(ajn::BusAttachment* bus,
         intf->Activate();
     } else if (status == ER_BUS_IFACE_ALREADY_EXISTS) {
         intf = (InterfaceDescription*) bus->GetInterface(interfaceName.c_str());
+        if (!intf) {
+            if (logger)
+                logger->warn(TAG, "Could not get interface");
+            status = ER_BUS_UNKNOWN_INTERFACE;
+            return;
+        }
     } else {
         if (logger)
             logger->warn(TAG, "Could not create interface");

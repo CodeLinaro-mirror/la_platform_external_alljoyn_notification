@@ -433,7 +433,8 @@ void PayloadAdapter::receivePayload(Message& msg)
             }
 
             default:
-                logger->warn(TAG, "Can not Unmarshal this attribute argument");
+                if (logger)
+                    logger->warn(TAG, "Can not Unmarshal this attribute argument");
                 break;
             }
         } // for (size_t i = 0; i < attribNum; i++)
