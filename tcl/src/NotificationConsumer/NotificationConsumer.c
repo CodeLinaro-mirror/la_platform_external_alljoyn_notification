@@ -145,11 +145,11 @@ AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const cha
             return status;
         }
 
-        char* senderMatch;
+        char senderMatch[100];
+        snprintf(senderMatch, 100, "%s%s%s%s", superAgentMatch, ",sender='", senderBusName, "'");
         AJ_Printf("Re-adding superagent match with sender bus name %s.\n", senderBusName);
-        asprintf(&senderMatch, "%s%s%s%s", superAgentMatch, ",sender='", senderBusName, "'");
 
-        status = BusSetSignalRule(bus, superAgentMatch, AJ_BUS_SIGNAL_ALLOW);
+        status = BusSetSignalRule(bus, senderMatch, AJ_BUS_SIGNAL_ALLOW);
         if (status != AJ_OK) {
             AJ_Printf("Could not add SuperAgent specific match\n");
             return status;
