@@ -17,9 +17,10 @@
 #ifndef NOTIFICATIONTRANSPORTPRODUCER_H_
 #define NOTIFICATIONTRANSPORTPRODUCER_H_
 
-#include "alljoyn/notification/NotificationTransport.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/NotificationEnums.h"
+#include <alljoyn/notification/NotificationEnums.h>
+
+#include "NotificationTransport.h"
+#include "NotificationConstants.h"
 
 namespace ajn {
 namespace services {

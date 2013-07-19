@@ -17,13 +17,19 @@
 #include <iostream>
 #include <sstream>
 #include <signal.h>
-#include "alljoyn/notification/NotificationService.h"
-#include "SuperAgentReceiver.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/Transport.h"
+
+#include <alljoyn/notification/NotificationService.h>
+
+// FIXME - Samples should not use internal header files.
+#include "../../src/NotificationConstants.h"
+#include "../../src/Transport.h"
+
 #include "../common/SampleLogger.h"
 #include "../common/NotificationServiceSampleUtil.h"
 #include "../common/PropertyStoreImpl.h"
+
+#include "SuperAgentReceiver.h"
+
 
 #define APP_NAME "superagent"
 #define APP_ID "2826752ae35c416a82bcef272c55eace"

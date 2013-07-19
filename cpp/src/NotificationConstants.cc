@@ -14,5 +14,5 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/NotificationConstants.h"
+#include "NotificationConstants.h"
 

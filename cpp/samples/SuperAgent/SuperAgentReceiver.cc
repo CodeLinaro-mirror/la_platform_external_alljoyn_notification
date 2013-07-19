@@ -14,13 +14,18 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "SuperAgentReceiver.h"
-#include "alljoyn/notification/NotificationText.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/PayloadAdapter.h"
 #include <iostream>
 #include <sstream>
 #include <algorithm>
+
+#include <alljoyn/notification/NotificationText.h>
+
+// FIXME - Samples should not use internal header files.
+#include "../../src/NotificationConstants.h"
+#include "../../src/PayloadAdapter.h"
+
+#include "SuperAgentReceiver.h"
+
 
 using namespace ajn;
 using namespace services;

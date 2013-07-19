@@ -14,59 +14,16 @@
 #    limitations under the license.
 #*****************************************************************************
 
-Import('notif_env')
-import os.path
-local_env = notif_env.Clone()
-target_name = 'notificationService'
-obj_dir = 'obj'
-# Sources
-internal_srcs = [
+Import('nsenv')
 
-    'NotificationConstants.cc',
-    'NotificationTransport.cc',
-    'NotificationTransportConsumer.cc',
-    'NotificationTransportProducer.cc',
-    'NotificationTransportSuperAgent.cc',
-    'Transport.cc',
-    'NotificationAnnounceListener.cc',
-    'PayloadAdapter.cc'
-]
+srcs = nsenv.Glob('*.cc')
 
-external_srcs = [
+shobjs = nsenv.SharedObject(srcs)
+shlib = nsenv.SharedLibrary('alljoyn_notification', shobjs)
 
-    'NotificationService.cc',
-    'NotificationSender.cc',
-    'GenericLogger.cc',
-    'Notification.cc',
-    'NotificationEnums.cc',
-    'NotificationReceiver.cc',
-    'NotificationText.cc',
-    'NSLogger.cc',
-    'RichAudioUrl.cc'
+objs = nsenv.Object(srcs)
+lib = nsenv.StaticLibrary('alljoyn_notification', objs)
 
-]
+libs = [shlib, lib]
 
-srcs = [
-
-    internal_srcs,
-    external_srcs,
-
-]
-# Dynamic Library
-objs = []
-for file in Flatten(srcs):
-    file_without_suffix = os.path.splitext(file)[0]
-    objs += local_env.SharedObject(target = obj_dir + '/' + file_without_suffix, source = file)
-
-# Add static libraries into this local environment, if any
-if local_env.has_key('STATIC_LIBS'):
-    local_env.Append(LIBS = [
-                              os.path.basename(f) for f in local_env.subst(local_env['STATIC_LIBS'])
-                            ])
-    local_env.Append(LIBPATH = [
-                              os.path.dirname(f) for f in local_env.subst(local_env['STATIC_LIBS'])
-                            ])
-
-notification_lib = local_env.SharedLibrary(target = target_name, source = objs)
-
-Return ('notification_lib')
+Return('libs')
