@@ -14,11 +14,12 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/NotificationTransportProducer.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/NotificationService.h"
-#include "alljoyn/notification/Transport.h"
-#include "alljoyn/Message.h"
+#include <alljoyn/Message.h>
+#include <alljoyn/notification/NotificationService.h>
+
+#include "NotificationTransportProducer.h"
+#include "NotificationConstants.h"
+#include "Transport.h"
 
 using namespace ajn;
 using namespace services;

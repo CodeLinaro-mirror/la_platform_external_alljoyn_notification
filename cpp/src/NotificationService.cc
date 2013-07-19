@@ -16,12 +16,14 @@
 
 #include <algorithm>
 #include <sstream>
-#include "alljoyn/PasswordManager.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/NotificationService.h"
-#include "alljoyn/notification/NotificationSender.h"
-#include "alljoyn/notification/NSLogger.h"
-#include "alljoyn/notification/Transport.h"
+
+#include <alljoyn/PasswordManager.h>
+#include <alljoyn/notification/NotificationSender.h>
+#include <alljoyn/notification/NotificationService.h>
+#include <alljoyn/notification/NSLogger.h>
+
+#include "NotificationConstants.h"
+#include "Transport.h"
 
 using namespace ajn;
 using namespace services;

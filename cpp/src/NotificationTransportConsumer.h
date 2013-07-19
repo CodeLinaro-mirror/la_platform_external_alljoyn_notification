@@ -17,9 +17,10 @@
 #ifndef NOTIFICATIONTRANSPORTCONSUMER_H_
 #define NOTIFICATIONTRANSPORTCONSUMER_H_
 
-#include "alljoyn/notification/NotificationTransport.h"
 #include <queue>
 #include <pthread.h>
+
+#include "NotificationTransport.h"
 
 namespace ajn {
 namespace services {

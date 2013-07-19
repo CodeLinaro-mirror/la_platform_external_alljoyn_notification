@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONTRANSPORTSUPERAGENT_H_
 #define NOTIFICATIONTRANSPORTSUPERAGENT_H_
 
-#include "alljoyn/notification/NotificationTransport.h"
+#include "NotificationTransport.h"
 
 namespace ajn {
 namespace services {

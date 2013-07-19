@@ -12,235 +12,38 @@
 #    See the license for the specific language governing permissions and
 #    limitations under the license.
 
-AJ_root_default     = '../../../alljoyn_core'
-
-ABOUT_root_default= '../../about/cpp'
-
-import os
-import subprocess
-import sys
-import time
-
 Import('env')
-vars = Variables()
-vars.Add(EnumVariable('OS', 'Target OS', 'linux', allowed_values=('linux', 'openwrt'), ignorecase=2))
-vars.Add(EnumVariable('OS_GROUP', 'OS Group for About', 'posix', allowed_values=('linux', 'openwrt', 'posix'), ignorecase=2))
-vars.Add(EnumVariable('WS', 'Whitespace Policy Checker', 'check', allowed_values=('check', 'detail', 'fix', 'off')))
-vars.Add(PathVariable('LIBXML2_BASE', 'Base directory of libxml2', os.environ.get('LIBXML2_BASE')))
 
-if ARGUMENTS.get('OS') == 'openwrt':
-    # OpenWRT specific vars - based on alljoyn-3.3.0-src/build_core/conf/openwrt/openwrt/SConscript
-    vars.Add('TARGET_PATH', 'Paths to toolchain for cross compiling AllJoyn for OpenWRT', os.environ.get('TARGET_PATH'))
-    vars.Add('TARGET_CC', 'OpenWRT C compiler', os.environ.get('TARGET_CC'))
-    vars.Add('TARGET_CFLAGS', 'OpenWRT C compiler flags', os.environ.get('TARGET_CFLAGS'))
-    vars.Add('TARGET_CPPFLAGS', 'OpenWRT C pre-processor compiler flags', os.environ.get('TARGET_CPPFLAGS'))
-    vars.Add('TARGET_CXX', 'OpenWRT C++ compiler', os.environ.get('TARGET_CXX'))
-    vars.Add('TARGET_LINKFLAGS', 'OpenWRT Linker flags', os.environ.get('TARGET_LDFLAGS'))
-    vars.Add('STAGING_DIR', 'OpenWRT staging dir', os.environ.get('STAGING_DIR'))
-    vars.Update(env)
-    # Get the compiler flags OpenWrt requires.
-    flags = env.ParseFlags(' '.join([env['TARGET_CFLAGS'], env['TARGET_CPPFLAGS'], env['TARGET_LINKFLAGS']]))
-    #print "\n\n\n    after parseflags, CPPPATH", flags['CPPPATH'], "\n\n\n" 
-    # Put OpenWrt build paths in environment variables so GCC will search those
-    # paths after paths specified with -I and -L.
-    env['ENV']['CPATH']=':'.join(flags['CPPPATH'])
-    env['ENV']['LIBRARY_PATH']=':'.join(flags['LIBPATH'])
-    
-    # Clear out the CPPPATH and LIBPATH values so that we can merge the rest of
-    # the flags with the SCons build environment.
-    #flags['CPPPATH'] = []
-    #flags['LIBPATH'] = []
-    
-    # Merge the rest of the compiler flags
-    env.MergeFlags(flags)
-    # Set compiler and linker commands.
-    env.Replace(CC = env['TARGET_CC'])
-    env.Replace(CXX = env['TARGET_CXX'])
-    env['ENV']['PATH'] = env['TARGET_PATH']
-    env['ENV']['STAGING_DIR'] = env['STAGING_DIR']
-    env['DOCS'] = '' # disable for now...
-    if env['STAGING_DIR']:
-        # determine location of alljoyn logging-related header files - release or debug:
-        env['AJ_ROOT'] = Glob(env['STAGING_DIR'] + '/../../build_dir/*/alljoyn*/build/openwrt/openwrt/*/dist/cpp')[0]
-        env['AJ_ROOTPATH'] = str(Dir(env['AJ_ROOT']).abspath)
-        env['DISTDIR'] = 'build'
-else:
-    vars.Add(PathVariable('AJ_ROOT', 'The path to alljoyn software (alljoyn_core)', AJ_root_default, PathVariable.PathIsDir))
-    vars.Add(PathVariable('ABOUT_ROOT', 'The path to alljoyn about software', ABOUT_root_default, PathVariable.PathIsDir))
-    vars.Update(env)
-    if not env.has_key('_ALLJOYNCORE_'):             
-        env.SConscript('../../../alljoyn_core/SConscript')
-    sys.path.append('../../../build_core/tools/scons')
-    if GetOption('help'):
-        env['AJ_ROOTPATH'] = ''
-        env['ABOUT_ROOTPATH'] = ''
-    else:
-        env['AJ_ROOTPATH'] = str(Dir(env['AJ_ROOT']).abspath)
-        env['ABOUT_ROOTPATH'] = str(Dir(env['ABOUT_ROOT']).abspath)
+# Dependent Projects
+if not env.has_key('_ALLJOYNCORE_'):
+    env.SConscript('../../../alljoyn_core/SConscript')
+if not env.has_key('_ALLJOYN_ABOUT_'):
+    env.SConscript('../../about/cpp/SConscript')
 
-# build alljoyn_c
-#     env.SConscript('../../../alljoyn_c/SConscript')
-    
-    if(not(env.has_key('BULLSEYE_BIN'))):
-        print('BULLSEYE_BIN not specified')
-    else:
-        env.PrependENVPath('PATH', env.get('BULLSEYE_BIN'))
+env['_ALLJOYN_NOTIFICATIONS_'] = True
 
-#env['NS_DIST_DIR'] = env.Dir('build')
+nsenv = env.Clone()
 
-Help(vars.GenerateHelpText(env))
+nsenv['NS_DISTDIR'] = nsenv['DISTDIR'] + '/services'
 
-################################
-#
-# WS checker
-# based on ajtcl/SConscript
-#
-if env['WS'] != 'off' and not env.GetOption('clean'):
-    if not env.has_key('AJ_ROOT'):
-       print "AJ_ROOT not set"
-       if not GetOption('help'):
-           Exit()
+nsenv.Append(LIBS = ['alljoyn_about'])
 
-    # Set the location of the uncrustify config file
-    env['uncrustify_cfg'] = File(env['AJ_ROOT'] + '/../ajtcl/ajuncrustify.cfg').abspath
+Export('nsenv')
 
-    import sys
-    bin_dir = env['AJ_ROOT'] + '/utils/build_core/tools/bin'
-    sys.path.append(bin_dir)
-    import whitespace
+nsenv.Append(CPPPATH = ['$NS_DISTDIR/inc', 'inc'])
+nsenv.Append(LIBPATH = ['$NS_DISTDIR/lib'])
 
-    def wsbuild(target, source, env):
-        print "Evaluating whitespace compliance..."
-        print "Note: enter 'scons -h' to see whitespace (WS) options"
-        return whitespace.main([env['WS'],env['uncrustify_cfg']])
+nsenv.VariantDir('$OBJDIR', 'src', duplicate = 0)
+nsenv.VariantDir('$OBJDIR/samples', 'samples', duplicate = 0)
 
-    env.Command('#/ws', Dir('tmp'), wsbuild)
-#
-#  till here WS checker
-#
-################################
-
-notif_env = env.Clone()
-
-
-# print "\n\n notification/cpp/sconscript dump", notif_env.Dump('LIBS'), "\n\n"
-# leave out of LIBS:
-# BundledDaemon.o LIBS[0]
-# libajdaemon.a LIBS[1]
-# since we want to build dynamically, using liballjoyn_c (which contains bundled daemon) 
-# notif_env.Replace(LIBS = notif_env['LIBS'][2:])
-notif_env.Replace(LIBS = [])
-
-notif_env['NS_DIST_DIR'] = Dir(env.subst('$DISTDIR') + '/notification')
-NS_INCLUDE_DIRS  = [
-                       str(Dir('inc').abspath),
-                   ]
-if notif_env['OS'] == 'linux':
-    notif_env.Append(CPPPATH = [
-                           NS_INCLUDE_DIRS,
-                           '$AJ_ROOTPATH' +  '/inc',
-                           # includes for notification service logger utility:
-#                            '$AJ_ROOTPATH' + '/inc/logger_include/common/inc',
-#                            '$AJ_ROOTPATH' + '/inc/logger_include/dist/inc/alljoyn',
-#                            '$ABOUT_ROOTPATH' + '/inc',
-                            notif_env['ABOUT_ROOTPATH'] + '/inc',
-                           '$LIBXML2_BASE',
-                          ])
-    notif_env.Append(CXXFLAGS = [
-                           '-Wall',
-                           '-g',
-                           '-pipe',
-                           '-std=c++98',
-                           '-fno-rtti',
-                           '-Wno-long-long',
-                           '-Wno-deprecated'
-                          ])
-    LIBS_FOR_SAMPLES     = ['alljoyn_c']
-#     LIBPATHS_FOR_SAMPLES = ['$AJ_ROOTPATH' +  '/lib']
-    LIBPATHS_FOR_SAMPLES = notif_env['AJ_ROOTPATH'] + '/../alljoyn_c/build/${OS}/${CPU}/${VARIANT}/dist/c/lib'
-
-    env.Append(CPPDEFINES = [
-                             'QCC_OS_GROUP_POSIX',
-                             'QCC_OS_LINUX',
-                             'QCC_CPU_X86',
-                            ])
-elif notif_env['OS'] == 'openwrt':
-    notif_env.Append(CPPPATH = [
-                           NS_INCLUDE_DIRS,
-                           # for qcc/Debug.h
-                           notif_env['AJ_ROOTPATH'] + '/../../../../../../common/inc',
-                           # for Status.h
-                           '$STAGING_DIR' + '/usr/include/alljoyn',
-                          ])
-    print "\n\n      CPPPATH", notif_env['CPPPATH'], "\n\n"
-    notif_env.Append(CXXFLAGS = [
-                            #  scons env already contains:
-                            #  TARGET_CFLAGS=-Os -pipe -mips32r2 -mtune=74kc -fno-caller-saves -freorder-blocks \ 
-                            # -fhonour-copts -Wno-error=unused-but-set-variable -msoft-float -fPIC
-                           '-Wall',
-                           '-g',
-                           '-std=c++0x',
-                           '-Wno-deprecated'
-                              ])
-    LIBS_FOR_SAMPLES = [
-                        #'alljoyn_c', # we build without bundled daemon
-                        'pthread',
-                        'dl',
-                        'crypto',
-                        'ssl',
-                        'rt',
-                      ]
-    LIBPATHS_FOR_SAMPLES = []
-    # set the static libraries to link into the notification library. 
-    # (currently, the liballjoyn library is available as static only.)
-    # it is not to be linked with the samples, so we don't 'env.Append' it as LIBS here.
-    notif_env['STATIC_LIBS']   = [
-                            '$STAGING_DIR' + '/usr/lib/liballjoyn.a',
-                           ]
-    notif_env.Append(CPPDEFINES = [
-                             'QCC_OS_GROUP_POSIX',
-                             'QCC_OS_LINUX',
-                             #'NDEBUG', # uncomment NDEBUG for release mode 
-                            ])
-Export('notif_env')
-returnValue = []
-# Notification library
-libs = notif_env.SConscript('src/SConscript') # src/libnotificationService.so
-if ARGUMENTS.get('OS') == 'openwrt':
-    aboutlibs = ['alljoyn_about']
-else:
-    aboutlibs = notif_env.SConscript(notif_env['ABOUT_ROOTPATH'] + '/src/SConscript', {'env': notif_env}) # returns about lib
-
-
-notif_service_lib = notif_env.Install('$NS_DIST_DIR', libs)
-returnValue += notif_service_lib # build/libnotificationService.so
-
-notif_env.Append(LIBPATH = [
-                        notif_env['NS_DIST_DIR'],
-                        LIBPATHS_FOR_SAMPLES,
-                     ])
-
-notif_env.Append(LIBS = [
-                    # link with the Notification library, stripping leading paths
-                    os.path.basename(str(notif_service_lib[0])),
-                    LIBS_FOR_SAMPLES,
-                    os.path.basename(str(aboutlibs[0])),
-                  ])
-
-if ARGUMENTS.get('OS') != 'openwrt':
-    notif_env.Append(LIBPATH = [
-        env['ABOUT_ROOTPATH'] + '/src',
-        ])
-
-# Sample programs
-returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('samples/SConscript'))
-
-# Test programs
-#returnValue += notif_env.Install('$NS_DIST_DIR', notif_env.SConscript('test/SConscript'))
+headers = nsenv.Install('$NS_DISTDIR/inc/alljoyn/notification', nsenv.Glob('inc/alljoyn/notification/*.h'))
+libs = nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('$OBJDIR/SConscript'))
+samples = nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('$OBJDIR/samples/SConscript'))
 
 # Build docs
-installDocs = notif_env.SConscript('docs/SConscript')
-notif_env.Depends(installDocs, notif_env.Glob('*.h'));
-returnValue += installDocs
+installDocs = nsenv.SConscript('docs/SConscript')
+nsenv.Depends(installDocs, nsenv.Glob('*.h'));
+
+returnValue = libs + samples + headers + installDocs
 
 Return('returnValue')

@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONCONSTANTS_H_
 #define NOTIFICATIONCONSTANTS_H_
 
-#include "qcc/String.h"
+#include <qcc/String.h>
 
 /*
  * Common Macros

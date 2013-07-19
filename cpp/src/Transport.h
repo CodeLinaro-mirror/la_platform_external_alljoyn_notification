@@ -18,15 +18,16 @@
 #define TRANSPORT_H_
 
 #include <map>
-#include "alljoyn/BusAttachment.h"
-#include "alljoyn/notification/NotificationReceiver.h"
-#include "alljoyn/notification/NotificationEnums.h"
-#include "alljoyn/notification/NotificationConstants.h"
-#include "alljoyn/notification/NotificationTransportProducer.h"
-#include "alljoyn/notification/NotificationTransportConsumer.h"
-#include "alljoyn/notification/NotificationTransportSuperAgent.h"
-#include "alljoyn/notification/NotificationAnnounceListener.h"
-#include "alljoyn/notification/NotificationConstants.h"
+#include <alljoyn/BusAttachment.h>
+
+#include <alljoyn/notification/NotificationEnums.h>
+#include <alljoyn/notification/NotificationReceiver.h>
+
+#include "NotificationAnnounceListener.h"
+#include "NotificationConstants.h"
+#include "NotificationTransportConsumer.h"
+#include "NotificationTransportProducer.h"
+#include "NotificationTransportSuperAgent.h"
 
 namespace ajn {
 namespace services {
