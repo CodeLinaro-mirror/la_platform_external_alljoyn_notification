@@ -45,6 +45,7 @@ SampleLogger* myLogger = 0;
 GenericLogger* origLogger = 0;
 BusAttachment* testBus = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
+NotificationBusListener* notificationBusListener = 0;
 NotificationMessageType messageType =  UNSET;
 std::vector<NotificationText> vecMessages;
 std::vector<RichAudioUrl> richAudioUrl;
@@ -88,8 +89,13 @@ bool initSend(std::map<qcc::String, qcc::String>& params)
 {
     propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(params["app_id"].c_str(), params["app_name"].c_str(),
                                                                             params["device_id"].c_str(), params["device_name"].c_str());
+
+    if (!notificationBusListener)
+    	notificationBusListener = new NotificationBusListener();
+
     QStatus status;
-    status = NotificationServiceSampleUtil::prepareAboutService(testBus, propertyStoreImpl, SERVICE_PORT);
+    status = NotificationServiceSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
+    		notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
@@ -218,7 +224,7 @@ bool setControlPanelServiceObjectPath(std::map<qcc::String, qcc::String>& params
 
 bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 {
-    NotificationServiceSampleUtil::aboutServiceDestory();
+    NotificationServiceSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
 
@@ -230,7 +236,12 @@ bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 bool shutdown(std::map<qcc::String, qcc::String>& params)
 {
     // clean up
-    NotificationServiceSampleUtil::aboutServiceDestory();
+    NotificationServiceSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
+    if (notificationBusListener) {
+    	delete notificationBusListener;
+    	notificationBusListener = 0;
+    }
+
     if (propertyStoreImpl) {
         delete propertyStoreImpl;
         propertyStoreImpl = 0;
@@ -252,6 +263,7 @@ bool shutdown(std::map<qcc::String, qcc::String>& params)
         delete testBus;
         testBus = 0;
     }
+
     didInitSend = false;
     resetParams();
     std::cout << "Application Shutdown!" << std::endl;
@@ -372,7 +384,7 @@ void createListOfFunctions(TestFunction*testFunctions)
     i++;
     checkNumFunctions(&i);
     // shutdownSender
-    testFunctions[i].functionName  = "shutdownSender";
+    testFunctions[i].functionName  = "shutdownsender";
     testFunctions[i].usage = testFunctions[i].functionName;
     testFunctions[i].activateTest = shutdownSender;
     testFunctions[i].requiredSteps.push_back("Service");
@@ -380,7 +392,7 @@ void createListOfFunctions(TestFunction*testFunctions)
     i++;
     checkNumFunctions(&i);
     // shutdownReceiver
-    testFunctions[i].functionName  = "shutdownReceiver";
+    testFunctions[i].functionName  = "shutdownreceiver";
     testFunctions[i].usage = testFunctions[i].functionName;
     testFunctions[i].activateTest = shutdownReceiver;
     testFunctions[i].requiredSteps.push_back("Service");

@@ -20,7 +20,6 @@
 
 #include <alljoyn/notification/NotificationText.h>
 
-// FIXME - Samples should not use internal header files.
 #include "../../src/NotificationConstants.h"
 #include "../../src/PayloadAdapter.h"
 

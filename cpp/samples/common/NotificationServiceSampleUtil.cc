@@ -77,7 +77,8 @@ PropertyStoreImpl* NotificationServiceSampleUtil::preparePropertyStore(qcc::Stri
     return (propertyStoreImpl);
 }
 
-QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, uint16_t port)
+QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment* bus,
+		PropertyStoreImpl* propertyStoreImpl, NotificationBusListener* busListener, uint16_t port)
 {
 	if (!bus)
 		return ER_BAD_ARG_1;
@@ -85,12 +86,26 @@ QStatus NotificationServiceSampleUtil::prepareAboutService(BusAttachment*bus, Pr
 	if (!propertyStoreImpl)
 		return ER_BAD_ARG_2;
 
+	if (!busListener)
+		return ER_BAD_ARG_3;
+
     AboutServiceApi::Init(*bus, *propertyStoreImpl);
     AboutServiceApi* aboutService = AboutServiceApi::getInstance();
     if (!aboutService)
     	return ER_BUS_NOT_ALLOWED;
 
-    QStatus status = aboutService->Register(port);
+    busListener->setSessionPort(port);
+    bus->RegisterBusListener(*busListener);
+
+    TransportMask transportMask = TRANSPORT_ANY;
+    SessionPort sp = port;
+    SessionOpts opts(SessionOpts::TRAFFIC_MESSAGES, false, SessionOpts::PROXIMITY_ANY, transportMask);
+
+    QStatus status = bus->BindSessionPort(sp, opts, *busListener);
+    if (status != ER_OK)
+    	return status;
+
+    status = aboutService->Register(port);
     if (status != ER_OK)
     	return status;
 
@@ -106,8 +121,14 @@ QStatus NotificationServiceSampleUtil::aboutServiceAnnounce()
     return (aboutService->Announce());
 }
 
-void NotificationServiceSampleUtil::aboutServiceDestory()
+void NotificationServiceSampleUtil::aboutServiceDestroy(BusAttachment* bus,
+		NotificationBusListener* busListener)
 {
+	if (busListener) {
+        bus->UnregisterBusListener(*busListener);
+        bus->UnbindSessionPort(busListener->getSessionPort());
+	}
+
     AboutServiceApi::DestroyInstance();
     return;
 }

@@ -21,6 +21,7 @@
 #include "qcc/String.h"
 #include "alljoyn/notification/GenericLogger.h"
 #include "../common/PropertyStoreImpl.h"
+#include "../common/NotificationBusListener.h"
 
 /**
  * Util class that creates a busAttachment, starts it and connects it
@@ -49,10 +50,12 @@ class NotificationServiceSampleUtil {
      * static method prepareAboutService
      * @param bus
      * @param propertyStoreImpl
+     * @param busListener
      * @param port
      * @return Qstatus
      */
-    static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, uint16_t port);
+    static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl,
+    		NotificationBusListener* busListener, uint16_t port);
 
     /**
      * static method aboutServiceAnnounce
@@ -62,9 +65,11 @@ class NotificationServiceSampleUtil {
 
     /**
      * static method aboutServiceDestory
-     * @return void
+     * @param bus
+     * @param busListener
+     * @param port
      */
-    static void aboutServiceDestory();
+    static void aboutServiceDestroy(ajn::BusAttachment* bus, NotificationBusListener* busListener);
 
     /**
      * adds appropriate addMatch to Consumer application
