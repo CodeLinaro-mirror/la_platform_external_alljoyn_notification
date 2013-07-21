@@ -13,51 +13,58 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=notification-service
+PKG_NAME:=notification
 PKG_RELEASE:=1
 PKG_VERSION:=1
-PKG_BUILD_DEPENDS:=+about-service +alljoyn
-#BUILD_DIR = ~/skifta/build_dir/target-mips_r2_uClibc-0.9.33.2/
-#PKG_BUILD_DIR=~/skifta/build_dir/target-mips_r2_uClibc-0.9.33.2/notification-service/
-PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)
+PKG_BUILD_DEPENDS:=alljoyn
+PKG_BUILD_DIR:=$(BUILD_DIR)/alljoyn-3.3.0-src/services/$(PKG_NAME)/cpp
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=http://isk-repos.qualcomm.com/core/
-PKG_MD5SUM:=7ec27691663d67edf1d3e62f3df4d662
+PKG_MD5SUM:= b80b9b6be916af67972b4c7d5972292d
 
 include $(INCLUDE_DIR)/package.mk
 
-define Package/notification-service
+define Package/notification
  SECTION:net
  CATEGORY:=Network
- TITLE:=iskoot AllJoyn notification-service  
- DEPENDS:=+about-service +alljoyn +libopenssl +libpthread +librt +libstdcpp
+ TITLE:=AllJoyn Notification Service  
+ DEPENDS:=+alljoyn +about +libopenssl +libpthread +librt +libstdcpp
 endef
+
+ifeq ($(CONFIG_DEBUG),y)
+  ALLJOYN_BUILD_VARIANT:=debug
+else
+  ALLJOYN_BUILD_VARIANT:=release
+endif
+
+PKG_INSTALL_DIR:=$(PKG_BUILD_DIR)/build/openwrt/openwrt/$(ALLJOYN_BUILD_VARIANT)/dist
+CONFIG_XML_FILE:=$(PKG_BUILD_DIR)/samples/common/config.xml
 
 define Build/Configure
 endef
 
 define Build/Compile
-	scons -C $(PKG_BUILD_DIR) $(PKG_JOBS) WS=off CPU=openwrt OS=openwrt "TARGET_CC=$$(TARGET_CC)" "TARGET_CXX=$$(TARGET_CXX)" "TARGET_CFLAGS=$$(TARGET_CFLAGS) -fPIC" "TARGET_CPPFLAGS=$$(TARGET_CPPFLAGS) -fPIC" "TARGET_PATH=$$(TARGET_PATH)" "TARGET_LINKFLAGS=$$(TARGET_LDFLAGS)" "TARGET_LINK=$$(TARGET_CC)" "STAGING_DIR=$$(STAGING_DIR)"
+	scons -C $(PKG_BUILD_DIR) $(PKG_JOBS) WS=off CPU=openwrt OS=openwrt VARIANT=$(ALLJOYN_BUILD_VARIANT) "TARGET_CC=$$(TARGET_CC)" "TARGET_CXX=$$(TARGET_CXX)" "TARGET_CFLAGS=$$(TARGET_CFLAGS) -fPIC" "TARGET_CPPFLAGS=$$(TARGET_CPPFLAGS) -fPIC" "TARGET_PATH=$$(TARGET_PATH)" "TARGET_LINKFLAGS=$$(TARGET_LDFLAGS)" "TARGET_LINK=$$(TARGET_CC)" "STAGING_DIR=$$(STAGING_DIR)"
 endef
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(1)/usr/lib
-	$(CP) $(PKG_BUILD_DIR)/build/notification/libnotificationService.so $(1)/usr/lib/
-	$(INSTALL_DIR) $(1)/usr/include/notificationService
-	$(CP) $(PKG_BUILD_DIR)/inc/alljoyn/notification/*.h    $(1)/usr/include/notificationService/
+	$(CP) $(PKG_INSTALL_DIR)/services/lib/liballjoyn_notification.so $(1)/usr/lib/
+	$(CP) $(PKG_INSTALL_DIR)/services/lib/liballjoyn_notification.a  $(1)/usr/lib/
+	$(INSTALL_DIR) $(1)/usr/include/alljoyn/notification
+	$(CP) $(PKG_INSTALL_DIR)/services/inc/alljoyn/notification/*.h   $(1)/usr/include/alljoyn/notification/
 endef
 
-define Package/notification-service/install
+define Package/notification/install
 	$(INSTALL_DIR)  $(1)/usr/bin
-	$(INSTALL_BIN)  $(PKG_BUILD_DIR)/build/notification/ConsumerService   $(1)/usr/bin/
-	$(INSTALL_BIN)  $(PKG_BUILD_DIR)/build/notification/ProducerBasic     $(1)/usr/bin/
-	$(INSTALL_BIN)  $(PKG_BUILD_DIR)/build/notification/ProducerService   $(1)/usr/bin/
-	$(INSTALL_BIN)  $(PKG_BUILD_DIR)/build/notification/TestService       $(1)/usr/bin/
-	$(INSTALL_BIN)  $(PKG_BUILD_DIR)/build/notification/SuperAgent        $(1)/usr/bin/
-	$(INSTALL_CONF) $(PKG_BUILD_DIR)/build/config.xml        $(1)/usr/bin/
+	$(INSTALL_BIN)  $(PKG_INSTALL_DIR)/services/bin/ConsumerService   $(1)/usr/bin/
+	$(INSTALL_BIN)  $(PKG_INSTALL_DIR)/services/bin/ProducerBasic     $(1)/usr/bin/
+	$(INSTALL_BIN)  $(PKG_INSTALL_DIR)/services/bin/ProducerService   $(1)/usr/bin/
+	$(INSTALL_BIN)  $(PKG_INSTALL_DIR)/services/bin/TestService       $(1)/usr/bin/
+	$(INSTALL_CONF) $(CONFIG_XML_FILE)                                $(1)/usr/bin/
 	$(INSTALL_DIR)  $(1)/usr/lib
-	$(CP)           $(PKG_BUILD_DIR)/build/notification/libnotificationService.so $(1)/usr/lib/
+	$(CP)           $(PKG_INSTALL_DIR)/services/lib/liballjoyn_notification.so $(1)/usr/lib/
 endef
 
-$(eval $(call BuildPackage,notification-service))
+$(eval $(call BuildPackage,notification))
 
