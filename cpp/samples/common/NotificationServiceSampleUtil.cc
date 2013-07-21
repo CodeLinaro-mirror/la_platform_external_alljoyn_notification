@@ -23,6 +23,9 @@ using namespace ajn;
 using namespace services;
 
 qcc::String NotificationServiceSampleUtil::TAG = "NotificationServiceSampleUtil";
+qcc::String NotificationServiceSampleUtil::DEFAULT_LANGUAGE = "en";
+const char* NotificationServiceSampleUtil::SUPPORTED_LANGUAGES[] = { "en" };
+
 
 BusAttachment* NotificationServiceSampleUtil::prepareBusAttachment(GenericLogger* logger)
 {
@@ -64,6 +67,10 @@ PropertyStoreImpl* NotificationServiceSampleUtil::preparePropertyStore(qcc::Stri
         appId.push_back(((p - chars) << 4) | (q - chars));
     }
 
+    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DefaultLanguage",
+                                                               PropertyStoreProperty("DefaultLanguage", MsgArg("s", DEFAULT_LANGUAGE.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("SupportedLanguages",
+                                                               PropertyStoreProperty("SupportedLanguages", MsgArg("as", 1, SUPPORTED_LANGUAGES))));
     data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DeviceName",
                                                                PropertyStoreProperty("DeviceName", MsgArg("s", deviceName.c_str()))));
     data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DeviceId",

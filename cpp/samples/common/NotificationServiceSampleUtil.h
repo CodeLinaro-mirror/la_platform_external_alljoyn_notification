@@ -84,6 +84,16 @@ class NotificationServiceSampleUtil {
      * TAG for logging
      */
     static qcc::String TAG;
+
+    /**
+     * Default Language
+     */
+    static qcc::String DEFAULT_LANGUAGE;
+
+    /**
+     * Supported Languages
+     */
+    static const char* SUPPORTED_LANGUAGES[];
 };
 
 #endif /* NOTIFICATIONSERVICESAMPLEUTIL_H_ */
