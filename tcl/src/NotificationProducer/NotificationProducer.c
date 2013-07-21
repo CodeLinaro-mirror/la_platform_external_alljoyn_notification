@@ -15,6 +15,8 @@
  ******************************************************************************/
 
 #include "alljoyn/notification/NotificationProducer.h"
+#include "alljoyn/about/ConfigStore.h"
+#include "alljoyn/about/AboutConfigOEMProvisioning.h"
 #include "aj_crypto.h"
 #include "aj_debug.h"
 

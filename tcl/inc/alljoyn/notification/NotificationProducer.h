@@ -42,11 +42,6 @@
 #define INFO      2
 
 /*!
-   \brief Constant to help in constructing the array of AllJoyn objects
- */
-#define NUM_NOTIFICATION_PRODUCER_OBJECTS 3
-
-/*!
    \brief Get Property event for Emergency NotificationService object
    \details
    \dontinclude ProducerSample.c
