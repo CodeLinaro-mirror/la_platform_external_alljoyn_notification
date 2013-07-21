@@ -212,7 +212,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 
         while (1) {
             AJ_Arg dictArg;
-            int8_t attrbtKey;
+            int32_t attrbtKey;
             const char* variantSig;
 
             status = AJ_UnmarshalContainer(msg, &dictArg, AJ_ARG_DICT_ENTRY);
