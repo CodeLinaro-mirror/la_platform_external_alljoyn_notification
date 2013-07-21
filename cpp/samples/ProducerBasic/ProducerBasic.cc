@@ -83,7 +83,8 @@ int32_t main()
     }
 
     PropertyStoreImpl* propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
-    status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, SERVICE_PORT);
+    NotificationBusListener*  busListener = new NotificationBusListener();
+    status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
@@ -151,7 +152,9 @@ int32_t main()
     if (myLogger)
         delete myLogger;
 #endif
-    NotificationServiceSampleUtil::aboutServiceDestory();
+    NotificationServiceSampleUtil::aboutServiceDestroy(bus, busListener);
+    if (busListener)
+    	delete busListener;
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
     if (bus)

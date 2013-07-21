@@ -256,6 +256,7 @@ void signal_callback_handler(int32_t signum)
 int32_t main()
 {
     PropertyStoreImpl* propertyStoreImpl;
+    NotificationBusListener* notificationBusListener = new NotificationBusListener();;
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
 
@@ -299,7 +300,8 @@ int32_t main()
             break;
 
         propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
-        status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, SERVICE_PORT);
+        status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl,
+        		notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
             return 1;
@@ -328,9 +330,11 @@ int32_t main()
 
         std::cout << "Notification sent " << std::endl;
 
-        NotificationServiceSampleUtil::aboutServiceDestory();
-        if (propertyStoreImpl)
+        NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+        if (propertyStoreImpl) {
             delete (propertyStoreImpl);
+            propertyStoreImpl = 0;
+        }
 
         sleep(sleepTime);
     }
@@ -345,11 +349,14 @@ int32_t main()
     if (myLogger)
         delete myLogger;
 #endif
-    NotificationServiceSampleUtil::aboutServiceDestory();
+    NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+    if (notificationBusListener)
+    	delete notificationBusListener;
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
     if (bus)
         delete bus;
+
     std::cout << "Goodbye!" << std::endl;
     return 0;
 

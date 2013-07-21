@@ -20,8 +20,6 @@
 
 #include <alljoyn/notification/NotificationService.h>
 
-// FIXME - Samples should not use internal header files.
-#include "../../src/NotificationConstants.h"
 #include "../../src/Transport.h"
 
 #include "../common/SampleLogger.h"
@@ -47,6 +45,7 @@ SampleLogger* myLogger = 0;
 GenericLogger* origLogger = 0;
 ajn::BusAttachment* busAttachment = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
+NotificationBusListener* notificationBusListener = 0;
 
 static const qcc::String AJ_TYPE_ERROR_MATCH = "type='error'";
 
@@ -57,9 +56,11 @@ void signal_callback_handler(int32_t signum)
     if (origLogger)
         conService->setLogger(origLogger);
     // clean up
-    NotificationServiceSampleUtil::aboutServiceDestory();
+    NotificationServiceSampleUtil::aboutServiceDestroy(busAttachment, notificationBusListener);
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
+    if (notificationBusListener)
+    	delete notificationBusListener;
     if (conService)
         conService->shutdown();
     if (Receiver)
@@ -68,6 +69,7 @@ void signal_callback_handler(int32_t signum)
         delete myLogger;
     if (busAttachment)
         delete busAttachment;
+
     std::cout << "Goodbye!" << std::endl;
 
     exit(signum);
@@ -102,7 +104,9 @@ int32_t main()
     }
 
     propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(APP_ID, APP_NAME, DEVICE_ID, DEVICE_NAME);
-    status = NotificationServiceSampleUtil::prepareAboutService(busAttachment, propertyStoreImpl, SERVICE_PORT);
+    notificationBusListener = new NotificationBusListener();
+    status = NotificationServiceSampleUtil::prepareAboutService(busAttachment, propertyStoreImpl,
+    		notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
@@ -122,9 +126,7 @@ int32_t main()
         return 1;
     }
 
-    qcc::String CONSUMER_ADD_MATCH = AJ_SESSIONLESS_MATCH + "," + AJ_TYPE_ERROR_MATCH;
-    status = busAttachment->AddMatch(CONSUMER_ADD_MATCH.c_str());
-
+    status = NotificationServiceSampleUtil::addSessionlessMatch(busAttachment);
     if (status != ER_OK) {
         std::cout << "Could not add sessionless match." << std::endl;
         return 1;
