@@ -27,8 +27,7 @@ sample_dirs = [
     'ConsumerService',
     'ProducerBasic',
     'ProducerService',
-    'TestService',
-    'SuperAgent'
+    'TestService'
     ]
 
 returnValue = []
