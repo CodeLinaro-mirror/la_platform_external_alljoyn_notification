@@ -25,9 +25,9 @@ PKG_MD5SUM:= b80b9b6be916af67972b4c7d5972292d
 include $(INCLUDE_DIR)/package.mk
 
 define Package/notification
- SECTION:net
- CATEGORY:=Network
- TITLE:=AllJoyn Notification Service  
+ SECTION:=lib
+ CATEGORY:=Libraries
+ TITLE:=AllJoyn Notification Service
  DEPENDS:=+alljoyn +about +libopenssl +libpthread +librt +libstdcpp
 endef
 
