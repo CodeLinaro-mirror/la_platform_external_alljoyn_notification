@@ -16,44 +16,57 @@
 
 about_root_default        = '../../about/tcl'
 serversample_root_default = '../../../applications/sample_apps/tcl/ServerSample'
+doxygen_path              = '../../../build_core/tools/scons'
 import os
-Import('iskoot_env')
+Import('env')
+
+# we create a cloned ajtcl environment, so we don't taint ajtcl build with our defines and flags
+notif_env = env.Clone()
+Export('notif_env')
 
 vars = Variables()
 vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
 vars.Add('SERVERSAMPLE_ROOT', 'Root directory of services server sample', serversample_root_default)
 vars.Add(EnumVariable('DOCS', 'Output doc type', 'none', allowed_values=('none', 'pdf', 'html', 'dev', 'chm', 'sandcastle')))
 
-vars.Update(iskoot_env)
+vars.Update(notif_env)
 
-Help(vars.GenerateHelpText(iskoot_env))
+Help(vars.GenerateHelpText(notif_env))
 
-if not iskoot_env.has_key('SERVERSAMPLE_ROOT'):
+if not notif_env.has_key('SERVERSAMPLE_ROOT'):
     print "Mandatory parameter 'SERVERSAMPLE_ROOT' not found; aborting.\n"
     exit(1)
-if not os.path.isfile(iskoot_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
-    print "SConscript in 'SERVERSAMPLE_ROOT=" + iskoot_env['SERVERSAMPLE_ROOT'] + "' not found; aborting.\n"
+if not os.path.isfile(notif_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
+    print "SConscript in 'SERVERSAMPLE_ROOT=" + notif_env['SERVERSAMPLE_ROOT'] + "' not found; aborting.\n"
     exit(1)
+
+if notif_env['DOCS']:
+    # notification_env.Tool('doxygen', toolpath=['tools/scons'])
+    if not os.path.isfile(doxygen_path + '/doxygen.py'):
+        print "Path to doxygen tool '" + doxygen_path + "' not found; aborting.\n"
+        exit(1)
 
 # a flag to tell services server sample not to build its executable, but rather
 # to return to us build parameters and info for us to build here.
-iskoot_env['INDIV_BUILD'] = 1
-# convert locations to absolute
-iskoot_env['ABOUT_ROOT_FROM_COMPONENT']       = str(iskoot_env.Dir('$ABOUT_ROOT'))
-iskoot_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] = str(iskoot_env.Dir('$SERVERSAMPLE_ROOT'))
+notif_env['INDIV_BUILD'] = 1
+# convert locations to absolute, to be passed on to sample apps in subdirectories
+notif_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] = str(notif_env.Dir('$SERVERSAMPLE_ROOT'))
+# abs. path to About service is needed by server sample scons
+notif_env['ABOUT_ROOT_FROM_COMPONENT']        = str(notif_env.Dir('$ABOUT_ROOT'))
 
 # a sub environment for the notification apps, so they won't taint the main environment 
 # with defines and include dirs 
-notification_env = iskoot_env.Clone()
+notif_env = notif_env.Clone()
 
-Export('notification_env')
+# Export('notif_env')
 
 for appdir in ['NotificationConsumer', 'NotificationProducer']:
-    notification_env.SConscript("src/" + appdir + '/SConscript')
+    notif_env.SConscript("src/" + appdir + '/SConscript')
 
 # Build docs
-# notification_env.Tool('doxygen', toolpath=['tools/scons'])
-notification_env.Tool('doxygen', toolpath=['../../../build_core/tools/scons'])
-installDocs = notification_env.SConscript('docs/SConscript', {'env': notification_env})
-notification_env.Depends(installDocs, notification_env.Glob('*.h'));
-# returnValue += installDocs
+if notif_env['DOCS']:
+    # notif_env.Tool('doxygen', toolpath=['tools/scons'])
+    notif_env.Tool('doxygen', toolpath=[doxygen_path])
+    installDocs = notif_env.SConscript('docs/SConscript', {'env': notif_env})
+    notif_env.Depends(installDocs, notif_env.Glob('*.h'));
+    # returnValue += installDocs
