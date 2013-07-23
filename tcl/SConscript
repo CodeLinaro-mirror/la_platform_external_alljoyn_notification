@@ -18,11 +18,7 @@ about_root_default        = '../../about/tcl'
 serversample_root_default = '../../../applications/sample_apps/tcl/ServerSample'
 doxygen_path              = '../../../build_core/tools/scons'
 import os
-Import('env')
-
-# we create a cloned ajtcl environment, so we don't taint ajtcl build with our defines and flags
-notif_env = env.Clone()
-Export('notif_env')
+Import('notif_env')
 
 vars = Variables()
 vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
@@ -33,9 +29,6 @@ vars.Update(notif_env)
 
 Help(vars.GenerateHelpText(notif_env))
 
-if not notif_env.has_key('SERVERSAMPLE_ROOT'):
-    print "Mandatory parameter 'SERVERSAMPLE_ROOT' not found; aborting.\n"
-    exit(1)
 if not os.path.isfile(notif_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
     print "SConscript in 'SERVERSAMPLE_ROOT=" + notif_env['SERVERSAMPLE_ROOT'] + "' not found; aborting.\n"
     exit(1)
@@ -53,12 +46,6 @@ notif_env['INDIV_BUILD'] = 1
 notif_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] = str(notif_env.Dir('$SERVERSAMPLE_ROOT'))
 # abs. path to About service is needed by server sample scons
 notif_env['ABOUT_ROOT_FROM_COMPONENT']        = str(notif_env.Dir('$ABOUT_ROOT'))
-
-# a sub environment for the notification apps, so they won't taint the main environment 
-# with defines and include dirs 
-notif_env = notif_env.Clone()
-
-# Export('notif_env')
 
 for appdir in ['NotificationConsumer', 'NotificationProducer']:
     notif_env.SConscript("src/" + appdir + '/SConscript')

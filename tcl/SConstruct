@@ -26,5 +26,10 @@ ajtcl_root_default = '../../../ajtcl'
 
 env = SConscript(ajtcl_root_default + '/SConscript')
 
-env.SConscript('SConscript')
+# we create a cloned ajtcl environment, so we don't taint ajtcl build with our defines and flags.
+# clone here and not in SConscript, since other services that  call our SConscript with their own
+# notif_env want it to add to their notif_env.
+notif_env = env.Clone()
+Export('notif_env')
+notif_env.SConscript('SConscript')
 
