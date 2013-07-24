@@ -25,18 +25,18 @@
 /**
  * Static non consts - sample application specirfic
  */
-static char* langEng  = "en";
-static char* langSpan = "es_SP";
-static char* helloEng = "Hello AJL World";
-static char* helloSpan = "Hola AJL Munda";
-static char* onKey = "On";
-static char* offKey = "Off";
-static char* HelloVal = "Hello";
-static char* GoodbyeVal = "Goodbye";
-static char* Audio1URL = "http://www.getAudio1.org";
-static char* Audio2URL = "http://www.getAudio2.org";
-static char* Icon1URL = "http://www.getIcon1.org";
-static char* controlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
+const static char* langEng  = "en";
+const static char* langSpan = "es_SP";
+const static char* helloEng = "Hello AJL World";
+const static char* helloSpan = "Hola AJL Munda";
+const static char* onKey = "On";
+const static char* offKey = "Off";
+const static char* HelloVal = "Hello";
+const static char* GoodbyeVal = "Goodbye";
+const static char* Audio1URL = "http://www.getAudio1.org";
+const static char* Audio2URL = "http://www.getAudio2.org";
+const static char* Icon1URL = "http://www.getIcon1.org";
+const static char* controlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
 static int8_t inputMode;
 static uint16_t isMessageTime = 0;
 
