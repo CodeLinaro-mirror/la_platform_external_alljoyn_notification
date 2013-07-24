@@ -34,7 +34,6 @@ if not os.path.isfile(notif_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
     exit(1)
 
 if notif_env['DOCS'] != 'none':
-    # notification_env.Tool('doxygen', toolpath=['tools/scons'])
     if not os.path.isfile(doxygen_path + '/doxygen.py'):
         print "Path to doxygen tool '" + doxygen_path + "' not found; aborting.\n"
         exit(1)
@@ -47,8 +46,10 @@ notif_env['SERVERSAMPLE_ROOT_FROM_COMPONENT'] = str(notif_env.Dir('$SERVERSAMPLE
 # abs. path to About service is needed by server sample scons
 notif_env['ABOUT_ROOT_FROM_COMPONENT']        = str(notif_env.Dir('$ABOUT_ROOT'))
 
-for appdir in ['NotificationConsumer', 'NotificationProducer']:
-    notif_env.SConscript("src/" + appdir + '/SConscript')
+returnValue = []
+notif_apps = notif_env.SConscript("src/SConscript")
+notif_env.Install("build", notif_apps)
+returnValue += notif_apps
 
 # Build docs
 if notif_env['DOCS'] != 'none':
@@ -56,4 +57,6 @@ if notif_env['DOCS'] != 'none':
     notif_env.Tool('doxygen', toolpath=[doxygen_path])
     installDocs = notif_env.SConscript('docs/SConscript', {'env': notif_env})
     notif_env.Depends(installDocs, notif_env.Glob('*.h'));
-    # returnValue += installDocs
+    returnValue += installDocs
+
+Return('returnValue')
