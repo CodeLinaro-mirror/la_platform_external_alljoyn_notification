@@ -20,15 +20,17 @@
      <property name="classes.dir" value="${build.dir}/classes" />
      <property name="deploy.dir"  value="${build.dir}/deploy" />
      
-     <property name="commons.dir" value="../NotificationServiceCommons/" />
+     <property name="commons.dir" value="../../NotificationServiceCommons/" />
      <property name="commons.ant" value="${commons.dir}/build.xml"/> 
      
-     <property name="notifsrvc.dir" value="../NotificationService" />
+     <property name="notifsrvc.dir" value="../../NotificationService" />
      <property name="notifsrvc.ant" value="${notifsrvc.dir}/build.xml"/> 
      
      <!-- FOR DEV ONLY  -->
-     <property name="andrsample.dir.lib" value="../NotificationServiceBasicSample/libs/"/>
-     <property name="andrsample_ui.dir.lib" value="../NotificationServiceUISample/libs/"/>
+     <property name="andrsample.dir.lib" value="../../sample_applications/android/NotificationServiceBasicSample/libs/"/>
+     <property name="andrsample_ui.dir.lib" value="../../sample_applications/android/NotificationServiceUISample/libs/"/>
+     <property name="andrsupport.dir.lib" value="../../sample_applications/android/NotificationServiceUISample/libs/"/>
+     <property name="andrinternal.dir" value="../../../../internal/notification/java/native_platform/NotificationServiceNativePlatformAndroid/"/>
      <!-- ***** -->
      
      <target name="clean">
@@ -97,24 +99,22 @@
                 <!--
                     Since we filtered out android native JARs  we still need to add them to the classpath
                  -->
-                <fileset dir="${libs.dir}" includes="android*"/>
-                <fileset dir="${compilelib.dir}" includes="**/*.jar"/>
+                <fileset dir="${andrinternal.dir}" includes="android*"/>
+                <fileset dir="${andrinternal.dir}" includes="**/*.jar"/>
           </path>
          
          <echo message="${ant.project.name} Compile project"/>
          <!--
             We don't want to compile android classes with its dependencies.
-            Compile just com.iskoot.ioe.... package. 
+            Compile just org.alljoyn.ioe.... package. 
           -->
-         <javac source="1.6" target="1.6" srcdir="${src.dir}/com/iskoot" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
+          <javac source="1.6" target="1.6" srcdir="${src.dir}/org/alljoyn" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
      </target>
 
      <target name="jar" depends="compile">               
           <echo message="${ant.project.name} Creates compiled JAR file"/>
           <jar destfile="${deploy.dir}/${ant.project.name}.jar" basedir="${classes.dir}" />
-          
-          <echo message="${ant.project.name} Creates source JAR file. *** FOR PRODUCTION ? *** "/>
-          <jar destfile="${deploy.dir}/${ant.project.name}_src.jar" basedir="${src.dir}" />
+         
      </target>
      
      <!--
@@ -122,15 +122,18 @@
       -->
      <target name="load_basic_sample">
          <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample.dir.lib}"/>
+         <echo message="copy from ${andrinternal.dir}/libs to get the android jar"/>
          <copy todir="${andrsample.dir.lib}" >
-              <fileset dir="${deploy.dir}" includes="**/*"/>
-         </copy>        
+              <fileset dir="${deploy.dir}" includes="**/*"/>     
+              <fileset dir="${andrinternal.dir}libs" includes="*.jar"/>
+         </copy>           
      </target>
      
      <target name="load_ui_sample">
          <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample_ui.dir.lib}"/>
          <copy todir="${andrsample_ui.dir.lib}" >
               <fileset dir="${deploy.dir}" includes="**/*"/>
-         </copy>        
+              <fileset dir="${andrinternal.dir}libs" includes="*.jar"/>
+         </copy>  
      </target>
  </project>

@@ -1,5 +1,3 @@
-com.example.notificationservicenativeplatformandr
-com.iskoot.ioe.announce
-com.iskoot.ioe.ns
-com.iskoot.ioe.ns.commons
-com.iskoot.ioe.ns.nativeplatform
+org.alljoyn.ns
+org.alljoyn.ns.commons
+org.alljoyn.ns.nativeplatform

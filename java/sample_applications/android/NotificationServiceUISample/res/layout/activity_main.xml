@@ -189,6 +189,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/delete" />
+		
+		<CheckBox
+            android:id="@+id/chb_cpsPath"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cps_obj" />
+		
 		</LinearLayout>
 		 
         <LinearLayout

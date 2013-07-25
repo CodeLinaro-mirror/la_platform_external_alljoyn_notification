@@ -1,4 +1,4 @@
-LOCAL_PATH := $(call my-dir)
+lLOCAL_PATH := $(call my-dir)
 
 # the NSNativePlatformAndr.jar
 #==============================================================================
@@ -13,6 +13,7 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src)
 LOCAL_RESOURCE_DIR := $(addprefix $(LOCAL_PATH)/, res)
 
 LOCAL_STATIC_JAVA_LIBRARIES := alljoyn \
+	about \
 	android-support-v4 \
 	NSCommons
 
