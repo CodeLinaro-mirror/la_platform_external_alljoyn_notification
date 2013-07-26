@@ -1,4 +1,4 @@
-lLOCAL_PATH := $(call my-dir)
+LOCAL_PATH := $(call my-dir)
 
 # the NSNativePlatformAndr.jar
 #==============================================================================
