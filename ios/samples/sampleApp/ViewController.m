@@ -139,7 +139,7 @@ int notificationCnt = 0;
     self.ttlTextField.delegate = self;
     self.audioTextField.delegate = self;
     self.iconTextField.delegate = self;
-    self.appNameTextField.delegate = self;
+    self.appNameTextField.delegate = self;    
     
     //save the default from GUI
     defaultTTL = self.ttlTextField.text;
@@ -156,11 +156,11 @@ int notificationCnt = 0;
 }
 
 
-- (void)applicationWillTerminate:(UIApplication *)application
-{
-    NSLog(@"applicationWillTerminate");
-    [self didTouchShutdownButton:nil];
-}
+//- (void)applicationWillTerminate:(UIApplication *)application
+//{
+//    NSLog(@"applicationWillTerminate");
+//    [self didTouchShutdownButton:nil];
+//}
 
 #pragma mark-IBAction Methods
 - (IBAction)didTouchShutdownButton:(id)sender
@@ -229,17 +229,23 @@ int notificationCnt = 0;
 //    UITextView* someView = [[UITextView alloc] init];
 //    CGRect frame = CGRectMake(20, 40, 250, 50);
     CGRect scrollViewFrame = self.notificationScrollView.frame;
-    CGRect tvFrame = CGRectMake(0,0, scrollViewFrame.size.width, 20);
-
+    CGFloat txtViewHeight = 15;
+    CGFloat txtViewSpace = 1;//(tvFrame.size.height/60)
+    CGFloat txtViewOriginX = 0;
+    CGFloat txtViewOriginY = 0;
+    
+    //CGRect tvFrame = CGRectMake(0,0, scrollViewFrame.size.width, 20); //igal
+    CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
+    tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
     UITextView *someView = [[UITextView alloc] initWithFrame:tvFrame];
     [someView setBackgroundColor:[UIColor whiteColor]];
     [someView setText:ntext];
-    tvFrame.origin.y = (scrollViewFrame.origin.y + (tvFrame.size.height/60)) * notificationCnt;
-    someView.frame = tvFrame;
+        someView.frame = tvFrame;
     NSLog(@"*********addUITextViewToScrollView");
     
+    [someView setScrollEnabled:NO];
     [self.notificationScrollView addSubview:someView];
-    [self.notificationScrollView setScrollEnabled:YES];
+//    [self.notificationScrollView setScrollEnabled:YES];
 //    [self.view addSubview:self.notificationScrollView];
 //    [self.view addSubview:self.notificationScrollView];
 //    
@@ -969,7 +975,6 @@ int notificationCnt = 0;
 {
     NSLog(@"calling %@ method", NSStringFromSelector(_cmd));
 
-//    CGRect langFrame = self.langButton.frame;
     CGRect notificationFrame = self.notificationScrollView.frame;
     
 //    langFrame.origin.y = 72; //in a producer/+consumer state
@@ -983,30 +988,14 @@ int notificationCnt = 0;
     }
 //    self.langButton.frame = langFrame;
     self.notificationScrollView.frame = notificationFrame;
+    [self.notificationScrollView setScrollEnabled:YES];//add <UIScrollViewDelegate> and set delegate
+//    CGFloat w = self.notificationScrollView.frame.size.width;
+//    CGFloat h = self.notificationScrollView.frame.size.height;
+//    self.notificationScrollView.contentSize = CGSizeMake(w,h);
+//    NSLog(@"w:%f, h:%f",w,h);
+    self.notificationScrollView.contentSize = CGSizeMake(270,500); //TODO
+    [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
 }
-
-
-////copied from AllJoynChat didTouchStopButton:(id)sender
-//- (void)stopAJNBusAttachment
-//{
-//    // disconnect from the bus
-//    //
-//    if ([self.busAttachment isStopping]){
-//        NSLog(@"is Stopping");
-//    } else if (![self.busAttachment isConnected]) {
-//        NSLog(@"bus is not connected");
-//    }
-//    [self.busAttachment disconnectWithArguments:@"null:"];
-//
-//    // stop the bus and wait for the stop operation to complete
-//    //
-//    [self.busAttachment stop];
-//    
-//    [self.busAttachment waitUntilStopCompleted];
-//
-//    self.busAttachment = nil;
-//
-//}
 
 - (void)setLogger:(QNSNotificationService*) qnsNotificationService
 {

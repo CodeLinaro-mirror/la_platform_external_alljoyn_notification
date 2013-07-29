@@ -183,9 +183,7 @@
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pLD-Hq-E9X">
-                                <color key="backgroundColor" red="0.58763957069779582" green="0.92709748641304346" blue="0.45580537239594693" alpha="1" colorSpace="calibratedRGB"/>
-                            </scrollView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pLD-Hq-E9X"/>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                         <constraints>
@@ -205,13 +203,14 @@
                             <constraint firstItem="l5C-kP-gVa" firstAttribute="top" secondItem="FGi-Hl-12B" secondAttribute="bottom" constant="8" symbolic="YES" type="default" id="HUc-oI-Ub6"/>
                             <constraint firstItem="EDm-re-Lef" firstAttribute="leading" secondItem="3" secondAttribute="leading" constant="20" symbolic="YES" type="default" id="Ho0-nx-Gui"/>
                             <constraint firstItem="OgG-PI-wkG" firstAttribute="top" secondItem="3" secondAttribute="top" constant="42" id="JkO-7a-SV9"/>
+                            <constraint firstAttribute="bottom" secondItem="pLD-Hq-E9X" secondAttribute="bottom" constant="58" id="Kmr-rm-eh4"/>
                             <constraint firstItem="q4Q-cE-pFi" firstAttribute="top" secondItem="BEF-5C-8wT" secondAttribute="top" type="default" id="Nnv-Cj-srS"/>
                             <constraint firstItem="DGx-mN-EuH" firstAttribute="top" secondItem="3" secondAttribute="top" constant="170" id="SV3-0B-R2m"/>
                             <constraint firstItem="40U-tX-Sob" firstAttribute="top" secondItem="veb-FF-frM" secondAttribute="top" type="default" id="TEz-L6-1Rf"/>
                             <constraint firstItem="40U-tX-Sob" firstAttribute="top" secondItem="3" secondAttribute="top" constant="106" id="VSG-ev-ck0"/>
                             <constraint firstItem="JQv-U8-mVB" firstAttribute="bottom" secondItem="l5C-kP-gVa" secondAttribute="bottom" type="default" id="VU2-ho-Xz6"/>
-                            <constraint firstItem="Hrd-wj-UlL" firstAttribute="top" secondItem="pLD-Hq-E9X" secondAttribute="bottom" constant="8" symbolic="YES" type="default" id="W7d-6q-xsi"/>
                             <constraint firstItem="HCX-Is-xFW" firstAttribute="trailing" secondItem="DGx-mN-EuH" secondAttribute="trailing" type="default" id="WEb-9e-luX"/>
+                            <constraint firstItem="pLD-Hq-E9X" firstAttribute="top" secondItem="3" secondAttribute="top" constant="240" id="Yfa-FW-81m"/>
                             <constraint firstItem="yBf-NT-6Ef" firstAttribute="top" secondItem="3" secondAttribute="top" constant="105" id="ZRO-aH-ZPD"/>
                             <constraint firstItem="pLD-Hq-E9X" firstAttribute="trailing" secondItem="tMB-ry-dgZ" secondAttribute="trailing" type="default" id="Zb8-DJ-h5h"/>
                             <constraint firstAttribute="trailing" secondItem="2m7-1P-VuT" secondAttribute="trailing" constant="20" symbolic="YES" type="default" id="bPo-SG-po4"/>
@@ -224,7 +223,6 @@
                             <constraint firstItem="JQv-U8-mVB" firstAttribute="top" secondItem="l5C-kP-gVa" secondAttribute="top" type="default" id="g2e-l4-Uzy"/>
                             <constraint firstItem="3LX-HG-Nht" firstAttribute="top" secondItem="tMB-ry-dgZ" secondAttribute="top" type="default" id="hZI-72-cGJ"/>
                             <constraint firstItem="0Vy-K8-XHK" firstAttribute="trailing" secondItem="q4Q-cE-pFi" secondAttribute="trailing" type="default" id="i7Q-G1-koc"/>
-                            <constraint firstItem="pLD-Hq-E9X" firstAttribute="top" secondItem="3" secondAttribute="top" constant="239" id="i8K-qh-po8"/>
                             <constraint firstItem="pLD-Hq-E9X" firstAttribute="leading" secondItem="3" secondAttribute="leading" constant="20" symbolic="YES" type="default" id="ir3-X8-q6F"/>
                             <constraint firstAttribute="trailing" secondItem="BEF-5C-8wT" secondAttribute="trailing" constant="28" id="jrK-08-T1F"/>
                             <constraint firstItem="ATh-lr-9gW" firstAttribute="top" secondItem="3" secondAttribute="top" constant="72" id="l4W-dX-0Xc"/>
@@ -325,53 +323,6 @@
             <point key="canvasLocation" x="1027" y="-713"/>
         </scene>
     </scenes>
-    <classes>
-        <class className="NSLayoutConstraint" superclassName="NSObject">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/NSLayoutConstraint.h"/>
-        </class>
-        <class className="PickerViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/PickerViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="didTouchCancelButton:"/>
-                <relationship kind="action" name="didTouchDoneButton:"/>
-                <relationship kind="outlet" name="cancelButton" candidateClass="UIBarButtonItem"/>
-                <relationship kind="outlet" name="doneButton" candidateClass="UIBarButtonItem"/>
-            </relationships>
-        </class>
-        <class className="ViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="appModeSegmentCtrlValueChanged:"/>
-                <relationship kind="action" name="appNameDidBegin:"/>
-                <relationship kind="action" name="appNameDidEndEditing:"/>
-                <relationship kind="action" name="didChangeAudioSwitchValue:"/>
-                <relationship kind="action" name="didChangeIconSwitchValue:"/>
-                <relationship kind="action" name="didTouchSendNotificationButton:"/>
-                <relationship kind="action" name="didTouchShutdownButton:"/>
-                <relationship kind="outlet" name="appModeSegmentController" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="appNameTextField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="audioLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="audioSwitch" candidateClass="UISwitch"/>
-                <relationship kind="outlet" name="audioTextField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="colorButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="defaultLangLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="iconLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="iconSwitch" candidateClass="UISwitch"/>
-                <relationship kind="outlet" name="iconTextField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="langButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="messageTypeButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="messageTypeLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="notificationEnTextField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="notificationLangTextField" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="notificationScrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="notificationTextView" candidateClass="UITextView"/>
-                <relationship kind="outlet" name="sendNotificationButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="shutdownButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="ttlLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="ttlTextField" candidateClass="UITextField"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>
