@@ -29,6 +29,7 @@
 #define BUF_SIZE 500
 #define TTL_MIN 30
 #define TTL_MAX 43200
+#define MAX_MSG 5
 
 /**
  * A function that allows us to enter QAMode
@@ -63,6 +64,33 @@ void Producer_SetupEnv(int8_t* inputMode)
         *inputMode = atoi(value);
 }
 
+struct keyValue texts[100];
+struct keyValue customAttributes[100];
+struct keyValue richAudioUrls[100];
+
+void FreeNotification()
+{
+    int8_t i;
+
+    for (i = 0 ; i < MAX_MSG ; i++)
+    {
+        free((char*)texts[i].key);
+        free((char*)texts[i].value);
+    }
+
+    for (i = 0 ; i < MAX_MSG ; i++)
+    {
+        free((char*)customAttributes[i].key);
+        free((char*)customAttributes[i].value);
+    }
+
+    for (i = 0 ; i < MAX_MSG ; i++)
+    {
+        free((char*)richAudioUrls[i].key);
+        free((char*)richAudioUrls[i].value);
+    }
+}
+
 void GetNotificationFromUser()
 {
     char buf[BUF_SIZE];
@@ -71,7 +99,7 @@ void GetNotificationFromUser()
     int8_t numCustomAttributes = 0;
     int8_t numRichAudioUrls = 0;
     uint16_t ttl = TTL_MIN;
-
+    int8_t i;
 
     printf("Please enter the messageType.\n");
     printf("Empty string or invalid input will default to 0\n");
@@ -88,23 +116,20 @@ void GetNotificationFromUser()
         }
     }
 
-    printf("Please enter the number of languages you wish to send the message in. Maximum 5\n");
+    printf("Please enter the number of languages you wish to send the message in. Maximum %d\n",MAX_MSG);
     printf("Empty string or invalid data will default to 1\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
             numMessages = atoi(buf);
-            if (numMessages < 1 || numMessages > 5)
+            if (numMessages < 1 || numMessages > MAX_MSG)
                 numMessages = 1;
         }
     }
 
-    struct keyValue texts[numMessages];
-    int8_t i;
-
     for (i = 0; i < numMessages; i++) {
-        char lang[1024] = "en";
-        char msg[1024] = "Hello Default AJL World";
+        char *lang = NULL;
+        char *msg = NULL;
 
         printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
@@ -119,22 +144,20 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(msg, buf);
         }
-        asprintf(&texts[i].key, "%s", lang);
-        asprintf(&texts[i].value, "%s", msg);
+        asprintf((char**)&texts[i].key, "%s", lang);
+        asprintf((char**)&texts[i].value, "%s", msg);
     }
 
-    printf("Please enter the number of Custom Attributes you wish to send. Maximum 5\n");
+    printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n",MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
             numCustomAttributes = atoi(buf);
-            if (numCustomAttributes > 5)
+            if (numCustomAttributes > MAX_MSG)
                 numCustomAttributes = 0;
         }
     }
-
-    struct keyValue customAttributes[numCustomAttributes];
 
     for (i = 0; i < numCustomAttributes; i++) {
         char key[BUF_SIZE] = "";
@@ -153,8 +176,8 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(val, buf);
         }
-        asprintf(&customAttributes[i].key, "%s", key);
-        asprintf(&customAttributes[i].value, "%s", val);
+        asprintf((char**)&customAttributes[i].key, "%s", key);
+        asprintf((char**)&customAttributes[i].value, "%s", val);
     }
 
     printf("Please enter the ttl.\n");
@@ -175,19 +198,17 @@ void GetNotificationFromUser()
             strcpy(richIconUrl, buf);
     }
 
-    printf("Please enter the number of rich audio urls you wish to send. Maximum 5\n");
+    printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n",MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
             numRichAudioUrls = atoi(buf);
-            if (numRichAudioUrls > 5)
+            if (numRichAudioUrls > MAX_MSG)
                 numRichAudioUrls = 0;
         }
     }
 
-
-    struct keyValue richAudioUrls[numRichAudioUrls];
 
     for (i = 0; i < numRichAudioUrls; i++) {
         char lang[1024] = "en";
@@ -206,8 +227,8 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(url, buf);
         }
-        asprintf(&richAudioUrls[i].key, "%s", lang);
-        asprintf(&richAudioUrls[i].value, "%s", url);
+        asprintf((char**)&richAudioUrls[i].key, "%s", lang);
+        asprintf((char**)&richAudioUrls[i].value, "%s", url);
     }
 
     printf("Please enter an optional control panel service object path. Max 499 characters.\n");
