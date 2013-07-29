@@ -1,0 +1,17 @@
+*.a
+*.class
+*.jar
+*.o
+*.so
+*~
+.sconsign.dblite
+bin
+build
+deploy
+docs
+gen
+lib
+local.properties
+obj*
+QA
+alljoyn-daemon
