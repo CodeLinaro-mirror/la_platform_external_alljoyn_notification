@@ -9,3 +9,7 @@ lib
 build
 obj*
 .sconsign.dblite
+ajlite.nvram
+.cproject
+.project
+.settings/*
