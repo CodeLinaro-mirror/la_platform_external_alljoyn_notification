@@ -16,6 +16,7 @@
 
 package org.alljoyn.ns;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -25,9 +26,10 @@ import org.alljoyn.ns.commons.GenericLogger;
 import org.alljoyn.ns.commons.NativePlatform;
 import org.alljoyn.ns.commons.NativePlatformFactory;
 import org.alljoyn.ns.commons.NativePlatformFactoryException;
-import org.alljoyn.services.common.storage.PropertyStore;
-import org.alljoyn.services.common.storage.PropertyStore.Filter;
-import org.alljoyn.services.common.utils.Property;
+import org.alljoyn.services.android.storage.Property;
+import org.alljoyn.services.common.PropertyStore;
+import org.alljoyn.services.common.PropertyStore.Filter;
+import org.alljoyn.services.common.PropertyStoreException;
 
 
 /** 
@@ -86,7 +88,12 @@ public class NotificationSender {
 		}
 		
 		//get a map of the configuration parameters 
-   	    Map<String, Object> config = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
+   	    Map<String, Object> config = new HashMap<String, Object>(); 
+   	    try {
+			propertyStore.readAll(Property.NO_LANGUAGE, Filter.READ, config);
+		} catch (PropertyStoreException pse) {
+			throw new NotificationServiceException("Failed to read the PropertyStore, Error: '" + pse.getMessage() + "'");
+		}
    	    
    	    String deviceId   = (String)config.get(AboutKeys.ABOUT_DEVICE_ID);
    	    if ( deviceId == null || deviceId.length() == 0 ) {

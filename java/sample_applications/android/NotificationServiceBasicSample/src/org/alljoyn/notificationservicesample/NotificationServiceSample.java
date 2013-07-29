@@ -35,10 +35,11 @@ import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
 import org.alljoyn.ns.RichAudioUrl;
-import org.alljoyn.services.common.storage.PropertyStore;
-import org.alljoyn.services.common.storage.PropertyStore.Filter;
-import org.alljoyn.services.common.storage.PropertyStoreImpl;
-import org.alljoyn.services.common.utils.Property;
+import org.alljoyn.services.android.storage.Property;
+import org.alljoyn.services.android.storage.PropertyStoreImpl;
+import org.alljoyn.services.common.PropertyStore;
+import org.alljoyn.services.common.PropertyStore.Filter;
+import org.alljoyn.services.common.PropertyStoreException;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -186,21 +187,25 @@ public class NotificationServiceSample extends Activity implements NotificationR
 		try {
 			
 			//////start about 
-			PropertyStore propertyStore = new PropertyStoreImpl(this);
-			Map<String, Object> config  = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
+			Map<String, Object> config      = new HashMap<String, Object>();
+			PropertyStoreImpl propertyStore = new PropertyStoreImpl(this);
+			propertyStore.readAll(Property.NO_LANGUAGE, Filter.READ, config);
 			
 			String deviceName = (String)config.get(AboutKeys.ABOUT_DEVICE_NAME);
 	   	    if ( deviceName == null || deviceName.length() == 0 ) {
-	   	    	propertyStore.setValue(AboutKeys.ABOUT_DEVICE_NAME, "DoorChecker", "en");
+	   	    	propertyStore.setValue(AboutKeys.ABOUT_DEVICE_NAME, "DoorChecker", Property.NO_LANGUAGE);
 	   	    }
 	   	    
 	   	    String appName    = (String)config.get(AboutKeys.ABOUT_APP_NAME); 
 	   	    if ( appName == null || appName.length() == 0 ) {
-		        propertyStore.setValue(AboutKeys.ABOUT_APP_NAME, "Freezer" , "en");
+		        propertyStore.setValue(AboutKeys.ABOUT_APP_NAME, "Freezer" , Property.NO_LANGUAGE);
 	   	    }
 			
 			nSender = nService.initSend(bus, propertyStore);
 		}//try
+		catch(PropertyStoreException pse) {
+			Log.e(TAG, "Failed to store settings in the PropertyStore, Error: '" + pse.getMessage() + "'");
+		}
 		catch(NotificationServiceException nse) {
 			Log.e(TAG, "NotificationService sender failed, Error: " + nse.getMessage());
 		}

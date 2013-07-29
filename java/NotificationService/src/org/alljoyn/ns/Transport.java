@@ -394,7 +394,7 @@ class Transport implements AnnouncementHandler {
 	 * Called on received an Announcement signal
 	 */
 	@Override
-	public void onAnnouncement(String serviceName, short port, BusObjectDescription[] objectDescriptions, Map<String, Object> serviceMetadata) {
+	public void onAnnouncement(String serviceName, short port, BusObjectDescription[] objectDescriptions, Map<String, Variant> serviceMetadata) {
 		GenericLogger logger;
 		try {
 			logger = getLogger();

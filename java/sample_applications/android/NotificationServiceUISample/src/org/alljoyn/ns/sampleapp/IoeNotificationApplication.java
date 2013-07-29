@@ -16,6 +16,7 @@
 
 package org.alljoyn.ns.sampleapp;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -36,10 +37,10 @@ import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
 import org.alljoyn.ns.RichAudioUrl;
-import org.alljoyn.services.common.storage.PropertyStore;
-import org.alljoyn.services.common.storage.PropertyStore.Filter;
-import org.alljoyn.services.common.storage.PropertyStoreImpl;
-import org.alljoyn.services.common.utils.Property;
+import org.alljoyn.services.android.storage.Property;
+import org.alljoyn.services.android.storage.PropertyStoreImpl;
+import org.alljoyn.services.common.PropertyStore.Filter;
+import org.alljoyn.services.common.PropertyStoreException;
 
 import android.app.Application;
 import android.app.NotificationManager;
@@ -208,9 +209,10 @@ public class IoeNotificationApplication extends Application implements Notificat
 				prepareAJ();
 			}
 			
-			//////start about 
-			PropertyStore propertyStore = new PropertyStoreImpl(this);
-            Map<String, Object> config  = propertyStore.ReadAll(Property.NO_LANGUAGE, Filter.READ);
+			//////start about
+            Map<String, Object> config  = new HashMap<String, Object>();
+			PropertyStoreImpl propertyStore = new PropertyStoreImpl(this);
+			propertyStore.readAll(Property.NO_LANGUAGE, Filter.READ, config);
 			
 			String deviceName = (String)config.get(AboutKeys.ABOUT_DEVICE_NAME);
 	   	    if ( deviceName == null || deviceName.length() == 0 ) {
@@ -229,7 +231,15 @@ public class IoeNotificationApplication extends Application implements Notificat
 			
             notificationSender = notificationService.initSend(bus, propertyStore);
             isSenderStarted    = true;
-		}  catch (NotificationServiceException nse) {
+		}
+		catch (PropertyStoreException pse) {
+			Log.e(TAG,"Failed on startSender - Failed to store sender settings in the PropertyStore, Error: '" + pse.getMessage() + "'");
+			showToast("Failed to start sender");
+			vibrate();
+			Log.d(TAG, "Set the UI as shutdown");
+			myActiv.onShutdownClicked(false);
+		}
+		catch (NotificationServiceException nse) {
 			Log.e(TAG,"Failed on startSender - can't create a notificationSender error: " + nse.getMessage());
 			showToast("Failed to start sender");
 			vibrate();

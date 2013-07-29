@@ -21,7 +21,7 @@ import org.alljoyn.ns.commons.GenericLogger;
 import org.alljoyn.ns.commons.NativePlatform;
 import org.alljoyn.ns.commons.NativePlatformFactory;
 import org.alljoyn.ns.commons.NativePlatformFactoryException;
-import org.alljoyn.services.common.storage.PropertyStore;
+import org.alljoyn.services.common.PropertyStore;
 
 
 /**

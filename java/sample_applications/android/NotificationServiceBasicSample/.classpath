@@ -4,6 +4,9 @@
 	<classpathentry exported="true" kind="lib" path="libs/NotificationService.jar" sourcepath="libs/NotificationService_src.jar"/>
 	<classpathentry exported="true" kind="lib" path="libs/NSCommons.jar" sourcepath="libs/NSCommons_src.jar"/>
 	<classpathentry exported="true" kind="lib" path="libs/NSNativePlatformAndr.jar" sourcepath="libs/NSNativePlatformAndr_src.jar"/>
+	<classpathentry exported="true" kind="lib" path="libs/alljoyn_about.jar"/>
+	<classpathentry exported="true" kind="lib" path="libs/alljoyn_apps_android_utils.jar"/>
+	<classpathentry exported="true" kind="lib" path="libs/alljoyn_services_common.jar"/>
 	<classpathentry kind="con" path="com.android.ide.eclipse.adt.ANDROID_FRAMEWORK"/>
 	<classpathentry kind="con" path="com.android.ide.eclipse.adt.LIBRARIES"/>
 	<classpathentry kind="src" path="src"/>
