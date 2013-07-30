@@ -12,13 +12,75 @@
   See the license for the specific language governing permissions and limitations under the license.
 -->
  
- <project name="NSNativePlatformAndr" basedir="." default="jar">
+ <project name="NSNativePlatformAndr" basedir="." default="produce_ui_sample">
+     
+     
+     
+    <!--  ========================================================   -->
+    
+    
+        <!-- The local.properties file is created and updated by the 'android' tool.
+         It contains the path to the SDK. It should *NOT* be checked into
+         Version Control Systems. -->
+	    <property file="local.properties" />
+	
+	    <!-- The ant.properties file can be created by you. It is only edited by the
+	         'android' tool to add properties to it.
+	         This is the place to change some Ant specific build properties.
+	         Here are some properties you may want to change/update:
+	
+	         source.dir
+	             The name of the source directory. Default is 'src'.
+	         out.dir
+	             The name of the output directory. Default is 'bin'.
+	
+	         For other overridable properties, look at the beginning of the rules
+	         files in the SDK, at tools/ant/build.xml
+	
+	         Properties related to the SDK location or the project target should
+	         be updated using the 'android' tool with the 'update' action.
+	
+	         This file is an integral part of the build system for your
+	         application and should be checked into Version Control Systems.
+	
+	         -->
+	    <property file="ant.properties" />
+	
+	    <!-- if sdk.dir was not set from one of the property file, then
+	         get it from the ANDROID_HOME env var.
+	         This must be done before we load project.properties since
+	         the proguard config can use sdk.dir -->
+	    <property environment="env" />
+	    <condition property="sdk.dir" value="${env.ANDROID_HOME}">
+	        <isset property="env.ANDROID_HOME" />
+	    </condition>
+	
+	    <!-- The project.properties file is created and updated by the 'android'
+	         tool, as well as ADT.
+	
+	         This contains project specific properties such as project target, and library
+	         dependencies. Lower level build properties are stored in ant.properties
+	         (or in .classpath for Eclipse projects).
+	
+	         This file is an integral part of the build system for your
+	         application and should be checked into Version Control Systems. -->
+	    <loadproperties srcFile="project.properties" />
+	
+	    <!-- quick check on sdk.dir -->
+	    <fail
+	            message="sdk.dir is missing. Make sure to generate local.properties using 'android update project' or to inject it through the ANDROID_HOME environment variable."
+	            unless="sdk.dir"
+	    />
+    
+    
+    <!-- =============================================================  -->
+     
      <property name="src.dir"     value="src" />
      <property name="libs.dir"    value="libs"/>
-     <property name="compilelib.dir" value="compilelib"/>
      <property name="build.dir"   value="build"/>
      <property name="classes.dir" value="${build.dir}/classes" />
      <property name="deploy.dir"  value="${build.dir}/deploy" />
+     <property name="andr.compile.dir" value="${sdk.dir}/platforms/${target}"/>
      
      <property name="commons.dir" value="../../NotificationServiceCommons/" />
      <property name="commons.ant" value="${commons.dir}/build.xml"/> 
@@ -26,12 +88,11 @@
      <property name="notifsrvc.dir" value="../../NotificationService" />
      <property name="notifsrvc.ant" value="${notifsrvc.dir}/build.xml"/> 
      
-     <!-- FOR DEV ONLY  -->
-     <property name="andrsample.dir.lib" value="../../sample_applications/android/NotificationServiceBasicSample/libs/"/>
-     <property name="andrsample_ui.dir.lib" value="../../sample_applications/android/NotificationServiceUISample/libs/"/>
-     <property name="andrsupport.dir.lib" value="../../sample_applications/android/NotificationServiceUISample/libs/"/>
-     <property name="andrinternal.dir" value="../../../../internal/notification/java/native_platform/NotificationServiceNativePlatformAndroid/"/>
-     <!-- ***** -->
+     <!-- For building the sample apps  -->
+     <property name="andrsample_ui.dir" value="../../sample_applications/android/NotificationServiceUISample" />
+     <property name="andrsample_ui.dir.lib" value="${andrsample_ui.dir}/libs/"/>
+          
+     <!-- ***************************************************************** -->
      
      <target name="clean">
          <echo message="Cleaning ${ant.project.name} ${build.dir} directory..."/>
@@ -95,18 +156,15 @@
          </copy>        
          
           <path id="classpath">
+                
                 <fileset dir="${deploy.dir}" includes="**/*.jar"/>
-                <!--
-                    Since we filtered out android native JARs  we still need to add them to the classpath
-                 -->
-                <fileset dir="${andrinternal.dir}" includes="android*"/>
-                <fileset dir="${andrinternal.dir}" includes="**/*.jar"/>
+                <fileset dir="${andr.compile.dir}" includes="**/*.jar"/>
           </path>
          
-         <echo message="${ant.project.name} Compile project"/>
-         <!--
-            We don't want to compile android classes with its dependencies.
-            Compile just org.alljoyn.ioe.... package. 
+          <echo message="${ant.project.name} Compile project"/>
+          <!--
+             We don't want to compile android classes with its dependencies.
+             Compile just org.alljoyn.ioe.... package. 
           -->
           <javac source="1.6" target="1.6" srcdir="${src.dir}/org/alljoyn" destdir="${classes.dir}" classpathref="classpath" debug="true" includeantruntime="false"/>
      </target>
@@ -114,26 +172,22 @@
      <target name="jar" depends="compile">               
           <echo message="${ant.project.name} Creates compiled JAR file"/>
           <jar destfile="${deploy.dir}/${ant.project.name}.jar" basedir="${classes.dir}" />
-         
+          <echo message="${ant.project.name}_src Creates JAR file of sources"/>
+          <jar destfile="${deploy.dir}/${ant.project.name}_src.jar" basedir="${src.dir}" />
      </target>
      
      <!--
         For DEV only, copies all the content of ${deploy.dir} to ${andrsample.dir.lib} 
       -->
-     <target name="load_basic_sample">
-         <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample.dir.lib}"/>
-         <echo message="copy from ${andrinternal.dir}/libs to get the android jar"/>
-         <copy todir="${andrsample.dir.lib}" >
-              <fileset dir="${deploy.dir}" includes="**/*"/>     
-              <fileset dir="${andrinternal.dir}libs" includes="*.jar"/>
-         </copy>           
+     <target name="produce_ui_sample" depends="jar">
+         <echo message="${ant.project.name} Create the UISampleApp, build APK"/>
+         <copy todir="${andrsample_ui.dir.lib}" >
+                <fileset dir="${deploy.dir}" includes="**/*"/>
+                <!-- The NotifictionServiceUI sample depends on the android-support-v4.jar -->
+                <fileset dir="${sdk.dir}/extras/android/support/v4" includes="**/*.jar"/>
+         </copy>
+         
+         <ant antfile="${andrsample_ui.dir}/build.xml" target="debug" inheritAll="false"/>
      </target>
      
-     <target name="load_ui_sample">
-         <echo message="${ant.project.name} For DEV only, copies all the content of ${deploy.dir} to ${andrsample_ui.dir.lib}"/>
-         <copy todir="${andrsample_ui.dir.lib}" >
-              <fileset dir="${deploy.dir}" includes="**/*"/>
-              <fileset dir="${andrinternal.dir}libs" includes="*.jar"/>
-         </copy>  
-     </target>
  </project>
