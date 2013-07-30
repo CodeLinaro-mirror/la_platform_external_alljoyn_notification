@@ -1,0 +1,49 @@
+# Copyright 2013, Qualcomm Innovation Center, Inc.
+#
+#    All rights reserved.
+#    This file is licensed under the 3-clause BSD license in the NOTICE.txt
+#    file for this project. A copy of the 3-clause BSD license is found at:
+#
+#        http://opensource.org/licenses/BSD-3-Clause. 
+#
+#    Unless required by applicable law or agreed to in writing, software
+#    distributed under the license is distributed on an "AS IS" BASIS,
+#    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#    See the license for the specific language governing permissions and
+#    limitations under the license.
+
+Import('env')
+
+# Dependent Projects
+if not env.has_key('_ALLJOYNCORE_'):
+    env.SConscript('../../../alljoyn_core/SConscript')
+if not env.has_key('_ALLJOYN_ABOUT_'):
+    env.SConscript('../../about/cpp/SConscript')
+
+env['_ALLJOYN_NOTIFICATIONS_'] = True
+
+nsenv = env.Clone()
+
+nsenv['NS_DISTDIR'] = nsenv['DISTDIR'] + '/services'
+
+nsenv.Append(LIBS = ['alljoyn_about'])
+
+Export('nsenv')
+
+nsenv.Append(CPPPATH = ['$NS_DISTDIR/inc', 'inc'])
+nsenv.Append(LIBPATH = ['$NS_DISTDIR/lib'])
+
+nsenv.VariantDir('$OBJDIR', 'src', duplicate = 0)
+nsenv.VariantDir('$OBJDIR/samples', 'samples', duplicate = 0)
+
+headers = nsenv.Install('$NS_DISTDIR/inc/alljoyn/notification', nsenv.Glob('inc/alljoyn/notification/*.h'))
+libs = nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('$OBJDIR/SConscript'))
+samples = nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('$OBJDIR/samples/SConscript'))
+
+# Build docs
+installDocs = nsenv.SConscript('docs/SConscript')
+nsenv.Depends(installDocs, nsenv.Glob('*.h'));
+
+returnValue = libs + samples + headers + installDocs
+
+Return('returnValue')
