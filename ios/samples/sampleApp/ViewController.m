@@ -165,22 +165,12 @@ int notificationCnt = 0;
 #pragma mark-IBAction Methods
 - (IBAction)didTouchShutdownButton:(id)sender
 {
-    if (isConsumerOn) {
+    if (isConsumerOn)
         [self stopConsumer];
-    } else if (isProducerOn) {
+    if (isProducerOn) 
         [self stopProducer];
-    }
-    //TODO: clean and exit
-    self.shutdownButton.alpha = false;
     
-//    NotificationServiceSampleUtil::aboutServiceDestory();
-//    if (myLogger) {
-//        delete myLogger;
-//    }
-//    if (self.busAttachment)
-//       [self.busAttachment stop];
-//    
-    //exit(0);
+    self.shutdownButton.alpha = false;
 }
 
 - (IBAction)appModeSegmentCtrlValueChanged:(id)sender
@@ -190,7 +180,6 @@ int notificationCnt = 0;
     // 1 - Consumer
     // 2 - Both
     
-    //NSLog(@"user choose %ld, seg index: %@", (long)self.appModeSegmentController.selectedSegmentIndex, [self.appModeSegmentController titleForSegmentAtIndex: self.appModeSegmentController.selectedSegmentIndex]);
     int appMode;
     
     appMode = self.appModeSegmentController.selectedSegmentIndex;
@@ -206,7 +195,6 @@ int notificationCnt = 0;
                 [self startProducer];
                 //TODO: revert bg color
             }
-//            isProducerOn = !isProducerOn;
             break;
         case 1:
             if (isConsumerOn) {
@@ -216,7 +204,6 @@ int notificationCnt = 0;
                 [self startConsumer];
                 //TODO: revert bg color
             }
-//            isConsumerOn = !isConsumerOn;
             break;
     }
     
@@ -225,42 +212,23 @@ int notificationCnt = 0;
 
 - (void)addUITextViewToScrollView:(NSString*)ntext
 {
-//    [self.scrollView setPagingEnabled:YES]
-//    UITextView* someView = [[UITextView alloc] init];
-//    CGRect frame = CGRectMake(20, 40, 250, 50);
     CGRect scrollViewFrame = self.notificationScrollView.frame;
     CGFloat txtViewHeight = 15;
-    CGFloat txtViewSpace = 1;//(tvFrame.size.height/60)
+    CGFloat txtViewSpace = 1;
     CGFloat txtViewOriginX = 0;
     CGFloat txtViewOriginY = 0;
     
-    //CGRect tvFrame = CGRectMake(0,0, scrollViewFrame.size.width, 20); //igal
     CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
     tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
     UITextView *someView = [[UITextView alloc] initWithFrame:tvFrame];
     [someView setBackgroundColor:[UIColor whiteColor]];
     [someView setText:ntext];
-        someView.frame = tvFrame;
-    NSLog(@"*********addUITextViewToScrollView");
-    
+        someView.frame = tvFrame;    
     [someView setScrollEnabled:NO];
     [self.notificationScrollView addSubview:someView];
-//    [self.notificationScrollView setScrollEnabled:YES];
-//    [self.view addSubview:self.notificationScrollView];
-//    [self.view addSubview:self.notificationScrollView];
-//    
-//    (void)constructedViewsForArray:(NSArray*)_listOfItems {
-//    [_scrollView setContentSize:CGSizeMake(_listOfItems.count * 160, _scrollView.frame.size.height)];
-//
-//        for (int i = 0; i<[_listOfItems count];i++) {
-//            UIView *aView = [[UIView alloc]init];
-//            UILabel *test = [[UILabel alloc]initWithFrame:CGRectMake(0, 20, 100, 20)];
-//            frame.origin.x=((frame.size.width+5)*i+5);
-//            aView.frame = frame;
-//            [_scrollView addSubview:aView];
-//        }
-//    }
      notificationCnt++;
+    NSLog(@"*********UITextView has been added");
+
 }
 
 - (IBAction)didTouchSendNotificationButton:(id)sender
@@ -421,8 +389,6 @@ int notificationCnt = 0;
 {
     //show QNSNotification on self.notificationScrollView
     NSLog(@"**************GOT NEW MESSAGE");
-    //    UITextField* uitf = [[UITextField alloc] init];
-    
     NSString* nstr = @"";
     
     //show notification only if (appName is DISPLAY_ALL) || (received app name matches appName)
@@ -659,8 +625,8 @@ int notificationCnt = 0;
     {
         //#ifdef USE_SAMPLE_LOGGER
         if (myLogger)
-            delete myLogger;
-//            myLogger = nil;
+//            delete myLogger;
+            myLogger = nil;
         //#endif
         self.busAttachment = nil;
     }
