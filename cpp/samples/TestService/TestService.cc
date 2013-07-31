@@ -596,7 +596,7 @@ bool processInput(const qcc::String& input, qcc::String& funcName, std::map<qcc:
 }
 
 
-int32_t main(int32_t argc, char* argv[])
+int main(int argc, char* argv[])
 {
     TestFunction testFunctions[NUM_OF_FUNCTIONS];
     createListOfFunctions(testFunctions);
