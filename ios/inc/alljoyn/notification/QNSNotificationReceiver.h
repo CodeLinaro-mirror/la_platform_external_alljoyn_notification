@@ -18,7 +18,7 @@
 #define QNSNOTIFICATIONRECEIVER_H_
 
 #import <Foundation/Foundation.h>
-#include "NotificationReceiver.h" 
+#include "NotificationReceiver.h"
 #include "QNSNotification.h"
 
 //@interface QNSNotificationReceiver : NSObject
@@ -31,7 +31,7 @@
  * @param notification the notification that is received
  */
 
-- (void)receive:(QNSNotification *)notification;
+- (void)receive:(QNSNotification*)notification;
 
 @end
 #endif

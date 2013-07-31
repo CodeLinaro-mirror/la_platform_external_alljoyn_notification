@@ -301,7 +301,7 @@ int32_t main()
 
         propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
         status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl,
-        		notificationBusListener, SERVICE_PORT);
+                                                                    notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
             return 1;
@@ -311,13 +311,13 @@ int32_t main()
             std::cout << "Could not initialize the sender" << std::endl;
             continue;
         }
-        
+
         status = NotificationServiceSampleUtil::aboutServiceAnnounce();
         if (status != ER_OK) {
             std::cout << "Could not announce." << std::endl;
             return 1;
         }
-        
+
         Notification notification(messageType, vecMessages);
         notification.setCustomAttributes(customAttributes);
         notification.setRichAudioUrl(richAudioUrl);
@@ -351,7 +351,7 @@ int32_t main()
 #endif
     NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
     if (notificationBusListener)
-    	delete notificationBusListener;
+        delete notificationBusListener;
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
     if (bus)

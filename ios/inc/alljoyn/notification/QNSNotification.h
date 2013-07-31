@@ -47,24 +47,24 @@
 //- (std::map<qcc::String, qcc::String>)convertCustomAttributesNSMutableDictionary; //TODO:should it be exposed?
 
 - (QNSNotification*)initWithMessageId:(int32_t) messageId
-                          messageType:(QNSNotificationMessageType) messageType
-                             deviceId:(NSString *) deviceId
-                           deviceName:(NSString *) deviceName
-                                appId:(NSString *) appId
-                              appName:(NSString *) appName
-                               sender:(NSString *) sender
-                     customAttributes:(NSMutableDictionary *) customAttributes
-                     notificationText:(NSMutableArray *) notificationText
-                         richAudioUrl:(NSMutableArray *) richAudioUrl
-                          richIconUrl:(NSString *) richIconUrl
-        controlPanelServiceObjectPath:(NSString *) controlPanelServiceObjectPath;
+   messageType:(QNSNotificationMessageType) messageType
+   deviceId:(NSString*) deviceId
+   deviceName:(NSString*) deviceName
+   appId:(NSString*) appId
+   appName:(NSString*) appName
+   sender:(NSString*) sender
+   customAttributes:(NSMutableDictionary*) customAttributes
+   notificationText:(NSMutableArray*) notificationText
+   richAudioUrl:(NSMutableArray*) richAudioUrl
+   richIconUrl:(NSString*) richIconUrl
+   controlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath;
 
 /**
  * Construct for Notification
  * @param messageType
  * @param notificationText
  */
-- (QNSNotification *)initWithMessageType:(QNSNotificationMessageType) messageType andNotificationText:(NSMutableArray *) notificationText;
+- (QNSNotification*)initWithMessageType:(QNSNotificationMessageType) messageType andNotificationText:(NSMutableArray*) notificationText;
 
 //Getters
 
@@ -79,32 +79,32 @@
  * Get the device Id
  * @return deviceId
  */
-- (NSString *)getDeviceId;
+- (NSString*)getDeviceId;
 
 /**
  * Get the Device Name
  * @return deviceName
  */
-- (NSString *)getDeviceName;
+- (NSString*)getDeviceName;
 
 /**
  * Get the app Id
  * @return appId
  */
-- (NSString *)getAppId;
+- (NSString*)getAppId;
 
 /**
  * Get the app Name
  * @return appName
  */
-- (NSString *)getAppName;
+- (NSString*)getAppName;
 
 /**
  * Get the map of customAttributes
  * @return customAttributes
  */
 //const std::map<qcc::String, qcc::String>& getCustomAttributes() const; //TODO
-- (NSMutableDictionary *)getCustomAttributes;
+- (NSMutableDictionary*)getCustomAttributes;
 
 /**
  * Get the Message Id
@@ -116,7 +116,7 @@
  * Get the Sender
  * @return Sender
  */
-- (NSString *)getSenderBusName;
+- (NSString*)getSenderBusName;
 
 /**
  * Get the MessageType
@@ -131,26 +131,26 @@
  */
 //const std::vector<NotificationText>& getText; //TODO
 //- (std::vector<NotificationText>)getText;
-- (NSMutableArray *)getText;
+- (NSMutableArray*)getText;
 
 /**
  * Get the Rich Icon Url
  * @return RichIconUrl
  */
-- (NSString *)getRichIconUrl;
+- (NSString*)getRichIconUrl;
 
 /**
  * Get the Rich Audio Urls
  * @return RichAudioUrl
  */
 //const std::vector<RichAudioUrl>& getRichAudioUrl() const; //TODO
-- (NSMutableArray *)getRichAudioUrl;
+- (NSMutableArray*)getRichAudioUrl;
 
 /**
  * Get the ControlPanelService object path
  * @return ControlPanelServiceObjectPath
  */
-- (NSString *)getControlPanelServiceObjectPath;
+- (NSString*)getControlPanelServiceObjectPath;
 
 //Setters
 
@@ -158,37 +158,37 @@
  * Set the App Id of the Notification
  * @param appId
  */
-- (void)setAppId:(NSString *) appId;
+- (void)setAppId:(NSString*) appId;
 
 /**
  * Set the App Name of the Notification
  * @param appName
  */
-- (void)setAppName:(NSString *) appName;
+- (void)setAppName:(NSString*) appName;
 
 /**
  * Set the Control Panel Service Object Path of the Notification
  * @param controlPanelServiceObjectPath
  */
-- (void)setControlPanelServiceObjectPath:(NSString *) controlPanelServiceObjectPath;
+- (void)setControlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath;
 
 /**
  * Set the Custom Attributed of the Notification
  * @param customAttributes
  */
-- (void)setCustomAttributes:(NSMutableDictionary *) customAttributes;
+- (void)setCustomAttributes:(NSMutableDictionary*) customAttributes;
 
 /**
  * Set the deviceId of the Notification
  * @param deviceId
  */
-- (void)setDeviceId:(NSString *) deviceId;
+- (void)setDeviceId:(NSString*) deviceId;
 
 /**
  * Set the deviceName of the Notification
  * @param deviceName
  */
-- (void)setDeviceName:(NSString *) deviceName;
+- (void)setDeviceName:(NSString*) deviceName;
 
 /**
  * Set the messageId of the Notification
@@ -200,19 +200,19 @@
  * Set the richAudioUrl of the Notification
  * @param richAudioUrl
  */
-- (void)setRichAudioUrl:(NSMutableArray *) richAudioUrl;
+- (void)setRichAudioUrl:(NSMutableArray*) richAudioUrl;
 
 /**
  * Set the richIconUrl of the Notification
  * @param richIconUrl
  */
-- (void)setRichIconUrl:(NSString *) richIconUrl;
+- (void)setRichIconUrl:(NSString*) richIconUrl;
 
 /**
  * Set the sender of the Notification
  * @param sender
  */
-- (void)setSender:(NSString *) sender;
+- (void)setSender:(NSString*) sender;
 
 - (void)createQnsNotificationTextArray;
 

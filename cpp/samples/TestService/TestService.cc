@@ -72,7 +72,7 @@ void resetParams()
 bool createService(std::map<qcc::String, qcc::String>& params)
 {
     // Initialize Service object and sent it Notification Receiver object
-	if (!testBus) {
+    if (!testBus) {
         testBus = NotificationServiceSampleUtil::prepareBusAttachment();
         if (testBus == NULL) {
             std::cout << "Could not initialize BusAttachment." << std::endl;
@@ -91,11 +91,11 @@ bool initSend(std::map<qcc::String, qcc::String>& params)
                                                                             params["device_id"].c_str(), params["device_name"].c_str());
 
     if (!notificationBusListener)
-    	notificationBusListener = new NotificationBusListener();
+        notificationBusListener = new NotificationBusListener();
 
     QStatus status;
     status = NotificationServiceSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
-    		notificationBusListener, SERVICE_PORT);
+                                                                notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
@@ -238,8 +238,8 @@ bool shutdown(std::map<qcc::String, qcc::String>& params)
     // clean up
     NotificationServiceSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
     if (notificationBusListener) {
-    	delete notificationBusListener;
-    	notificationBusListener = 0;
+        delete notificationBusListener;
+        notificationBusListener = 0;
     }
 
     if (propertyStoreImpl) {

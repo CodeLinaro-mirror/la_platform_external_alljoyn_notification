@@ -72,20 +72,17 @@ void FreeNotification()
 {
     int8_t i;
 
-    for (i = 0 ; i < MAX_MSG ; i++)
-    {
+    for (i = 0; i < MAX_MSG; i++) {
         free((char*)texts[i].key);
         free((char*)texts[i].value);
     }
 
-    for (i = 0 ; i < MAX_MSG ; i++)
-    {
+    for (i = 0; i < MAX_MSG; i++) {
         free((char*)customAttributes[i].key);
         free((char*)customAttributes[i].value);
     }
 
-    for (i = 0 ; i < MAX_MSG ; i++)
-    {
+    for (i = 0; i < MAX_MSG; i++) {
         free((char*)richAudioUrls[i].key);
         free((char*)richAudioUrls[i].value);
     }
@@ -116,7 +113,7 @@ void GetNotificationFromUser()
         }
     }
 
-    printf("Please enter the number of languages you wish to send the message in. Maximum %d\n",MAX_MSG);
+    printf("Please enter the number of languages you wish to send the message in. Maximum %d\n", MAX_MSG);
     printf("Empty string or invalid data will default to 1\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
@@ -128,8 +125,8 @@ void GetNotificationFromUser()
     }
 
     for (i = 0; i < numMessages; i++) {
-        char *lang = NULL;
-        char *msg = NULL;
+        char*lang = NULL;
+        char*msg = NULL;
 
         printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
@@ -148,7 +145,7 @@ void GetNotificationFromUser()
         asprintf((char**)&texts[i].value, "%s", msg);
     }
 
-    printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n",MAX_MSG);
+    printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n", MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
@@ -198,7 +195,7 @@ void GetNotificationFromUser()
             strcpy(richIconUrl, buf);
     }
 
-    printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n",MAX_MSG);
+    printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n", MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {

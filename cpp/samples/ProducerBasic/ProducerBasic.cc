@@ -154,7 +154,7 @@ int32_t main()
 #endif
     NotificationServiceSampleUtil::aboutServiceDestroy(bus, busListener);
     if (busListener)
-    	delete busListener;
+        delete busListener;
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
     if (bus)

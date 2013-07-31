@@ -20,42 +20,42 @@
 
 @interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate>
 
-@property (nonatomic, retain) NSMutableArray *messageTypeArray;
-@property (nonatomic, retain) NSMutableArray *colorArray;
-@property (nonatomic, retain) NSMutableArray *langArray;
+@property (nonatomic, retain) NSMutableArray*messageTypeArray;
+@property (nonatomic, retain) NSMutableArray*colorArray;
+@property (nonatomic, retain) NSMutableArray*langArray;
 
-@property (weak, nonatomic) IBOutlet UITextField *appNameTextField;
+@property (weak, nonatomic) IBOutlet UITextField*appNameTextField;
 
-@property (weak, nonatomic) IBOutlet UISegmentedControl *appModeSegmentController;
+@property (weak, nonatomic) IBOutlet UISegmentedControl*appModeSegmentController;
 
-@property (weak, nonatomic) IBOutlet UITextField *notificationEnTextField;
-@property (weak, nonatomic) IBOutlet UILabel *defaultLangLabel;
-@property (weak, nonatomic) IBOutlet UITextField *notificationLangTextField;
+@property (weak, nonatomic) IBOutlet UITextField*notificationEnTextField;
+@property (weak, nonatomic) IBOutlet UILabel*defaultLangLabel;
+@property (weak, nonatomic) IBOutlet UITextField*notificationLangTextField;
 
-@property (weak, nonatomic) IBOutlet UILabel *ttlLabel;
-@property (weak, nonatomic) IBOutlet UITextField *ttlTextField;
-@property (weak, nonatomic) IBOutlet UIButton *langButton;
+@property (weak, nonatomic) IBOutlet UILabel*ttlLabel;
+@property (weak, nonatomic) IBOutlet UITextField*ttlTextField;
+@property (weak, nonatomic) IBOutlet UIButton*langButton;
 
 
-@property (weak, nonatomic) IBOutlet UILabel *audioLabel;
-@property (weak, nonatomic) IBOutlet UITextField *audioTextField;
-@property (weak, nonatomic) IBOutlet UISwitch *audioSwitch;
+@property (weak, nonatomic) IBOutlet UILabel*audioLabel;
+@property (weak, nonatomic) IBOutlet UITextField*audioTextField;
+@property (weak, nonatomic) IBOutlet UISwitch*audioSwitch;
 
-@property (weak, nonatomic) IBOutlet UILabel *iconLabel;
-@property (weak, nonatomic) IBOutlet UITextField *iconTextField;
-@property (weak, nonatomic) IBOutlet UISwitch *iconSwitch;
-@property (weak, nonatomic) IBOutlet UIButton *messageTypeButton;
-@property (weak, nonatomic) IBOutlet UILabel *messageTypeLabel;
+@property (weak, nonatomic) IBOutlet UILabel*iconLabel;
+@property (weak, nonatomic) IBOutlet UITextField*iconTextField;
+@property (weak, nonatomic) IBOutlet UISwitch*iconSwitch;
+@property (weak, nonatomic) IBOutlet UIButton*messageTypeButton;
+@property (weak, nonatomic) IBOutlet UILabel*messageTypeLabel;
 
-@property (weak, nonatomic) IBOutlet UIButton *colorButton;
+@property (weak, nonatomic) IBOutlet UIButton*colorButton;
 
-@property (weak, nonatomic) IBOutlet UIButton *sendNotificationButton;
+@property (weak, nonatomic) IBOutlet UIButton*sendNotificationButton;
 
-@property (weak, nonatomic) IBOutlet UIScrollView *notificationScrollView;
+@property (weak, nonatomic) IBOutlet UIScrollView*notificationScrollView;
 
-@property (weak, nonatomic) IBOutlet UIButton *shutdownButton;
+@property (weak, nonatomic) IBOutlet UIButton*shutdownButton;
 
-@property (weak, nonatomic) IBOutlet UITextView *notificationTextView;
+@property (weak, nonatomic) IBOutlet UITextView*notificationTextView;
 
 - (IBAction)didTouchShutdownButton:(id)sender;
 - (IBAction)appNameDidEndEditing:(id)sender;
