@@ -78,7 +78,7 @@ const AJ_InterfaceDescription NSInterfaces[] = {
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SetNotification(notificaiton *notificaitonContent)
+AJ_Status SetNotification(notificaiton*notificaitonContent)
 {
     AJ_Printf("In SetNotification\n");
     AJ_Status status;

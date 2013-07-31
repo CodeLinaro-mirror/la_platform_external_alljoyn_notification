@@ -27,7 +27,7 @@ using namespace ajn;
 
 @interface QNSNotificationService : NSObject
 
-@property ajn::services::NotificationService* notificationServiceHandler;
+    @property ajn::services::NotificationService* notificationServiceHandler;
 //@property QNSGenericLogger* logger;
 
 //@protocol QNSNotificationService <NSObject>
@@ -36,9 +36,9 @@ using namespace ajn;
  * Get Instance of NotificationServiceImpl - singleton implementation
  * @return instance
  */
-- (id)init;
+-(id)init;
 
-- (void)getConfigData:(QNSPropertyStoreImpl*)myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
+-(void)getConfigData : (QNSPropertyStoreImpl*)myPropertyStore : (ajn::MsgArg*) deviceId : (ajn::MsgArg*) deviceName : (ajn::MsgArg*) appId : (ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
@@ -46,7 +46,7 @@ using namespace ajn;
  * @param store
  * @return NotificationSender instance
  */
-- (QNSNotificationSender*)startSend:(AJNBusAttachment* )bus :(QNSPropertyStoreImpl*)store;
+-(QNSNotificationSender*)startSend : (AJNBusAttachment* )bus : (QNSPropertyStoreImpl*)store;
 
 /**
  * Initialize Consumer side via Transport.
@@ -59,29 +59,29 @@ using namespace ajn;
 //- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>*)qnsNotificationReceiver; //TODO
 
 //- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>*)qnsNotificationReceiver; //TODO
-- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver; //TODO
+-(QStatus)startReceive : (AJNBusAttachment*)bus : (id<QNSNotificationReceiver>)qnsNotificationReceiver; //TODO
 
 /**
  * Stops sender but leaves bus and other objects alive
  */
-- (void) shutdownSender;
+-(void) shutdownSender;
 
 /**
  * Stops receiving but leaves bus and other objects alive
  */
-- (void) shutdownReceiver;
+-(void) shutdownReceiver;
 
 /**
  * Cleanup and get ready for shutdown
  */
-- (void)shutdown;
+-(void)shutdown;
 
 /**
  * Disabling superagent mode. Needs to be called before
  * starting receiver
  * @return status
  */
-- (QStatus)disableSuperAgent;
+-(QStatus)disableSuperAgent;
 
 /**
  * Receive GenericLogger* to use for logging
@@ -112,12 +112,12 @@ using namespace ajn;
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (AJNBusAttachment*)getBusAttachment;
+-(AJNBusAttachment*)getBusAttachment;
 
 /**
  * Get the Version of the NotificationService
  * @return the NotificationService version
  */
-- (uint16_t)getVersion;
+-(uint16_t)getVersion;
 
 @end

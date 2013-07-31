@@ -19,34 +19,34 @@
 
 @interface QNSNotificationText : NSObject
 
-@property ajn::services::NotificationText* notificationTextHandler;
+    @property ajn::services::NotificationText* notificationTextHandler;
 @property (nonatomic, strong) NSString* language;
 @property (nonatomic, strong) NSString* text;
 
-- (QNSNotificationText*)initWithLang:(NSString*) language andText:(NSString*) text;
+-(QNSNotificationText*)initWithLang : (NSString*) language andText : (NSString*) text;
 
 /**
  * Set Language for Notification
  * @param language
  */
-- (void)setLanguage:(NSString*)language;
+-(void)setLanguage : (NSString*)language;
 
 /**
  * Get Language for Notification
  * @return language
  */
-- (NSString*)getLanguage;
+-(NSString*)getLanguage;
 
 /**
  * Set Text for Notification
  * @param text
  */
-- (void)setText:(NSString*)text;
+-(void)setText : (NSString*)text;
 
 /**
  * Get Text for Notification
  * @return text
  */
-- (NSString*)getText;
+-(NSString*)getText;
 
 @end

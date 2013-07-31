@@ -20,7 +20,7 @@
 
 @interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate>
 
-@property (nonatomic, retain) NSMutableArray*messageTypeArray;
+    @property (nonatomic, retain) NSMutableArray*messageTypeArray;
 @property (nonatomic, retain) NSMutableArray*colorArray;
 @property (nonatomic, retain) NSMutableArray*langArray;
 
@@ -57,12 +57,12 @@
 
 @property (weak, nonatomic) IBOutlet UITextView*notificationTextView;
 
-- (IBAction)didTouchShutdownButton:(id)sender;
-- (IBAction)appNameDidEndEditing:(id)sender;
-- (IBAction)appNameDidBegin:(id)sender;
+-(IBAction)didTouchShutdownButton : (id)sender;
+-(IBAction)appNameDidEndEditing : (id)sender;
+-(IBAction)appNameDidBegin : (id)sender;
 
-- (IBAction)appModeSegmentCtrlValueChanged:(id)sender;
-- (IBAction)didTouchSendNotificationButton:(id)sender;
-- (IBAction)didChangeAudioSwitchValue:(id)sender;
-- (IBAction)didChangeIconSwitchValue:(id)sender;
+-(IBAction)appModeSegmentCtrlValueChanged : (id)sender;
+-(IBAction)didTouchSendNotificationButton : (id)sender;
+-(IBAction)didChangeAudioSwitchValue : (id)sender;
+-(IBAction)didChangeIconSwitchValue : (id)sender;
 @end

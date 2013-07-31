@@ -25,7 +25,7 @@
  * @param logger
  * @return the busattachment created. NULL if failed
  */
-- (AJNBusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger;
+    - (AJNBusAttachment*)prepareBusAttachment : (ajn::services::GenericLogger*)logger;
 
 
 //TODO why do i have this method also at QNSPropertyStoreImpl
@@ -53,19 +53,19 @@
 // * static method aboutServiceAnnounce
 // * @return Qstatus
 // */
-- (QStatus)aboutServiceAnnounce;
+-(QStatus)aboutServiceAnnounce;
 
 /**
  * static method aboutServiceDestory
  * @return void
  */
-- (void)aboutServiceDestory;
+-(void)aboutServiceDestory;
 
 /**
  * adds appropriate addMatch to Consumer application
  * @param bus
  * @return status - success/fail
  */
-- (QStatus)addSessionlessMatch:(AJNBusAttachment*)bus;
+-(QStatus)addSessionlessMatch : (AJNBusAttachment*)bus;
 
 @end
