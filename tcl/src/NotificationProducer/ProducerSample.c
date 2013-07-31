@@ -38,30 +38,48 @@ const static char* Audio1URL = "http://www.getAudio1.org";
 const static char* Audio2URL = "http://www.getAudio2.org";
 const static char* Icon1URL = "http://www.getIcon1.org";
 const static char* controlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
+const static char* iconObjectPath = "/icon/MyDevice";
+const static char* audioObjectPath = "/audio/MyDevice";
 static int8_t inputMode;
 static uint16_t isMessageTime = 0;
-
+static notificaiton notificaitonContent;
 struct keyValue textToSend[NUM_TEXTS], customAttributesToSend[NUM_CUSTOMS], richAudioUrls[NUM_RICH_AUDIO];
+
 
 /**
  * Initial the Notifications that will be used during this sample app
  */
-static void InitMessages()
+static void InitNotification()
 {
-    textToSend[0].key   = langEng;
-    textToSend[0].value = helloEng;
-    textToSend[1].key   = langSpan;
-    textToSend[1].value = helloSpan;
+    notificaitonContent.messageType = INFO;
 
+    notificaitonContent.numCustomAttributes = NUM_CUSTOMS;
     customAttributesToSend[0].key   = onKey;
     customAttributesToSend[0].value = HelloVal;
     customAttributesToSend[1].key   = offKey;
     customAttributesToSend[1].value = GoodbyeVal;
+    notificaitonContent.customAttributes = customAttributesToSend;
 
+    notificaitonContent.numTexts = NUM_TEXTS;
+    textToSend[0].key   = langEng;
+    textToSend[0].value = helloEng;
+    textToSend[1].key   = langSpan;
+    textToSend[1].value = helloSpan;
+    notificaitonContent.texts = textToSend;
+
+    notificaitonContent.numAudioUrls = NUM_RICH_AUDIO;
     richAudioUrls[0].key   = langEng;
     richAudioUrls[0].value = Audio1URL;
     richAudioUrls[1].key   = langSpan;
     richAudioUrls[1].value = Audio2URL;
+    notificaitonContent.richAudioUrls = richAudioUrls;
+
+    notificaitonContent.richIconUrl = Icon1URL;
+    notificaitonContent.iconObjectPath = iconObjectPath;
+    notificaitonContent.audioObjectPath = audioObjectPath;
+    notificaitonContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
+
+    notificaitonContent.ttl = 20000; // mandatory seconds
 }
 
 /**
@@ -70,7 +88,7 @@ static void InitMessages()
 void Producer_Init()
 {
     Producer_SetupEnv(&inputMode);
-    InitMessages();
+    InitNotification();
 }
 
 AJ_Status Producer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected)
@@ -108,11 +126,9 @@ void Producer_ConnectedHandler(AJ_BusAttachment* bus)
  */
 static void PossiblySetNotifications()
 {
-    unsigned short ttl = 20000;     // mandatory seconds
-
     if (isMessageTime == 0) {
         if (!inputMode) {
-            SetNotification(INFO, NUM_CUSTOMS, customAttributesToSend, NUM_TEXTS, textToSend, NUM_RICH_AUDIO, richAudioUrls, Icon1URL, controlPanelServiceObjectPath, ttl);
+            SetNotification(&notificaitonContent);
         } else
             GetNotificationFromUser();
     }
@@ -125,6 +141,7 @@ void Producer_DoWork(AJ_BusAttachment* bus)
 {
     PossiblySetNotifications();
     SendNotifications();
+    FreeNotification();
     if (inputMode)
         PossiblyDeleteNotification(isMessageTime);
 }
@@ -159,6 +176,3 @@ void Producer_Finish(AJ_BusAttachment* bus)
     //Service function stub
     return;
 }
-
-
-
