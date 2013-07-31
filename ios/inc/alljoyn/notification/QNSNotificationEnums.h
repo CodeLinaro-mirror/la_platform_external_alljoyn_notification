@@ -25,10 +25,10 @@
 typedef enum {
     QNSEMERGENCY = 0,            //!< EMERGENCY - Urgent Message
     QNSWARNING = 1,              //!< WARNING  - Warning Message
-	QNSINFO = 2,                 //!< INFO - Informational Message
+    QNSINFO = 2,                     //!< INFO - Informational Message
     QNSMESSAGE_TYPE_CNT = 3,     //!< MESSAGE_TYPE_CNT  - Number of Message Types Defined
     QNSUNSET = 4
-    
+
 } QNSNotificationMessageType;
 // @}
 #endif

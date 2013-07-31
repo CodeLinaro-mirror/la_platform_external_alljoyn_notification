@@ -27,30 +27,30 @@
  * @param language Language of Audio Content
  * @param text     Text of Audio Content
  */
-- (QNSRichAudioUrl *)initRichAudioUrlWithLang:(NSString *) language  andUrl:(NSString *) url;
+- (QNSRichAudioUrl*)initRichAudioUrlWithLang:(NSString*) language andUrl:(NSString*) url;
 
 /**
  * Set Language for Audio Content
  * @param language
  */
-- (void)setLanguage:(NSString *) language;
+- (void)setLanguage:(NSString*) language;
 
 /**
  * Get Language for Audio Content
  * @return language
  */
-- (NSString *)getLanguage;
+- (NSString*)getLanguage;
 
 /**
  * Set URL for Audio Content
  * @param url
  */
-- (void)setUrl:(NSString *)url;
+- (void)setUrl:(NSString*)url;
 
 /**
  * Get URL for Audio Content
  * @return url
  */
-- (NSString *)getUrl;
+- (NSString*)getUrl;
 
 @end

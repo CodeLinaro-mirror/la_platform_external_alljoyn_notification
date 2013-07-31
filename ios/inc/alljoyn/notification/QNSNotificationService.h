@@ -27,7 +27,7 @@ using namespace ajn;
 
 @interface QNSNotificationService : NSObject
 
-@property ajn::services::NotificationService * notificationServiceHandler;
+@property ajn::services::NotificationService* notificationServiceHandler;
 //@property QNSGenericLogger* logger;
 
 //@protocol QNSNotificationService <NSObject>
@@ -38,7 +38,7 @@ using namespace ajn;
  */
 - (id)init;
 
-- (void)getConfigData:(QNSPropertyStoreImpl*)myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg 
+- (void)getConfigData:(QNSPropertyStoreImpl*)myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.

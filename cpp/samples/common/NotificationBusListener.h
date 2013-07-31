@@ -23,17 +23,17 @@
 
 class NotificationBusListener : public ajn::BusListener, public ajn::SessionPortListener {
 
-public:
+  public:
 
-	/**
-	 * Constructor of NotificationBusListener
-	 * @param sessionPort
-	 */
-	NotificationBusListener();
+    /**
+     * Constructor of NotificationBusListener
+     * @param sessionPort
+     */
+    NotificationBusListener();
 
-	/**
-	 * Destructor of NotificationBusListener
-	 */
+    /**
+     * Destructor of NotificationBusListener
+     */
     ~NotificationBusListener();
 
     /**
@@ -57,7 +57,7 @@ public:
      */
     ajn::SessionPort getSessionPort();
 
-private:
+  private:
 
     /**
      * The port used as part of the join session request

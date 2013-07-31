@@ -34,15 +34,15 @@
  * @param ttl
  * @return
  */
-- (bool)send:(QNSNotification *) qnsNotification
-            :(uint16_t ) ttl;
+- (bool)send:(QNSNotification*) qnsNotification
+   :(uint16_t ) ttl;
 
 /**
  * Delete last message that was sent with given MessageType
  * @param messageType MessageType of message to be deleted
  * @return success/failure
  */
-- (bool)deleteLastMsg:(QNSNotificationMessageType *) messageType;
+- (bool)deleteLastMsg:(QNSNotificationMessageType*) messageType;
 
 
 /**
@@ -51,7 +51,7 @@
  * @param deviceName
  * @param appId
  * @param appName
-// */
+   // */
 //NotificationSender(qcc::String const&  deviceId, qcc::String const& deviceName,
 //                   qcc::String const&  appId, qcc::String const& appName);
 //

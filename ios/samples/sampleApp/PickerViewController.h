@@ -24,14 +24,14 @@
 @end
 
 @interface PickerViewController : UITableViewController
-@property (nonatomic,retain) NSArray* values;
-@property (nonatomic,retain) NSString* srcSegue;
+@property (nonatomic, retain) NSArray* values;
+@property (nonatomic, retain) NSString* srcSegue;
 @property (nonatomic, retain) NSIndexPath* prevSelected;
 
 @property (nonatomic) id<PickerViewControllerDelegate> delegate;
 
-@property (weak, nonatomic) IBOutlet UIBarButtonItem *doneButton;
-@property (weak, nonatomic) IBOutlet UIBarButtonItem *cancelButton;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem*doneButton;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem*cancelButton;
 
 
 - (IBAction)didTouchDoneButton:(id)sender;

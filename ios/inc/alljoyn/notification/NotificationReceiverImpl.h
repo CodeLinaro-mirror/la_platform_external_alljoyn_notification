@@ -21,13 +21,13 @@
 #include "QNSNotificationReceiverImpl.h"
 
 //Dalit: copied from NotificationReceiverTestImpl
-class NotificationReceiverImpl: public ajn::services::NotificationReceiver {
-public:
+class NotificationReceiverImpl : public ajn::services::NotificationReceiver {
+  public:
     NotificationReceiverImpl();
     //NotificationReceiverImpl(QNSNotificationReceiver *qnsnr);  //TODO
     void receive(ajn::services::Notification const& notification);
-	//void setApplications(std::string const& listOfApps);
-    
+    //void setApplications(std::string const& listOfApps);
+
     ajn::services::Notification* notificationHandler; //TODO
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler; //__autoreleasing
     //TODO do we need distructor?
