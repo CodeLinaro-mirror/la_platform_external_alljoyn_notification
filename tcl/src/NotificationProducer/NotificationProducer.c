@@ -78,16 +78,7 @@ const AJ_InterfaceDescription NSInterfaces[] = {
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SetNotification(uint16_t messageType,
-                          int8_t numCustomAttributes,
-                          struct keyValue customAttributes[],
-                          int8_t numTexts,
-                          struct keyValue texts[],
-                          int8_t numAudioUrls,
-                          struct keyValue richAudioUrls[],
-                          const char* richIconUrl,
-                          const char* controlPanelServiceObjectPath,
-                          uint16_t ttl)
+AJ_Status SetNotification(notificaiton *notificaitonContent)
 {
     AJ_Printf("In SetNotification\n");
     AJ_Status status;
@@ -109,16 +100,16 @@ AJ_Status SetNotification(uint16_t messageType,
         return AJ_ERR_DISALLOWED;
     }
 
-    if (messageType >= NUM_MESSAGE_TYPES) {
+    if (notificaitonContent->messageType >= NUM_MESSAGE_TYPES) {
         AJ_Printf("Could not Set Notification - MessageType is not valid\n");
         return AJ_ERR_DISALLOWED;
     }
-    if ((ttl < TTL_MIN) || (ttl > TTL_MAX)) {      //ttl is mandatory and must be in range
-        AJ_Printf("TTL '%d' is not a valid TTL value", ttl);
+    if ((notificaitonContent->ttl < TTL_MIN) || (notificaitonContent->ttl > TTL_MAX)) {      //ttl is mandatory and must be in range
+        AJ_Printf("TTL '%d' is not a valid TTL value", notificaitonContent->ttl);
         return AJ_ERR_DISALLOWED;
     }
 
-    status = AJ_MarshalSignal(&busAttachment, &msg, AJ_APP_MESSAGE_ID(messageType + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 1, 0), NULL, 0, ALLJOYN_FLAG_SESSIONLESS, ttl);
+    status = AJ_MarshalSignal(&busAttachment, &msg, AJ_APP_MESSAGE_ID(notificaitonContent->messageType + NUM_PRE_NOTIFICATION_PRODUCER_OBJECTS, 1, 0), NULL, 0, ALLJOYN_FLAG_SESSIONLESS, notificaitonContent->ttl);
     if (status != AJ_OK) {
         AJ_Printf("Could not Marshal Signal\n");
         return status;
@@ -147,7 +138,7 @@ AJ_Status SetNotification(uint16_t messageType,
 
         ///////////////////    MessageType   ////////////////////////////
 
-        CHECK(AJ_MarshalArgs(&msg, "q", messageType));
+        CHECK(AJ_MarshalArgs(&msg, "q", notificaitonContent->messageType));
 
         ///////////////////    DeviceId   ////////////////////////////
 
@@ -177,15 +168,15 @@ AJ_Status SetNotification(uint16_t messageType,
 
         CHECK(AJ_MarshalContainer(&msg, &attrbtArray, AJ_ARG_ARRAY));
 
-        if (richIconUrl != 0) {
+        if (notificaitonContent->richIconUrl != 0) {
             AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
             AJ_MarshalArgs(&msg, "i", RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY);
             AJ_MarshalVariant(&msg, "s");
-            AJ_MarshalArgs(&msg, "s", richIconUrl);
+            AJ_MarshalArgs(&msg, "s", notificaitonContent->richIconUrl);
             AJ_MarshalCloseContainer(&msg, &dictArg);
         }
         int8_t indx;
-        if (numAudioUrls > 0) {
+        if (notificaitonContent->numAudioUrls > 0) {
             CHECK(AJ_MarshalContainer(&msg, &richAudioArray, AJ_ARG_DICT_ENTRY));
 
             AJ_MarshalArgs(&msg, "i", RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY);
@@ -193,15 +184,15 @@ AJ_Status SetNotification(uint16_t messageType,
 
             CHECK(AJ_MarshalContainer(&msg, &richAudioAttrArray, AJ_ARG_ARRAY));
 
-            for (indx = 0; indx < numAudioUrls; indx++) {
-                if ((strlen(richAudioUrls[indx].key) == 0) || (strlen(richAudioUrls[indx].value) == 0)) {
+            for (indx = 0; indx < notificaitonContent->numAudioUrls; indx++) {
+                if ((strlen(notificaitonContent->richAudioUrls[indx].key) == 0) || (strlen(notificaitonContent->richAudioUrls[indx].value) == 0)) {
                     AJ_Printf("Rich Audio Language/Url can not be empty\n");
                     AJ_MarshalCloseContainer(&msg, &richAudioArray);
                     status = AJ_ERR_DISALLOWED;
                     break;
                 }
                 CHECK(AJ_MarshalContainer(&msg, &audioStructArg, AJ_ARG_STRUCT));
-                CHECK(AJ_MarshalArgs(&msg, "ss", richAudioUrls[indx].key, richAudioUrls[indx].value));
+                CHECK(AJ_MarshalArgs(&msg, "ss", notificaitonContent->richAudioUrls[indx].key, notificaitonContent->richAudioUrls[indx].value));
                 CHECK(AJ_MarshalCloseContainer(&msg, &audioStructArg));
             }
 
@@ -217,11 +208,27 @@ AJ_Status SetNotification(uint16_t messageType,
         if (status)
             break;
 
-        if (controlPanelServiceObjectPath != 0) {
+        if (notificaitonContent->iconObjectPath != 0) {
+            AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
+            AJ_MarshalArgs(&msg, "i", RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY);
+            AJ_MarshalVariant(&msg, "s");
+            AJ_MarshalArgs(&msg, "s", notificaitonContent->iconObjectPath != 0);
+            AJ_MarshalCloseContainer(&msg, &dictArg);
+        }
+
+        if (notificaitonContent->audioObjectPath != 0) {
+            AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
+            AJ_MarshalArgs(&msg, "i", RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY);
+            AJ_MarshalVariant(&msg, "s");
+            AJ_MarshalArgs(&msg, "s", notificaitonContent->audioObjectPath);
+            AJ_MarshalCloseContainer(&msg, &dictArg);
+        }
+
+        if (notificaitonContent->controlPanelServiceObjectPath != 0) {
             AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
             AJ_MarshalArgs(&msg, "i", CONTROLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY);
             AJ_MarshalVariant(&msg, "s");
-            AJ_MarshalArgs(&msg, "s", controlPanelServiceObjectPath);
+            AJ_MarshalArgs(&msg, "s", notificaitonContent->controlPanelServiceObjectPath);
             AJ_MarshalCloseContainer(&msg, &dictArg);
         }
 
@@ -231,9 +238,9 @@ AJ_Status SetNotification(uint16_t messageType,
 
         CHECK(AJ_MarshalContainer(&msg, &customAttributeArray, AJ_ARG_ARRAY));
 
-        for (indx = 0; indx < numCustomAttributes; indx++) {
+        for (indx = 0; indx < notificaitonContent->numCustomAttributes; indx++) {
             CHECK(AJ_MarshalContainer(&msg, &customAttributeDictArg, AJ_ARG_DICT_ENTRY));
-            CHECK(AJ_MarshalArgs(&msg, "ss", customAttributes[indx].key, customAttributes[indx].value));
+            CHECK(AJ_MarshalArgs(&msg, "ss", notificaitonContent->customAttributes[indx].key, notificaitonContent->customAttributes[indx].value));
             CHECK(AJ_MarshalCloseContainer(&msg, &customAttributeDictArg));
         }
 
@@ -246,15 +253,15 @@ AJ_Status SetNotification(uint16_t messageType,
 
         CHECK(AJ_MarshalContainer(&msg, &notTextArray, AJ_ARG_ARRAY));
 
-        for (indx = 0; indx < numTexts; indx++) {
-            if ((strlen(texts[indx].key) == 0) || (strlen(texts[indx].value) == 0)) {
+        for (indx = 0; indx < notificaitonContent->numTexts; indx++) {
+            if ((strlen(notificaitonContent->texts[indx].key) == 0) || (strlen(notificaitonContent->texts[indx].value) == 0)) {
                 AJ_Printf("Language/Text can not be empty\n");
                 AJ_MarshalCloseContainer(&msg, &notTextArray);
                 status = AJ_ERR_DISALLOWED;
                 break;
             }
             CHECK(AJ_MarshalContainer(&msg, &structArg, AJ_ARG_STRUCT));
-            CHECK(AJ_MarshalArgs(&msg, "ss", texts[indx].key, texts[indx].value));
+            CHECK(AJ_MarshalArgs(&msg, "ss", notificaitonContent->texts[indx].key, notificaitonContent->texts[indx].value));
             CHECK(AJ_MarshalCloseContainer(&msg, &structArg));
         }
         if (status)
@@ -263,7 +270,7 @@ AJ_Status SetNotification(uint16_t messageType,
         CHECK(AJ_MarshalCloseContainer(&msg, &notTextArray));
 
         isMessageSet = TRUE;
-        lastMessageType = messageType;
+        lastMessageType = notificaitonContent->messageType;
 
         return AJ_OK;
     } while (0);
