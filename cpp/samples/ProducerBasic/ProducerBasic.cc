@@ -61,7 +61,7 @@ void exitApp(NotificationService* prodService)
 }
 
 
-int32_t main()
+int main()
 {
     // Initialize Service object and Sender Object
     NotificationService* prodService = NotificationService::getInstance();

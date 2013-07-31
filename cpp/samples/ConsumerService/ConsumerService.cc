@@ -55,7 +55,7 @@ void signal_callback_handler(int32_t signum)
     exit(signum);
 }
 
-int32_t main()
+int main()
 {
     std::string listOfApps;
 
