@@ -488,7 +488,7 @@ void Usage(TestFunction*testFunctions, qcc::String funcName = "", int32_t*functi
 void signal_callback_handler(int32_t signum)
 {
     std::map<qcc::String, qcc::String> params;
-    
+
     // clean up
     shutdown(params);
     std::cout << "Goodbye!" << std::endl;

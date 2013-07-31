@@ -24,7 +24,7 @@
 @interface QNSNotificationSender : NSObject
 
 //@property NotificationSender* nSender; //TODO nonatomic strong?
-@property ajn::services::NotificationSender* senderHandler; //TODO nonatomic strong?
+    @property ajn::services::NotificationSender* senderHandler; //TODO nonatomic strong?
 
 //- (id)init;
 
@@ -34,15 +34,15 @@
  * @param ttl
  * @return
  */
-- (bool)send:(QNSNotification*) qnsNotification
-   :(uint16_t ) ttl;
+-(bool)send : (QNSNotification*) qnsNotification
+: (uint16_t ) ttl;
 
 /**
  * Delete last message that was sent with given MessageType
  * @param messageType MessageType of message to be deleted
  * @return success/failure
  */
-- (bool)deleteLastMsg:(QNSNotificationMessageType*) messageType;
+-(bool)deleteLastMsg : (QNSNotificationMessageType*) messageType;
 
 
 /**

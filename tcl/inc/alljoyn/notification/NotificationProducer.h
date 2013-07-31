@@ -167,14 +167,14 @@ extern const AJ_InterfaceDescription NSInterfaces[];
 /*!
    \brief struct that holds the notification content
  */
-typedef struct{
+typedef struct {
     uint16_t messageType;                       /**< messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY */
     int8_t numCustomAttributes;                 /**< numCustomAttributes number of custom Attributs */
-    struct keyValue *customAttributes;          /**< customAttributes Custom attributs */
+    struct keyValue*customAttributes;           /**< customAttributes Custom attributs */
     int8_t numTexts;                            /**< numTexts number of versions of the notification text */
-    struct keyValue *texts;                     /**< texts The text of the notificaiton, one entry per language */
+    struct keyValue*texts;                      /**< texts The text of the notificaiton, one entry per language */
     int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
-    struct keyValue *richAudioUrls;             /**< richAudioUrls The audio URLs, one per language */
+    struct keyValue*richAudioUrls;              /**< richAudioUrls The audio URLs, one per language */
     const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
     const char* iconObjectPath;                 /**< iconObjectPath The AllJoyn object path of an accompanying icons object */
     const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
@@ -187,7 +187,7 @@ typedef struct{
    \param notificaitonContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(notificaiton *notificaitonContent);
+extern AJ_Status SetNotification(notificaiton*notificaitonContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification

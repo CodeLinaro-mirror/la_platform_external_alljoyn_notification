@@ -45,7 +45,7 @@ typedef enum {
  * Calls Reset() implemented only for  ConfigService
  * @return status
  */
-- (QStatus)Reset;
+-(QStatus)Reset;
 
 /**
  *
@@ -54,7 +54,7 @@ typedef enum {
  * @param[out] all reference to MsgArg
  * @return status
  */
-- (QStatus)ReadAll:(char*)languageTag :(QNSFilter)filter :(ajn::MsgArg)all;
+-(QStatus)ReadAll : (char*)languageTag : (QNSFilter)filter : (ajn::MsgArg)all;
 /**
  *
  * @param[in] name of the property
@@ -62,14 +62,14 @@ typedef enum {
  * @param[in] value is a pointer to the data to change.
  * @return status
  */
-- (QStatus)Update:(char*) name :(char*)languageTag :(ajn::MsgArg*)value;
+-(QStatus)Update : (char*) name : (char*)languageTag : (ajn::MsgArg*)value;
 /**
  *
  * @param[in] name of the property
  * @param[in] languageTag is the language to use for the action can't be NULL.
  * @return[in] status
  */
-- (QStatus)Delete:(char*) name :(char*)languageTag;
+-(QStatus)Delete : (char*) name : (char*)languageTag;
 
 @end
 

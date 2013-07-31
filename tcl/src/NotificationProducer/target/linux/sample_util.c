@@ -129,15 +129,9 @@ void GetNotificationFromUser()
         }
     }
 
-<<<<<<< HEAD
     for (i = 0; i < notificaitonContent.numTexts; i++) {
-        char *lang = NULL;
-        char *msg = NULL;
-=======
-    for (i = 0; i < numMessages; i++) {
         char*lang = NULL;
         char*msg = NULL;
->>>>>>> c0870fd7dc366937def4e18b5c1dc492ee3322e4
 
         printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 

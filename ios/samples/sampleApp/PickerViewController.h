@@ -19,12 +19,12 @@
 
 @protocol PickerViewControllerDelegate <NSObject>
 
-- (void)didSelectValue:(NSString*)value usingSegue:(NSString*)srcSegue;
+-(void)didSelectValue : (NSString*)value usingSegue : (NSString*)srcSegue;
 
 @end
 
 @interface PickerViewController : UITableViewController
-@property (nonatomic, retain) NSArray* values;
+    @property (nonatomic, retain) NSArray* values;
 @property (nonatomic, retain) NSString* srcSegue;
 @property (nonatomic, retain) NSIndexPath* prevSelected;
 
@@ -34,8 +34,8 @@
 @property (weak, nonatomic) IBOutlet UIBarButtonItem*cancelButton;
 
 
-- (IBAction)didTouchDoneButton:(id)sender;
-- (IBAction)didTouchCancelButton:(id)sender;
-+ (id)initWithArray:(NSArray*)values;
+-(IBAction)didTouchDoneButton : (id)sender;
+-(IBAction)didTouchCancelButton : (id)sender;
++(id)initWithArray : (NSArray*)values;
 
 @end

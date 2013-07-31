@@ -26,12 +26,12 @@
 
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
-@property PropertyStoreImpl* propertyStoreImplHandler; //TODO:do we need that?
+    @property PropertyStoreImpl* propertyStoreImplHandler; //TODO:do we need that?
 @property (nonatomic) ajn::BusAttachment* ajnBusAttachment; //TODO: do we need this as a property?
 
-- (QNSPropertyStoreImpl*)preparePropertyStore:(NSString*)appIdHex :(NSString*)appName :(NSString*)deviceId :(NSString*)deviceName;
+-(QNSPropertyStoreImpl*)preparePropertyStore : (NSString*)appIdHex : (NSString*)appName : (NSString*)deviceId : (NSString*)deviceName;
 
-- (QStatus)prepareAboutService:(AJNBusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port;
+-(QStatus)prepareAboutService : (AJNBusAttachment*)bus : (QNSPropertyStoreImpl*)qnsPropertyStoreImpl : (int)port;
 
 ///**
 // * Filter has three possible values ANNOUNCE, READ,WRITE
@@ -50,7 +50,7 @@
  * Calls Reset() implemented only for  ConfigService
  * @return status
  */
-- (QStatus)Reset;
+-(QStatus)Reset;
 
 /**
  *
@@ -59,7 +59,7 @@
  * @param[out] all reference to MsgArg
  * @return status
  */
-- (QStatus)ReadAll:(char*)languageTag :(QNSFilter)filter :(ajn::MsgArg)all;
+-(QStatus)ReadAll : (char*)languageTag : (QNSFilter)filter : (ajn::MsgArg)all;
 /**
  *
  * @param[in] name of the property
@@ -67,14 +67,14 @@
  * @param[in] value is a pointer to the data to change.
  * @return status
  */
-- (QStatus)Update:(char*) name :(char*)languageTag :(ajn::MsgArg*)value;
+-(QStatus)Update : (char*) name : (char*)languageTag : (ajn::MsgArg*)value;
 /**
  *
  * @param[in] name of the property
  * @param[in] languageTag is the language to use for the action can't be NULL.
  * @return[in] status
  */
-- (QStatus)Delete:(char*) name :(char*)languageTag;
+-(QStatus)Delete : (char*) name : (char*)languageTag;
 
 
 @end
