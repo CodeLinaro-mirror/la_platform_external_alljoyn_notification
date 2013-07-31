@@ -96,9 +96,9 @@ void GetNotificationFromUser()
 {
     notificaiton notificaitonContent;
     char buf[BUF_SIZE];
-    uint16_t messageType = 0;
     int8_t i;
 
+    notificaitonContent.messageType = 0;
     notificaitonContent.numCustomAttributes = 0;
     notificaitonContent.numTexts = 1;
     notificaitonContent.numAudioUrls = 0;

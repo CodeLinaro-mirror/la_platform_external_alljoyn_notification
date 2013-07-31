@@ -20,6 +20,7 @@
 void Producer_SetupEnv(int8_t* inputMode);
 void GetNotificationFromUser();
 void PossiblyDeleteNotification(uint16_t isMessageTime);
+void FreeNotification();
 
 #endif /* SAMPLE_UTIL_H_ */
 
