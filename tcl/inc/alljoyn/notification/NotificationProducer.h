@@ -165,29 +165,29 @@ extern const AJ_InterfaceDescription NSInterfaces[];
 
 
 /*!
+   \brief struct that holds the notification content
+ */
+typedef struct{
+    uint16_t messageType;                       /**< messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY */
+    int8_t numCustomAttributes;                 /**< numCustomAttributes number of custom Attributs */
+    struct keyValue *customAttributes;          /**< customAttributes Custom attributs */
+    int8_t numTexts;                            /**< numTexts number of versions of the notification text */
+    struct keyValue *texts;                     /**< texts The text of the notificaiton, one entry per language */
+    int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
+    struct keyValue *richAudioUrls;             /**< richAudioUrls The audio URLs, one per language */
+    const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
+    const char* iconObjectPath;                 /**< iconObjectPath The AllJoyn object path of an accompanying icons object */
+    const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
+    const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
+    uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
+} notificaiton;
+
+/*!
    \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
-   \param messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY
-   \param numCustomAttributes number of custom Attributs
-   \param customAttributes Custom attributs
-   \param numTexts number of versions of the notification text
-   \param texts The text of the notificaiton, one entry per language
-   \param numAudioUrls The number of audio URLs sent
-   \param richAudioUrls The audio URLs, one per language
-   \param richIconUrl A URL for an icon to be displayed along with the notification
-   \param controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object
-   \param ttl TTL (in seconds) for how long this notification will persist on the bus
+   \param notificaitonContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(uint16_t messageType,
-                                 int8_t numCustomAttributes,
-                                 struct keyValue customAttributes[],
-                                 int8_t numTexts,
-                                 struct keyValue texts[],
-                                 int8_t numAudioUrls,
-                                 struct keyValue richAudioUrls[],
-                                 const char* richIconUrl,
-                                 const char* controlPanelServiceObjectPath,
-                                 uint16_t ttl);
+extern AJ_Status SetNotification(notificaiton *notificaitonContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification

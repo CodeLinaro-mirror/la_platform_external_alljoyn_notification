@@ -25,5 +25,6 @@
 #define GetNotificationFromUser(x) do { } while (0)
 #define Producer_SetupEnv(x) do { } while (0)
 #define PossiblyDeleteNotification(x) do { } while (0)
+#define FreeNotification() do { } while (0)
 
 #endif /* SAMPLE_UTIL_H_ */
