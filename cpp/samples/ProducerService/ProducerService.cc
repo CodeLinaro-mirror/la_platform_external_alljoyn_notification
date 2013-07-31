@@ -253,7 +253,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
     return false;
 }
 
-void cleanu()
+void cleanup()
 {
     prodService->shutdown();
 #ifdef USE_SAMPLE_LOGGER
@@ -272,7 +272,7 @@ void cleanu()
 
 void signal_callback_handler(int32_t signum)
 {
-    cleanp()
+    cleanup();
     exit(signum);
 }
 
