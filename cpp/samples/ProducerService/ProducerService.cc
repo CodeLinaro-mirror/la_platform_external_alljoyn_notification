@@ -37,6 +37,12 @@ using namespace ajn;
 using namespace services;
 using namespace qcc;
 
+NotificationService* prodService;
+SampleLogger* myLogger;
+BusAttachment* bus;
+NotificationBusListener* notificationBusListener;
+PropertyStoreImpl* propertyStoreImpl;
+
 enum states {
     BeginNewNotification,
     SetDeviceId,
@@ -247,25 +253,41 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
     return false;
 }
 
+void cleanu()
+{
+    prodService->shutdown();
+#ifdef USE_SAMPLE_LOGGER
+    if (myLogger)
+        delete myLogger;
+#endif
+    NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+    if (notificationBusListener)
+    	delete notificationBusListener;
+    if (propertyStoreImpl)
+        delete (propertyStoreImpl);
+    if (bus)
+        delete bus;
+    std::cout << "Goodbye!" << std::endl;
+}
+
 void signal_callback_handler(int32_t signum)
 {
-    std::cout << "Program Finished" << std::endl;
+    cleanp()
     exit(signum);
 }
 
 int main()
 {
-    PropertyStoreImpl* propertyStoreImpl;
-    NotificationBusListener* notificationBusListener = new NotificationBusListener();;
+    notificationBusListener = new NotificationBusListener();;
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
 
     // Initialize Service object
-    NotificationService* prodService = NotificationService::getInstance();
+    prodService = NotificationService::getInstance();
 
 #ifdef USE_SAMPLE_LOGGER
     /* Optionally implement your own logger and instantiate it here */
-    SampleLogger* myLogger = new SampleLogger();
+    myLogger = new SampleLogger();
     prodService->setLogger(myLogger);
 #endif
 
@@ -274,7 +296,7 @@ int main()
 
     std::cout << "Begin Producer Application. (Press CTRL+C to end application)" << std::endl;
 
-    BusAttachment* bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
+    bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
     if (bus == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
         return 1;
@@ -301,7 +323,7 @@ int main()
 
         propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
         status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl,
-                                                                    notificationBusListener, SERVICE_PORT);
+        		notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
             return 1;
@@ -311,13 +333,13 @@ int main()
             std::cout << "Could not initialize the sender" << std::endl;
             continue;
         }
-
+        
         status = NotificationServiceSampleUtil::aboutServiceAnnounce();
         if (status != ER_OK) {
             std::cout << "Could not announce." << std::endl;
             return 1;
         }
-
+        
         Notification notification(messageType, vecMessages);
         notification.setCustomAttributes(customAttributes);
         notification.setRichAudioUrl(richAudioUrl);
@@ -344,20 +366,8 @@ int main()
     sleep(10);
 
     //clean up
-    prodService->shutdown();
-#ifdef USE_SAMPLE_LOGGER
-    if (myLogger)
-        delete myLogger;
-#endif
-    NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
-    if (notificationBusListener)
-        delete notificationBusListener;
-    if (propertyStoreImpl)
-        delete (propertyStoreImpl);
-    if (bus)
-        delete bus;
+    cleanup();
 
-    std::cout << "Goodbye!" << std::endl;
     return 0;
 
 }

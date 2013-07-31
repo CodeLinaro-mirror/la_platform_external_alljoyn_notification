@@ -266,7 +266,7 @@ bool shutdown(std::map<qcc::String, qcc::String>& params)
 
     didInitSend = false;
     resetParams();
-    std::cout << "Application Shutdown!" << std::endl;
+    std::cout << "Service Shutdown!" << std::endl;
     return true;
 }
 
@@ -487,19 +487,10 @@ void Usage(TestFunction*testFunctions, qcc::String funcName = "", int32_t*functi
 
 void signal_callback_handler(int32_t signum)
 {
+    std::map<qcc::String, qcc::String> params;
+    
     // clean up
-    if (Service) {
-        if (origLogger)
-            Service->setLogger(origLogger);
-        Service->shutdown();
-    }
-    if (Receiver)
-        delete Receiver;
-    if (myLogger)
-        delete myLogger;
-    if (testBus)
-        delete testBus;
-
+    shutdown(params);
     std::cout << "Goodbye!" << std::endl;
 
     exit(signum);
