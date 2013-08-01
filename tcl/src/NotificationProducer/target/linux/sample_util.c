@@ -31,14 +31,6 @@
 #define TTL_MAX 43200
 #define MAX_MSG 5
 
-struct keyValue texts[100];
-struct keyValue customAttributes[100];
-char richIconUrl[BUF_SIZE] = "";
-struct keyValue richAudioUrls[100];
-char iconObjectPath[BUF_SIZE] = "";
-char audioObjectPath[BUF_SIZE] = "";
-char controlPanelServiceObjectPath[BUF_SIZE] = "";
-
 /**
  * A function that allows us to enter QAMode
  */
@@ -72,48 +64,36 @@ void Producer_SetupEnv(int8_t* inputMode)
         *inputMode = atoi(value);
 }
 
-void FreeNotification()
-{
-    int8_t i;
-
-    for (i = 0; i < MAX_MSG; i++) {
-        free((char*)texts[i].key);
-        free((char*)texts[i].value);
-    }
-
-    for (i = 0; i < MAX_MSG; i++) {
-        free((char*)customAttributes[i].key);
-        free((char*)customAttributes[i].value);
-    }
-
-    for (i = 0; i < MAX_MSG; i++) {
-        free((char*)richAudioUrls[i].key);
-        free((char*)richAudioUrls[i].value);
-    }
-}
-
 void GetNotificationFromUser()
 {
-    notificaiton notificaitonContent;
+    notificaiton notificationContent;
+    struct keyValue richAudioUrls[100];
+    struct keyValue texts[100];
+    struct keyValue customAttributes[100];
+    char richIconUrl[BUF_SIZE] = "/richIconUrl";
+    char iconObjectPath[BUF_SIZE] = "/iconObjectPath";
+    char audioObjectPath[BUF_SIZE] = "/audioObjectPath";
+    char controlPanelServiceObjectPath[BUF_SIZE] = "/controlPanelServiceObjectPath";
+
     char buf[BUF_SIZE];
     int8_t i;
 
-    notificaitonContent.messageType = 0;
-    notificaitonContent.numCustomAttributes = 0;
-    notificaitonContent.numTexts = 1;
-    notificaitonContent.numAudioUrls = 0;
-    notificaitonContent.ttl = TTL_MIN;
+    notificationContent.messageType = 0;
+    notificationContent.numCustomAttributes = 0;
+    notificationContent.numTexts = 1;
+    notificationContent.numAudioUrls = 0;
+    notificationContent.ttl = TTL_MIN;
 
     printf("Please enter the messageType.\n");
     printf("Empty string or invalid input will default to 0\n");
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
-            notificaitonContent.messageType = atoi(buf);
+            notificationContent.messageType = atoi(buf);
             char stringType[8];
-            sprintf(stringType, "%d", notificaitonContent.messageType);
+            sprintf(stringType, "%d", notificationContent.messageType);
             if (!(strcmp(buf, stringType) == 0)) {             //they do not match, it is not int
                 printf("Message Type is not an integer value. Defaulting to 0\n");
-                notificaitonContent.messageType = 0;
+                notificationContent.messageType = 0;
             }
         }
     }
@@ -123,15 +103,15 @@ void GetNotificationFromUser()
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
-            notificaitonContent.numTexts = atoi(buf);
-            if (notificaitonContent.numTexts < 1 || notificaitonContent.numTexts > MAX_MSG)
-                notificaitonContent.numTexts = 1;
+            notificationContent.numTexts = atoi(buf);
+            if (notificationContent.numTexts < 1 || notificationContent.numTexts > MAX_MSG)
+                notificationContent.numTexts = 1;
         }
     }
 
-    for (i = 0; i < notificaitonContent.numTexts; i++) {
-        char*lang = NULL;
-        char*msg = NULL;
+    for (i = 0; i < notificationContent.numTexts; i++) {
+        char lang[BUF_SIZE] = "en";
+        char msg[BUF_SIZE] = "Hello World";
 
         printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
@@ -149,22 +129,22 @@ void GetNotificationFromUser()
         asprintf((char**)&texts[i].key, "%s", lang);
         asprintf((char**)&texts[i].value, "%s", msg);
     }
-    notificaitonContent.texts = texts;
+    notificationContent.texts = texts;
 
     printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n", MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
-            notificaitonContent.numCustomAttributes = atoi(buf);
-            if (notificaitonContent.numCustomAttributes > MAX_MSG)
-                notificaitonContent.numCustomAttributes = 0;
+            notificationContent.numCustomAttributes = atoi(buf);
+            if (notificationContent.numCustomAttributes > MAX_MSG)
+                notificationContent.numCustomAttributes = 0;
         }
     }
 
-    for (i = 0; i < notificaitonContent.numCustomAttributes; i++) {
-        char key[BUF_SIZE] = "";
-        char val[BUF_SIZE] = "";
+    for (i = 0; i < notificationContent.numCustomAttributes; i++) {
+        char key[BUF_SIZE] = "key";
+        char val[BUF_SIZE] = "val";
 
         printf("Please enter the Custom Attribute key. Max 499 characters, Empty string acceptable\n");
 
@@ -182,14 +162,14 @@ void GetNotificationFromUser()
         asprintf((char**)&customAttributes[i].key, "%s", key);
         asprintf((char**)&customAttributes[i].value, "%s", val);
     }
-    notificaitonContent.customAttributes = customAttributes;
+    notificationContent.customAttributes = customAttributes;
 
     printf("Please enter the ttl.\n");
     printf("Empty string input will default to 30\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
-            notificaitonContent.ttl = atoi(buf);
+            notificationContent.ttl = atoi(buf);
         }
     }
 
@@ -200,21 +180,20 @@ void GetNotificationFromUser()
         if (strlen(buf))
             strcpy(richIconUrl, buf);
     }
-    notificaitonContent.richIconUrl = richIconUrl;
+    notificationContent.richIconUrl = richIconUrl;
 
     printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n", MAX_MSG);
     printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
-            notificaitonContent.numAudioUrls = atoi(buf);
-            if (notificaitonContent.numAudioUrls > MAX_MSG)
-                notificaitonContent.numAudioUrls = 0;
+            notificationContent.numAudioUrls = atoi(buf);
+            if (notificationContent.numAudioUrls > MAX_MSG)
+                notificationContent.numAudioUrls = 0;
         }
     }
 
-
-    for (i = 0; i < notificaitonContent.numAudioUrls; i++) {
+    for (i = 0; i < notificationContent.numAudioUrls; i++) {
         char lang[1024] = "en";
         char url[1024] = "http://myAudioUrl.wv";
 
@@ -234,7 +213,7 @@ void GetNotificationFromUser()
         asprintf((char**)&richAudioUrls[i].key, "%s", lang);
         asprintf((char**)&richAudioUrls[i].value, "%s", url);
     }
-    notificaitonContent.richAudioUrls = richAudioUrls;
+    notificationContent.richAudioUrls = richAudioUrls;
 
     printf("Please enter an optional icon object path. Max 499 characters.\n");
     printf("Empty string will default to not setting this value\n");
@@ -243,7 +222,7 @@ void GetNotificationFromUser()
         if (strlen(buf))
             strcpy(iconObjectPath, buf);
     }
-    notificaitonContent.iconObjectPath = iconObjectPath;
+    notificationContent.iconObjectPath = iconObjectPath;
 
     printf("Please enter an optional audio object path. Max 499 characters.\n");
     printf("Empty string will default to not setting this value\n");
@@ -252,7 +231,7 @@ void GetNotificationFromUser()
         if (strlen(buf))
             strcpy(audioObjectPath, buf);
     }
-    notificaitonContent.audioObjectPath = audioObjectPath;
+    notificationContent.audioObjectPath = audioObjectPath;
 
     printf("Please enter an optional control panel service object path. Max 499 characters.\n");
     printf("Empty string will default to not setting this value\n");
@@ -261,9 +240,24 @@ void GetNotificationFromUser()
         if (strlen(buf))
             strcpy(controlPanelServiceObjectPath, buf);
     }
-    notificaitonContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
+    notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
 
-    SetNotification(&notificaitonContent);
+    SetNotification(&notificationContent);
+
+    for (i = 0; i < notificationContent.numTexts; i++) {
+        free((char*)texts[i].key);
+        free((char*)texts[i].value);
+    }
+
+    for (i = 0; i < notificationContent.numCustomAttributes; i++) {
+        free((char*)customAttributes[i].key);
+        free((char*)customAttributes[i].value);
+    }
+
+    for (i = 0; i < notificationContent.numAudioUrls; i++) {
+        free((char*)richAudioUrls[i].key);
+        free((char*)richAudioUrls[i].value);
+    }
 }
 
 void PossiblyDeleteNotification(uint16_t isMessageTime)

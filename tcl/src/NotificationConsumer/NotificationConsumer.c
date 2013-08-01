@@ -14,50 +14,40 @@
  *    limitations under the license.
  ******************************************************************************/
 
-// _GNU_SOURCE for asAJ_Printf (see man asAJ_Printf)
-#ifndef _GNU_SOURCE
-#define _GNU_SOURCE
-#endif
-
+//#include "alljoyn/notification/NotificationCommon.h"
 #include "alljoyn/notification/NotificationConsumer.h"
 #include "aj_debug.h"
 
 /**
  * Definitions
  */
-#define RICHNOTIFICATION_ICON_URL_KEY                 0
-#define RICHNOTIFICATION_AUDIO_URL_KEY                1
-#define RICHNOTIFICATION_ICON_OBJECTPATH_KEY          2
-#define RICHNOTIFICATION_AUDIO_OBJECTPATH_KEY         3
-#define CONTOLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY  4
+#define RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY             0
+#define RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY            1
+#define RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY     2
+#define RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY    3
+#define CONTROLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY   4
 
 #define NUM_MESSAGE_TYPES 3
 
 #define CHECK(x) if ((status = (x)) != AJ_OK) { break; }
 
 /**
- * Static constants.
+ * Static non consts.
  */
 static const char InterfaceName[]            = "org.alljoyn.Notification";
-static const char SuperagentInterfaceName[]  = "org.alljoyn.Notification.Superagent";
 static const char SignalName[]               = "!notify >q >i >q >s >s >ay >s >a{iv} >a{ss} >a(ss)";
 static const char Version[]                  = "@Version>q";
 
-char* notificationMatch = "sessionless='t',interface='org.alljoyn.Notification'";
-char* superAgentMatch = "sessionless='t',interface='org.alljoyn.Notification.Superagent'";
-
 static const uint16_t version = 1;
 
+/**
+ * The interface name followed by the method signatures.
+ *
+ * See also .\inc\aj_introspect.h
+ */
 static const char* NotificationInterface[] = {
-    InterfaceName,
-    SignalName,
-    Version,
-    NULL
-};
-
-static const char* SuperagentInterface[] = {
-    SuperagentInterfaceName,
-    SignalName,
+    InterfaceName,                           /*The first entry is the interface name.*/
+    SignalName,                              /*Signal at index 0 - See above for signature*/
     Version,
     NULL
 };
@@ -71,6 +61,24 @@ const AJ_InterfaceDescription NotificationInterfaces[] = {
     NULL
 };
 
+/**
+ * Static constants.
+ */
+static const char SuperagentInterfaceName[]  = "org.alljoyn.Notification.Superagent";
+
+char* notificationMatch = "sessionless='t',interface='org.alljoyn.Notification'";
+char* superAgentMatch = "sessionless='t',interface='org.alljoyn.Notification.Superagent'";
+
+static const char* SuperagentInterface[] = {
+    SuperagentInterfaceName,
+    SignalName,
+    Version,
+    NULL
+};
+
+/**
+ * A NULL terminated collection of all interfaces.
+ */
 const AJ_InterfaceDescription SuperagentInterfaces[] = {
     AJ_PropertiesIface,
     SuperagentInterface,
@@ -170,19 +178,13 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 {
     AJ_Status status;
     uint16_t protoVer;
-    uint16_t messageType;
+    notificaiton notificationContent;
 
     uint32_t messageId;
     char* deviceId;
     char* deviceName;
     char appId[UUID_LENGTH * 2 + 1];
     char* appName;
-    char* richIconUrl = 0;
-    char* controlPanelServiceObjectPath = 0;
-
-    int8_t numCustomAttributes = 0;
-    int8_t numTexts = 0;
-    int8_t numRichAudioUrls = 0;
 
     AJ_Arg attrbtArray;
     AJ_Arg appIdArray;
@@ -190,12 +192,16 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
     AJ_Arg notTextArray;
     AJ_Arg richAudioArray;
 
+    notificationContent.numCustomAttributes = 0;
+    notificationContent.numTexts = 0;
+    notificationContent.numAudioUrls = 0;
+
     do {
         CHECK(AJ_UnmarshalArgs(msg, "q", &protoVer));
 
         CHECK(AJ_UnmarshalArgs(msg, "i", &messageId));
 
-        CHECK(AJ_UnmarshalArgs(msg, "q", &messageType));
+        CHECK(AJ_UnmarshalArgs(msg, "q", &notificationContent.messageType));
 
         CHECK(AJ_UnmarshalArgs(msg, "s", &deviceId));
 
@@ -226,44 +232,59 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
             status = AJ_UnmarshalArgs(msg, "i", &attrbtKey);
             status = AJ_UnmarshalVariant(msg, &variantSig);
             switch (attrbtKey) {
-            case RICHNOTIFICATION_ICON_URL_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &richIconUrl));
-            }
-            break;
+            case RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY:
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconUrl));
+                }
+                break;
 
-            case CONTOLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &controlPanelServiceObjectPath));
-            }
-            break;
+            case RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY:
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.iconObjectPath));
+                }
+                break;
 
-            case RICHNOTIFICATION_AUDIO_URL_KEY:
-            {
-                CHECK(AJ_UnmarshalContainer(msg, &richAudioArray, AJ_ARG_ARRAY));
+            case RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY:
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.audioObjectPath));
+                }
+                break;
 
-                while (1) {
-                    AJ_Arg structArg;
-                    char* urlLanguage;
-                    char* urlText;
+            case CONTROLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY:
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.controlPanelServiceObjectPath));
+                }
+                break;
 
-                    status = AJ_UnmarshalContainer(msg, &structArg, AJ_ARG_STRUCT);
-                    if (status == AJ_ERR_NO_MORE) {
-                        AJ_UnmarshalCloseContainer(msg, &richAudioArray);
-                        break;
-                    } else if (status) {
-                        break;
+            case RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY:
+                {
+                    CHECK(AJ_UnmarshalContainer(msg, &richAudioArray, AJ_ARG_ARRAY));
+
+                    while (1) {
+                        AJ_Arg structArg;
+                        char* urlLanguage;
+                        char* urlText;
+
+                        status = AJ_UnmarshalContainer(msg, &structArg, AJ_ARG_STRUCT);
+                        if (status == AJ_ERR_NO_MORE) {
+                            AJ_UnmarshalCloseContainer(msg, &richAudioArray);
+                            break;
+                        } else if (status) {
+                            break;
+                        }
+
+                        status = AJ_UnmarshalArgs(msg, "ss", &urlLanguage, &urlText);
+
+                        if (notificationContent.numAudioUrls < NUMALLOWEDRICHNOTS) {     // if it doesn't fit we just skip
+                            richAudiosRecd[notificationContent.numAudioUrls].key   = urlLanguage;
+                            richAudiosRecd[notificationContent.numAudioUrls].value = urlText;
+                        }
+
+                        notificationContent.numAudioUrls++;
+                        status = AJ_UnmarshalCloseContainer(msg, &structArg);
                     }
-
-                    status = AJ_UnmarshalArgs(msg, "ss", &urlLanguage, &urlText);
-
-                    if (numRichAudioUrls < NUMALLOWEDRICHNOTS) {         // if it doesn't fit we just skip
-                        richAudiosRecd[numRichAudioUrls].key   = urlLanguage;
-                        richAudiosRecd[numRichAudioUrls].value = urlText;
-                    }
-
-                    numRichAudioUrls++;
-                    status = AJ_UnmarshalCloseContainer(msg, &structArg);
+                    notificationContent.richAudioUrls = richAudiosRecd;
+>>>>>>> INSP 133 add icon and audio object paths
                 }
             }
             break;
@@ -295,14 +316,15 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 
             status = AJ_UnmarshalArgs(msg, "ss", &customKey, &customVal);
 
-            if (numCustomAttributes < NUMALLOWEDCUSTOMATTRIBUTES) { // if it doesn't fit we just skip
-                customAttributesRecd[numCustomAttributes].key   = customKey;
-                customAttributesRecd[numCustomAttributes].value = customVal;
+            if (notificationContent.numCustomAttributes < NUMALLOWEDCUSTOMATTRIBUTES) { // if it doesn't fit we just skip
+                customAttributesRecd[notificationContent.numCustomAttributes].key   = customKey;
+                customAttributesRecd[notificationContent.numCustomAttributes].value = customVal;
             }
 
-            numCustomAttributes++;
+            notificationContent.numCustomAttributes++;
             status = AJ_UnmarshalCloseContainer(msg, &customAttributeDictArg);
         }
+        notificationContent.customAttributes = customAttributesRecd;
 
         if (status && status != AJ_ERR_NO_MORE)
             break;
@@ -324,15 +346,15 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 
             status = AJ_UnmarshalArgs(msg, "ss", &notificationLanguage, &notificationText);
 
-            if (numTexts < NUMALLOWEDTEXTS) { // if it doesn't fit we just skip
-                textsRecd[numTexts].key   = notificationLanguage;
-                textsRecd[numTexts].value = notificationText;
+            if (notificationContent.numTexts < NUMALLOWEDTEXTS) { // if it doesn't fit we just skip
+                textsRecd[notificationContent.numTexts].key   = notificationLanguage;
+                textsRecd[notificationContent.numTexts].value = notificationText;
             }
 
-            numTexts++;
+            notificationContent.numTexts++;
             status = AJ_UnmarshalCloseContainer(msg, &structArg);
         }
-
+        notificationContent.texts = textsRecd;
         if (status && status != AJ_ERR_NO_MORE)
             break;
 
@@ -341,8 +363,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
     if (status && status != AJ_ERR_NO_MORE) {
         AJ_Printf("Handle Notification failed: '%s'\n", AJ_StatusText(status));
     } else {
-        status = HandleNotify(protoVer, messageId, messageType, deviceId, deviceName, appId, appName,
-                              numCustomAttributes, customAttributesRecd, numTexts, textsRecd, numRichAudioUrls, richAudiosRecd, richIconUrl, controlPanelServiceObjectPath);
+        status = HandleNotify(protoVer, messageId, &notificationContent, deviceId, deviceName, appId, appName);
     }
     return status;
 }

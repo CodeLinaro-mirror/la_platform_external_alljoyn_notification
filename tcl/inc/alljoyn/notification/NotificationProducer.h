@@ -24,6 +24,7 @@
 #ifndef NOTIFICATIONPRODUCER_H_
 #define NOTIFICATIONPRODUCER_H_
 
+//#include "alljoyn/notification/NotificationCommon.h"
 #include "Services_Common.h"
 
 /*!
