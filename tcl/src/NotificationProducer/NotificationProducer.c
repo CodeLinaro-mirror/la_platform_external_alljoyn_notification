@@ -86,7 +86,7 @@ static const uint16_t TTL_MAX   = 43200;
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SetNotification(notificaiton*notificationContent)
+AJ_Status SetNotification(producer_notificaiton*notificationContent)
 {
     AJ_Printf("In SetNotification\n");
     AJ_Status status;

@@ -154,7 +154,7 @@ typedef struct {
     const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
     const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
     uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
-} notificaiton;
+} consumer_notificaiton;
 
 /**
  * HandleNotify implemented by the application
@@ -169,7 +169,7 @@ typedef struct {
  */
 extern AJ_Status HandleNotify(uint16_t protoVer,
                               uint32_t messageId,
-                              notificaiton*notificaitonContent,
+                              consumer_notificaiton*notificaitonContent,
                               const char* deviceId,
                               const char* deviceName,
                               const char* appId,
