@@ -181,14 +181,14 @@ typedef struct {
     const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
     const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
     uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
-} notificaiton;
+} producer_notificaiton;
 
 /*!
    \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
    \param notificaitonContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(notificaiton*notificaitonContent);
+extern AJ_Status SetNotification(producer_notificaiton*notificaitonContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification
