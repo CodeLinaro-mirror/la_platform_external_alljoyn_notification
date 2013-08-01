@@ -169,7 +169,7 @@ typedef struct {
  */
 extern AJ_Status HandleNotify(uint16_t protoVer,
                               uint32_t messageId,
-                              notificaiton *notificaitonContent,
+                              notificaiton*notificaitonContent,
                               const char* deviceId,
                               const char* deviceName,
                               const char* appId,

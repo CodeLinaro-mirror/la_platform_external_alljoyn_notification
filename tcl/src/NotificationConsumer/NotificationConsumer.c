@@ -284,10 +284,8 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
                         status = AJ_UnmarshalCloseContainer(msg, &structArg);
                     }
                     notificationContent.richAudioUrls = richAudiosRecd;
->>>>>>> INSP 133 add icon and audio object paths
                 }
-            }
-            break;
+                break;
 
             default:
                 AJ_Printf("Something went wrong - Could not unmarshal");
