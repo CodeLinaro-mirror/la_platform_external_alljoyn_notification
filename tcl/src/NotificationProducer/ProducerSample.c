@@ -21,7 +21,7 @@
 #define NUM_CUSTOMS 2
 #define NUM_TEXTS   2
 #define NUM_RICH_AUDIO 2
-#define MESSAGES_INTERVAL 16
+#define MESSAGES_INTERVAL 2
 
 /**
  * Static non consts - sample application specirfic
@@ -42,7 +42,7 @@ const static char* iconObjectPath = "/icon/MyDevice";
 const static char* audioObjectPath = "/audio/MyDevice";
 static int8_t inputMode;
 static uint16_t isMessageTime = 0;
-static notificaiton notificaitonContent;
+static notificaiton notificationContent;
 struct keyValue textToSend[NUM_TEXTS], customAttributesToSend[NUM_CUSTOMS], richAudioUrls[NUM_RICH_AUDIO];
 
 
@@ -51,35 +51,35 @@ struct keyValue textToSend[NUM_TEXTS], customAttributesToSend[NUM_CUSTOMS], rich
  */
 static void InitNotification()
 {
-    notificaitonContent.messageType = INFO;
+    notificationContent.messageType = INFO;
 
-    notificaitonContent.numCustomAttributes = NUM_CUSTOMS;
+    notificationContent.numCustomAttributes = NUM_CUSTOMS;
     customAttributesToSend[0].key   = onKey;
     customAttributesToSend[0].value = HelloVal;
     customAttributesToSend[1].key   = offKey;
     customAttributesToSend[1].value = GoodbyeVal;
-    notificaitonContent.customAttributes = customAttributesToSend;
+    notificationContent.customAttributes = customAttributesToSend;
 
-    notificaitonContent.numTexts = NUM_TEXTS;
+    notificationContent.numTexts = NUM_TEXTS;
     textToSend[0].key   = langEng;
     textToSend[0].value = helloEng;
     textToSend[1].key   = langSpan;
     textToSend[1].value = helloSpan;
-    notificaitonContent.texts = textToSend;
+    notificationContent.texts = textToSend;
 
-    notificaitonContent.numAudioUrls = NUM_RICH_AUDIO;
+    notificationContent.numAudioUrls = NUM_RICH_AUDIO;
     richAudioUrls[0].key   = langEng;
     richAudioUrls[0].value = Audio1URL;
     richAudioUrls[1].key   = langSpan;
     richAudioUrls[1].value = Audio2URL;
-    notificaitonContent.richAudioUrls = richAudioUrls;
+    notificationContent.richAudioUrls = richAudioUrls;
 
-    notificaitonContent.richIconUrl = Icon1URL;
-    notificaitonContent.iconObjectPath = iconObjectPath;
-    notificaitonContent.audioObjectPath = audioObjectPath;
-    notificaitonContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
+    notificationContent.richIconUrl = Icon1URL;
+    notificationContent.iconObjectPath = iconObjectPath;
+    notificationContent.audioObjectPath = audioObjectPath;
+    notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
 
-    notificaitonContent.ttl = 20000; // mandatory seconds
+    notificationContent.ttl = 20000; // mandatory seconds
 }
 
 /**
@@ -128,7 +128,7 @@ static void PossiblySetNotifications()
 {
     if (isMessageTime == 0) {
         if (!inputMode) {
-            SetNotification(&notificaitonContent);
+            SetNotification(&notificationContent);
         } else
             GetNotificationFromUser();
     }
@@ -141,7 +141,6 @@ void Producer_DoWork(AJ_BusAttachment* bus)
 {
     PossiblySetNotifications();
     SendNotifications();
-    FreeNotification();
     if (inputMode)
         PossiblyDeleteNotification(isMessageTime);
 }

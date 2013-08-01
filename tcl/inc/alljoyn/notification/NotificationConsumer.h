@@ -137,41 +137,43 @@ Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg,
  */
 Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName);
 
+/*!
+   \brief struct that holds the notification content
+ */
+typedef struct {
+    uint16_t messageType;                       /**< messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY */
+    uint32_t messageId;                         /**< message id */
+    int8_t numCustomAttributes;                 /**< numCustomAttributes number of custom Attributs */
+    struct keyValue*customAttributes;           /**< customAttributes Custom attributs */
+    int8_t numTexts;                            /**< numTexts number of versions of the notification text */
+    struct keyValue*texts;                      /**< texts The text of the notificaiton, one entry per language */
+    int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
+    struct keyValue*richAudioUrls;              /**< richAudioUrls The audio URLs, one per language */
+    const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
+    const char* iconObjectPath;                 /**< iconObjectPath The AllJoyn object path of an accompanying icons object */
+    const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
+    const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
+    uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
+} notificaiton;
+
 /**
  * HandleNotify implemented by the application
  * @param protoVer
  * @param messageId
- * @param messageType
+ * @param notificaitonContent
  * @param deviceId
  * @param deviceName
  * @param appId
  * @param appName
- * @param numCustomAttributes
- * @param customAttributes
- * @param numTexts
- * @param texts
- * @param numRichAudioUrls
- * @param richAudioUrls
- * @param richIconUrl
- * @param controlPanelServiceObjectPath
  * @return status success/failure
  */
 extern AJ_Status HandleNotify(uint16_t protoVer,
                               uint32_t messageId,
-                              uint16_t messageType,
+                              notificaiton *notificaitonContent,
                               const char* deviceId,
                               const char* deviceName,
                               const char* appId,
-                              const char* appName,
-                              int8_t numCustomAttributes,
-                              struct keyValue customAttributes[],
-                              int8_t numTexts,
-                              struct keyValue texts[],
-                              int8_t numRichAudioUrls,
-                              struct keyValue richAudioUrls[],
-                              const char* richIconUrl,
-                              const char* controlPanelServiceObjectPath
-                              );
+                              const char* appName);
 
 /**
  * Finish Consumer - called when bus disconnects
