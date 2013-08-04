@@ -93,10 +93,12 @@ class PayloadAdapter {
 	 * @param ttl Notification message TTL
 	 * @param richIconUrl may be null
 	 * @param richAudioUrl list by language may be null
+	 * @param richIconObjPath may be null
+	 * @param richAudioObjPath list by language may be null
 	 * @param responseObjectPath CPS object path
 	 * @throws NotificationServiceException
 	 */
-	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String responseObjectPath) throws NotificationServiceException {
+	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String richIconObjPath, List<RichAudioObjPath> richAudioObjPath, String responseObjectPath) throws NotificationServiceException {
 		GenericLogger logger;
 		
 		try {
@@ -125,6 +127,23 @@ class PayloadAdapter {
 				++u;
 			}
 			attributes.put(ArgumentKey.RICH_NOTIFICATION_AUDIO_URL.ID, new Variant(audioUrl, "ar"));
+		}//if :: richAudioUrl
+		
+		if ( richIconObjPath != null ) {
+			logger.debug(TAG, "Preparing to send richIconObjPath...");			
+			attributes.put(ArgumentKey.RICH_NOTIFICATION_ICON_OBJECT_PATH.ID, new Variant(richIconObjPath, "s"));
+		}//if :: richIconUrl
+		
+		if ( richAudioObjPath != null ) {
+			logger.debug(TAG, "Preparing to send richAudioObjPath...");			
+			//Prepare TransportRichAudioObjPath array
+			int u = 0;
+			TransportRichAudioObjPath[] audioObjPath = new TransportRichAudioObjPath[richAudioObjPath.size()];
+			for ( RichAudioObjPath au : richAudioObjPath ) {
+				audioObjPath[u] = TransportRichAudioObjPath.buildInstance(au);
+				++u;
+			}
+			attributes.put(ArgumentKey.RICH_NOTIFICATION_AUDIO_OBJECT_PATH.ID, new Variant(audioObjPath, "ar"));
 		}//if :: richAudioUrl
 		
 		if ( responseObjectPath != null ) {
@@ -238,9 +257,9 @@ class PayloadAdapter {
 					
 					switch(attrKey) {
 						case RICH_NOTIFICATION_ICON_URL: {
-							String audioUrl = vObj.getObject(String.class);
-							logger.debug(TAG, "Received rich icon url: '" + audioUrl + "'");
-							notif.setRichIconUrl(audioUrl);
+							String iconUrl = vObj.getObject(String.class);
+							logger.debug(TAG, "Received rich icon url: '" + iconUrl + "'");
+							notif.setRichIconUrl(iconUrl);
 							break;
 						}//RICH_NOTIFICATION_ICON_URL
 						case RICH_NOTIFICATION_AUDIO_URL: {
@@ -256,9 +275,21 @@ class PayloadAdapter {
 							break;
 						}//RICH_NOTIFICATION_AUDIO_URL
 						case RICH_NOTIFICATION_ICON_OBJECT_PATH: {
+							String iconObjPath = vObj.getObject(String.class);
+							logger.debug(TAG, "Received rich icon object path: '" + iconObjPath + "'");
+							notif.setRichIconObjPath(iconObjPath);
 							break;
 						}
 						case RICH_NOTIFICATION_AUDIO_OBJECT_PATH: {
+							TransportRichAudioObjPath[] audioObjPath = vObj.getObject(TransportRichAudioObjPath[].class);
+							if (audioObjPath.length != 0) {
+								List<RichAudioObjPath> audioObjPathList = new ArrayList<RichAudioObjPath>(audioObjPath.length);
+								logger.debug(TAG, "Received rich audio object path");
+								for (TransportRichAudioObjPath trRichAudioObjPath : audioObjPath) {
+									audioObjPathList.add(new RichAudioObjPath(trRichAudioObjPath.language, trRichAudioObjPath.objPath));
+								}
+								notif.setRichAudioObjPath(audioObjPathList);
+							}	
 							break;
 						}
 						case RESPONSE_OBJECT_PATH: {
