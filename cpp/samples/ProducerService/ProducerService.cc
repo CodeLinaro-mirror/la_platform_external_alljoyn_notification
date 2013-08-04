@@ -278,7 +278,7 @@ void signal_callback_handler(int32_t signum)
 
 int main()
 {
-    notificationBusListener = new NotificationBusListener();;
+    notificationBusListener = new NotificationBusListener();
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
 
