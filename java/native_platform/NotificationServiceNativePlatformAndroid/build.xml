@@ -91,6 +91,8 @@
      <!-- For building the sample apps  -->
      <property name="andrsample_ui.dir" value="../../sample_applications/android/NotificationServiceUISample" />
      <property name="andrsample_ui.dir.lib" value="${andrsample_ui.dir}/libs/"/>
+     
+     <property name="docs.lib" value="docs"/>
           
      <!-- ***************************************************************** -->
      
@@ -188,6 +190,40 @@
          </copy>
          
          <ant antfile="${andrsample_ui.dir}/build.xml" target="debug" inheritAll="false"/>
+     </target>
+     
+          
+     <target name="jdoc" description="${ant.project.name} Creates JAVADOC">
+          <echo message="${ant.project.name} Creates JavaDoc for the project"/>
+        
+          <delete dir="${docs.lib}" includeemptydirs="true" quiet="true"/>
+          
+          <javadoc
+               destdir="${docs.lib}"
+               author="false"
+               version="false"
+               use="true"
+               windowtitle="Notification Service">
+    
+               <classpath id="classpath">               
+	                <fileset dir="${libs.dir}" includes="*/**"/>
+	                <fileset dir="${andr.compile.dir}" includes="**/*.jar"/>
+	           </classpath>
+              
+               <fileset dir="${commons.dir}/src" defaultexcludes="yes">
+                     <include name="*/**"/>
+               </fileset>
+              
+               <fileset dir="${notifsrvc.dir}/src" defaultexcludes="yes">
+                     <include name="*/**"/>
+               </fileset>
+               
+               <fileset dir="src" defaultexcludes="yes">
+                     <include name="org/alljoyn/**"/>
+               </fileset>
+            
+               <doctitle><![CDATA[<h1> Notification Service </h1>]]></doctitle>               
+         </javadoc>
      </target>
      
  </project>
