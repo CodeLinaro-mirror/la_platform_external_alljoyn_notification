@@ -54,8 +54,10 @@ class PayloadAdapter {
      * @param notificationText
      * @param customAttributes
      * @param ttl
-     * @param richAudioUrl
      * @param richIconUrl
+     * @param richAudioUrl
+     * @param richIconObjectPath
+     * @param richAudioObjectPath
      * @param controlPanelServiceObjectPath
      * @param messageId
      * @return status - success/failure
@@ -65,8 +67,9 @@ class PayloadAdapter {
                                std::vector<NotificationText> const&  notificationText,
                                std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
-                               std::vector<RichAudioUrl> const&  richAudioUrl,
-                               const char* richIconUrl, const char* controlPanelServiceObjectPath);
+                               const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                               const char* richIconObjectPath, const char* richAudioObjectPath,
+                               const char* controlPanelServiceObjectPath);
 
     /**
      * SendPayload Marshals the Arguments to be sent
@@ -78,8 +81,10 @@ class PayloadAdapter {
      * @param notificationText
      * @param customAttributes
      * @param ttl
-     * @param richAudioUrl
      * @param richIconUrl
+     * @param richAudioUrl
+     * @param richIconObjectPath
+     * @param richAudioObjectPath
      * @param controlPanelServiceObjectPath
      * @return status - success/failure
      */
@@ -89,8 +94,9 @@ class PayloadAdapter {
                                std::vector<NotificationText> const&  notificationText,
                                std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
-                               std::vector<RichAudioUrl> const&  richAudioUrl,
-                               const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId);
+                               const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                               const char* richIconObjectPath, const char* richAudioObjectPath,
+                               const char* controlPanelServiceObjectPath, int32_t messageId);
 
     /**
      * ReceivePayload Unmarshals the arguments received
@@ -110,8 +116,10 @@ class PayloadAdapter {
      * @param notificationText
      * @param customAttributes
      * @param ttl
-     * @param richAudioUrl
      * @param richIconUrl
+     * @param richAudioUrl
+     * @param richIconObjectPath
+     * @param richAudioObjectPath
      * @param controlPanelServiceObjectPath
      * @param messageId
      * @return status - success/failure
@@ -122,8 +130,9 @@ class PayloadAdapter {
                                std::vector<NotificationText> const&  notificationText,
                                std::map<qcc::String, qcc::String> const& customAttributes,
                                uint16_t ttl,
-                               std::vector<RichAudioUrl> const&  richAudioUrl,
-                               const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId);
+                               const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                               const char* richIconObjectPath, const char* richAudioObjectPath,
+                               const char* controlPanelServiceObjectPath, int32_t messageId);
 
     /**
      * static MessageId

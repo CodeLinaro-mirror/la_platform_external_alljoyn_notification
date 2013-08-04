@@ -43,8 +43,10 @@ class Notification {
      * @param sender
      * @param customAttributes
      * @param notificationText
-     * @param richAudioUrl
      * @param richIconUrl
+     * @param richAudioUrl
+     * @param richIconObjectPath
+     * @param richAudioObjectPath
      * @param controlPanelServiceObjectPath
      */
     Notification(int32_t messageId, NotificationMessageType messageType,
@@ -52,8 +54,9 @@ class Notification {
                  const char* appId, const char* appName,
                  const char* sender, std::map<qcc::String, qcc::String> const& customAttributes,
                  std::vector<NotificationText> const& notificationText,
-                 std::vector<RichAudioUrl> const& richAudioUrl,
-                 const char* richIconUrl, const char* controlPanelServiceObjectPath);
+                 const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                 const char* richIconObjectPath, const char* richAudioObjectPath,
+                 const char* controlPanelServiceObjectPath);
 
 
     /**
@@ -131,9 +134,21 @@ class Notification {
 
     /**
      * Get the Rich Icon Url
-     * @return RichIconUrl
+     * @return richIconUrl
      */
     const char* getRichIconUrl() const;
+
+    /**
+     * Get the Rich Icon Object Path
+     * @return richIconObjectPath
+     */
+    const char* getRichIconObjectPath() const;
+
+    /**
+     * Get the Rich Audio Object Path
+     * @return richAudioObjectPath
+     */
+    const char* getRichAudioObjectPath() const;
 
     /**
      * Get the Rich Audio Urls
@@ -204,6 +219,18 @@ class Notification {
     void setRichIconUrl(const char* richIconUrl);
 
     /**
+     * Set the richIconObjectPath of the Notification
+     * @param richIconObjectPath
+     */
+    void setRichIconObjectPath(const char* richIconObjectPath);
+
+    /**
+     * Set the richAudioObjectPath of the Notification
+     * @param richAudioObjectPath
+     */
+    void setRichAudioObjectPath(const char* richAudioObjectPath);
+
+    /**
      * Set the sender of the Notification
      * @param sender
      */
@@ -257,14 +284,24 @@ class Notification {
     std::vector<NotificationText> m_Text;
 
     /**
+     * The Notification's rich Icon Url
+     */
+    const char* m_RichIconUrl;
+
+    /**
      * The Notification's vector of Rich Audio Urls
      */
     std::vector<RichAudioUrl> m_RichAudioUrl;
 
     /**
-     * The Notification's rich Icon Url
+     * The Notification's rich Icon Object Path
      */
-    const char* m_RichIconUrl;
+    const char* m_RichIconObjectPath;
+
+    /**
+     * The Notification's rich Audio Object
+     */
+    const char* m_RichAudioObjectPath;
 
     /**
      * The Notification's ControlPanelService object path

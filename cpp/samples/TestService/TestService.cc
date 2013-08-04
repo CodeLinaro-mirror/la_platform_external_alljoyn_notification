@@ -50,6 +50,8 @@ NotificationMessageType messageType =  UNSET;
 std::vector<NotificationText> vecMessages;
 std::vector<RichAudioUrl> richAudioUrl;
 const char* richIconUrl = 0;
+const char* richIconObjectPath = 0;
+const char* richAudioObjectPath = 0;
 const char* controlPanelServiceObjectPath = 0;
 std::map<qcc::String, qcc::String> customAttributes;
 bool didInitSend = false;
@@ -131,6 +133,8 @@ bool send(std::map<qcc::String, qcc::String>& params)
     notification.setCustomAttributes(customAttributes);
     notification.setRichAudioUrl(richAudioUrl);
     notification.setRichIconUrl(richIconUrl);
+    notification.setRichIconObjectPath(richIconObjectPath);
+    notification.setRichAudioObjectPath(richAudioObjectPath);
     notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath);
     QStatus status = Sender->send(notification, ttl);
     if (status != ER_OK) {
@@ -211,6 +215,22 @@ bool setRichAudioUrl(std::map<qcc::String, qcc::String>& params)
     RichAudioUrl audioContent(params["lang"].c_str(), params["url"].c_str());
     richAudioUrl.push_back(audioContent);
     std::cout << "Audio Content " << params["url"].c_str() << " set." << std::endl;
+    return true;
+}
+
+bool setRichIconObjectPath(std::map<qcc::String, qcc::String>& params)
+{
+    // Empty qcc::Strings are valid input so we will not check it here
+    richIconObjectPath = params["url"].c_str();
+    std::cout << "Icon Url " << params["url"].c_str() << " set." << std::endl;
+    return true;
+}
+
+bool setRichAudioObjectPath(std::map<qcc::String, qcc::String>& params)
+{
+    // Empty qcc::Strings are valid input so we will not check it here
+    richAudioObjectPath = params["url"].c_str();
+    std::cout << "Icon Url " << params["url"].c_str() << " set." << std::endl;
     return true;
 }
 
@@ -295,7 +315,7 @@ bool clearParams(std::map<qcc::String, qcc::String>& params)
 /*
  * Begin Utility Functions
  */
-#define NUM_OF_FUNCTIONS 16
+#define NUM_OF_FUNCTIONS 18
 
 void checkNumFunctions(int32_t*i)
 {
@@ -442,6 +462,26 @@ void createListOfFunctions(TestFunction*testFunctions)
     testFunctions[i].requiredParams.push_back("lang");
     testFunctions[i].requiredParams.push_back("url");
     testFunctions[i].activateTest = setRichAudioUrl;
+
+    i++;
+    checkNumFunctions(&i);
+    // setRichIconObjectPath
+    testFunctions[i].functionName  = "setrichiconobjectpath";
+    testFunctions[i].usage = testFunctions[i].functionName + " url=<http://url>";
+    testFunctions[i].requiredSteps.push_back("Service");
+    testFunctions[i].requiredSteps.push_back("Sender");
+    testFunctions[i].requiredParams.push_back("url");
+    testFunctions[i].activateTest = setRichIconObjectPath;
+
+    i++;
+    checkNumFunctions(&i);
+    // setRichAudioObjectPath
+    testFunctions[i].functionName  = "setrichaudioobjectpath";
+    testFunctions[i].usage = testFunctions[i].functionName + " url=<http://url>";
+    testFunctions[i].requiredSteps.push_back("Service");
+    testFunctions[i].requiredSteps.push_back("Sender");
+    testFunctions[i].requiredParams.push_back("url");
+    testFunctions[i].activateTest = setRichAudioObjectPath;
 
     i++;
     checkNumFunctions(&i);

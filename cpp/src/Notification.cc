@@ -26,20 +26,21 @@ Notification::Notification(int32_t messageId,
                            const char* appId, const char* appName, const char* sender,
                            std::map<qcc::String, qcc::String> const& customAttributes,
                            std::vector<NotificationText> const& notificationText,
-                           std::vector<RichAudioUrl> const& richAudioUrl,
-                           const char* richIconUrl, const char* controlPanelServiceObjectPath) :
+                           const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                           const char* richIconObjectPath, const char* richAudioObjectPath,
+                           const char* controlPanelServiceObjectPath) :
     m_MessageId(messageId), m_Sender(sender), m_MessageType(messageType), m_DeviceId(deviceId),
     m_DeviceName(deviceName), m_AppId(appId), m_AppName(appName), m_CustomAttributes(customAttributes),
-    m_Text(notificationText), m_RichAudioUrl(richAudioUrl), m_RichIconUrl(richIconUrl),
-    m_ControlPanelServiceObjectPath(controlPanelServiceObjectPath)
+    m_Text(notificationText), m_RichIconUrl(richIconUrl), m_RichAudioUrl(richAudioUrl), m_RichIconObjectPath(richIconObjectPath),
+    m_RichAudioObjectPath(richAudioObjectPath), m_ControlPanelServiceObjectPath(controlPanelServiceObjectPath)
 {
 
 }
 
 Notification::Notification(NotificationMessageType messageType, std::vector<NotificationText> const& notificationText) :
     m_MessageId(-1), m_Sender(0), m_MessageType(messageType), m_DeviceId(0),
-    m_DeviceName(0), m_AppId(0), m_AppName(0), m_Text(notificationText), m_RichIconUrl(0),
-    m_ControlPanelServiceObjectPath(0)
+    m_DeviceName(0), m_AppId(0), m_AppName(0), m_Text(notificationText), m_RichIconUrl(0), m_RichIconObjectPath(0),
+    m_RichAudioObjectPath(0), m_ControlPanelServiceObjectPath(0)
 {
 
 }
@@ -99,6 +100,16 @@ const char* Notification::getRichIconUrl() const
     return m_RichIconUrl;
 }
 
+const char* Notification::getRichIconObjectPath() const
+{
+    return m_RichIconObjectPath;
+}
+
+const char* Notification::getRichAudioObjectPath() const
+{
+    return m_RichAudioObjectPath;
+}
+
 const std::vector<RichAudioUrl>& Notification::getRichAudioUrl() const
 {
     return m_RichAudioUrl;
@@ -146,6 +157,14 @@ void Notification::setRichAudioUrl(
 
 void Notification::setRichIconUrl(const char* richIconUrl) {
     m_RichIconUrl = richIconUrl;
+}
+
+void Notification::setRichIconObjectPath(const char* richIconObjectPath) {
+    m_RichIconObjectPath = richIconObjectPath;
+}
+
+void Notification::setRichAudioObjectPath(const char* richAudioObjectPath) {
+    m_RichAudioObjectPath = richAudioObjectPath;
 }
 
 void Notification::setSender(const char* sender) {

@@ -61,6 +61,11 @@ enum states {
     CheckForNewRichAudioUrl,
     SetRichAudioUrlLang,
     SetRichAudioUrlUrl,
+    CheckForRichIconObjectPath,
+    SetRichIconObjectPath,
+    CheckForRichAudioObjectPath,
+    SetRichAudioObjectPath,
+    CheckForControlPanelServiceObjectPath,
     SetControlPanelServiceObjectPath,
     SetTTL,
     SetSleepTime,
@@ -69,7 +74,8 @@ enum states {
 
 bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app_id, qcc::String& app_name, NotificationMessageType& messageType,
               std::vector<NotificationText>& vecMessages, std::map<qcc::String, qcc::String>& customAttributes, qcc::String& richIconUrl,
-              std::vector<RichAudioUrl>& richAudioUrl, uint16_t& ttl, int32_t& sleepTime, qcc::String& controlPanelServiceObjectPath)
+              std::vector<RichAudioUrl>& richAudioUrl, qcc::String& richIconObjectPath, qcc::String& richAudioObjectPath, qcc::String& controlPanelServiceObjectPath,
+              uint16_t& ttl, int32_t& sleepTime)
 {
     int32_t state = BeginNewNotification;
     std::string input;
@@ -86,6 +92,8 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
     qcc::String defaultRichAudioUrl = "http://myRichContentAudioUrl.wv";
     qcc::String defaultRichIconUrl = "http://myRichContentIconUrl.jpg";
     uint16_t defaultTTL = 30;
+    qcc::String defaultRichIconObjectPath = "/Icon/ObjectPath";
+    qcc::String defaultRichAudioObjectPath = "/Audio/ObjectPath";
     qcc::String defaultControlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
 
     std::cout << "Enter in new notification info:" << std::endl;
@@ -186,7 +194,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
                 std::cout << "Enter in a url for rich icon or press 'enter' to use default:" << std::endl;
                 state = SetRichIconUrl;
             } else {
-                std::cout << "Do you want to enter rich audio content icon? (press 'y' for yes or anything else for no)" << std::endl;
+                std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForNewRichAudioUrl;
             }
             break;
@@ -203,8 +211,8 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
                 std::cout << "Enter in a language (ex: en_US) for the audio content or press 'enter' to use default and move to url text:" << std::endl;
                 state = SetRichAudioUrlLang;
             } else {
-                std::cout << "Enter in the ControlPanelService object path or press 'enter' to use default:" << std::endl;
-                state = SetControlPanelServiceObjectPath;
+                std::cout << "Do you want to enter a rich content icon object path? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForRichIconObjectPath;
             }
             break;
 
@@ -227,6 +235,50 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             state = CheckForNewRichAudioUrl;
             break;
         }
+
+        case CheckForRichIconObjectPath:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in a object path for rich icon or press 'enter' to use default:" << std::endl;
+                state = SetRichIconObjectPath;
+            } else {
+                std::cout << "Do you want to enter a rich content audio object path? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForRichAudioObjectPath;
+            }
+            break;
+
+        case SetRichIconObjectPath:
+            richIconObjectPath = input.length() ? input.c_str() : defaultRichIconObjectPath;
+            std::cout << "Do you want to enter a rich content audio object path? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForRichAudioObjectPath;
+            break;
+
+
+        case CheckForRichAudioObjectPath:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in a object path for rich audio or press 'enter' to use default:" << std::endl;
+                state = SetRichAudioObjectPath;
+            } else {
+                std::cout << "Do you want to enter a control panel serbice object path? (press 'y' for yes or anything else for no)" << std::endl;
+                state = CheckForControlPanelServiceObjectPath;
+            }
+            break;
+
+        case SetRichAudioObjectPath:
+            richAudioObjectPath = input.length() ? input.c_str() : defaultRichAudioObjectPath;
+            std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+            state = CheckForControlPanelServiceObjectPath;
+            break;
+
+
+        case CheckForControlPanelServiceObjectPath:
+            if (input.compare("y") == 0) {
+                std::cout << "Enter in the ControlPanelService object path or press 'enter' to use default:" << std::endl;
+                state = SetControlPanelServiceObjectPath;
+            } else {
+                std::cout << "Enter in TTL of message in seconds or press 'enter' to use default:" << std::endl;
+                state = SetTTL;
+            }
+            break;
 
         case SetControlPanelServiceObjectPath:
             controlPanelServiceObjectPath = input.length() ? input.c_str() : defaultControlPanelServiceObjectPath;
@@ -307,6 +359,8 @@ int main()
         qcc::String device_id, device_name;
         qcc::String app_id, app_name;
         qcc::String richIconUrl = "";
+        qcc::String richIconObjectPath = "";
+        qcc::String richAudioObjectPath = "";
         qcc::String controlPanelServiceObjectPath = "";
         NotificationMessageType messageType;
         std::vector<NotificationText> vecMessages;
@@ -318,7 +372,7 @@ int main()
         QStatus status;
 
         if (!getInput(device_id, device_name, app_id, app_name, messageType, vecMessages, customAttributes,
-                      richIconUrl, richAudioUrl, ttl, sleepTime, controlPanelServiceObjectPath))
+                      richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, ttl, sleepTime))
             break;
 
         propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
@@ -344,6 +398,8 @@ int main()
         notification.setCustomAttributes(customAttributes);
         notification.setRichAudioUrl(richAudioUrl);
         notification.setRichIconUrl(richIconUrl.c_str());
+        notification.setRichIconObjectPath(richIconObjectPath.c_str());
+        notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
         notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;

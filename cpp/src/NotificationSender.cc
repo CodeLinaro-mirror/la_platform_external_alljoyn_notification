@@ -57,8 +57,9 @@ QStatus NotificationSender::send(Notification const& notification, uint16_t ttl)
 
     return PayloadAdapter::sendPayload(m_PropertyStore,
                                        notification.getMessageType(), notification.getText(),
-                                       notification.getCustomAttributes(), ttl, notification.getRichAudioUrl(),
-                                       notification.getRichIconUrl(), notification.getControlPanelServiceObjectPath());
+                                       notification.getCustomAttributes(), ttl, notification.getRichIconUrl(),
+                                       notification.getRichAudioUrl(), notification.getRichIconObjectPath(),
+                                       notification.getRichAudioObjectPath(), notification.getControlPanelServiceObjectPath());
 }
 
 QStatus NotificationSender::deleteLastMsg(NotificationMessageType messageType)
