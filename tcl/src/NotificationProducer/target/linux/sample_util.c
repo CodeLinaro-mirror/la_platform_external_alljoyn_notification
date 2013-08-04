@@ -71,8 +71,8 @@ void GetNotificationFromUser()
     struct keyValue texts[100];
     struct keyValue customAttributes[100];
     char richIconUrl[BUF_SIZE] = "/richIconUrl";
-    char iconObjectPath[BUF_SIZE] = "/iconObjectPath";
-    char audioObjectPath[BUF_SIZE] = "/audioObjectPath";
+    char richIconObjectPath[BUF_SIZE] = "/richIconObjectPath";
+    char richAudioObjectPath[BUF_SIZE] = "/richAudioObjectPath";
     char controlPanelServiceObjectPath[BUF_SIZE] = "/controlPanelServiceObjectPath";
 
     char buf[BUF_SIZE];
@@ -220,18 +220,18 @@ void GetNotificationFromUser()
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
-            strcpy(iconObjectPath, buf);
+            strcpy(richIconObjectPath, buf);
     }
-    notificationContent.iconObjectPath = iconObjectPath;
+    notificationContent.richIconObjectPath = richIconObjectPath;
 
     printf("Please enter an optional audio object path. Max 499 characters.\n");
     printf("Empty string will default to not setting this value\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
-            strcpy(audioObjectPath, buf);
+            strcpy(richAudioObjectPath, buf);
     }
-    notificationContent.audioObjectPath = audioObjectPath;
+    notificationContent.richAudioObjectPath = richAudioObjectPath;
 
     printf("Please enter an optional control panel service object path. Max 499 characters.\n");
     printf("Empty string will default to not setting this value\n");

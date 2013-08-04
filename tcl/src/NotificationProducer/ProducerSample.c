@@ -38,8 +38,8 @@ const static char* Audio1URL = "http://www.getAudio1.org";
 const static char* Audio2URL = "http://www.getAudio2.org";
 const static char* Icon1URL = "http://www.getIcon1.org";
 const static char* controlPanelServiceObjectPath = "/ControlPanel/MyDevice/areYouSure";
-const static char* iconObjectPath = "/icon/MyDevice";
-const static char* audioObjectPath = "/audio/MyDevice";
+const static char* richIconObjectPath = "/icon/MyDevice";
+const static char* richAudioObjectPath = "/audio/MyDevice";
 static int8_t inputMode;
 static uint16_t isMessageTime = 0;
 static producer_notificaiton notificationContent;
@@ -75,8 +75,8 @@ static void InitNotification()
     notificationContent.richAudioUrls = richAudioUrls;
 
     notificationContent.richIconUrl = Icon1URL;
-    notificationContent.iconObjectPath = iconObjectPath;
-    notificationContent.audioObjectPath = audioObjectPath;
+    notificationContent.richIconObjectPath = richIconObjectPath;
+    notificationContent.richAudioObjectPath = richAudioObjectPath;
     notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
 
     notificationContent.ttl = 20000; // mandatory seconds

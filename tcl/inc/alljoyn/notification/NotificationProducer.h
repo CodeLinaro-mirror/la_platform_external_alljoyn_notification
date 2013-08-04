@@ -177,8 +177,8 @@ typedef struct {
     int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
     struct keyValue*richAudioUrls;              /**< richAudioUrls The audio URLs, one per language */
     const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
-    const char* iconObjectPath;                 /**< iconObjectPath The AllJoyn object path of an accompanying icons object */
-    const char* audioObjectPath;                /**< audioObjectPath The AllJoyn object path of an accompanying audio object */
+    const char* richIconObjectPath;             /**< richIconObjectPath The AllJoyn object path of an accompanying icons object */
+    const char* richAudioObjectPath;            /**< richAudioObjectPath The AllJoyn object path of an accompanying audio object */
     const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
     uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
 } producer_notificaiton;
