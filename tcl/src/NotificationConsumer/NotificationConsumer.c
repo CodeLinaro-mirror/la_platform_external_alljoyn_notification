@@ -240,13 +240,13 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 
             case RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY:
             {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.iconObjectPath));
+                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconObjectPath));
             }
             break;
 
             case RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY:
             {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.audioObjectPath));
+                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richAudioObjectPath));
             }
             break;
 

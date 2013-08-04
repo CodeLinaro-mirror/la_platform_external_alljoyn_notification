@@ -132,12 +132,12 @@ AJ_Status HandleNotify(uint16_t protoVer,
         AJ_Printf("#%d: Rich Audio Language: %s. Rich Audio URL %s.\n", indx + 1, notificationContent->richAudioUrls[indx].key, notificationContent->richAudioUrls[indx].value);
     }
 
-    if (notificationContent->iconObjectPath != 0 && strlen(notificationContent->iconObjectPath) > 0) {
-        AJ_Printf("*** Received icon object path, printing it out ***\n%s\n", notificationContent->iconObjectPath);
+    if (notificationContent->richIconObjectPath != 0 && strlen(notificationContent->richIconObjectPath) > 0) {
+        AJ_Printf("*** Received icon object path, printing it out ***\n%s\n", notificationContent->richIconObjectPath);
     }
 
-    if (notificationContent->audioObjectPath != 0 && strlen(notificationContent->audioObjectPath) > 0) {
-        AJ_Printf("*** Received audio object path, printing it out ***\n%s\n", notificationContent->audioObjectPath);
+    if (notificationContent->richAudioObjectPath != 0 && strlen(notificationContent->richAudioObjectPath) > 0) {
+        AJ_Printf("*** Received audio object path, printing it out ***\n%s\n", notificationContent->richAudioObjectPath);
     }
 
     if (notificationContent->controlPanelServiceObjectPath != 0 && strlen(notificationContent->controlPanelServiceObjectPath) > 0) {

@@ -216,19 +216,19 @@ AJ_Status SetNotification(producer_notificaiton*notificationContent)
         if (status)
             break;
 
-        if (notificationContent->iconObjectPath != 0) {
+        if (notificationContent->richIconObjectPath != 0) {
             AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
             AJ_MarshalArgs(&msg, "i", RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY);
             AJ_MarshalVariant(&msg, "s");
-            AJ_MarshalArgs(&msg, "s", notificationContent->iconObjectPath);
+            AJ_MarshalArgs(&msg, "s", notificationContent->richIconObjectPath);
             AJ_MarshalCloseContainer(&msg, &dictArg);
         }
 
-        if (notificationContent->audioObjectPath != 0) {
+        if (notificationContent->richAudioObjectPath != 0) {
             AJ_MarshalContainer(&msg, &dictArg, AJ_ARG_DICT_ENTRY);
             AJ_MarshalArgs(&msg, "i", RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY);
             AJ_MarshalVariant(&msg, "s");
-            AJ_MarshalArgs(&msg, "s", notificationContent->audioObjectPath);
+            AJ_MarshalArgs(&msg, "s", notificationContent->richAudioObjectPath);
             AJ_MarshalCloseContainer(&msg, &dictArg);
         }
 
