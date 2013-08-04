@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <alljoyn/PasswordManager.h>
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/NotificationSender.h"
 #include "alljoyn/notification/NotificationText.h"
@@ -68,6 +69,7 @@ int main()
 {
     // Initialize Service object and Sender Object
     NotificationService* prodService = NotificationService::getInstance();
+    PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
     NotificationSender* Sender;
     QStatus status;
 

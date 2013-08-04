@@ -17,7 +17,6 @@
 #include <algorithm>
 #include <sstream>
 
-#include <alljoyn/PasswordManager.h>
 #include <alljoyn/notification/NotificationSender.h>
 #include <alljoyn/notification/NotificationService.h>
 #include <alljoyn/notification/NSLogger.h>
@@ -36,7 +35,6 @@ uint16_t const NotificationService::NOTIFICATION_SERVICE_VERSION = 1;
 NotificationService* NotificationService::getInstance()
 {
     if (!s_Instance) {
-        PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
         s_Instance = new NotificationService();
     }
     return s_Instance;

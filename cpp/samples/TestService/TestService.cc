@@ -18,6 +18,7 @@
 #include <iostream>
 #include <sstream>
 
+#include <alljoyn/PasswordManager.h>
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/NotificationSender.h"
 #include "alljoyn/notification/NotificationEnums.h"
@@ -82,6 +83,7 @@ bool createService(std::map<qcc::String, qcc::String>& params)
         }
     }
     Service = NotificationService::getInstance();
+    PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
     origLogger = Service->getLogger();
     std::cout << "Service Created" << std::endl;
     return true;
