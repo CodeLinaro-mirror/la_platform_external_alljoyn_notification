@@ -54,7 +54,6 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	private Spinner messageTypeSpinner;
 	private Spinner languageSpinnerConsumer;
 	private Spinner languageSpinnerProducer;
-	private Spinner colorsSpinner;
 	
 	/*
 	 * Consumer and producer checkboxes
