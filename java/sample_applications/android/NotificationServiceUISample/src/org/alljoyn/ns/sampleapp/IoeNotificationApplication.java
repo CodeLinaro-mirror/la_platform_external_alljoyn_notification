@@ -36,7 +36,6 @@ import org.alljoyn.ns.NotificationSender;
 import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
-import org.alljoyn.ns.RichAudioObjPath;
 import org.alljoyn.ns.RichAudioUrl;
 import org.alljoyn.services.android.storage.Property;
 import org.alljoyn.services.android.storage.PropertyStoreImpl;
@@ -104,6 +103,11 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * Rich content icon Object Path
 	 */
 	private static final String ICON_OBJ_PATH 	     = "/OBJ/PATH/ICON";
+	
+	/**
+	 * Rich content audio Object Path
+	 */
+	private static final String AUDIO_OBJ_PATH 	     = "/OBJ/PATH/AUDIO";
 	
 	/**
 	 * controlPanalService object path
@@ -329,18 +333,13 @@ public class IoeNotificationApplication extends Application implements Notificat
 			}
 			
 			String richIconObjPath = null;	
-			List<RichAudioObjPath> audioObjPath = null;
 			if ( isIconObjPath ) {
 				richIconObjPath = ICON_OBJ_PATH;
 			}
+			
+			String richAudioObjPath = null;
 			if ( isAudioObjPath ) {
-				try {
-					audioObjPath = new LinkedList<RichAudioObjPath>();
-					audioObjPath.add(new RichAudioObjPath("en", "/OBJ/PATH/AUDIO/EN"));
-					audioObjPath.add(new RichAudioObjPath("he", "/OBJ/PATH/ICON/HE"));
-				} catch (NotificationServiceException e) {
-					Log.d(TAG, "failed to create audio ObjPath: " + e);
-				}
+				richAudioObjPath = AUDIO_OBJ_PATH;
 			}
 			
 			String respObjPathStr = null;
@@ -355,7 +354,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 				    notif.setRichIconUrl(richIconUrl);
 				    notif.setRichAudioUrl(audioUrl);
 				    notif.setRichIconObjPath(richIconObjPath);
-				    notif.setRichAudioObjPath(audioObjPath);
+				    notif.setRichAudioObjPath(richAudioObjPath);
 				    notif.setResponseObjectPath(respObjPathStr);
 				    
 					notificationSender.send(notif, ttl);
@@ -403,10 +402,8 @@ public class IoeNotificationApplication extends Application implements Notificat
 			Log.d(TAG, "Rich icon ObjPath: '" + richIconObjPath +"'");
 		}
 		
-		List<RichAudioObjPath> richAudioObjPathL = notification.getRichAudioObjPath();//
-		String richAudioObjPath = null;
-		if (richAudioObjPathL != null && richAudioObjPathL.size() > 0){
-			richAudioObjPath = richAudioObjPathL.get(0).getObjPath(); 
+		String richAudioObjPath = notification.getRichAudioObjPath();
+		if (richAudioObjPath != null){
 			Log.d(TAG, "Rich audio ObjPath: '" + richAudioObjPath + "'");
 		}	
 		

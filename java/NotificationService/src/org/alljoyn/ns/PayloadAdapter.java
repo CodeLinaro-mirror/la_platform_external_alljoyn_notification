@@ -98,7 +98,7 @@ class PayloadAdapter {
 	 * @param responseObjectPath CPS object path
 	 * @throws NotificationServiceException
 	 */
-	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String richIconObjPath, List<RichAudioObjPath> richAudioObjPath, String responseObjectPath) throws NotificationServiceException {
+	public static void sendPayload(String deviceId, String deviceName, byte[] appId, String appName, NotificationMessageType messageType, List<NotificationText> text, Map<String, String> customAttributes, int ttl, String richIconUrl, List<RichAudioUrl> richAudioUrl, String richIconObjPath, String richAudioObjPath, String responseObjectPath) throws NotificationServiceException {
 		GenericLogger logger;
 		
 		try {
@@ -136,14 +136,7 @@ class PayloadAdapter {
 		
 		if ( richAudioObjPath != null ) {
 			logger.debug(TAG, "Preparing to send richAudioObjPath...");			
-			//Prepare TransportRichAudioObjPath array
-			int u = 0;
-			TransportRichAudioObjPath[] audioObjPath = new TransportRichAudioObjPath[richAudioObjPath.size()];
-			for ( RichAudioObjPath au : richAudioObjPath ) {
-				audioObjPath[u] = TransportRichAudioObjPath.buildInstance(au);
-				++u;
-			}
-			attributes.put(ArgumentKey.RICH_NOTIFICATION_AUDIO_OBJECT_PATH.ID, new Variant(audioObjPath, "ar"));
+			attributes.put(ArgumentKey.RICH_NOTIFICATION_AUDIO_OBJECT_PATH.ID, new Variant(richAudioObjPath, "s"));
 		}//if :: richAudioUrl
 		
 		if ( responseObjectPath != null ) {
@@ -281,15 +274,9 @@ class PayloadAdapter {
 							break;
 						}
 						case RICH_NOTIFICATION_AUDIO_OBJECT_PATH: {
-							TransportRichAudioObjPath[] audioObjPath = vObj.getObject(TransportRichAudioObjPath[].class);
-							if (audioObjPath.length != 0) {
-								List<RichAudioObjPath> audioObjPathList = new ArrayList<RichAudioObjPath>(audioObjPath.length);
-								logger.debug(TAG, "Received rich audio object path");
-								for (TransportRichAudioObjPath trRichAudioObjPath : audioObjPath) {
-									audioObjPathList.add(new RichAudioObjPath(trRichAudioObjPath.language, trRichAudioObjPath.objPath));
-								}
-								notif.setRichAudioObjPath(audioObjPathList);
-							}	
+							String audioObjPath = vObj.getObject(String.class);  
+							logger.debug(TAG, "Received rich audio object path");
+							notif.setRichAudioObjPath(audioObjPath);
 							break;
 						}
 						case RESPONSE_OBJECT_PATH: {

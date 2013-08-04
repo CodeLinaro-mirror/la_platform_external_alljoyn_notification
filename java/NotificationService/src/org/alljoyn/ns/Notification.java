@@ -93,7 +93,7 @@ public class Notification {
 	/**
 	 * Rich notification audio object path
 	 */
-	private List<RichAudioObjPath> richAudioObjPath;
+	private String richAudioObjPath;
 	
 	/**
 	 * Control Panel Service object path
@@ -204,7 +204,7 @@ public class Notification {
 	/**
 	 * @see org.alljoyn.ns.Notification#getRichAudioObjPath()
 	 */
-	public List<RichAudioObjPath> getRichAudioObjPath() {
+	public String getRichAudioObjPath() {
 		return richAudioObjPath;
 	}
 	
@@ -274,7 +274,7 @@ public class Notification {
 	 * Set audio Object Path to send rich content
 	 * @param richAudioUrl - A list of object paths per language
 	 */
-	public void setRichAudioObjPath(List<RichAudioObjPath> richAudioObjPath) {
+	public void setRichAudioObjPath(String richAudioObjPath) {
 		this.richAudioObjPath = richAudioObjPath;
 	}
 
