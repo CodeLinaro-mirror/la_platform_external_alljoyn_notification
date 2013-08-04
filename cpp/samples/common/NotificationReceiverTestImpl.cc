@@ -62,9 +62,6 @@ void NotificationReceiverTestImpl::receive(Notification const& notification) {
             std::cout << customAttributes_it->first.c_str() << '\t' << customAttributes_it->second.c_str() << std::endl;
         }
 
-        if (notification.getControlPanelServiceObjectPath())
-            std::cout << "ControlPanelService object path: " << notification.getControlPanelServiceObjectPath() << std::endl;
-
         if (notification.getRichIconUrl())
             std::cout << "Rich Content Icon Url: " << notification.getRichIconUrl() << std::endl;
 
@@ -79,6 +76,16 @@ void NotificationReceiverTestImpl::receive(Notification const& notification) {
             std::cout << "*******************End Rich Audio Content ********************" << std::endl << std::endl;
 
         }
+
+        if (notification.getRichIconObjectPath())
+            std::cout << "Rich Content Icon Object Path: " << notification.getRichIconObjectPath() << std::endl;
+
+        if (notification.getRichAudioObjectPath())
+            std::cout << "Rich Content Audio Object Path: " << notification.getRichAudioObjectPath() << std::endl;
+
+        if (notification.getControlPanelServiceObjectPath())
+            std::cout << "ControlPanelService object path: " << notification.getControlPanelServiceObjectPath() << std::endl;
+
         std::cout << "*******************End New Message Received*********************" << std::endl << std::endl;
     }
 }

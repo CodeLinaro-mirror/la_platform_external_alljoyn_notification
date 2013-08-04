@@ -40,8 +40,9 @@ QStatus PayloadAdapter::sendPayload(const char* deviceId, const char* deviceName
                                     std::vector<NotificationText> const&  notificationText,
                                     std::map<qcc::String, qcc::String> const& customAttributes,
                                     uint16_t ttl,
-                                    std::vector<RichAudioUrl> const& richAudioUrl,
-                                    const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId)
+                                    const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                                    const char* richIconObjectPath, const char* richAudioObjectPath,
+                                    const char* controlPanelServiceObjectPath, int32_t messageId)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
 
@@ -57,7 +58,7 @@ QStatus PayloadAdapter::sendPayload(const char* deviceId, const char* deviceName
         CHECK(appIdArg.Set(AJPARAM_ARR_BYTE.c_str(), strlen(appId), appId));
         CHECK(appNameArg.Set(AJPARAM_STR.c_str(), appName));
 
-        return(sendPayload(deviceIdArg, deviceNameArg, appIdArg, appNameArg, messageType, notificationText, customAttributes, ttl, richAudioUrl, richIconUrl, controlPanelServiceObjectPath, messageId));
+        return(sendPayload(deviceIdArg, deviceNameArg, appIdArg, appNameArg, messageType, notificationText, customAttributes, ttl, richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, messageId));
     } while (0);
 
     if (logger)
@@ -71,8 +72,9 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
                                     std::vector<NotificationText> const&  notificationText,
                                     std::map<qcc::String, qcc::String> const& customAttributes,
                                     uint16_t ttl,
-                                    std::vector<RichAudioUrl> const& richAudioUrl,
-                                    const char* richIconUrl, const char* controlPanelServiceObjectPath)
+                                    const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                                    const char* richIconObjectPath, const char* richAudioObjectPath,
+                                    const char* controlPanelServiceObjectPath)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
 
@@ -121,17 +123,18 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
     if (status != ER_OK)
         return status;
 
-    return (sendPayload(deviceIdArg, deviceNameArg, appIdArg, appNameArg, messageType, notificationText, customAttributes, ttl, richAudioUrl, richIconUrl, controlPanelServiceObjectPath, ++m_MessageId));
+    return (sendPayload(deviceIdArg, deviceNameArg, appIdArg, appNameArg, messageType, notificationText, customAttributes, ttl, richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, ++m_MessageId));
 }
 
-QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
-                                    MsgArg appIdArg, MsgArg appNameArg,
-                                    NotificationMessageType messageType,
-                                    std::vector<NotificationText> const&  notificationText,
-                                    std::map<qcc::String, qcc::String> const& customAttributes,
-                                    uint16_t ttl,
-                                    std::vector<RichAudioUrl> const& richAudioUrl,
-                                    const char* richIconUrl, const char* controlPanelServiceObjectPath, int32_t messageId)
+QStatus PayloadAdapter::sendPayload(ajn::MsgArg deviceIdArg, ajn::MsgArg deviceNameArg,
+                               ajn::MsgArg appIdArg, ajn::MsgArg appNameArg,
+                               NotificationMessageType messageType,
+                               std::vector<NotificationText> const&  notificationText,
+                               std::map<qcc::String, qcc::String> const& customAttributes,
+                               uint16_t ttl,
+                               const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                               const char* richIconObjectPath, const char* richAudioObjectPath,
+                               const char* controlPanelServiceObjectPath, int32_t messageId)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
 
@@ -151,6 +154,10 @@ QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
         if (richIconUrl)
             attrSize++;
         if (!richAudioUrl.empty())
+            attrSize++;
+        if (richIconObjectPath)
+            attrSize++;
+        if (richAudioObjectPath)
             attrSize++;
         if (controlPanelServiceObjectPath)
             attrSize++;
@@ -186,6 +193,18 @@ QStatus PayloadAdapter::sendPayload(MsgArg deviceIdArg, MsgArg deviceNameArg,
 
             MsgArg* richAudioArg = new MsgArg(AJPARAM_ARR_STRUCT_STR_STR.c_str(), audioContent.size(), audioContent.data());
             CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY, richAudioArg));
+        }
+
+        if (richIconObjectPath) {
+            MsgArg* richIconObjectPathArg = new MsgArg(AJPARAM_STR.c_str(), richIconObjectPath);
+
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY, richIconObjectPathArg));
+        }
+
+        if (richAudioObjectPath) {
+            MsgArg* richAudioObjectPathArg = new MsgArg(AJPARAM_STR.c_str(), richAudioObjectPath);
+
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY, richAudioObjectPathArg));
         }
 
         if (controlPanelServiceObjectPath) {
@@ -387,6 +406,8 @@ void PayloadAdapter::receivePayload(Message& msg)
         MsgArg*attribEntries;
         size_t attribNum;
         char* richIconUrl = 0;
+        char* richIconObjectPath = 0;
+        char* richAudioObjectPath = 0;
         char* controlPanelServiceObjectPath = 0;
         std::vector<RichAudioUrl> richAudioUrl;
 
@@ -425,6 +446,18 @@ void PayloadAdapter::receivePayload(Message& msg)
                     }
                     richAudioUrl.push_back(RichAudioUrl(key, StringVal));
                 }
+                break;
+            }
+
+            case RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY:
+            {
+                CHECK(variant->Get(AJPARAM_STR.c_str(), &richIconObjectPath));
+                break;
+            }
+
+            case RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY:
+            {
+                CHECK(variant->Get(AJPARAM_STR.c_str(), &richAudioObjectPath));
                 break;
             }
 
@@ -499,7 +532,7 @@ void PayloadAdapter::receivePayload(Message& msg)
         //Create notification and send it on
         Notification notification(messageId, messageType, deviceId, deviceName,
                                   appId.c_str(), appName, sender, customAttributes, text,
-                                  richAudioUrl, richIconUrl, controlPanelServiceObjectPath);
+                                  richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath);
 
         Transport* transport = Transport::getInstance();
         transport->onReceivedNotification(notification);
