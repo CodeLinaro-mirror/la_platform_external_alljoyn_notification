@@ -36,6 +36,7 @@ import org.alljoyn.ns.NotificationSender;
 import org.alljoyn.ns.NotificationService;
 import org.alljoyn.ns.NotificationServiceException;
 import org.alljoyn.ns.NotificationText;
+import org.alljoyn.ns.RichAudioObjPath;
 import org.alljoyn.ns.RichAudioUrl;
 import org.alljoyn.services.android.storage.Property;
 import org.alljoyn.services.android.storage.PropertyStoreImpl;
@@ -99,6 +100,10 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 */
 	private static final String ICON_URL 	     = "http://richIcon.com?go=iskoot";
 	
+	/**
+	 * Rich content icon Object Path
+	 */
+	private static final String ICON_OBJ_PATH 	     = "/OBJ/PATH/ICON";
 	
 	/**
 	 * controlPanalService object path
@@ -302,7 +307,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * @param textList		    holds text and language
 	 * @param ttl               Notification message ttl
 	 */
-	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio, boolean isRespObjPath) {
+	public void send(String messageType, List<NotificationText> textList, Map<String, String> customAttributes, int ttl, boolean isIcon, boolean isAudio, boolean isIconObjPath, boolean isAudioObjPath, boolean isRespObjPath) {
 		Log.d(TAG, "Received send, executing");
 		
 		if(notificationSender != null) {
@@ -323,6 +328,21 @@ public class IoeNotificationApplication extends Application implements Notificat
 				}
 			}
 			
+			String richIconObjPath = null;	
+			List<RichAudioObjPath> audioObjPath = null;
+			if ( isIconObjPath ) {
+				richIconObjPath = ICON_OBJ_PATH;
+			}
+			if ( isAudioObjPath ) {
+				try {
+					audioObjPath = new LinkedList<RichAudioObjPath>();
+					audioObjPath.add(new RichAudioObjPath("en", "/OBJ/PATH/AUDIO/EN"));
+					audioObjPath.add(new RichAudioObjPath("he", "/OBJ/PATH/ICON/HE"));
+				} catch (NotificationServiceException e) {
+					Log.d(TAG, "failed to create audio ObjPath: " + e);
+				}
+			}
+			
 			String respObjPathStr = null;
 			if (isRespObjPath) {
 				respObjPathStr = RESP_OBJ_PATH; 
@@ -334,6 +354,8 @@ public class IoeNotificationApplication extends Application implements Notificat
 				    notif.setCustomAttributes(customAttributes);
 				    notif.setRichIconUrl(richIconUrl);
 				    notif.setRichAudioUrl(audioUrl);
+				    notif.setRichIconObjPath(richIconObjPath);
+				    notif.setRichAudioObjPath(audioObjPath);
 				    notif.setResponseObjectPath(respObjPathStr);
 				    
 					notificationSender.send(notif, ttl);
@@ -376,12 +398,24 @@ public class IoeNotificationApplication extends Application implements Notificat
 			Log.d(TAG, "Rich audio URL: '" + richAudioUrl + "'");
 		}	
 		
+		String richIconObjPath = notification.getRichIconObjPath();
+		if (richIconObjPath != null){
+			Log.d(TAG, "Rich icon ObjPath: '" + richIconObjPath +"'");
+		}
+		
+		List<RichAudioObjPath> richAudioObjPathL = notification.getRichAudioObjPath();//
+		String richAudioObjPath = null;
+		if (richAudioObjPathL != null && richAudioObjPathL.size() > 0){
+			richAudioObjPath = richAudioObjPathL.get(0).getObjPath(); 
+			Log.d(TAG, "Rich audio ObjPath: '" + richAudioObjPath + "'");
+		}	
+		
 		String responseObjectPath = notification.getResponseObjectPath();
 		if (responseObjectPath != null){
 			Log.d(TAG, "Control Panel Service response Object Path: '" + responseObjectPath +"'");
 		}
 		 
-		renderNotification(notification.getMessageType().toString(), notification.getText(), richIconUrl, richAudioUrl);
+		renderNotification(notification.getMessageType().toString(), notification.getText(), richIconUrl, richAudioUrl, richIconObjPath, richAudioObjPath);
 
 	}//receive
 	
@@ -391,9 +425,11 @@ public class IoeNotificationApplication extends Application implements Notificat
 	 * @param text
 	 * @param richIconUrl
 	 * @param richAudioUrl
+	 * @param richIconObjPath
+	 * @param richAudioObjPath
 	 */
-	public void renderNotification(String msgType, List<NotificationText> text, String richIconUrl, String richAudioUrl) {
-        myActiv.showNotification(msgType, text, richIconUrl, richAudioUrl);
+	public void renderNotification(String msgType, List<NotificationText> text, String richIconUrl, String richAudioUrl, String richIconObjPath, String richAudioObjPath) {
+        myActiv.showNotification(msgType, text, richIconUrl, richAudioUrl, richIconObjPath, richAudioObjPath);
 		if ( isBackground ) {
 			Log.d(TAG, "Found the app in BG, sending Android Notification");
 			showNotification(null);

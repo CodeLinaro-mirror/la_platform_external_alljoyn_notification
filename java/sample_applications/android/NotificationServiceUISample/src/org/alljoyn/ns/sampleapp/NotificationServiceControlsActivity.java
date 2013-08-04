@@ -45,8 +45,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TextView.OnEditorActionListener;
 
-import org.alljoyn.ns.sampleapp.R;
-
 public class NotificationServiceControlsActivity extends Activity implements OnClickListener {
 	private static final String TAG = "ioe" + NotificationServiceControlsActivity.class.getSimpleName();
 	
@@ -91,10 +89,12 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	/*
 	 * Notification list view item keys.
 	 */
-	private static final String MSG_TYPE 	   = "MSG_TYPE";
-	private static final String TEXT           = "TEXT";
-	private static final String RICH_ICON_URL  = "RICH_ICON_URL";
-	private static final String RICH_AUDIO_URL = "RICH_AUDIO_URL";
+	private static final String MSG_TYPE 	        = "MSG_TYPE";
+	private static final String TEXT                = "TEXT";
+	private static final String RICH_ICON_URL       = "RICH_ICON_URL";
+	private static final String RICH_AUDIO_URL      = "RICH_AUDIO_URL";
+	private static final String RICH_ICON_OBJ_PATH  = "RICH_ICON_OBJ_PATH";
+	private static final String RICH_AUDIO_OBJ_PATH = "RICH_AUDIO_OBJ_PATH";
 	
 	/**
 	 * Reference to this Application object
@@ -130,6 +130,16 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	 * Reference to audio rich content check box
 	 */
 	private CheckBox audioRichCheck;
+	
+	/**
+	 * Reference to icon ObjPath rich content check box
+	 */
+	private CheckBox iconObjPathRichCheck;
+	
+	/**
+	 * Reference to audio ObjPath rich content check box
+	 */
+	private CheckBox audioObjPathRichCheck;
 	
 	/**
 	 * Reference to CPS object path check box
@@ -238,10 +248,14 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		producerChbId.setOnClickListener(this);
 		
 		//set the rich content of icon & audio checkbox id's
-		audioRichCheck = (CheckBox) findViewById(R.id.chb_audio);
-		iconRichCheck  = (CheckBox) findViewById(R.id.chb_icon);	
+		audioRichCheck        = (CheckBox) findViewById(R.id.chb_audio);
+		iconRichCheck         = (CheckBox) findViewById(R.id.chb_icon);
+		audioObjPathRichCheck = (CheckBox) findViewById(R.id.chb_audio_obj_path);
+		iconObjPathRichCheck  = (CheckBox) findViewById(R.id.chb_icon_obj_path);
 		audioRichCheck.setOnClickListener(this);
 		iconRichCheck.setOnClickListener(this);
+		audioObjPathRichCheck.setOnClickListener(this);
+		iconObjPathRichCheck.setOnClickListener(this);
 		
 		//set the CPS obj path checkbox id's
 		cpsObjPath = (CheckBox) findViewById(R.id.chb_cpsPath);
@@ -251,8 +265,8 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		lstv1Id = (ListView) findViewById(R.id.lstv_1);
 		lstv1Id.setTranscriptMode(ListView.TRANSCRIPT_MODE_NORMAL);
 		
-		String[] from = {MSG_TYPE, TEXT, RICH_ICON_URL, RICH_AUDIO_URL};
-		int[] to      = {R.id.tv_nitem_msgtype, R.id.tv_nitem_text, R.id.tv_nitem_rich_icon, R.id.tv_nitem_rich_audio};
+		String[] from = {MSG_TYPE, TEXT, RICH_ICON_URL, RICH_AUDIO_URL, RICH_ICON_OBJ_PATH, RICH_AUDIO_OBJ_PATH};
+		int[] to      = {R.id.tv_nitem_msgtype, R.id.tv_nitem_text, R.id.tv_nitem_rich_icon, R.id.tv_nitem_rich_audio, R.id.tv_nitem_rich_icon_ObjPath, R.id.tv_nitem_rich_audio_ObjPath};
 		
 		listAdapter = new SimpleAdapter(this, notificationItemsList, R.layout.notification_item, from, to);
 		lstv1Id.setAdapter(listAdapter);
@@ -295,7 +309,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	 * @param messageType
 	 * @param text
 	 */
-	public synchronized void showNotification(String messageType, List <NotificationText> text, String richIconUrl, String richAudioUrl) {
+	public synchronized void showNotification(String messageType, List <NotificationText> text, String richIconUrl, String richAudioUrl, String richIconObjPath, String richAudioObjPath) {
 		LangEnum usrPrefLang    = LangEnum.valueOf(languageSpinnerConsumer.getSelectedItem().toString());
 		String  usrPrefLangStr  = usrPrefLang.INT_NAME;
 		
@@ -340,6 +354,19 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		else {
 			newNotification.put(RICH_AUDIO_URL, richAudioUrl);
 		}
+		if (richIconObjPath == null) {
+			newNotification.put(RICH_ICON_OBJ_PATH, "");
+		}
+		else {
+			newNotification.put(RICH_ICON_OBJ_PATH, richIconObjPath);
+		}
+		if (richAudioObjPath == null) {
+			newNotification.put(RICH_AUDIO_OBJ_PATH, "");
+		}
+		else {
+			newNotification.put(RICH_AUDIO_OBJ_PATH, richAudioObjPath);
+		}
+		
 		
 		runOnUiThread(new Runnable() {
 			@Override
@@ -358,7 +385,6 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		String[] langsStr       = LangEnum.stringValues();
 		languageSpinnerConsumer = prepareSpinner(R.id.language_spinnerConsumer, langsStr);
 		languageSpinnerProducer = prepareSpinner(R.id.language_spinnerProducer, langsStr);
-		colorsSpinner  		 	= prepareSpinner(R.id.colors_spinner, ColorsEnum.stringValues());
 		messageTypeSpinner  	= prepareSpinner(R.id.msgtype_spinner, MessageTypeEnum.stringValues());
 	}//setSpinners
 	
@@ -432,6 +458,13 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 				Log.d(TAG, "Rich Audio was clicked");
 				break;
 			}
+			case R.id.chb_icon_obj_path: {
+				break;
+			}
+			case R.id.chb_audio_obj_path: {
+				Log.d(TAG, "Rich Audio obj path was clicked");
+				break;
+			}
 		}//switch
 	}//onClick
 
@@ -460,6 +493,8 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 					setProducerLayout(false);
 					iconRichCheck.setChecked(false);
 					audioRichCheck.setChecked(false);
+					iconObjPathRichCheck.setChecked(false);
+					audioObjPathRichCheck.setChecked(false);
 					cpsObjPath.setChecked(false);
 					myApp.stopSender();
 				}
@@ -514,6 +549,8 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		//Uncheck check boxes
 		iconRichCheck.setChecked(false);
 		audioRichCheck.setChecked(false);
+		iconObjPathRichCheck.setChecked(false);
+		audioObjPathRichCheck.setChecked(false);
 		cpsObjPath.setChecked(false);
 		
 		shutdownButton.setEnabled(false);
@@ -591,7 +628,6 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		}
 		
 		String msgType  = MessageTypeEnum.valueOf(messageTypeSpinner.getSelectedItem().toString()).INT_NAME;
-		String color    = ColorsEnum.valueOf(colorsSpinner.getSelectedItem().toString()).INT_NAME;
 
 		//construct text to be sent
 		List<NotificationText> text = new LinkedList<NotificationText>();
@@ -610,7 +646,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		
 		//construct customArgs
 		Map<String, String> customArgs = new HashMap<String, String>();
-		customArgs.put("color", color);
+		customArgs.put("color", "red");
 		
 		//get ttl value
 		String ttlStr = ttlEditText.getText().toString();
@@ -624,9 +660,11 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 			return;
 		}
 		
-		boolean isIcon    = false;
-		boolean isAudio   = false;
-		boolean isCps     = false;
+		boolean isIcon           = false;
+		boolean isAudio          = false;
+		boolean isIconObjPath    = false;
+		boolean isAudioObjPath   = false;
+		boolean isCps            = false;
 		
 		//Check richContent
 		if ( audioRichCheck.isChecked() ) {
@@ -637,13 +675,22 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 			Log.d(TAG, "RichContent selected to be sent - ICON");
 			isIcon = true;
 		}
+		if ( audioObjPathRichCheck.isChecked() ) {
+			Log.d(TAG, "RichObjPathContent selected to be sent - AUDIO");
+			isAudioObjPath    = true;
+		}
+		if ( iconObjPathRichCheck.isChecked() ) {
+			Log.d(TAG, "RichObjPathContent selected to be sent - ICON");
+			isIconObjPath = true;
+		}
+		
 		if ( cpsObjPath.isChecked() ){
 			Log.d(TAG, "CPS object path selected to be sent");
 			isCps = true;
 		}
 		
 		//====  SEND A MESSAGE  ====//
-		myApp.send(msgType, text, customArgs, ttl, isIcon, isAudio, isCps);
+		myApp.send(msgType, text, customArgs, ttl, isIcon, isAudio, isIconObjPath, isAudioObjPath, isCps);
 		
 		//clean text areas
 		msg1Id.setText(""); // content of message1
@@ -655,6 +702,8 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		//clear rich checkboxs
 		iconRichCheck.setChecked(false);
 		audioRichCheck.setChecked(false);
+		iconObjPathRichCheck.setChecked(false);
+		audioObjPathRichCheck.setChecked(false);
 		
 		//clear cps check box
 		cpsObjPath.setChecked(false);

@@ -120,20 +120,27 @@ public class NotificationSender {
    	    	throw new NotificationServiceException("The AppName is not set in the PropertyStore");
    	    }
    	    
-		NotificationMessageType messageType  = notification.getMessageType();
-		List<NotificationText> text          = notification.getText();
-		List<RichAudioUrl> richAudioUrl      = notification.getRichAudioUrl();
-		Map<String, String> customAttributes = notification.getCustomAttributes();
-		String richIconUrl                   = notification.getRichIconUrl();
-		String responseObjectPath            = notification.getResponseObjectPath();
+		NotificationMessageType messageType      = notification.getMessageType();
+		List<NotificationText> text              = notification.getText();
+		List<RichAudioUrl> richAudioUrl          = notification.getRichAudioUrl();
+		List<RichAudioObjPath> richAudioObjPath  = notification.getRichAudioObjPath();
+		Map<String, String> customAttributes     = notification.getCustomAttributes();
+		String richIconUrl                       = notification.getRichIconUrl();
+		String richIconObjPath                   = notification.getRichIconObjPath();
+		String responseObjectPath                = notification.getResponseObjectPath();
 		
 		String audioUrl = null;
 		if (richAudioUrl != null && richAudioUrl.size() > 0) {
 			audioUrl = richAudioUrl.get(0).getUrl();
 		}
 		
-		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + "'");
-		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, responseObjectPath);
+		String audioObjPath = null;
+		if (richAudioObjPath != null && richAudioObjPath.size() > 0) {
+			audioObjPath = richAudioObjPath.get(0).getObjPath();
+		}
+		
+		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + ", richIconObjPath: '" + richIconObjPath + "' RichAudioObjPath: '" + audioObjPath + "'");
+		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, richIconObjPath, richAudioObjPath, responseObjectPath);
 	}//send
 
 	/**

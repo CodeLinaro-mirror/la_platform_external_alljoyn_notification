@@ -142,19 +142,7 @@
         android:layout_marginBottom="1dp"
         android:layout_marginLeft="2dp" 
         android:layout_marginRight="2dp" >
-		
-	 	<TextView
-		    android:id="@+id/tv_colors"
-		    android:layout_width="60dp"
-		    android:layout_height="wrap_content"
-		    android:text="@string/colors"
-		    android:textSize="16sp" />
-	
-		<Spinner
-		    android:id="@+id/colors_spinner"
-		    android:layout_width="93dp"
-		    android:layout_height="wrap_content" />
-
+			 	
         <CheckBox
             android:id="@+id/chb_audio"
             android:layout_width="wrap_content"
@@ -162,10 +150,22 @@
             android:text="@string/rich_audio" />
         
         <CheckBox
+            android:id="@+id/chb_audio_obj_path"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rich_audio_objPath" />
+        
+        <CheckBox
             android:id="@+id/chb_icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/rich_icon" />
+        
+        <CheckBox
+            android:id="@+id/chb_icon_obj_path"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/rich_icon_objPath" />
 				
 	  </LinearLayout>
 		

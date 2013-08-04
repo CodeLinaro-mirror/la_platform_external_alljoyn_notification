@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+	<keys>
+		<key public="n" announce="n" writable="n" name="Passphrase"> 
+		    <value>000000</value> 
+		</key>		
+		<key name="DefaultLanguage"  writable="y"  announce="y" public="y">
+    			<value>en</value>	
+		</key>
+		<key name="DeviceName" writable="y"  announce="y" public="y">
+				<value>deviceName-Droid-XYZ</value>
+		</key>
+		<key name="DeviceId" writable="n"  announce="y" public="y">
+			<value>4564545455454</value>
+		</key>
+		<key name="AppName" writable="n"  announce="y" public="y">
+			<value>iSkoot Test Server</value>
+		</key>
+		<key name="Description" writable="n"  announce="y" public="y">			
+			<value language="en">This is nuclear weapon over wifi</value>
+		    <value language="fr">Ce dispositif est une arme thermonucléaire avec wifi</value>
+			<value language="he">מכשיר זה הינו נשק גרעיני  אלחוטי</value>
+			<value language="ar">هذا الجهاز هو سلاح الحراري مع واي فاي</value>
+			<value language="agb">dfjdklsfjas;sdl asldkasd</value>
+		</key>				
+				<key name="Manufacturer" writable="n"  announce="y" public="y" >
+			<value>IsraelHQ</value>
+		</key>
+		<key name="ModelNumber" writable="n"  announce="y" public="y" >
+			<value>1.1.12.4</value>
+		</key>
+		<key name="DateOfManufacture" writable="n"  announce="y" public="y" >
+			<value  >10/10/2014</value>
+		</key>
+		<key name="SoftwareVersion" writable="n"  announce="y" public="y" >
+			<value>2.2.2.2</value>
+		</key>
+		<key name="HardwareVersion" writable="n"  announce="y"  public="y">
+			<value>3.3.3.3</value>
+		</key>
+		<key name="SupportedUrl" writable="n"  announce="y"  public="y">
+			<value  >http://www.alljoyn.org</value>
+		</key>
+	</keys>
+</config>

@@ -81,9 +81,19 @@ public class Notification {
 	private String richIconUrl;
 	
 	/**
-	 * Rich notification content receiver
+	 * Rich notification audio url
 	 */
 	private List<RichAudioUrl> richAudioUrl;
+	
+	/**
+	 * Rich notification icon object path
+	 */
+	private String richIconObjPath;
+	
+	/**
+	 * Rich notification audio object path
+	 */
+	private List<RichAudioObjPath> richAudioObjPath;
 	
 	/**
 	 * Control Panel Service object path
@@ -185,6 +195,20 @@ public class Notification {
 	}	
 	
 	/**
+	 * @see org.alljoyn.ns.Notification#getRichIconObjPath()
+	 */
+	public String getRichIconObjPath() {
+		return richIconObjPath;
+	}
+	
+	/**
+	 * @see org.alljoyn.ns.Notification#getRichAudioObjPath()
+	 */
+	public List<RichAudioObjPath> getRichAudioObjPath() {
+		return richAudioObjPath;
+	}
+	
+	/**
 	 * @see org.alljoyn.ns.Notification#getResponseObjectPath()
 	 */
 	public String getResponseObjectPath() {
@@ -236,6 +260,22 @@ public class Notification {
 	 */
 	public void setRichAudioUrl(List<RichAudioUrl> richAudioUrl) {
 		this.richAudioUrl = richAudioUrl;
+	}
+	
+	/**
+	 * Set the icon Object Path for displaying rich content
+	 * @param richIconObjPath 
+	 */
+	public void setRichIconObjPath(String richIconObjPath) {
+		this.richIconObjPath = richIconObjPath;
+	}
+	
+	/**
+	 * Set audio Object Path to send rich content
+	 * @param richAudioUrl - A list of object paths per language
+	 */
+	public void setRichAudioObjPath(List<RichAudioObjPath> richAudioObjPath) {
+		this.richAudioObjPath = richAudioObjPath;
 	}
 
 	/**
