@@ -123,23 +123,18 @@ public class NotificationSender {
 		NotificationMessageType messageType      = notification.getMessageType();
 		List<NotificationText> text              = notification.getText();
 		List<RichAudioUrl> richAudioUrl          = notification.getRichAudioUrl();
-		List<RichAudioObjPath> richAudioObjPath  = notification.getRichAudioObjPath();
 		Map<String, String> customAttributes     = notification.getCustomAttributes();
 		String richIconUrl                       = notification.getRichIconUrl();
 		String richIconObjPath                   = notification.getRichIconObjPath();
+		String richAudioObjPath                  = notification.getRichAudioObjPath();
 		String responseObjectPath                = notification.getResponseObjectPath();
 		
 		String audioUrl = null;
 		if (richAudioUrl != null && richAudioUrl.size() > 0) {
 			audioUrl = richAudioUrl.get(0).getUrl();
-		}
+		}		
 		
-		String audioObjPath = null;
-		if (richAudioObjPath != null && richAudioObjPath.size() > 0) {
-			audioObjPath = richAudioObjPath.get(0).getObjPath();
-		}
-		
-		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + ", richIconObjPath: '" + richIconObjPath + "' RichAudioObjPath: '" + audioObjPath + "'");
+		logger.debug(TAG, "Sending message with message type: " + messageType + ", TTL: " + ttl + ", message: " + text.get(0).getText() + ", richIconUrl: '" + richIconUrl + "' RichAudioUrl: '" + audioUrl + ", richIconObjPath: '" + richIconObjPath + "' RichAudioObjPath: '" + richAudioObjPath + "'");
 		PayloadAdapter.sendPayload(deviceId, deviceName, appId, appName, messageType, text, customAttributes, ttl, richIconUrl, richAudioUrl, richIconObjPath, richAudioObjPath, responseObjectPath);
 	}//send
 
