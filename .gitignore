@@ -8,7 +8,7 @@
 .project
 .sconsign.dblite
 .settings/*
-/libs
+libs
 QA
 ajlite.nvram
 alljoyn-daemon
