@@ -272,7 +272,7 @@ public class Notification {
 	
 	/**
 	 * Set audio Object Path to send rich content
-	 * @param richAudioUrl - A list of object paths per language
+	 * @param richAudioObjPath - An object path for the rich audio object
 	 */
 	public void setRichAudioObjPath(String richAudioObjPath) {
 		this.richAudioObjPath = richAudioObjPath;
