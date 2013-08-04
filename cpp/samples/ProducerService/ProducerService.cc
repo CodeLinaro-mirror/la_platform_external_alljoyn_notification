@@ -18,6 +18,7 @@
 #include <sstream>
 #include <cstdio>
 #include <signal.h>
+#include <alljoyn/PasswordManager.h>
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/NotificationSender.h"
 #include "alljoyn/notification/NotificationEnums.h"
@@ -336,6 +337,7 @@ int main()
 
     // Initialize Service object
     prodService = NotificationService::getInstance();
+    PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
 
 #ifdef USE_SAMPLE_LOGGER
     /* Optionally implement your own logger and instantiate it here */
