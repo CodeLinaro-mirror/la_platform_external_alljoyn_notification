@@ -19,7 +19,8 @@
 @interface QNSNotification ()
 
 - (ajn::services::NotificationMessageType)convertQNSNMessageType:(QNSNotificationMessageType) qnsnMessageType;
-- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
+//- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
+- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
 - (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray *) qnsnTextArr;
 - (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray *) qnsRichAudioUrlArr;
 
@@ -183,20 +184,23 @@
 //const std::map<qcc::String, qcc::String>& getCustomAttributes() const //TODO
 - (NSMutableDictionary *)getCustomAttributes
 {
-    std::map<const char*, const char*> customAttributesMap;
-    std::map<const char*, const char*>::iterator cIt;       //const_it?
+    std::map<qcc::String, qcc::String> customAttributesMap;
+    std::map<qcc::String, qcc::String>::iterator cIt;       //const_it?
+
+//    std::map<const char*, const char*> customAttributesMap;
+//    std::map<const char*, const char*>::iterator cIt;       //const_it?
     
     NSMutableDictionary *customAttributesDictionary = [[NSMutableDictionary alloc] init];
 
     //call cpp getCustomAttributes(returns map)
+    //returns const std::map<qcc::String, qcc::String>
     customAttributesMap = self.notificationHandler->getCustomAttributes();
     //translate cpp returned value to obj-c (map to dictionary)
     for(cIt=customAttributesMap.begin(); cIt!=customAttributesMap.end(); ++cIt)
     {
         //insert key/value into the dictionary
-//        [customAttributesDictionary setValue:([NSString stringWithCString:(cIt->second) encoding:(NSUTF8StringEncoding)]) forKey:([NSString stringWithCString:(cIt->first) encoding:(NSUTF8StringEncoding)])];
-           [customAttributesDictionary setValue:([NSString stringWithUTF8String:(cIt->second)]) forKey:([NSString stringWithUTF8String:(cIt->first)])];
-        
+//           [customAttributesDictionary setValue:([NSString stringWithUTF8String:(cIt->second)]) forKey:([NSString stringWithUTF8String:(cIt->first)])];
+        [customAttributesDictionary setValue:([NSString stringWithUTF8String:((cIt->second).c_str())]) forKey:([NSString stringWithUTF8String:((cIt->first).c_str())])];
     }
     return customAttributesDictionary;
 }
@@ -438,15 +442,17 @@
  * Convert QNSCustomAttributes NSMutableDictionary to CustomAttributes std::map
  * @param qnsCustomAttributes
  */
-- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
+- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
+//- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
 {
-    std::map<const char*, const char*> nmap; //TODO: should it be const
+//    std::map<const char*, const char*> nmap; //TODO: should it be const
+    std::map<qcc::String, qcc::String> nmap;
     NSEnumerator *enumerator = [qnsCustomAttributes keyEnumerator]; //must i use  NSFastEnumeration?
     id key;
     while ((key = [enumerator nextObject])) {
         /* put key and value in the map */
 //        nmap.insert(std::make_pair([key UTF8String],[[qnsCustomAttributes objectForKey:(key)] UTF8String]));
-        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));
+        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding])); //TODO test as we switch from char* to qcc::String
     }
     return nmap;
 }

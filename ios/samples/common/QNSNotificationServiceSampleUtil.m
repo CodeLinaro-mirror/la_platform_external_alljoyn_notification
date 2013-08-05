@@ -19,8 +19,9 @@
 @interface QNSNotificationServiceSampleUtil ()
 
 @property NotificationServiceSampleUtil* notificationServiceSampleUtilHandler;
-@property AJNBusAttachment* ajnBusAttachment;
-
+//@property AJNBusAttachment* ajnBusAttachment; //TODO - change to ajn::BusAttachment
+@property ajn::BusAttachment* ajnBusAttachment;
+@property ajn::BusListener* ajnBusListener;
 
 @end
 
@@ -28,7 +29,8 @@
 
 - (id)init
 {
-    self.ajnBusAttachment = [[AJNBusAttachment alloc] init];
+    self.ajnBusAttachment = new ajn::BusAttachment("",false);//TODO: create a proper bus
+    self.ajnBusListener = new ajn::BusListener();
     self.notificationServiceSampleUtilHandler = new NotificationServiceSampleUtil;
     return self;
 }
@@ -40,11 +42,11 @@
  */
 - (AJNBusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger
 {
-    self.ajnBusAttachment.handle = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
+    self.ajnBusAttachment = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
 
-    NSLog(@"ajnBusAttachment.handle is %@", self.ajnBusAttachment.handle ? @"<>null" : @"null");
+    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<>null" : @"null");
     //if prepareBusAttachment succesfully made - return a referance to AJNBusAttachment
-    return self.ajnBusAttachment.handle ? self.ajnBusAttachment : nil;
+    return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
 }
 
 
@@ -84,7 +86,8 @@
  */
 - (void)aboutServiceDestory
 {
-    self.notificationServiceSampleUtilHandler->aboutServiceDestory();    
+    self.notificationServiceSampleUtilHandler->aboutServiceDestroy(self.ajnBusAttachment.handle, self.ajnBusListener);
+//    self.notificationServiceSampleUtilHandler->aboutServiceDestory();
 }
 
 /**

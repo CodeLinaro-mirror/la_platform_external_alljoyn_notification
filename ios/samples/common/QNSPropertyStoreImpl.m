@@ -30,7 +30,9 @@
 //- (QStatus)prepareAboutService:((ajn::BusAttachment)*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
 {
     self.ajnBusAttachment = static_cast<ajn::BusAttachment*>(bus.handle);
-    return(NotificationServiceSampleUtil::prepareAboutService(self.ajnBusAttachment, qnsPropertyStoreImpl.propertyStoreImplHandler, port));
+//    return(NotificationServiceSampleUtil::prepareAboutService(self.ajnBusAttachment, qnsPropertyStoreImpl.propertyStoreImplHandler, port)); //dalit3.2.0
+    
+    return ER_FAIL; //dalit3.2.0
 }
 
 /**
