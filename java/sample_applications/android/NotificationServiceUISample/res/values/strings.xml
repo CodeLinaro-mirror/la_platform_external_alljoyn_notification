@@ -17,8 +17,8 @@
     <string name="consumer">Consumer</string>
     <string name="defaultLang">English</string>
     
-    <string name="rich_icon">Audio: Url</string>
-    <string name="rich_audio">Icon: Url</string>
+    <string name="rich_icon">Icon: Url</string>
+    <string name="rich_audio">Audio: Url</string>
     <string name="rich_icon_objPath">Obj</string>
     <string name="rich_audio_objPath">Obj</string>
     <string name="url_rich">URL</string>
