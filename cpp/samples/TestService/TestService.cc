@@ -87,7 +87,10 @@ bool createService(std::map<qcc::String, qcc::String>& params)
         }
     }
     Service = NotificationService::getInstance();
+//set Daemon passowrd only for bundled app
+#ifdef QCC_USING_BD
     PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
+#endif
     origLogger = Service->getLogger();
     std::cout << "Service Created" << std::endl;
     return true;

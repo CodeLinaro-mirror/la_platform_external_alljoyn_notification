@@ -70,7 +70,10 @@ int main()
 {
     // Initialize Service object and Sender Object
     NotificationService* prodService = NotificationService::getInstance();
+//set Daemon passowrd only for bundled app
+#ifdef QCC_USING_BD
     PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
+#endif
     NotificationSender* Sender;
     QStatus status;
 

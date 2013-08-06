@@ -337,7 +337,10 @@ int main()
 
     // Initialize Service object
     prodService = NotificationService::getInstance();
+//set Daemon passowrd only for bundled app
+#ifdef QCC_USING_BD
     PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
+#endif
 
 #ifdef USE_SAMPLE_LOGGER
     /* Optionally implement your own logger and instantiate it here */

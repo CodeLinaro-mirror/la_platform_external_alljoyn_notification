@@ -376,6 +376,7 @@ void PayloadAdapter::receivePayload(Message& msg)
             return;
         }
 
+        //convert bytes to stringstrea
         uint32_t i;
         static const char* const chars = "0123456789ABCDEF";
 

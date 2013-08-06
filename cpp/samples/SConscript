@@ -19,6 +19,8 @@ samples_env = nsenv.Clone()
 samples_env.Append(CPPPATH = samples_env.Dir('common').srcnode())
 samples_env.Append(CPPDEFINES = 'USE_SAMPLE_LOGGER')
 samples_env.Append(LIBS = ['alljoyn_notification'])
+if env['BD'] == 'on':
+    samples_env.Append(CPPDEFINES='QCC_USING_BD')
 
 
 cobjs = samples_env.SConscript('common/SConscript', {'env': samples_env})
