@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-//#include "alljoyn/notification/NotificationCommon.h"
+#include "alljoyn/notification/common.h"
 #include "alljoyn/notification/NotificationProducer.h"
 #include "alljoyn/about/ConfigStore.h"
 #include "alljoyn/about/AboutConfigOEMProvisioning.h"
@@ -23,47 +23,13 @@
 #include "alljoyn/notification/common.h"
 
 /**
- * Definitions
- */
-#define RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY             0
-#define RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY            1
-#define RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY     2
-#define RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY    3
-#define CONTROLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY   4
-
-#define NUM_MESSAGE_TYPES 3
-
-#define CHECK(x) if ((status = (x)) != AJ_OK) { break; }
-
-/**
- * Static non consts.
- */
-static const char InterfaceName[]            = "org.alljoyn.Notification";
-static const char SignalName[]               = "!notify >q >i >q >s >s >ay >s >a{iv} >a{ss} >a(ss)";
-static const char Version[]                  = "@Version>q";
-
-static const uint16_t version = 1;
-
-/**
- * The interface name followed by the method signatures.
- *
- * See also .\inc\aj_introspect.h
- */
-static const char* NotificationInterface[] = {
-    InterfaceName,                           /*The first entry is the interface name.*/
-    SignalName,                              /*Signal at index 0 - See above for signature*/
-    Version,
-    NULL
-};
-
-/**
  * A NULL terminated collection of all interfaces.
- */
 const AJ_InterfaceDescription NSInterfaces[] = {
     AJ_PropertiesIface,
     NotificationInterface,
     NULL
 };
+ */
 
 /**
  * Static non consts.
@@ -87,7 +53,7 @@ static const uint16_t TTL_MAX   = 43200;
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SetNotification(producer_notificaiton*notificationContent)
+AJ_Status SetNotification(notificaiton*notificationContent)
 {
     AJ_Printf("In SetNotification\n");
     AJ_Status status;
