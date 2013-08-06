@@ -45,8 +45,7 @@ notif_env['PRODUCER_COMMON_OBJS'] = local_env.Object(common_source_files)
 
 local_objs.append(notif_env['PRODUCER_COMMON_OBJS'])
 
-# if we are called as part of services server sample, then
-# add the service's DEFINE in the parent environment and return now:
+# if we are called as part of services server sample, then return now:
 if not notif_env.has_key('INDIV_BUILD'):
 	Return('local_objs')
 
