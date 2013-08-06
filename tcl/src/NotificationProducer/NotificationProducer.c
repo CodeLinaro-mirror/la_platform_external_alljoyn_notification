@@ -23,15 +23,6 @@
 #include "alljoyn/notification/common.h"
 
 /**
- * A NULL terminated collection of all interfaces.
-const AJ_InterfaceDescription NSInterfaces[] = {
-    AJ_PropertiesIface,
-    NotificationInterface,
-    NULL
-};
- */
-
-/**
  * Static non consts.
  */
 static uint8_t isMessageSet   = FALSE;

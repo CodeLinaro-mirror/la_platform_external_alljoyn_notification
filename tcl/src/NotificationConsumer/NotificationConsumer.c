@@ -20,15 +20,6 @@
 #include "alljoyn/notification/common.h"
 
 /**
- * A NULL terminated collection of all interfaces.
-const AJ_InterfaceDescription NotificationInterfaces[] = {
-    AJ_PropertiesIface,
-    NotificationInterface,
-    NULL
-};
- */
-
-/**
  * Static constants.
  */
 static const char SuperagentInterfaceName[]  = "org.alljoyn.Notification.Superagent";
