@@ -50,10 +50,10 @@ NotificationBusListener* notificationBusListener = 0;
 NotificationMessageType messageType =  UNSET;
 std::vector<NotificationText> vecMessages;
 std::vector<RichAudioUrl> richAudioUrl;
-const char* richIconUrl = 0;
-const char* richIconObjectPath = 0;
-const char* richAudioObjectPath = 0;
-const char* controlPanelServiceObjectPath = 0;
+qcc::String richIconUrl = "";
+qcc::String richIconObjectPath = "";
+qcc::String richAudioObjectPath = "";
+qcc::String controlPanelServiceObjectPath = "";
 std::map<qcc::String, qcc::String> customAttributes;
 bool didInitSend = false;
 uint16_t ttl = 0;
@@ -64,6 +64,10 @@ void resetParams()
     customAttributes.clear();
     vecMessages.clear();
     richAudioUrl.clear();
+    richIconUrl = "";
+    richIconObjectPath = "";
+    richAudioObjectPath = "";
+    controlPanelServiceObjectPath = "";
     ttl = 0;
     messageType = UNSET;
 }
@@ -134,10 +138,14 @@ bool send(std::map<qcc::String, qcc::String>& params)
     Notification notification(messageType, vecMessages);
     notification.setCustomAttributes(customAttributes);
     notification.setRichAudioUrl(richAudioUrl);
-    notification.setRichIconUrl(richIconUrl);
-    notification.setRichIconObjectPath(richIconObjectPath);
-    notification.setRichAudioObjectPath(richAudioObjectPath);
-    notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath);
+    if (richIconUrl.length())
+        notification.setRichIconUrl(richIconUrl.c_str());
+    if (richIconObjectPath.length())
+        notification.setRichIconObjectPath(richIconObjectPath.c_str());
+    if (richAudioObjectPath.length())
+        notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
+    if (controlPanelServiceObjectPath.length())
+        notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
     QStatus status = Sender->send(notification, ttl);
     if (status != ER_OK) {
         std::cout << "Could not send the message successfully.";
@@ -206,7 +214,7 @@ bool initReceive(std::map<qcc::String, qcc::String>& params)
 bool setRichIconUrl(std::map<qcc::String, qcc::String>& params)
 {
     // Empty qcc::Strings are valid input so we will not check it here
-    richIconUrl = params["url"].c_str();
+    richIconUrl = params["url"];
     std::cout << "Icon Url " << params["url"].c_str() << " set." << std::endl;
     return true;
 }
@@ -223,23 +231,23 @@ bool setRichAudioUrl(std::map<qcc::String, qcc::String>& params)
 bool setRichIconObjectPath(std::map<qcc::String, qcc::String>& params)
 {
     // Empty qcc::Strings are valid input so we will not check it here
-    richIconObjectPath = params["url"].c_str();
-    std::cout << "Icon Url " << params["url"].c_str() << " set." << std::endl;
+    richIconObjectPath = params["path"];
+    std::cout << "Icon Object Path " << params["path"].c_str() << " set." << std::endl;
     return true;
 }
 
 bool setRichAudioObjectPath(std::map<qcc::String, qcc::String>& params)
 {
     // Empty qcc::Strings are valid input so we will not check it here
-    richAudioObjectPath = params["url"].c_str();
-    std::cout << "Icon Url " << params["url"].c_str() << " set." << std::endl;
+    richAudioObjectPath = params["path"];
+    std::cout << "Icon Object Path " << params["path"].c_str() << " set." << std::endl;
     return true;
 }
 
 bool setControlPanelServiceObjectPath(std::map<qcc::String, qcc::String>& params)
 {
     // Empty qcc::Strings are valid input so we will not check it here
-    controlPanelServiceObjectPath = params["path"].c_str();
+    controlPanelServiceObjectPath = params["path"];
     std::cout << "ControlPanelService Object Path " << params["path"].c_str() << " set." << std::endl;
     return true;
 }
@@ -469,20 +477,20 @@ void createListOfFunctions(TestFunction*testFunctions)
     checkNumFunctions(&i);
     // setRichIconObjectPath
     testFunctions[i].functionName  = "setrichiconobjectpath";
-    testFunctions[i].usage = testFunctions[i].functionName + " url=<http://url>";
+    testFunctions[i].usage = testFunctions[i].functionName + " path=<path>";
     testFunctions[i].requiredSteps.push_back("Service");
     testFunctions[i].requiredSteps.push_back("Sender");
-    testFunctions[i].requiredParams.push_back("url");
+    testFunctions[i].requiredParams.push_back("path");
     testFunctions[i].activateTest = setRichIconObjectPath;
 
     i++;
     checkNumFunctions(&i);
     // setRichAudioObjectPath
     testFunctions[i].functionName  = "setrichaudioobjectpath";
-    testFunctions[i].usage = testFunctions[i].functionName + " url=<http://url>";
+    testFunctions[i].usage = testFunctions[i].functionName + " path=<path>";
     testFunctions[i].requiredSteps.push_back("Service");
     testFunctions[i].requiredSteps.push_back("Sender");
-    testFunctions[i].requiredParams.push_back("url");
+    testFunctions[i].requiredParams.push_back("path");
     testFunctions[i].activateTest = setRichAudioObjectPath;
 
     i++;

@@ -399,10 +399,14 @@ int main()
         Notification notification(messageType, vecMessages);
         notification.setCustomAttributes(customAttributes);
         notification.setRichAudioUrl(richAudioUrl);
-        notification.setRichIconUrl(richIconUrl.c_str());
-        notification.setRichIconObjectPath(richIconObjectPath.c_str());
-        notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
-        notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
+        if (richIconUrl.length())
+            notification.setRichIconUrl(richIconUrl.c_str());
+        if (richIconObjectPath.length())
+            notification.setRichIconObjectPath(richIconObjectPath.c_str());
+        if (richAudioObjectPath.length())
+            notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
+        if (controlPanelServiceObjectPath.length())
+            notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;
             continue;

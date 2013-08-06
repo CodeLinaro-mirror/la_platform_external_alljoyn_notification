@@ -127,14 +127,14 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
 }
 
 QStatus PayloadAdapter::sendPayload(ajn::MsgArg deviceIdArg, ajn::MsgArg deviceNameArg,
-                               ajn::MsgArg appIdArg, ajn::MsgArg appNameArg,
-                               NotificationMessageType messageType,
-                               std::vector<NotificationText> const&  notificationText,
-                               std::map<qcc::String, qcc::String> const& customAttributes,
-                               uint16_t ttl,
-                               const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
-                               const char* richIconObjectPath, const char* richAudioObjectPath,
-                               const char* controlPanelServiceObjectPath, int32_t messageId)
+                                    ajn::MsgArg appIdArg, ajn::MsgArg appNameArg,
+                                    NotificationMessageType messageType,
+                                    std::vector<NotificationText> const&  notificationText,
+                                    std::map<qcc::String, qcc::String> const& customAttributes,
+                                    uint16_t ttl,
+                                    const char* richIconUrl, std::vector<RichAudioUrl> const&  richAudioUrl,
+                                    const char* richIconObjectPath, const char* richAudioObjectPath,
+                                    const char* controlPanelServiceObjectPath, int32_t messageId)
 {
     GenericLogger* logger = NotificationService::getInstance()->getLogger();
 

@@ -49,6 +49,7 @@ using namespace ajn;
 #define VAL2 "Goodbye"
 #define URL1 "http://url1.com"
 #define URL2 "http://url2.com"
+#define RICH_ICON_URL "http://iconurl.com"
 #define CONTROL_PANEL_SERVICE_OBJECT_PATH "/ControlPanel/MyDevice/areYouSure"
 #define RICH_ICON_OBJECT_PATH "/icon/objectPath"
 #define RICH_AUDIO_OBJECT_PATH "/Audio/objectPath"
@@ -132,6 +133,7 @@ int main()
     richAudioUrl.push_back(audio1);
     richAudioUrl.push_back(audio2);
 
+    qcc::String richIconUrl = RICH_ICON_URL;
     qcc::String richIconObjectPath = RICH_ICON_OBJECT_PATH;
     qcc::String richAudioObjectPath = RICH_AUDIO_OBJECT_PATH;
     qcc::String controlPanelServiceObjectPath = CONTROL_PANEL_SERVICE_OBJECT_PATH;
@@ -139,6 +141,7 @@ int main()
     // Send messages
     Notification notification(messageType, vecMessages);
     notification.setCustomAttributes(customAttributes);
+    notification.setRichIconUrl(richIconUrl.c_str());
     notification.setRichAudioUrl(richAudioUrl);
     notification.setRichIconObjectPath(richIconObjectPath.c_str());
     notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
