@@ -24,6 +24,9 @@ Export('notif_env') # needed when we are called directly by serversample
 returnValue = []
 if not notif_env.has_key('notif_app_list'):
     notif_env['notif_app_list'] = ['NotificationConsumer', 'NotificationProducer']
+
+notif_env['SERVICE_COMMON_OBJS'] = notif_env.SConscript('common/SConscript', variant_dir = "common/obj", duplicate = 0)
+
 for appdir in notif_env['notif_app_list']:
     appname = notif_env.SConscript(appdir + '/SConscript', variant_dir = appdir + "/obj", duplicate = 0)
     returnValue += appname

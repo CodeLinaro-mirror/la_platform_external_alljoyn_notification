@@ -20,6 +20,7 @@
 #include "alljoyn/about/AboutConfigOEMProvisioning.h"
 #include "aj_crypto.h"
 #include "aj_debug.h"
+#include "alljoyn/notification/common.h"
 
 /**
  * Definitions
