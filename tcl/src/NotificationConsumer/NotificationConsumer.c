@@ -233,59 +233,59 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
             status = AJ_UnmarshalVariant(msg, &variantSig);
             switch (attrbtKey) {
             case RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconUrl));
-            }
-            break;
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconUrl));
+                }
+                break;
 
             case RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconObjectPath));
-            }
-            break;
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richIconObjectPath));
+                }
+                break;
 
             case RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richAudioObjectPath));
-            }
-            break;
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.richAudioObjectPath));
+                }
+                break;
 
             case CONTROLPANELSERVICE_OBJECT_PATH_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.controlPanelServiceObjectPath));
-            }
-            break;
+                {
+                    CHECK(AJ_UnmarshalArgs(msg, "s", &notificationContent.controlPanelServiceObjectPath));
+                }
+                break;
 
             case RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY:
-            {
-                CHECK(AJ_UnmarshalContainer(msg, &richAudioArray, AJ_ARG_ARRAY));
+                {
+                    CHECK(AJ_UnmarshalContainer(msg, &richAudioArray, AJ_ARG_ARRAY));
 
-                while (1) {
-                    AJ_Arg structArg;
-                    char* urlLanguage;
-                    char* urlText;
+                    while (1) {
+                        AJ_Arg structArg;
+                        char* urlLanguage;
+                        char* urlText;
 
-                    status = AJ_UnmarshalContainer(msg, &structArg, AJ_ARG_STRUCT);
-                    if (status == AJ_ERR_NO_MORE) {
-                        AJ_UnmarshalCloseContainer(msg, &richAudioArray);
-                        break;
-                    } else if (status) {
-                        break;
+                        status = AJ_UnmarshalContainer(msg, &structArg, AJ_ARG_STRUCT);
+                        if (status == AJ_ERR_NO_MORE) {
+                            AJ_UnmarshalCloseContainer(msg, &richAudioArray);
+                            break;
+                        } else if (status) {
+                            break;
+                        }
+
+                        status = AJ_UnmarshalArgs(msg, "ss", &urlLanguage, &urlText);
+
+                        if (notificationContent.numAudioUrls < NUMALLOWEDRICHNOTS) {     // if it doesn't fit we just skip
+                            richAudiosRecd[notificationContent.numAudioUrls].key   = urlLanguage;
+                            richAudiosRecd[notificationContent.numAudioUrls].value = urlText;
+                        }
+
+                        notificationContent.numAudioUrls++;
+                        status = AJ_UnmarshalCloseContainer(msg, &structArg);
                     }
-
-                    status = AJ_UnmarshalArgs(msg, "ss", &urlLanguage, &urlText);
-
-                    if (notificationContent.numAudioUrls < NUMALLOWEDRICHNOTS) {         // if it doesn't fit we just skip
-                        richAudiosRecd[notificationContent.numAudioUrls].key   = urlLanguage;
-                        richAudiosRecd[notificationContent.numAudioUrls].value = urlText;
-                    }
-
-                    notificationContent.numAudioUrls++;
-                    status = AJ_UnmarshalCloseContainer(msg, &structArg);
+                    notificationContent.richAudioUrls = richAudiosRecd;
                 }
-                notificationContent.richAudioUrls = richAudiosRecd;
-            }
-            break;
+                break;
 
             default:
                 AJ_Printf("Something went wrong - Could not unmarshal");

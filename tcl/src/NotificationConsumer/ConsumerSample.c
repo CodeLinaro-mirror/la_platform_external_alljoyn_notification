@@ -109,40 +109,46 @@ AJ_Status HandleNotify(uint16_t protoVer,
                        const char* appId,
                        const char* appName)
 {
-    AJ_Printf("Received Message, printing it out\n");
-    AJ_Printf("*********************************\n");
-    AJ_Printf("messageId: %d. DeviceId: %s. DeviceName: %s AppId: %s. AppName: %s MessageType: %d\n",
+    AJ_Printf("******************** Begin New Message Received ********************\n");
+    AJ_Printf("Message Id: %d\nDevice Id: %s\nDevice Name: %s\nApp Id: %s\nApp Name: %s\nMessage Type: %d\n",
               messageId, deviceId, deviceName, appId, appName, notificationContent->messageType);
 
     int8_t indx;
 
     for (indx = 0; indx < notificationContent->numTexts; indx++) {
-        AJ_Printf("#%d: Notification Language: %s. Notification Text: %s.\n", indx + 1, notificationContent->texts[indx].key, notificationContent->texts[indx].value);
+        AJ_Printf("Language: %s  Message: %s.\n", notificationContent->texts[indx].key, notificationContent->texts[indx].value);
     }
 
+    AJ_Printf("Other parameters included:\n");
     for (indx = 0; indx < notificationContent->numCustomAttributes; indx++) {
-        AJ_Printf("#%d: Custom Attribute Key: %s. Custom Attribute Value: %s.\n", indx + 1, notificationContent->customAttributes[indx].key, notificationContent->customAttributes[indx].value);
+        AJ_Printf("Custom Attribute Key: %s  Custom Attribute Value: %s\n", notificationContent->customAttributes[indx].key, notificationContent->customAttributes[indx].value);
     }
 
     if (notificationContent->richIconUrl != 0 && strlen(notificationContent->richIconUrl) > 0) {
-        AJ_Printf("*** Received Rich Icon Url, printing it out ***\n%s\n", notificationContent->richIconUrl);
+        AJ_Printf("Rich Content Icon Url: %s\n", notificationContent->richIconUrl);
     }
 
-    for (indx = 0; indx < notificationContent->numAudioUrls; indx++) {
-        AJ_Printf("#%d: Rich Audio Language: %s. Rich Audio URL %s.\n", indx + 1, notificationContent->richAudioUrls[indx].key, notificationContent->richAudioUrls[indx].value);
+    if (notificationContent->numAudioUrls) {
+        AJ_Printf("******************** Begin Rich Audio Content ********************\n");
+        for (indx = 0; indx < notificationContent->numAudioUrls; indx++) {
+            AJ_Printf("Language: %s  Audio URL %s\n", notificationContent->richAudioUrls[indx].key, notificationContent->richAudioUrls[indx].value);
+        }
+        AJ_Printf("******************** End Rich Audio Content ********************\n");
     }
 
     if (notificationContent->richIconObjectPath != 0 && strlen(notificationContent->richIconObjectPath) > 0) {
-        AJ_Printf("*** Received icon object path, printing it out ***\n%s\n", notificationContent->richIconObjectPath);
+        AJ_Printf("Rich Content Icon Object Path: %s\n", notificationContent->richIconObjectPath);
     }
 
     if (notificationContent->richAudioObjectPath != 0 && strlen(notificationContent->richAudioObjectPath) > 0) {
-        AJ_Printf("*** Received audio object path, printing it out ***\n%s\n", notificationContent->richAudioObjectPath);
+        AJ_Printf("Rich Content Audio Object Path: %s\n", notificationContent->richAudioObjectPath);
     }
 
     if (notificationContent->controlPanelServiceObjectPath != 0 && strlen(notificationContent->controlPanelServiceObjectPath) > 0) {
-        AJ_Printf("*** Received control panel service object path, printing it out ***\n%s\n", notificationContent->controlPanelServiceObjectPath);
+        AJ_Printf("ControlPanelService object path: %s\n", notificationContent->controlPanelServiceObjectPath);
     }
+
+    AJ_Printf("******************** End New Message Received ********************\n");
 
     return AJ_OK;
 }

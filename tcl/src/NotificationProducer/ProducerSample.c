@@ -21,7 +21,7 @@
 #define NUM_CUSTOMS 2
 #define NUM_TEXTS   2
 #define NUM_RICH_AUDIO 2
-#define MESSAGES_INTERVAL 2
+#define MESSAGES_INTERVAL 16
 
 /**
  * Static non consts - sample application specirfic
