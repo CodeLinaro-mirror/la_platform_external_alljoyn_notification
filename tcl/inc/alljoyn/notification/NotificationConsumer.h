@@ -18,6 +18,7 @@
 #define NOTIFICATIONCONSUMER_H_
 
 #include "Services_Common.h"
+#include "alljoyn/notification/common.h"
 
 #ifndef NOTIFICATION_SERVICE_PRODUCER
    #define NOTIFICATION_SIGNAL_RECEIVED NOTIFICATION_SIGNAL
@@ -51,7 +52,6 @@ case NOTIFICATION_SIGNAL_PROD3
 
 #define UUID_LENGTH 16
 
-extern const AJ_InterfaceDescription NotificationInterfaces[];
 extern const AJ_InterfaceDescription SuperagentInterfaces[];
 extern const AJ_InterfaceDescription AllInterfaces[];
 
@@ -137,25 +137,6 @@ Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg,
  */
 Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName);
 
-/*!
-   \brief struct that holds the notification content
- */
-typedef struct {
-    uint16_t messageType;                       /**< messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY */
-    uint32_t messageId;                         /**< message id */
-    int8_t numCustomAttributes;                 /**< numCustomAttributes number of custom Attributs */
-    struct keyValue*customAttributes;           /**< customAttributes Custom attributs */
-    int8_t numTexts;                            /**< numTexts number of versions of the notification text */
-    struct keyValue*texts;                      /**< texts The text of the notificaiton, one entry per language */
-    int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
-    struct keyValue*richAudioUrls;              /**< richAudioUrls The audio URLs, one per language */
-    const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
-    const char* richIconObjectPath;             /**< richIconObjectPath The AllJoyn object path of an accompanying icons object */
-    const char* richAudioObjectPath;            /**< richAudioObjectPath The AllJoyn object path of an accompanying audio object */
-    const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
-    uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
-} consumer_notificaiton;
-
 /**
  * HandleNotify implemented by the application
  * @param protoVer
@@ -169,7 +150,7 @@ typedef struct {
  */
 extern AJ_Status HandleNotify(uint16_t protoVer,
                               uint32_t messageId,
-                              consumer_notificaiton*notificaitonContent,
+                              notificaiton*notificaitonContent,
                               const char* deviceId,
                               const char* deviceName,
                               const char* appId,

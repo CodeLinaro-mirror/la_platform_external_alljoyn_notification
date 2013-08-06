@@ -24,8 +24,8 @@
 #ifndef NOTIFICATIONPRODUCER_H_
 #define NOTIFICATIONPRODUCER_H_
 
-//#include "alljoyn/notification/NotificationCommon.h"
 #include "Services_Common.h"
+#include "alljoyn/notification/common.h"
 
 /*!
    \brief Constant for messageType  parameter to \ref SetNotification
@@ -144,51 +144,28 @@ extern const char ServicePathWarning[];
 extern const char ServicePathInfo[];
 
 /*!
-   \brief AllJoyn interface for the NotificationService
- */
-extern const AJ_InterfaceDescription NSInterfaces[];
-
-/*!
    \brief AllJoyn objects exposed by the NotificationProducer
  */
 #define NOTIFICATION_PRODUCER_APPOBJECTS \
-    { ServicePathEmergency,  NSInterfaces }, \
-    { ServicePathWarning,    NSInterfaces }, \
-    { ServicePathInfo,       NSInterfaces },
+    { ServicePathEmergency,  NotificationInterfaces }, \
+    { ServicePathWarning,    NotificationInterfaces }, \
+    { ServicePathInfo,       NotificationInterfaces },
 
 /*!
    \brief AllJoyn objects announced by the NotificationProducer
  */
 #define NOTIFICATION_ANNOUNCEOBJECTS  \
-    { ServicePathEmergency,  NSInterfaces }, \
-    { ServicePathWarning,    NSInterfaces }, \
-    { ServicePathInfo,       NSInterfaces },
+    { ServicePathEmergency,  NotificationInterfaces }, \
+    { ServicePathWarning,    NotificationInterfaces }, \
+    { ServicePathInfo,       NotificationInterfaces },
 
-
-/*!
-   \brief struct that holds the notification content
- */
-typedef struct {
-    uint16_t messageType;                       /**< messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY */
-    int8_t numCustomAttributes;                 /**< numCustomAttributes number of custom Attributs */
-    struct keyValue*customAttributes;           /**< customAttributes Custom attributs */
-    int8_t numTexts;                            /**< numTexts number of versions of the notification text */
-    struct keyValue*texts;                      /**< texts The text of the notificaiton, one entry per language */
-    int8_t numAudioUrls;                        /**< numAudioUrls The number of audio URLs sent */
-    struct keyValue*richAudioUrls;              /**< richAudioUrls The audio URLs, one per language */
-    const char* richIconUrl;                    /**< richIconUrl A URL for an icon to be displayed along with the notification */
-    const char* richIconObjectPath;             /**< richIconObjectPath The AllJoyn object path of an accompanying icons object */
-    const char* richAudioObjectPath;            /**< richAudioObjectPath The AllJoyn object path of an accompanying audio object */
-    const char* controlPanelServiceObjectPath;  /**< controlPanelServiceObjectPath The AllJoyn object path of an accompanying Control Panel Service object */
-    uint16_t ttl;                               /**< ttl TTL (in seconds) for how long this notification will persist on the bus */
-} producer_notificaiton;
 
 /*!
    \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
    \param notificaitonContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(producer_notificaiton*notificaitonContent);
+extern AJ_Status SetNotification(notificaiton*notificaitonContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification
