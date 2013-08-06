@@ -31,4 +31,8 @@ for appdir in notif_env['notif_app_list']:
     appname = notif_env.SConscript(appdir + '/SConscript', variant_dir = appdir + "/obj", duplicate = 0)
     returnValue += appname
 
+# if we are called as part of services server sample, then add common objs once now:
+if not notif_env.has_key('INDIV_BUILD'):
+    returnValue += notif_env['SERVICE_COMMON_OBJS']
+
 Return('returnValue') 
