@@ -16,14 +16,12 @@
 
 about_root_default        = '../../about/tcl'
 serversample_root_default = '../../../applications/sample_apps/tcl/ServerSample'
-doxygen_path              = '../../../build_core/tools/scons'
 import os
 Import('notif_env')
 
 vars = Variables()
 vars.Add('ABOUT_ROOT', 'Root directory of About service', about_root_default)
 vars.Add('SERVERSAMPLE_ROOT', 'Root directory of services server sample', serversample_root_default)
-vars.Add(EnumVariable('DOCS', 'Output doc type', 'none', allowed_values=('none', 'pdf', 'html', 'dev', 'chm', 'sandcastle')))
 
 vars.Update(notif_env)
 
@@ -32,11 +30,6 @@ Help(vars.GenerateHelpText(notif_env))
 if not os.path.isfile(notif_env['SERVERSAMPLE_ROOT'] + '/SConscript'):
     print "SConscript in 'SERVERSAMPLE_ROOT=" + notif_env['SERVERSAMPLE_ROOT'] + "' not found; aborting.\n"
     exit(1)
-
-if notif_env['DOCS'] != 'none':
-    if not os.path.isfile(doxygen_path + '/doxygen.py'):
-        print "Path to doxygen tool '" + doxygen_path + "' not found; aborting.\n"
-        exit(1)
 
 # a flag to tell services server sample not to build its executable, but rather
 # to return to us build parameters and info for us to build here.
@@ -50,13 +43,5 @@ returnValue = []
 notif_apps = notif_env.SConscript("src/SConscript")
 notif_env.Install("build", notif_apps)
 returnValue += notif_apps
-
-# Build docs
-if notif_env['DOCS'] != 'none':
-    # notif_env.Tool('doxygen', toolpath=['tools/scons'])
-    notif_env.Tool('doxygen', toolpath=[doxygen_path])
-    installDocs = notif_env.SConscript('docs/SConscript', {'env': notif_env})
-    notif_env.Depends(installDocs, notif_env.Glob('*.h'));
-    returnValue += installDocs
 
 Return('returnValue')
