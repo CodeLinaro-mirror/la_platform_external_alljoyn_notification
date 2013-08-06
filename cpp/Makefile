@@ -20,7 +20,7 @@ PKG_BUILD_DEPENDS:=alljoyn
 PKG_BUILD_DIR:=$(BUILD_DIR)/alljoyn-3.3.0-src/services/$(PKG_NAME)/cpp
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tgz
 PKG_SOURCE_URL:=http://isk-repos.qualcomm.com/core/
-PKG_MD5SUM:= fe447e677758be4e750c623af38f4871
+PKG_MD5SUM:=0126b218f0127e69a3b79d7c9086a7d3
 
 include $(INCLUDE_DIR)/package.mk
 
