@@ -44,7 +44,6 @@ local_objs = local_env.Object(source_files)
 notif_env['PRODUCER_COMMON_OBJS'] = local_env.Object(common_source_files)
 
 local_objs.append(notif_env['PRODUCER_COMMON_OBJS'])
-local_objs.append(notif_env['SERVICE_COMMON_OBJS'])
 
 # if we are called as part of services server sample, then return now:
 if not notif_env.has_key('INDIV_BUILD'):
@@ -58,6 +57,7 @@ serversample_objs = local_env.SConscript('$SERVERSAMPLE_ROOT_FROM_COMPONENT/SCon
 prog = local_env.Program(target = target_name,
 			source = [
     			local_objs,
+                notif_env['SERVICE_COMMON_OBJS'],
                 serversample_objs,
                 local_env['aj_obj'],
 			])
