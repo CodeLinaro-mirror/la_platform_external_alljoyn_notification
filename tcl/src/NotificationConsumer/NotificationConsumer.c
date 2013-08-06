@@ -196,6 +196,11 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
     notificationContent.numCustomAttributes = 0;
     notificationContent.numTexts = 0;
     notificationContent.numAudioUrls = 0;
+    notificationContent.richIconUrl = "";
+    notificationContent.richIconObjectPath = "";
+    notificationContent.richAudioObjectPath = "";
+    notificationContent.controlPanelServiceObjectPath = "";
+
 
     do {
         CHECK(AJ_UnmarshalArgs(msg, "q", &protoVer));
