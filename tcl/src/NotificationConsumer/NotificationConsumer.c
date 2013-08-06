@@ -17,6 +17,7 @@
 //#include "alljoyn/notification/NotificationCommon.h"
 #include "alljoyn/notification/NotificationConsumer.h"
 #include "aj_debug.h"
+#include "alljoyn/notification/common.h"
 
 /**
  * Definitions
