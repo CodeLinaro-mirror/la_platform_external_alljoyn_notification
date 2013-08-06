@@ -288,7 +288,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
                 break;
 
             default:
-                AJ_Printf("Something went wrong - Could not unmarshal");
+                AJ_Printf("Something went wrong - Could not unmarshal\n");
                 return AJ_ERR_NO_MATCH;
             }
             status = AJ_UnmarshalCloseContainer(msg, &dictArg);
