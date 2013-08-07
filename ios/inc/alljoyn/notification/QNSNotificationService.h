@@ -16,29 +16,21 @@
 
 #import <Foundation/Foundation.h>
 #import "NotificationService.h"
-#import "AJNBusAttachment.h"
-#import "NotificationService.h"
 #import "NotificationReceiverImpl.h"
 #include "QNSNotificationReceiver.h"
 #include "QNSNotificationSender.h"
 #include "QNSPropertyStoreImpl.h"
 
-using namespace ajn;
-
 @interface QNSNotificationService : NSObject
-
-    @property ajn::services::NotificationService* notificationServiceHandler;
-//@property QNSGenericLogger* logger;
-
-//@protocol QNSNotificationService <NSObject>
+@property ajn::services::NotificationService* notificationServiceHandler;
 
 /**
- * Get Instance of NotificationServiceImpl - singleton implementation
+ * Get Instance of QNSNotificationServiceImpl
  * @return instance
  */
--(id)init;
+- (id)init;
 
--(void)getConfigData : (QNSPropertyStoreImpl*)myPropertyStore : (ajn::MsgArg*) deviceId : (ajn::MsgArg*) deviceName : (ajn::MsgArg*) appId : (ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
+- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
@@ -46,6 +38,7 @@ using namespace ajn;
  * @param store
  * @return NotificationSender instance
  */
+
 - (QNSNotificationSender*)startSend:(ajn::BusAttachment* )bus :(QNSPropertyStoreImpl*)store;
 
 /**
@@ -60,31 +53,31 @@ using namespace ajn;
 /**
  * Stops sender but leaves bus and other objects alive
  */
--(void) shutdownSender;
+- (void) shutdownSender;
 
 /**
  * Stops receiving but leaves bus and other objects alive
  */
--(void) shutdownReceiver;
+- (void) shutdownReceiver;
 
 /**
  * Cleanup and get ready for shutdown
  */
--(void)shutdown;
+- (void)shutdown;
 
 /**
  * Disabling superagent mode. Needs to be called before
  * starting receiver
  * @return status
  */
--(QStatus)disableSuperAgent;
+- (QStatus)disableSuperAgent;
 
 /**
  * Receive GenericLogger* to use for logging
  * @param logger Implementation of GenericLogger
  * @return previous logger
  */
-//- (GenericLogger*)setLogger(GenericLogger*)logger;
+- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger;
 
 /**
  * Get the currently-configured logger implementation
@@ -97,23 +90,23 @@ using namespace ajn;
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-//-(Log::LogLevel)setLogLevel(Log::LogLevel)newLogLevel;
+- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
 
 /**
  * Get log level filter value currently in effect
  * @return logLevel enum value currently in effect
  */
-//- (Log::LogLevel)getLogLevel;
+- (ajn::services::Log::LogLevel)getLogLevel;
 
 /**
  * Virtual method to get the busAttachment used in the service.
  */
--(AJNBusAttachment*)getBusAttachment;
+- (ajn::BusAttachment*)getBusAttachment;
 
 /**
  * Get the Version of the NotificationService
  * @return the NotificationService version
  */
--(uint16_t)getVersion;
+- (uint16_t)getVersion;
 
 @end

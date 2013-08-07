@@ -73,7 +73,7 @@ static const uint16_t TTL_MAX = 43200;
 
 //About
 //@property (nonatomic, strong) AJNBusAttachment* busAttachment;
-@property (nonatomic) BusAttachment* busAttachment;
+@property (nonatomic) ajn::BusAttachment* busAttachment;
 
 @end
 
@@ -306,15 +306,7 @@ int notificationCnt = 0;
     
     if (((hasEnNotificationText || hasOtherLangNotificationText)) && ttlIsValid && (messageType != QNSUNSET))
     {
-        
-        //build notification
-        //notification = [[ QNSNotification alloc] initWithMessageType:(messageType) andNotificationText:(notificationTextArr)];
-        
-        //        notification = [[ QNSNotification alloc] initAllParameters:-1 :messageType :device_id :device_name :app_id :appName :nsender :customAttributesDictionary :notificationTextArr :richAudioUrlArray :richIconUrl :controlPanelServiceObjectPath];
-        
-        notification = [[ QNSNotification alloc] initWithMessageId:-1 messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richAudioUrl:richAudioUrlArray richIconUrl:richIconUrl controlPanelServiceObjectPath:controlPanelServiceObjectPath]; //TODO test
-        
-        
+        notification = [[ QNSNotification alloc] initWithMessageId:(-1) messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richIconUrl:richIconUrl richAudioUrl:richAudioUrlArray richIconObjectPath:(@"rich/Icon/Object/Path") richAudioObjectPath:@"rich/Audio/Object/Path" controlPanelServiceObjectPath:controlPanelServiceObjectPath];
         
         NSLog(@"NotificationParams: messageType:%u device_id:%@ device_name:%@ app_id:%@ appName:%@ nsender:%@ richIconUrl:%@ controlPanelServiceObjectPath%@" ,messageType, device_id, device_name, app_id, appName, nsender,richIconUrl, controlPanelServiceObjectPath);
         [self printNotificationTextArr:notificationTextArr];

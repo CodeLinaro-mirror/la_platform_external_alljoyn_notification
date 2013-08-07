@@ -28,103 +28,58 @@
 
 @implementation QNSNotification
 
-//@synthesize notificationHandler;
-//Constructors
+QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
+
 /**
  * Constructor for Notification
- * @param notificationId  - notificationId of notification
- * @param messageType - messageType of notification
- * @param deviceId - deviceId of notification
- * @param deviceName - deviceName of notification
- * @param appId - appId of notification
- * @param appName - appName of notification
- * @param customAttributes - map of customAttributs of notification
- * @param notificationText - notificationText vector of notification
+ * @param messageId
+ * @param messageType
+ * @param deviceId
+ * @param deviceName
+ * @param appId
+ * @param appName
+ * @param sender
+ * @param customAttributes
+ * @param notificationText
+ * @param richIconUrl
+ * @param richAudioUrl
+ * @param richIconObjectPath
+ * @param richAudioObjectPath
+ * @param controlPanelServiceObjectPath
  */
-
-- (QNSNotification*)initWithMessageId:(int32_t) messageId
-                          messageType:(QNSNotificationMessageType) messageType
-                             deviceId:(NSString *) deviceId
-                           deviceName:(NSString *) deviceName
-                                appId:(NSString *) appId
-                              appName:(NSString *) appName
-                               sender:(NSString *) sender
-                     customAttributes:(NSMutableDictionary *) customAttributes
-                     notificationText:(NSMutableArray *) notificationText
-                         richAudioUrl:(NSMutableArray *) richAudioUrl
-                          richIconUrl:(NSString *) richIconUrl
-        controlPanelServiceObjectPath:(NSString *) controlPanelServiceObjectPath
+-(QNSNotification*)initWithMessageId: (int32_t) messageId
+                         messageType:(QNSNotificationMessageType) messageType
+                            deviceId:(NSString*) deviceId
+                          deviceName:(NSString*) deviceName
+                               appId:(NSString*) appId
+                             appName:(NSString*) appName
+                              sender:(NSString*) sender
+                    customAttributes:(NSMutableDictionary*) customAttributes
+                    notificationText:(NSMutableArray*) notificationText
+                         richIconUrl:(NSString*) richIconUrl
+                        richAudioUrl:(NSMutableArray*) richAudioUrl
+                  richIconObjectPath:(NSString*) richIconObjectPath
+                 richAudioObjectPath:(NSString*) richAudioObjectPath
+       controlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath
 {
-    self.notificationHandler = new ajn::services::Notification::Notification(messageId, [self convertQNSNMessageType:(messageType)], [deviceId cStringUsingEncoding:(NSUTF8StringEncoding)], [deviceName cStringUsingEncoding:(NSUTF8StringEncoding)], [appId cStringUsingEncoding:(NSUTF8StringEncoding)], [appName cStringUsingEncoding:(NSUTF8StringEncoding)], [sender cStringUsingEncoding:(NSUTF8StringEncoding)], [self convertQNSCustomAttributes:(customAttributes)], [self convertQNSNotificationText:(notificationText)], [self convertQNSRichAudioUrl:(richAudioUrl)], [richIconUrl cStringUsingEncoding:(NSUTF8StringEncoding)], [controlPanelServiceObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)]);
-    
+    self.notificationHandler = new ajn::services::Notification::Notification(messageId, [self convertQNSNMessageType:(messageType)], [deviceId cStringUsingEncoding:(NSUTF8StringEncoding)], [deviceName cStringUsingEncoding:(NSUTF8StringEncoding)], [appId cStringUsingEncoding:(NSUTF8StringEncoding)], [appName cStringUsingEncoding:(NSUTF8StringEncoding)], [sender cStringUsingEncoding:(NSUTF8StringEncoding)], [self convertQNSCustomAttributes:(customAttributes)], [self convertQNSNotificationText:(notificationText)], [richIconUrl cStringUsingEncoding:(NSUTF8StringEncoding)],[self convertQNSRichAudioUrl:(richAudioUrl)], [richIconObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)],                                                                             [richAudioObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)],[controlPanelServiceObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)]);
     //    [self createQnsNotificationTextArray ];
     return self;
 }
 
-- (void)createQnsNotificationTextArray
-{
-    self.qnsntArr = [[NSMutableArray alloc] init];
-    std::vector<ajn::services::NotificationText> ntVect; //cpp vector
-    
-    ntVect = self.notificationHandler->getText();
-    
-    for (size_t i=0; i < ntVect.size(); i++)
-    {
-        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
-//        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
-    
-        //get lang and text from the object at i
-        
-        
-        qcc::String cppl = ntVect.at(i).getLanguage();
-        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
-        [qnsNt setLanguage:ocl];
-        qcc::String cppt = ntVect.at(i).getText();
-        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
-        [qnsNt setText:oct];
 
-        //lang using obj
-        //        NSLog(@"Lang Obj-c: %@", [nt getLanguage]);
-        //        //lang direct cpp
-        //        qcc::String cppl = nt.notificationTextHandler->getLanguage();
-//        //        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
-        //        NSLog(@"Lang cpp: %@", ocl);
-        //
-        //
-        //        NSLog(@"Text Obj-c: %@", [nt getText]);
-        //        //lang direct cpp
-        //        qcc::String cppt = nt.notificationTextHandler->getText();
-        //        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
-        //        NSLog(@"Lang cpp: %@", oct);
-
-        
-        //read the cpp lan&text
-//        qcc::String cl = qnsNt.notificationTextHandler->getLanguage();
-//        qcc::String ct = qnsNt.notificationTextHandler->getText();
-//        NSString *l = [NSString stringWithUTF8String:cl.c_str()];
-//        NSString *t = [NSString stringWithUTF8String:ct.c_str()];
-//        NSLog(@"lang: %@ txt: %@",l,t);
-//               
-        [self.qnsntArr addObject:(qnsNt)];
-    }
-    
-}
 /**
  * Construct for Notification
  * @param messageType
  * @param notificationText
  */
-- (QNSNotification *)initWithMessageType:(QNSNotificationMessageType ) messageType andNotificationText:(NSMutableArray *) notificationText
+- (QNSNotification*)initWithMessageType:(QNSNotificationMessageType) messageType andNotificationText:(NSMutableArray*) notificationText
 {
     //covert parameters from obj-c to cpp
     NSMutableDictionary* tmpCustomAttributesDictionary = [[NSMutableDictionary alloc] init];
     NSMutableArray* tmpRichAudioUrlArr = [[NSMutableArray alloc] init];
     
-//    self = [self initAllParameters:-1 :messageType :@"" :@"" :@"" :@"" :@"" :tmpCustomAttributesDictionary :notificationText :tmpRichAudioUrlArr :@"" :@""];
-    
-    self = [self initWithMessageId:-1 messageType:messageType deviceId:@"" deviceName:@"" appId:@"" appName:@"" sender:@"" customAttributes:tmpCustomAttributesDictionary notificationText:notificationText richAudioUrl:tmpRichAudioUrlArr richIconUrl:@"" controlPanelServiceObjectPath:@""]; //TODO test
-
-    
+    self = [self initWithMessageId:(-1) messageType:(messageType) deviceId:(@"") deviceName:(@"") appId:(@"") appName:(@"") sender:(@"") customAttributes:(tmpCustomAttributesDictionary) notificationText:(notificationText) richIconUrl:(@"") richAudioUrl:(tmpRichAudioUrlArr) richIconObjectPath:(@"") richAudioObjectPath:(@"") controlPanelServiceObjectPath:(@"")];
     return self;
 }
 
@@ -144,37 +99,36 @@
  * Get the device Id
  * @return deviceId
  */
-- (NSString *)getDeviceId
+- (NSString*)getDeviceId
 {
-    //return a value if define OR nil
-    return self.notificationHandler->getDeviceId() ? ([NSString stringWithUTF8String:self.notificationHandler->getDeviceId()]) : nil;
+    return self.notificationHandler->getDeviceId() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getDeviceId())]) : nil;
 }
 
 /**
  * Get the Device Name
  * @return deviceName
  */
-- (NSString *)getDeviceName
+- (NSString*)getDeviceName
 {
-    return self.notificationHandler->getDeviceName() ? ([NSString stringWithUTF8String:self.notificationHandler->getDeviceName()]) : nil;
+    return self.notificationHandler->getDeviceName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getDeviceName())]) : nil;
 }
 
 /**
  * Get the app Id
  * @return appId
  */
-- (NSString *)getAppId
+- (NSString*)getAppId
 {
-    return self.notificationHandler->getAppId() ? ([NSString stringWithUTF8String:self.notificationHandler->getAppId()]) : nil;
+    return self.notificationHandler->getAppId() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getAppId())]) : nil;
 }
 
 /**
  * Get the app Name
  * @return appName
  */
-- (NSString *)getAppName
+- (NSString*)getAppName
 {
-    return self.notificationHandler->getAppName() ? ([NSString stringWithUTF8String:self.notificationHandler->getAppName()]) : nil;
+    return self.notificationHandler->getAppName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getAppName())]) : nil;
 }
 
 /**
@@ -182,7 +136,7 @@
  * @return customAttributes
  */
 //const std::map<qcc::String, qcc::String>& getCustomAttributes() const //TODO
-- (NSMutableDictionary *)getCustomAttributes
+- (NSMutableDictionary*)getCustomAttributes
 {
     std::map<qcc::String, qcc::String> customAttributesMap;
     std::map<qcc::String, qcc::String>::iterator cIt;       //const_it?
@@ -218,9 +172,9 @@
  * Get the Sender
  * @return Sender
  */
-- (NSString *)getSenderBusName
+- (NSString*)getSenderBusName
 {
-    return self.notificationHandler->getSenderBusName() ? ([NSString stringWithUTF8String:self.notificationHandler->getSenderBusName()]) : nil;
+    return self.notificationHandler->getSenderBusName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getSenderBusName())]) : nil;
 }
 
 /**
@@ -239,7 +193,7 @@
  * Get the Notification Text
  * @return notificationText
  */
-- (NSMutableArray *)getText
+- (NSMutableArray*)getText
 {
 //    std::vector<ajn::services::NotificationText> ntVect; //cpp vector
 ////    NSMutableArray *qnsntArr = [[NSMutableArray alloc] init];           //
@@ -298,9 +252,27 @@
  * Get the Rich Icon Url
  * @return RichIconUrl
  */
-- (NSString *)getRichIconUrl
+- (NSString*)getRichIconUrl
 {
-    return self.notificationHandler->getRichIconUrl() ? ([NSString stringWithUTF8String:self.notificationHandler->getRichIconUrl()]) : nil;
+    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichIconUrl())]) : nil;
+}
+
+/**
+ * Get the Rich Icon Object Path
+ * @return richIconObjectPath
+ */
+- (NSString*)getRichIconObjectPath
+{
+    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichIconObjectPath())]) : nil;
+}
+
+/**
+ * Get the Rich Audio Object Path
+ * @return richAudioObjectPath
+ */
+- (NSString*)getRichAudioObjectPath
+{
+    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichAudioObjectPath())]) : nil;
 }
 
 /**
@@ -332,7 +304,7 @@
  */
 - (NSString*)getControlPanelServiceObjectPath
 {
-    return self.notificationHandler->getControlPanelServiceObjectPath() ? ([NSString stringWithUTF8String:self.notificationHandler->getControlPanelServiceObjectPath()]) : nil;
+    return self.notificationHandler->getControlPanelServiceObjectPath() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getControlPanelServiceObjectPath())]) : nil;
 }
 
 //Setters
@@ -341,7 +313,7 @@
  * Set the App Id of the Notification
  * @param appId
  */
-- (void)setAppId:(NSString *) appId
+- (void)setAppId:(NSString*) appId
 {
     self.notificationHandler->setAppId([appId UTF8String]);
 }
@@ -350,7 +322,7 @@
  * Set the App Name of the Notification
  * @param appName
  */
-- (void)setAppName:(NSString *) appName
+- (void)setAppName:(NSString*) appName
 {
     self.notificationHandler->setAppName([appName UTF8String]);
 }
@@ -359,7 +331,7 @@
  * Set the Control Panel Service Object Path of the Notification
  * @param controlPanelServiceObjectPath
  */
-- (void)setControlPanelServiceObjectPath:(NSString *) controlPanelServiceObjectPath
+- (void)setControlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath
 {
     NSLog(@"setControlPanelServiceObjectPath");
     self.notificationHandler->setControlPanelServiceObjectPath([controlPanelServiceObjectPath UTF8String]);
@@ -369,7 +341,7 @@
  * Set the Custom Attributed of the Notification
  * @param customAttributes
  */
-- (void)setCustomAttributes:(NSMutableDictionary *) customAttributes
+- (void)setCustomAttributes:(NSMutableDictionary*) customAttributes
 {
     self.notificationHandler->setCustomAttributes([self convertQNSCustomAttributes:(customAttributes)]);
 }
@@ -378,7 +350,7 @@
  * Set the deviceId of the Notification
  * @param deviceId
  */
-- (void)setDeviceId:(NSString *) deviceId
+- (void)setDeviceId:(NSString*) deviceId
 {
     self.notificationHandler->setDeviceId([deviceId UTF8String]);
 }
@@ -387,7 +359,7 @@
  * Set the deviceName of the Notification
  * @param deviceName
  */
-- (void)setDeviceName:(NSString *) deviceName
+- (void)setDeviceName:(NSString*) deviceName
 {
     self.notificationHandler->setDeviceName([deviceName UTF8String]);
 }
@@ -396,7 +368,7 @@
  * Set the messageId of the Notification
  * @param messageId
  */
-- (void)setMessageId:(int32_t ) messageId
+- (void)setMessageId:(int32_t) messageId
 {
     self.notificationHandler->setMessageId(messageId);
 }
@@ -405,7 +377,7 @@
  * Set the richAudioUrl of the Notification
  * @param richAudioUrl
  */
-- (void)setRichAudioUrl:(NSMutableArray *) richAudioUrl
+- (void)setRichAudioUrl:(NSMutableArray*) richAudioUrl
 {
     self.notificationHandler->setRichAudioUrl([self convertQNSRichAudioUrl:(richAudioUrl)]);
 }
@@ -414,11 +386,29 @@
  * Set the richIconUrl of the Notification
  * @param richIconUrl
  */
-- (void)setRichIconUrl:(NSString *) richIconUrl
+- (void)setRichIconUrl:(NSString*) richIconUrl
 {
     self.notificationHandler->setRichIconUrl([richIconUrl UTF8String]);
 }
-                                                                                                                                                                                                                                                                                                                                                                                           
+
+/**
+ * Set the richIconObjectPath of the Notification
+ * @param richIconObjectPath
+ */
+- (void)setRichIconObjectPath:(NSString*) richIconObjectPath
+{
+    self.notificationHandler->setRichIconObjectPath([richIconObjectPath UTF8String]);
+}
+
+/**
+ * Set the richAudioObjectPath of the Notification
+ * @param richAudioObjectPath
+ */
+- (void)setRichAudioObjectPath:(NSString*) richAudioObjectPath
+{
+    self.notificationHandler->setRichAudioObjectPath([richAudioObjectPath UTF8String]);
+}
+
 /**
  * Set the sender of the Notification
  * @param sender
@@ -496,5 +486,53 @@
 }
 
 
+- (void)createQnsNotificationTextArray
+{
+    self.qnsntArr = [[NSMutableArray alloc] init];
+    std::vector<ajn::services::NotificationText> ntVect; //cpp vector
+    
+    ntVect = self.notificationHandler->getText();
+    
+    for (size_t i=0; i < ntVect.size(); i++)
+    {
+        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
+        //        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
+        
+        //get lang and text from the object at i
+        
+        
+        qcc::String cppl = ntVect.at(i).getLanguage();
+        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
+        [qnsNt setLanguage:ocl];
+        qcc::String cppt = ntVect.at(i).getText();
+        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
+        [qnsNt setText:oct];
+        
+        //lang using obj
+        //        NSLog(@"Lang Obj-c: %@", [nt getLanguage]);
+        //        //lang direct cpp
+        //        qcc::String cppl = nt.notificationTextHandler->getLanguage();
+        //        //        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
+        //        NSLog(@"Lang cpp: %@", ocl);
+        //
+        //
+        //        NSLog(@"Text Obj-c: %@", [nt getText]);
+        //        //lang direct cpp
+        //        qcc::String cppt = nt.notificationTextHandler->getText();
+        //        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
+        //        NSLog(@"Lang cpp: %@", oct);
+        
+        
+        //read the cpp lan&text
+        //        qcc::String cl = qnsNt.notificationTextHandler->getLanguage();
+        //        qcc::String ct = qnsNt.notificationTextHandler->getText();
+        //        NSString *l = [NSString stringWithUTF8String:cl.c_str()];
+        //        NSString *t = [NSString stringWithUTF8String:ct.c_str()];
+        //        NSLog(@"lang: %@ txt: %@",l,t);
+        //
+        [self.qnsntArr addObject:(qnsNt)];
+    }
+    
+}
 
 @end

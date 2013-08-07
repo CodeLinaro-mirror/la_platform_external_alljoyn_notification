@@ -28,7 +28,7 @@ class NotificationReceiverImpl : public ajn::services::NotificationReceiver {
     void receive(ajn::services::Notification const& notification);
     //void setApplications(std::string const& listOfApps);
 
-    ajn::services::Notification* notificationHandler; //TODO
+//    ajn::services::Notification notificationHandler; //TODO //dalit
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler; //__autoreleasing
     //TODO do we need distructor?
 

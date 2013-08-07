@@ -33,7 +33,7 @@ using namespace std;
 
 NotificationReceiverImpl::NotificationReceiverImpl()
 {
-
+    
 }
 
 void NotificationReceiverImpl::receive(ajn::services::Notification const& notification) {

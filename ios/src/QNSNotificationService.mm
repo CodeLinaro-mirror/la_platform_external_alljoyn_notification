@@ -18,8 +18,6 @@
 
 @interface QNSNotificationService()
 
-@property AJNBusAttachment* ajnBusAttachment;
-
 @end
 @implementation QNSNotificationService
 
@@ -30,14 +28,13 @@
 - (id)init
 {
     self.notificationServiceHandler = ajn::services::NotificationService::getInstance();
-    self.ajnBusAttachment = [[AJNBusAttachment alloc] init];
     return self;
 }
 
 
-- (void)getConfigData:(QNSPropertyStoreImpl*)myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName //TODO: change ajn::MsgArg
+- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
 {
-    
+//    self.notificationServiceHandler->getConfigData(myPropertyStore.propertyStoreImplHandler, deviceId, deviceName, appId, appName); //TODO
 }
 
 /**
@@ -48,13 +45,9 @@
  * @return NotificationSender instance
  */
 - (QNSNotificationSender *)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
-{
-    NSLog( @"SampleApp call Method: %@.", NSStringFromSelector(_cmd));
-    
-    QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
-    NSLog(@"SampleApp call initSend");
-    
-    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler); // TODO:replace with the protocol handler propertyStoreHandler
+{    
+    QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];    
+    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler); 
     
     if (!qnsSender.senderHandler ) {
         NSLog(@"qnsSender.senderHandler is NULL");
@@ -124,10 +117,10 @@
  * @param logger Implementation of GenericLogger
  * @return previous logger
  */
-//- (GenericLogger*)setLogger(GenericLogger*)logger
-//{
-//    
-//}
+- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger
+{
+    return(self.notificationServiceHandler->setLogger(logger));
+}
 
 /**
  * Get the currently-configured logger implementation
@@ -143,27 +136,27 @@
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-//-(Log::LogLevel)setLogLevel(Log::LogLevel)newLogLevel
-//{
-//    
-//}
+- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
+{
+    return(self.notificationServiceHandler->setLogLevel(newLogLevel));
+}
 
 /**
  * Get log level filter value currently in effect
  * @return logLevel enum value currently in effect
  */
-//- (Log::LogLevel)getLogLevel
-//{
-//    
-//}
+- (ajn::services::Log::LogLevel)getLogLevel
+{
+    return(self.notificationServiceHandler->getLogLevel());
+}
 
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (AJNBusAttachment*)getBusAttachment
+- (ajn::BusAttachment*)getBusAttachment
 {
-    self.ajnBusAttachment.handle = self.notificationServiceHandler->getBusAttachment();
-    return self.ajnBusAttachment;
+    return(self.notificationServiceHandler->getBusAttachment());
+    //TODO: should i check if cpp return NULL?
 }
 
 /**
