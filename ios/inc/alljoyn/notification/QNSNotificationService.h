@@ -46,7 +46,7 @@ using namespace ajn;
  * @param store
  * @return NotificationSender instance
  */
--(QNSNotificationSender*)startSend : (AJNBusAttachment* )bus : (QNSPropertyStoreImpl*)store;
+- (QNSNotificationSender*)startSend:(ajn::BusAttachment* )bus :(QNSPropertyStoreImpl*)store;
 
 /**
  * Initialize Consumer side via Transport.
@@ -55,11 +55,7 @@ using namespace ajn;
  * @param notificationReceiver
  * @return status
  */
-//- (QStatus)startReceive:(AJNBusAttachment*)bus :(NotificationReceiverImpl*) notificationReceiver
-//- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>*)qnsNotificationReceiver; //TODO
-
-//- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>*)qnsNotificationReceiver; //TODO
--(QStatus)startReceive : (AJNBusAttachment*)bus : (id<QNSNotificationReceiver>)qnsNotificationReceiver; //TODO
+- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver; //TODO
 
 /**
  * Stops sender but leaves bus and other objects alive
@@ -94,7 +90,7 @@ using namespace ajn;
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (GenericLogger*)getLogger;
+- (ajn::services::GenericLogger*)getLogger;
 
 /**
  * Set log level filter for subsequent logging messages

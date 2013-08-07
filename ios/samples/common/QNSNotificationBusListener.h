@@ -16,9 +16,11 @@
 
 #import <Foundation/Foundation.h>
 #include "alljoyn/Session.h"
+#import "NotificationBusListener.h"
 
 
 @interface QNSNotificationBusListener : NSObject
+@property NotificationBusListener* notificationBusListenerHandler; //TODO: required by aboutServiceDestroy, prepareAboutService
 
 /**
  * Constructor of NotificationBusListener

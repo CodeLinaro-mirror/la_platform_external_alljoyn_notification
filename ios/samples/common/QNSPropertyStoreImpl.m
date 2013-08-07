@@ -19,21 +19,21 @@
 @implementation QNSPropertyStoreImpl
 
 
-- (QNSPropertyStoreImpl*)preparePropertyStore:(NSString*)appIdHex :(NSString*)appName :(NSString*)deviceId :(NSString*)deviceName
-{
-    //convert NSString to qcc::String
-    self.propertyStoreImplHandler = NotificationServiceSampleUtil::preparePropertyStore((qcc::String)[appIdHex UTF8String], (qcc::String)[appName UTF8String],   (qcc::String)[deviceId UTF8String], (qcc::String)[deviceName UTF8String]);
-    return self;
-}
-
-- (QStatus)prepareAboutService:(AJNBusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
-//- (QStatus)prepareAboutService:((ajn::BusAttachment)*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
-{
-    self.ajnBusAttachment = static_cast<ajn::BusAttachment*>(bus.handle);
-//    return(NotificationServiceSampleUtil::prepareAboutService(self.ajnBusAttachment, qnsPropertyStoreImpl.propertyStoreImplHandler, port)); //dalit3.2.0
-    
-    return ER_FAIL; //dalit3.2.0
-}
+//- (QNSPropertyStoreImpl*)preparePropertyStore:(NSString*)appIdHex :(NSString*)appName :(NSString*)deviceId :(NSString*)deviceName
+//{
+//    //convert NSString to qcc::String
+//    self.propertyStoreImplHandler = NotificationServiceSampleUtil::preparePropertyStore((qcc::String)[appIdHex UTF8String], (qcc::String)[appName UTF8String],   (qcc::String)[deviceId UTF8String], (qcc::String)[deviceName UTF8String]);
+//    return self;
+//}
+//
+//- (QStatus)prepareAboutService:(AJNBusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
+////- (QStatus)prepareAboutService:((ajn::BusAttachment)*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
+//{
+//    self.ajnBusAttachment = static_cast<ajn::BusAttachment*>(bus.handle);
+////    return(NotificationServiceSampleUtil::prepareAboutService(self.ajnBusAttachment, qnsPropertyStoreImpl.propertyStoreImplHandler, port)); //dalit3.2.0
+//    
+//    return ER_FAIL; //dalit3.2.0
+//}
 
 /**
  * Calls Reset() implemented only for  ConfigService

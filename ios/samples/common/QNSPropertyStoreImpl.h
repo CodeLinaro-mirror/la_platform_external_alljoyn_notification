@@ -26,12 +26,9 @@
 
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
-    @property PropertyStoreImpl* propertyStoreImplHandler; //TODO:do we need that?
+@property PropertyStoreImpl* propertyStoreImplHandler; //TODO: used by prepareAboutService
 @property (nonatomic) ajn::BusAttachment* ajnBusAttachment; //TODO: do we need this as a property?
 
--(QNSPropertyStoreImpl*)preparePropertyStore : (NSString*)appIdHex : (NSString*)appName : (NSString*)deviceId : (NSString*)deviceName;
-
--(QStatus)prepareAboutService : (AJNBusAttachment*)bus : (QNSPropertyStoreImpl*)qnsPropertyStoreImpl : (int)port;
 
 ///**
 // * Filter has three possible values ANNOUNCE, READ,WRITE

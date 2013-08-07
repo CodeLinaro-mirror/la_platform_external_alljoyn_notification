@@ -16,7 +16,10 @@
 
 #import <Foundation/Foundation.h>
 #import "alljoyn/notification/../../../samples/common/NotificationServiceSampleUtil.h"
-#import "AJNBusAttachment.h"
+#import "QNSNotificationBusListener.h"
+#import "QNSPropertyStoreImpl.h"
+#include "qcc/String.h"
+#import "QNSConvertUtil.h"
 
 @interface QNSNotificationServiceSampleUtil : NSObject
 
@@ -25,30 +28,29 @@
  * @param logger
  * @return the busattachment created. NULL if failed
  */
-    - (AJNBusAttachment*)prepareBusAttachment : (ajn::services::GenericLogger*)logger;
+- (ajn::BusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger;
 
+/**
+ * static method preparePropertyStore
+ * @param appIdHex
+ * @param appName
+ * @param deviceId
+ * @param deviceName
+ * @return the property store created. NULL if failed
+ */
+- (QNSPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName;
 
-//TODO why do i have this method also at QNSPropertyStoreImpl
-///**
-// * static method preparePropertyStore
-// * @param appIdHex
-// * @param appName
-// * @param deviceId
-// * @param deviceName
-// * @return the property store created. NULL if failed
-// */
-//- (PropertyStoreImpl*)preparePropertyStore:(qcc::String)appIdHex :(qcc::String)appName :(qcc::String)deviceId :(qcc::String) deviceName;
-//
-//TODO why do i have this method also at QNSPropertyStoreImpl
-///**
-// * static method prepareAboutService
-// * @param bus
-// * @param propertyStoreImpl
-// * @param port
-// * @return Qstatus
-// */
-//static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, int port);
-//
+/**
+ * static method prepareAboutService
+ * @param bus
+ * @param propertyStoreImpl
+ * @param busListener
+ * @param port
+ * @return Qstatus
+ */
+- (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
+                              :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
+
 ///**
 // * static method aboutServiceAnnounce
 // * @return Qstatus
@@ -57,15 +59,17 @@
 
 /**
  * static method aboutServiceDestory
- * @return void
+ * @param bus
+ * @param busListener
+ * @param port
  */
--(void)aboutServiceDestory;
+- (void)aboutServiceDestroy:(ajn::BusAttachment*)bus :(QNSNotificationBusListener*)busListener;
 
 /**
  * adds appropriate addMatch to Consumer application
  * @param bus
  * @return status - success/fail
  */
--(QStatus)addSessionlessMatch : (AJNBusAttachment*)bus;
+- (QStatus)addSessionlessMatch:(ajn::BusAttachment*)bus;
 
 @end

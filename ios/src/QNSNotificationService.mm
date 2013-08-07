@@ -47,16 +47,14 @@
  * @param store
  * @return NotificationSender instance
  */
-- (QNSNotificationSender *)startSend:(AJNBusAttachment* )bus :(QNSPropertyStoreImpl*)store
+- (QNSNotificationSender *)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
 {
     NSLog( @"SampleApp call Method: %@.", NSStringFromSelector(_cmd));
     
     QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
     NSLog(@"SampleApp call initSend");
     
-    ajn::BusAttachment* tmpBus = static_cast<ajn::BusAttachment*>(bus.handle);
-    
-    qnsSender.senderHandler = self.notificationServiceHandler->initSend(tmpBus, store.propertyStoreImplHandler); // TODO:replace with the protocol handler propertyStoreHandler
+    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler); // TODO:replace with the protocol handler propertyStoreHandler
     
     if (!qnsSender.senderHandler ) {
         NSLog(@"qnsSender.senderHandler is NULL");
@@ -72,9 +70,7 @@
  * @param notificationReceiver
  * @return status
  */
-//- (QStatus)startReceive:(AJNBusAttachment*)bus :(NotificationReceiverImpl*) notificationReceiver
-//- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>*)qnsNotificationReceiver
-- (QStatus)startReceive:(AJNBusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver
+- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver
 {
     if (!qnsNotificationReceiver)
     {
@@ -85,7 +81,7 @@
         NotificationReceiverImpl* notificationReceiver = new NotificationReceiverImpl();
         notificationReceiver->qnsNotificationReceiverHandler=qnsNotificationReceiver;
         
-    return (self.notificationServiceHandler->initReceive((static_cast<ajn::BusAttachment*>(bus.handle)), notificationReceiver));
+    return (self.notificationServiceHandler->initReceive(bus, notificationReceiver));
     }
 }
 
@@ -137,10 +133,10 @@
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (GenericLogger*)getLogger
-//{
-//    
-//}
+- (ajn::services::GenericLogger*)getLogger
+{
+    return(self.notificationServiceHandler->getLogger());
+}
 
 /**
  * Set log level filter for subsequent logging messages

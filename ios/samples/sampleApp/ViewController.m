@@ -23,10 +23,10 @@
 #import "QNSPropertyStoreImpl.h"
 //#import "NotificationServiceSampleUtil.h"
 #import "QNSNotificationServiceSampleUtil.h"
-#import "AJNBusAttachment.h"
 #import "QNSNotification.h"
 #import "QNSNotificationReceiver.h"
 #import "QNSNotificationReceiverImpl.h"
+#import "BusAttachment.h"
 
 #define APP_NAME "testappName"
 #define APP_ID "2826752ae35c416a82bcef272c55eace"
@@ -72,7 +72,8 @@ static const uint16_t TTL_MAX = 43200;
 
 
 //About
-@property (nonatomic, strong) AJNBusAttachment* busAttachment;
+//@property (nonatomic, strong) AJNBusAttachment* busAttachment;
+@property (nonatomic) BusAttachment* busAttachment;
 
 @end
 
@@ -87,6 +88,7 @@ QNSNotificationSender* nSender;
 QNSNotification* notification;
 QNSNotificationService* prodService;
 QNSNotificationServiceSampleUtil* qnsNSSUtil;
+QNSNotificationBusListener* qnsNotificationBusListener;
 NSMutableArray *notificationTextArr;
 NSMutableDictionary* customAttributesDictionary;
 NSMutableArray *richAudioUrlArray;
@@ -540,7 +542,7 @@ int notificationCnt = 0;
 
 #pragma mark-Util methods
 - (void)startProducer
-{
+{   
     NSLog(@"calling %@", NSStringFromSelector(_cmd));
     /* Set application name */
     [self setApplicationName];
@@ -552,7 +554,6 @@ int notificationCnt = 0;
 
     /* Set UI */
     [self producerFirstLaunchView];
-    
 
     /* Set Logger */
     [self setLogger:prodService];
@@ -564,7 +565,7 @@ int notificationCnt = 0;
         NSLog(@"create a bus for producer");
         qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
         self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
-        if (self.busAttachment == nil) {
+        if (self.busAttachment == NULL) {
             NSLog(@"something went wrong on prepareAJNBusAttachment");
             exit(1);
         } else {
@@ -576,12 +577,16 @@ int notificationCnt = 0;
     
     /* preparePropertyStore */
     NSLog(@"preparePropertyStore");
-    qnsPropertyStoreImpl = [[QNSPropertyStoreImpl alloc] init];
-    [qnsPropertyStoreImpl preparePropertyStore:([NSString stringWithUTF8String:APP_ID]) :appName :(@"ProducerBasic") :(@"ProducerBasicDeviceName")];
+    qnsPropertyStoreImpl = [[QNSPropertyStoreImpl alloc] init]; //TODO do we need that?
+    qnsPropertyStoreImpl = [qnsNSSUtil preparePropertyStoreWithAppId:([NSString stringWithUTF8String:APP_ID]) AppName:appName deviceID:(@"ProducerBasic") deviceName:(@"ProducerBasicDeviceName")];
+    
+    /* prepareQNSBusListener */
+    qnsNotificationBusListener = [[QNSNotificationBusListener alloc] init];
     
     /* prepareAboutService */
     NSLog(@"prepareAboutService");
-    status =  [qnsPropertyStoreImpl prepareAboutService:(self.busAttachment) :(qnsPropertyStoreImpl) :(SERVICE_PORT)];
+    //status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
+    status = [qnsNSSUtil prepareAboutService:(self.busAttachment) :(qnsPropertyStoreImpl) :(qnsNotificationBusListener) :(SERVICE_PORT)];
     if (status != ER_OK) {
         NSLog(@"Could not register bus object.");
         exit(1);
@@ -628,10 +633,8 @@ int notificationCnt = 0;
 //            delete myLogger;
             myLogger = nil;
         //#endif
-        self.busAttachment = nil;
+        self.busAttachment = NULL;
     }
-
-    NSLog(@"post stopAJNBusAttachment: %hhd ",[self.busAttachment isConnected]);
     
     /* set isProducerOn flag */
     isProducerOn = false;
@@ -657,6 +660,16 @@ int notificationCnt = 0;
     NSLog(@"create conService");
     // Initialize Service object and send it Notification Receiver object
     conService = [[QNSNotificationService alloc] init];
+ 
+    //TODO
+//    //set Daemon passowrd only for bundled app
+//#ifdef QCC_USING_BD
+//    PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
+//#endif
+    
+    /* Set Logger */
+    [self setLogger:conService];
+    
     NSLog(@"create Receiver");
     Receiver = [[QNSNotificationReceiverImpl alloc] init];
     Receiver.ndelegate = self; //TODO move to a different scop
@@ -665,9 +678,6 @@ int notificationCnt = 0;
     
     /* Set UI */
     [self showConsumerElements:(true)];
-
-    /* Set Logger */
-    [self setLogger:conService];
     
     /* Create a bus is not exists */
     //TODO-is this case possible?
@@ -675,8 +685,9 @@ int notificationCnt = 0;
     if (!isProducerOn) {
         NSLog(@"create a bus for Consumer");
         qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
-        self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
-        if (self.busAttachment == nil) {
+        self.busAttachment = [qnsNSSUtil prepareBusAttachment:([conService getLogger])];
+                
+        if (self.busAttachment == NULL) {
             NSLog(@"something went wrong on prepareAJNBusAttachment");
             exit(1);
         } else {
@@ -730,8 +741,7 @@ int notificationCnt = 0;
         //#endif
         self.busAttachment = nil;
     }
-    NSLog(@" post stopAJNBusAttachment: %hhd ",[self.busAttachment isConnected]);
-
+    
     /* set isConsumerOn flag */
     isConsumerOn = false;
        
@@ -816,10 +826,6 @@ int notificationCnt = 0;
 //    QNSUNSET = 4
     
 }
-
-
-
-
 
 - (NSString*)convertToLangCode:(NSString*)value
 {

@@ -19,7 +19,7 @@
 @interface QNSNotificationServiceSampleUtil ()
 
 @property NotificationServiceSampleUtil* notificationServiceSampleUtilHandler;
-//@property AJNBusAttachment* ajnBusAttachment; //TODO - change to ajn::BusAttachment
+@property QNSPropertyStoreImpl* qnsPropertyStoreImplHandler;
 @property ajn::BusAttachment* ajnBusAttachment;
 @property ajn::BusListener* ajnBusListener;
 
@@ -29,18 +29,17 @@
 
 - (id)init
 {
-    self.ajnBusAttachment = new ajn::BusAttachment("",false);//TODO: create a proper bus
-    self.ajnBusListener = new ajn::BusListener();
     self.notificationServiceSampleUtilHandler = new NotificationServiceSampleUtil;
     return self;
 }
+
 //TODO : implement QNSLogger and set it here
 /**
  * static method that prepares the BusAttachment
  * @param logger
  * @return the busattachment created. NULL if failed
  */
-- (AJNBusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger
+- (ajn::BusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger
 {
     self.ajnBusAttachment = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
 
@@ -49,28 +48,42 @@
     return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
 }
 
+//TODO why do i have this method also at QNSPropertyStoreImpl
+/**
+ * static method preparePropertyStore
+ * @param appIdHex
+ * @param appName
+ * @param deviceId
+ * @param deviceName
+ * @return the property store created. NULL if failed
+ */
+- (QNSPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName
+{
+    //returned value is PropertyStoreImpl*
+    
+    QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
+    
+    self.qnsPropertyStoreImplHandler = [[QNSPropertyStoreImpl alloc] init];
+    self.qnsPropertyStoreImplHandler.propertyStoreImplHandler = self.notificationServiceSampleUtilHandler->preparePropertyStore([qnsCUtil convertNSStringToQCCString:appIdHex], [qnsCUtil convertNSStringToQCCString:appName], [qnsCUtil convertNSStringToQCCString:deviceId], [qnsCUtil convertNSStringToQCCString:deviceName]);
+      return (self.qnsPropertyStoreImplHandler);
+}
 
 //TODO why do i have this method also at QNSPropertyStoreImpl
-///**
-// * static method preparePropertyStore
-// * @param appIdHex
-// * @param appName
-// * @param deviceId
-// * @param deviceName
-// * @return the property store created. NULL if failed
-// */
-//- (PropertyStoreImpl*)preparePropertyStore:(qcc::String)appIdHex :(qcc::String)appName :(qcc::String)deviceId :(qcc::String) deviceName;
-//
-//TODO why do i have this method also at QNSPropertyStoreImpl
-///**
-// * static method prepareAboutService
-// * @param bus
-// * @param propertyStoreImpl
-// * @param port
-// * @return Qstatus
-// */
-//static QStatus prepareAboutService(ajn::BusAttachment*bus, PropertyStoreImpl*propertyStoreImpl, int port);
-//
+/**
+ * static method prepareAboutService
+ * @param bus
+ * @param propertyStoreImpl
+ * @param busListener
+ * @param port
+ * @return Qstatus
+ */
+- (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
+:(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port
+{    
+    return (self.notificationServiceSampleUtilHandler->prepareAboutService(bus, qnsPropertyStoreImpl.propertyStoreImplHandler , qnsBusListener.notificationBusListenerHandler, port));
+}
+
+
 ///**
 // * static method aboutServiceAnnounce
 // * @return Qstatus
@@ -82,12 +95,13 @@
 
 /**
  * static method aboutServiceDestory
- * @return void
+ * @param bus
+ * @param busListener
+ * @param port
  */
-- (void)aboutServiceDestory
+- (void)aboutServiceDestroy:(ajn::BusAttachment*)bus :(QNSNotificationBusListener*)busListener
 {
-    self.notificationServiceSampleUtilHandler->aboutServiceDestroy(self.ajnBusAttachment.handle, self.ajnBusListener);
-//    self.notificationServiceSampleUtilHandler->aboutServiceDestory();
+    self.notificationServiceSampleUtilHandler->aboutServiceDestroy(bus, busListener.notificationBusListenerHandler);
 }
 
 /**
@@ -95,9 +109,9 @@
  * @param bus
  * @return status - success/fail
  */
-- (QStatus)addSessionlessMatch:(AJNBusAttachment*)bus
+- (QStatus)addSessionlessMatch:(ajn::BusAttachment*)bus
 {
-    return (self.notificationServiceSampleUtilHandler->addSessionlessMatch(static_cast<ajn::BusAttachment*>(bus.handle)));
+    return (self.notificationServiceSampleUtilHandler->addSessionlessMatch(bus));
 }
 
 @end

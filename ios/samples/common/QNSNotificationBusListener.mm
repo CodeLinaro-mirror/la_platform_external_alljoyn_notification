@@ -15,10 +15,9 @@
  ******************************************************************************/
 
 #import "QNSNotificationBusListener.h"
-#import "NotificationBusListener.h"
+
 
 @interface QNSNotificationBusListener()
-@property NotificationBusListener* notificationBusListenerHandler;
 @end
 
 @implementation QNSNotificationBusListener
