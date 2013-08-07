@@ -103,7 +103,7 @@ void Consumer_Finish(AJ_BusAttachment* bus)
 
 AJ_Status HandleNotify(uint16_t protoVer,
                        uint32_t messageId,
-                       notificaiton*notificationContent,
+                       notification*notificationContent,
                        const char* deviceId,
                        const char* deviceName,
                        const char* appId,

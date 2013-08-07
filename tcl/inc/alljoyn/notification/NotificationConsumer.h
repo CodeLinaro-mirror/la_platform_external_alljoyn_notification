@@ -141,7 +141,7 @@ Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*sen
  * HandleNotify implemented by the application
  * @param protoVer
  * @param messageId
- * @param notificaitonContent
+ * @param notificationContent
  * @param deviceId
  * @param deviceName
  * @param appId
@@ -150,7 +150,7 @@ Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*sen
  */
 extern AJ_Status HandleNotify(uint16_t protoVer,
                               uint32_t messageId,
-                              notificaiton*notificaitonContent,
+                              notification*notificationContent,
                               const char* deviceId,
                               const char* deviceName,
                               const char* appId,

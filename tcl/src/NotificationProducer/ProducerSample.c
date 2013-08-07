@@ -42,7 +42,7 @@ const static char* richIconObjectPath = "/icon/MyDevice";
 const static char* richAudioObjectPath = "/audio/MyDevice";
 static int8_t inputMode;
 static uint16_t isMessageTime = 0;
-static notificaiton notificationContent;
+static notification notificationContent;
 struct keyValue textToSend[NUM_TEXTS], customAttributesToSend[NUM_CUSTOMS], richAudioUrls[NUM_RICH_AUDIO];
 
 

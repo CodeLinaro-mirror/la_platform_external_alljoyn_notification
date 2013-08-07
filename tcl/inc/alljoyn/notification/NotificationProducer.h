@@ -162,10 +162,10 @@ extern const char ServicePathInfo[];
 
 /*!
    \brief Prepare a notification for sending. Call \ref SendNotifications to actually send the notification after calling this function
-   \param notificaitonContent The content of the notification to be set
+   \param notificationContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(notificaiton*notificaitonContent);
+extern AJ_Status SetNotification(notification*notificationContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification

@@ -136,7 +136,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
 {
     AJ_Status status;
     uint16_t protoVer;
-    notificaiton notificationContent;
+    notification notificationContent;
 
     uint32_t messageId;
     char* deviceId;

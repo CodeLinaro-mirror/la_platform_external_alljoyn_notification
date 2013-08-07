@@ -66,7 +66,7 @@ void Producer_SetupEnv(int8_t* inputMode)
 
 void GetNotificationFromUser()
 {
-    notificaiton notificationContent;
+    notification notificationContent;
     struct keyValue richAudioUrls[100];
     struct keyValue texts[100];
     struct keyValue customAttributes[100];
