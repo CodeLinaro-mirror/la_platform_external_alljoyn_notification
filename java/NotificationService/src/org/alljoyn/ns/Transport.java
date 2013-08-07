@@ -207,6 +207,12 @@ class Transport implements AnnouncementHandler {
 		
 		//announce the producer via the About service
 		AboutService aboutService = AboutServiceImpl.getInstance();
+		if ( !aboutService.isServerRunning() ) {
+			logger.error(TAG, "The AboutServer wasn't started, unable to send Announcement signals");
+			stopSenderTransport(logger);
+	        throw new NotificationServiceException("The AboutServer wasn't started");
+		}
+		
 		for (String objPath : NotificationTransportProducer.getServicePath().values()) {
 			aboutService.addObjectDescription(objPath, new String[] {NotificationTransport.IF_NAME});
 		}	
@@ -247,9 +253,16 @@ class Transport implements AnnouncementHandler {
 				throw new NotificationServiceException("Failed to register a SuperAgent signal handler");
 			}
 			
+			AboutService aboutService = AboutServiceImpl.getInstance();
+			if ( !aboutService.isClientRunning() ) {
+				logger.error(TAG, "The AboutClient wasn't started, unable to register to receive Announcement signals");
+				stopReceiverTransport(logger);
+		        throw new NotificationServiceException("The AboutClient wasn't started");
+			}
+			
 			//Register to receive announcements from SA
 			logger.debug(TAG, "Registering AnnouncementReceiver");
-			AboutServiceImpl.getInstance().addAnnouncementHandler(this);
+			aboutService.addAnnouncementHandler(this);
 		}//if :: isNeedSearchSA
 		
 		//Register to receive signals directly from Producers
