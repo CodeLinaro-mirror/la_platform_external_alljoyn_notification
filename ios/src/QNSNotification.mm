@@ -15,20 +15,19 @@
  ******************************************************************************/
 
 #import "QNSNotification.h"
+#include "QNSConvertUtil.h"
 
 @interface QNSNotification ()
 
 - (ajn::services::NotificationMessageType)convertQNSNMessageType:(QNSNotificationMessageType) qnsnMessageType;
-//- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
 - (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
 - (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray *) qnsnTextArr;
 - (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray *) qnsRichAudioUrlArr;
+- (void)createQnsNotificationTextArray;
 
 @end
 
 @implementation QNSNotification
-
-QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
 
 /**
  * Constructor for Notification
@@ -62,7 +61,20 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
                  richAudioObjectPath:(NSString*) richAudioObjectPath
        controlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath
 {
-    self.notificationHandler = new ajn::services::Notification::Notification(messageId, [self convertQNSNMessageType:(messageType)], [deviceId cStringUsingEncoding:(NSUTF8StringEncoding)], [deviceName cStringUsingEncoding:(NSUTF8StringEncoding)], [appId cStringUsingEncoding:(NSUTF8StringEncoding)], [appName cStringUsingEncoding:(NSUTF8StringEncoding)], [sender cStringUsingEncoding:(NSUTF8StringEncoding)], [self convertQNSCustomAttributes:(customAttributes)], [self convertQNSNotificationText:(notificationText)], [richIconUrl cStringUsingEncoding:(NSUTF8StringEncoding)],[self convertQNSRichAudioUrl:(richAudioUrl)], [richIconObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)],                                                                             [richAudioObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)],[controlPanelServiceObjectPath cStringUsingEncoding:(NSUTF8StringEncoding)]);
+    self.notificationHandler = new ajn::services::Notification::Notification(messageId,
+                                                                             [self convertQNSNMessageType:(messageType)],
+                                                                             [deviceId UTF8String],
+                                                                             [deviceName UTF8String],
+                                                                             [appId UTF8String],
+                                                                             [appName UTF8String],
+                                                                             [sender UTF8String],
+                                                                             [self convertQNSCustomAttributes:(customAttributes)],
+                                                                             [self convertQNSNotificationText:(notificationText)],
+                                                                             [richIconUrl UTF8String],
+                                                                             [self convertQNSRichAudioUrl:(richAudioUrl)],
+                                                                             [richIconObjectPath UTF8String],
+                                                                             [richAudioObjectPath UTF8String],
+                                                                             [controlPanelServiceObjectPath UTF8String]);
     //    [self createQnsNotificationTextArray ];
     return self;
 }
@@ -101,7 +113,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getDeviceId
 {
-    return self.notificationHandler->getDeviceId() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getDeviceId())]) : nil;
+    return self.notificationHandler->getDeviceId() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getDeviceId())]) : nil;
 }
 
 /**
@@ -110,7 +122,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getDeviceName
 {
-    return self.notificationHandler->getDeviceName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getDeviceName())]) : nil;
+    return self.notificationHandler->getDeviceName() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getDeviceName())]) : nil;
 }
 
 /**
@@ -119,7 +131,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getAppId
 {
-    return self.notificationHandler->getAppId() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getAppId())]) : nil;
+    return self.notificationHandler->getAppId() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getAppId())]) : nil;
 }
 
 /**
@@ -128,7 +140,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getAppName
 {
-    return self.notificationHandler->getAppName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getAppName())]) : nil;
+    return self.notificationHandler->getAppName() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getAppName())]) : nil;
 }
 
 /**
@@ -174,7 +186,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getSenderBusName
 {
-    return self.notificationHandler->getSenderBusName() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getSenderBusName())]) : nil;
+    return self.notificationHandler->getSenderBusName() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getSenderBusName())]) : nil;
 }
 
 /**
@@ -254,7 +266,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getRichIconUrl
 {
-    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichIconUrl())]) : nil;
+    return self.notificationHandler->getRichIconUrl() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getRichIconUrl())]) : nil;
 }
 
 /**
@@ -263,7 +275,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getRichIconObjectPath
 {
-    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichIconObjectPath())]) : nil;
+    return self.notificationHandler->getRichIconUrl() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getRichIconObjectPath())]) : nil;
 }
 
 /**
@@ -272,7 +284,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getRichAudioObjectPath
 {
-    return self.notificationHandler->getRichIconUrl() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getRichAudioObjectPath())]) : nil;
+    return self.notificationHandler->getRichIconUrl() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getRichAudioObjectPath())]) : nil;
 }
 
 /**
@@ -304,7 +316,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  */
 - (NSString*)getControlPanelServiceObjectPath
 {
-    return self.notificationHandler->getControlPanelServiceObjectPath() ? ([qnsCUtil convertConstCharToNSString:(self.notificationHandler->getControlPanelServiceObjectPath())]) : nil;
+    return self.notificationHandler->getControlPanelServiceObjectPath() ? ([QNSConvertUtil convertConstCharToNSString:(self.notificationHandler->getControlPanelServiceObjectPath())]) : nil;
 }
 
 //Setters
@@ -433,9 +445,7 @@ QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
  * @param qnsCustomAttributes
  */
 - (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
-//- (std::map<const char*, const char*>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
 {
-//    std::map<const char*, const char*> nmap; //TODO: should it be const
     std::map<qcc::String, qcc::String> nmap;
     NSEnumerator *enumerator = [qnsCustomAttributes keyEnumerator]; //must i use  NSFastEnumeration?
     id key;

@@ -18,34 +18,27 @@
 
 @implementation QNSNotificationSender
 
-//- (id) init
-//{
-//    self.senderHandler = new NotificationSender();
-//    return self;
-//}
+
+- (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*) propertyStore
+{
+    //TODO - find a way to access the PropertyStore Handler of the Ipmlemented Object
+    PropertyStoreImpl* tmpPropertyStore = nil;
+    
+    self.senderHandler = new ajn::services::NotificationSender(tmpPropertyStore); 
+    return (self);
+}
+
 /**
  * Send notification
  * @param notification
  * @param ttl
  * @return
  */
-- (bool)send:(QNSNotification *) qnsNotification
-            :(uint16_t ) ttl
+- (QStatus)send:(QNSNotification*) qnsNotification
+            :(uint16_t) ttl
 {
-    NSLog( @"SampleApp call Method: %@.", NSStringFromSelector(_cmd));
-    //send should build a Notification object by getting all QNSNotification data and send it to send
-
     NSLog(@"calling cpp send");
-    //bool status = (bool)self.senderHandler->send(*qnsNotification.notificationHandler, ttl);
-    //QStatus NotificationSender::send(Notification const& notification, uint16_t ttl)
-    QStatus sts = self.senderHandler->send(*qnsNotification.notificationHandler, ttl);
-    NSLog(@"return status is %u", sts );
-//    
-//    bool status = (bool)sts;
-    //    ER_BAD_ARG_8 = 0x13 /**< Function call argument 8 is invalid */,
-
-
-    return sts;
+    return (self.senderHandler->send(*qnsNotification.notificationHandler, ttl));
 }
 
 /**
@@ -53,13 +46,9 @@
  * @param messageType MessageType of message to be deleted
  * @return success/failure
  */
-- (bool)deleteLastMsg:(QNSNotificationMessageType*)messageType
+- (QStatus)deleteLastMsg:(QNSNotificationMessageType)messageType
 {
-    //TODO: set casting
-    //return (self.senderHandler->deleteLastMsg((ajn::services::NotificationMessageType)messageType));
-    return true;
+    return(self.senderHandler->deleteLastMsg((ajn::services::NotificationMessageType)messageType));
 }
-
-
 
 @end

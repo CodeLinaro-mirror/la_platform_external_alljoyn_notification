@@ -15,16 +15,14 @@
  ******************************************************************************/
 
 #import "QNSNotificationText.h"
+#include "QNSConvertUtil.h"
 
 @implementation QNSNotificationText
-
-- (QNSNotificationText *)initWithLang:(NSString *) language andText:(NSString *) text
+- (QNSNotificationText *)initWithLang:(NSString*) language andText:(NSString*) text
 {
-    qcc::String lang = [language UTF8String];
-    qcc::String txt = [text UTF8String];
-    self.notificationTextHandler = new ajn::services::NotificationText(lang, txt);
-    self.language = language;
-    self.text = text;
+    self.notificationTextHandler = new ajn::services::NotificationText([QNSConvertUtil convertNSStringToQCCString:(language)], [QNSConvertUtil convertNSStringToQCCString:(text)]);
+    self.language = language; //TODO remove 
+    self.text = text; //TODO remove 
     return self;
 }
 
@@ -32,9 +30,9 @@
  * Set Language for Notification
  * @param language
  */
-- (void)setLanguage:(NSString *)language
+- (void)setLanguage:(NSString*) language
 {
-//    self.notificationTextHandler->setLanguage([language UTF8String]);
+//    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(language)]);
     _language = language;
 }
 
@@ -42,22 +40,19 @@
  * Get Language for Notification
  * @return language
  */
-- (NSString *)getLanguage
+- (NSString*)getLanguage
 {
+//    return ([QNSConvertUtil  convertQCCStringtoNSStringTo:(self.notificationTextHandler->getLanguage())]);
     return self.language;
-//    qcc::String l = self.notificationTextHandler->getLanguage();
-//    return [NSString stringWithUTF8String:l.c_str()];
-//    return [NSString stringWithFormat:@"%s",(self.notificationTextHandler->getLanguage()).c_str()];
-
 }
 
 /**
  * Set Text for Notification
  * @param text
  */
-- (void)setText:(NSString *)text
+- (void)setText:(NSString*) text
 {
-//    self.notificationTextHandler->setText([text UTF8String]);
+//    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(text)]);
     _text = text;
 }
 
@@ -65,16 +60,9 @@
  * Get Text for Notification
  * @return text
  */
-- (NSString *)getText
+- (NSString*)getText
 {
-//    return [NSString stringWithUTF8String:(self.notificationTextHandler->getText().c_str())];
-//    qcc::String t = self.notificationTextHandler->getText();
-//    return [NSString stringWithUTF8String: t.c_str()];
-    
-//    return  [NSString stringWithFormat:@"%s", (self.notificationTextHandler->getText()).c_str()];
-//    
-//    qcc::String l = self.notificationTextHandler->getLanguage();
-//    return [NSString stringWithUTF8String:l.c_str()];
+//    return ([QNSConvertUtil  convertQCCStringtoNSStringTo:(self.notificationTextHandler->getText())]);
     return self.text;
 }
 @end

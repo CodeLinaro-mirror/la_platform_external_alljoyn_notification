@@ -23,8 +23,6 @@
 #include "QNSNotificationEnums.h"
 #include "QNSRichAudioUrl.h"
 #include "QNSNotificationText.h"
-#include "QNSConvertUtil.h"
-
 
 @interface QNSNotification : NSObject
 @property ajn::services::Notification* notificationHandler;

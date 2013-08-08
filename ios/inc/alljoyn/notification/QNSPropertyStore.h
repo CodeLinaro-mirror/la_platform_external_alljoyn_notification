@@ -23,11 +23,6 @@
 
 @protocol QNSPropertyStore <NSObject> //TODO: this callas should be a protocol
 
-//@interface QNSPropertyStore : NSObject
-
-//@property PropertyStoreImpl* propertyStoreHandler; TODO
-
-
 /**
  * Filter has three possible values ANNOUNCE, READ,WRITE
  * READ is for data that is marked as read

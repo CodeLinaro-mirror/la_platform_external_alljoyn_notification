@@ -27,7 +27,7 @@
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
 @property PropertyStoreImpl* propertyStoreImplHandler; //TODO: used by prepareAboutService
-@property (nonatomic) ajn::BusAttachment* ajnBusAttachment; //TODO: do we need this as a property?
+//@property (nonatomic) ajn::BusAttachment* ajnBusAttachment; //TODO: do we need this as a property?
 
 
 ///**

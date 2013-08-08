@@ -18,22 +18,23 @@
 
 @implementation QNSConvertUtil
 
-- (qcc::String)convertNSStringToQCCString:(NSString*) nsstring
++ (qcc::String)convertNSStringToQCCString:(NSString*) nsstring
 {
     return ((qcc::String)[nsstring UTF8String]);
 }
 
-- (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring
++ (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring
 {
     return ([NSString stringWithUTF8String:(qccstring.c_str())]);
 }
 
-- (const char *)convertNSStringToConstChar:(NSString*) nsstring
++ (const char *)convertNSStringToConstChar:(NSString*) nsstring
 {
-    return([nsstring cStringUsingEncoding:(NSUTF8StringEncoding)]);
+    //return([nsstring cStringUsingEncoding:(NSUTF8StringEncoding)]);
+    return([nsstring UTF8String]);
 }
 
-- (NSString*)convertConstCharToNSString:(const char *) constchar
++ (NSString*)convertConstCharToNSString:(const char *) constchar
 {
     return([NSString stringWithUTF8String:(constchar)]);
 }

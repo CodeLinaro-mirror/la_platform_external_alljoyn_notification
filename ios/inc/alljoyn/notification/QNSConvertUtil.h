@@ -19,8 +19,8 @@
 
 
 @interface QNSConvertUtil : NSObject
-- (qcc::String)convertNSStringToQCCString:(NSString*) nsstring;
-- (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring;
-- (const char*)convertNSStringToConstChar:(NSString*) nsstring;
-- (NSString*)convertConstCharToNSString:(const char *) constchar;
++ (qcc::String)convertNSStringToQCCString:(NSString*) nsstring;
++ (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring;
++ (const char*)convertNSStringToConstChar:(NSString*) nsstring;
++ (NSString*)convertConstCharToNSString:(const char *) constchar;
 @end

@@ -20,13 +20,19 @@
 #include "NotificationEnums.h"
 #include "QNSNotificationEnums.h"
 #include "QNSNotification.h"
+#include "QNSPropertyStore.h"
+
 
 @interface QNSNotificationSender : NSObject
 
-//@property NotificationSender* nSender; //TODO nonatomic strong?
-    @property ajn::services::NotificationSender* senderHandler; //TODO nonatomic strong?
+@property ajn::services::NotificationSender* senderHandler;
 
-//- (id)init;
+
+/**
+ * Constructor for NotificationSenderImpl
+ * @param propertyStore
+ */
+- (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*) propertyStore;
 
 /**
  * Send notification
@@ -34,7 +40,7 @@
  * @param ttl
  * @return
  */
--(bool)send : (QNSNotification*) qnsNotification
+- (QStatus)send:(QNSNotification*) qnsNotification
 : (uint16_t ) ttl;
 
 /**
@@ -42,21 +48,7 @@
  * @param messageType MessageType of message to be deleted
  * @return success/failure
  */
--(bool)deleteLastMsg : (QNSNotificationMessageType*) messageType;
-
-
-/**
- * Constructor for NotificationSenderImpl
- * @param deviceId
- * @param deviceName
- * @param appId
- * @param appName
-   // */
-//NotificationSender(qcc::String const&  deviceId, qcc::String const& deviceName,
-//                   qcc::String const&  appId, qcc::String const& appName);
-//
-
-
+- (QStatus)deleteLastMsg:(QNSNotificationMessageType) messageType;
 
 
 @end

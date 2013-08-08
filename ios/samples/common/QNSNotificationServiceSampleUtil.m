@@ -60,11 +60,8 @@
 - (QNSPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName
 {
     //returned value is PropertyStoreImpl*
-    
-    QNSConvertUtil* qnsCUtil = [[QNSConvertUtil alloc] init];
-    
     self.qnsPropertyStoreImplHandler = [[QNSPropertyStoreImpl alloc] init];
-    self.qnsPropertyStoreImplHandler.propertyStoreImplHandler = self.notificationServiceSampleUtilHandler->preparePropertyStore([qnsCUtil convertNSStringToQCCString:appIdHex], [qnsCUtil convertNSStringToQCCString:appName], [qnsCUtil convertNSStringToQCCString:deviceId], [qnsCUtil convertNSStringToQCCString:deviceName]);
+    self.qnsPropertyStoreImplHandler.propertyStoreImplHandler = self.notificationServiceSampleUtilHandler->preparePropertyStore([QNSConvertUtil convertNSStringToQCCString:appIdHex], [QNSConvertUtil convertNSStringToQCCString:appName], [QNSConvertUtil convertNSStringToQCCString:deviceId], [QNSConvertUtil convertNSStringToQCCString:deviceName]);
       return (self.qnsPropertyStoreImplHandler);
 }
 
