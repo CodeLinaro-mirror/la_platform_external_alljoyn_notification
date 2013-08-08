@@ -338,8 +338,7 @@ class Transport implements AnnouncementHandler {
 										  attributes,
 										  customAttributes,
 										  text,
-										  ttl
-	    );
+										  ttl);
 	}//sendNotification
 
 	/**
@@ -430,8 +429,7 @@ class Transport implements AnnouncementHandler {
 		for (BusObjectDescription bod: objectDescriptions) {
 			for (String ifName: bod.interfaces){
 				if ( NotificationTransportSuperAgent.IF_NAME.equals(ifName) ) {
-					logger.debug(TAG, "Received announcement signal from SA, setting isSuperAgentFound to true");
-					isSuperAgentFound.set(true);
+					logger.debug(TAG, "Received announcement signal from SA, call onReceivedFirstSuperAgentNotification");
 					onReceivedFirstSuperAgentNotification(busAttachment.getMessageContext().sender);
 					return;
 				}
@@ -452,7 +450,8 @@ class Transport implements AnnouncementHandler {
 	 * 2. remove existing match rule
 	 * 3. add match rule only of this SuperAgent 
 	 */
-	public void onReceivedFirstSuperAgentNotification(String superAgentUniqueName) {
+	public synchronized void onReceivedFirstSuperAgentNotification(String superAgentUniqueName) {
+		
 		GenericLogger logger;
 		try {
 			logger = getLogger();
@@ -460,6 +459,37 @@ class Transport implements AnnouncementHandler {
 		catch (NotificationServiceException nse) {
 		    System.err.println("Could not get logger in onReceivedFirstSuperAgentNotification error: " + nse.getMessage());
 		    return;
+		}
+		
+		if ( isSuperAgentFound.get() ) {
+			logger.info(TAG, "The SuperAgent has already been found, returning");
+			return;
+		}
+		
+		String previousRule = signalReceiverMatchRule.toString();
+		signalReceiverMatchRule.setLength(0);
+		
+		//Build the new signal receiving match rule
+		signalReceiverMatchRule.append(NOTIF_SLS_BASIC_RULE)
+							   .append(",sender='")
+							   .append(superAgentUniqueName)
+							   .append("'");
+		
+		String newRule = signalReceiverMatchRule.toString();
+		logger.debug(TAG, "Adding the new addMatch rule: '" + newRule + "'");
+		
+		Status status = busAttachment.addMatch(newRule);
+		if ( status != Status.OK ) {
+			logger.error(TAG, "Failed to set the new addMatch rule: '" + newRule + "', not listening to a SuperAgent");
+			signalReceiverMatchRule.setLength(0);
+			signalReceiverMatchRule.append(previousRule);
+			return;
+		}
+	 	
+		logger.debug(TAG, "Remove the previous addMatch rule: '" + previousRule + "'");
+		status = busAttachment.removeMatch(previousRule);
+		if ( status != Status.OK ) {
+			logger.warn(TAG, "Failed to remove the previous addMatch rule: '" + previousRule + "'");
 		}
 		
 		logger.debug(TAG, "Set SuperAgent found as TRUE");
@@ -474,21 +504,6 @@ class Transport implements AnnouncementHandler {
 		
 		logger.debug(TAG, "Unregister Announcment signal handler");
 		AboutServiceImpl.getInstance().removeAnnouncementHandler(this);
-		
-		String previousRule = signalReceiverMatchRule.toString();
-		signalReceiverMatchRule.setLength(0);
-		
-		//Build the new signal receiving match rule
-		signalReceiverMatchRule.append(NOTIF_SLS_BASIC_RULE)
-							   .append(",sender='")
-							   .append(superAgentUniqueName)
-							   .append("'");
-		
-		String newRule = signalReceiverMatchRule.toString();
-		logger.debug(TAG, "Adding the new addMatch rule: '" + newRule + "'");
-		busAttachment.addMatch(newRule);
-		logger.debug(TAG, "Remove the previous addMatch rule: " + previousRule);
-		busAttachment.removeMatch(previousRule);
 	}//onReceivedFirstSuperAgentNotification
 	
 	/**
@@ -536,6 +551,7 @@ class Transport implements AnnouncementHandler {
 			logger.error(TAG, "Receiver service wasn't started");
 			throw new NotificationServiceException("Receiver service wasn't started");
 		}
+		
 		logger.debug(TAG, "Stopping receiver transport");
 		stopReceiverTransport(logger);
 	}//stopReceiver
@@ -669,8 +685,8 @@ class Transport implements AnnouncementHandler {
 														      String.class,   				      // appName,														
 														      Map.class,		 				  // attributes
 														      Map.class,      				  	  // customAttributes
-														      TransportNotificationText[].class   // text
-			);
+														      TransportNotificationText[].class); // text
+
 		}
 		catch(Exception ex) {
 			logger.error(TAG, "Failed to get a reflection for the signal method: '" + NOTIF_SIGNAL_NAME + "', Error: " + ex.getMessage());
