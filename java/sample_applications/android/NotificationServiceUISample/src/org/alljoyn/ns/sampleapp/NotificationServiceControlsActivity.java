@@ -329,7 +329,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		}//for :: languages
 
 		// Not found notification in the desired language
-		if ( "".equals(msgToShow) ) {
+		if ( msgToShow.length() == 0 ) {
 			Log.d(TAG, "Not found message in the desired language: " + usrPrefLang.toString() + ", show english msg: " + recvDefltMsg);
 			msgToShow = recvDefltMsg;
 		}
@@ -406,6 +406,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 	 * Adds handling of IME virtual keyboard 
 	 */
 	private void prepareMsgTextBox(EditText msgTextObj) {
+		
 		msgTextObj.setImeOptions(EditorInfo.IME_ACTION_DONE);
 		msgTextObj.setImeActionLabel(getString(R.string.send), EditorInfo.IME_ACTION_DONE);
 		msgTextObj.setOnEditorActionListener(new OnEditorActionListener() {
@@ -415,12 +416,18 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 					return false;
 				}
 				grabSendControlArea();
-				//Hide Keyboard
-				InputMethodManager inputManager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-				inputManager.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
+				
+				View currentFocusView = getCurrentFocus();
+				if ( currentFocusView != null ) {
+					//Hide Keyboard
+					InputMethodManager inputManager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+					inputManager.hideSoftInputFromWindow(currentFocusView.getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
+				}
+				
 				return true;
 			}//onEditorAction
 		});
+		
 	}//prepareMsgTextBox
 	
 	/**
@@ -475,7 +482,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		CheckBox chkBoxBtn = (CheckBox)buttonView;
 		String appNameStr = appName.getText().toString();
 		//for testers who don't want the app to filter notifications on the app name
-		if (appNameStr.equals("")) {
+		if ( appNameStr.length() == 0 ) {
 			appNameStr = IoeNotificationApplication.DEFAULT_APP_NAME;
 			Log.d(TAG, "No app name passed in setting to: '" + appNameStr + "'");
 		}
@@ -620,7 +627,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		LangEnum msg2Lang = LangEnum.valueOf(languageSpinnerProducer.getSelectedItem().toString());
 		
 		//At least one of the messages should be sent in English
-		if ( "".equals(msg1) && ("".equals(msg2) || msg2Lang != LangEnum.English) ) {
+		if ( msg1.length() == 0 && ( msg2.length() == 0 || msg2Lang != LangEnum.English) ) {
 			myApp.showToast("At least one of the messages should be sent in English");
 			myApp.vibrate();
 			return;
@@ -632,10 +639,10 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		List<NotificationText> text = new LinkedList<NotificationText>();
 		
 		try {
-			if ( !"".equals(msg1) ) {                                        // msg1 not empty
+			if ( msg1.length() != 0 ) {                                        // msg1 not empty
 				text.add(new NotificationText(LangEnum.English.INT_NAME, msg1));
 			}
-			if ( !"".equals(msg2) ) {								         // msg2 not empty
+			if ( msg2.length() != 0 ) {								         // msg2 not empty
 				text.add(new NotificationText(msg2Lang.INT_NAME, msg2));
 			}
 		}
@@ -649,7 +656,7 @@ public class NotificationServiceControlsActivity extends Activity implements OnC
 		
 		//get ttl value
 		String ttlStr = ttlEditText.getText().toString();
-		int ttl       = 0;
+		int ttl;
 		try {
 			ttl = Integer.parseInt(ttlStr);
 		}

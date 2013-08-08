@@ -534,7 +534,7 @@ public class IoeNotificationApplication extends Application implements Notificat
          
          final String deflMsg = "New notification received";
          
-         if ( msg == null || "".equals(msg) ) {
+         if ( msg == null || msg.length() == 0 ) {
         	 msg = deflMsg;
          }
          
