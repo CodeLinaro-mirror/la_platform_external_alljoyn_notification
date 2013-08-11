@@ -43,6 +43,11 @@
 #define INFO      2
 
 /*!
+   \brief Constant for about of notification producer objects
+ */
+#define NUM_NOTIFICATION_PRODUCER_OBJECTS 3
+
+/*!
    \brief Get Property event for Emergency NotificationService object
    \details
    \dontinclude ProducerSample.c
