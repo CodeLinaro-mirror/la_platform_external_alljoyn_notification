@@ -24,8 +24,8 @@
  */
 static const char SuperagentInterfaceName[]  = "org.alljoyn.Notification.Superagent";
 
-char* notificationMatch = "sessionless='t',interface='org.alljoyn.Notification'";
-char* superAgentMatch = "sessionless='t',interface='org.alljoyn.Notification.Superagent'";
+char* notificationMatch = "interface='org.alljoyn.Notification'";
+char* superAgentMatch = "interface='org.alljoyn.Notification.Superagent'";
 
 static const char* SuperagentInterface[] = {
     SuperagentInterfaceName,
