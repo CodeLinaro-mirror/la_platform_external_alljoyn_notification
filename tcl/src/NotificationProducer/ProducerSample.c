@@ -91,7 +91,7 @@ void Producer_Init()
     InitNotification();
 }
 
-void Producer_ConnectedHandler(AJ_BusAttachment* bus)
+AJ_Status Producer_ConnectedHandler(AJ_BusAttachment* bus)
 {
     //Service function stub
     return AJ_OK;
