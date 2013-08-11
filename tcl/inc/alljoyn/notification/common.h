@@ -30,8 +30,6 @@
 
 #define NUM_MESSAGE_TYPES 3
 
-#define CHECK(x) if ((status = (x)) != AJ_OK) { break; }
-
 /*!
    \brief struct that holds the notification content
  */
