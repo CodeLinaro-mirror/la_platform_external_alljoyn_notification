@@ -91,32 +91,10 @@ void Producer_Init()
     InitNotification();
 }
 
-AJ_Status Producer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected)
-{
-    AJ_Status status = AJ_OK;
-    while (TRUE) {
-        if (!connected) {
-            AJ_Printf("Attempting to connect to bus '%s'\n", busAddress);
-            status = AJ_Connect(bus, busAddress, CONNECT_TIMEOUT);
-
-            if (status != AJ_OK) {
-                AJ_Printf("Failed to connect to bus '%s', sleeping for %d seconds...\n", busAddress, CONNECT_PAUSE / 1000);
-                AJ_Sleep(CONNECT_PAUSE);
-                continue;
-            }
-            AJ_Printf("Connected successfully\n");
-            isBusConnected = TRUE;
-        }
-        break;
-    }
-    ;
-    return status;
-}
-
 void Producer_ConnectedHandler(AJ_BusAttachment* bus)
 {
     //Service function stub
-    return;
+    return AJ_OK;
 }
 
 /**

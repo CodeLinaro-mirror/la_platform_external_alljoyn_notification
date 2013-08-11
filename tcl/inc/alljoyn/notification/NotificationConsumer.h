@@ -103,15 +103,11 @@ extern AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, voi
 void Consumer_Init();
 
 /**
- * Start the Consumer Service
- */
-AJ_Status Consumer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected);
-
-/**
  * Function called after service connects
  * @param bus
+ * @return status success/failure
  */
-void Consumer_ConnectedHandler(AJ_BusAttachment* bus);
+AJ_Status Consumer_ConnectedHandler(AJ_BusAttachment* bus);
 
 
 /**

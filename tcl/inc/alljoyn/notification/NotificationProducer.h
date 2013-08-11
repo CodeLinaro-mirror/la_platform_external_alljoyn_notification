@@ -225,15 +225,11 @@ extern AJ_Status SetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, 
 void Producer_Init();
 
 /**
- * Start the Producer Service
- */
-AJ_Status Producer_StartService(AJ_BusAttachment* bus, const char* busAddress, uint32_t timeout, uint8_t connected);
-
-/**
  * Function called after service connects
  * @param bus
+ * @return status - was message handled
  */
-void Producer_ConnectedHandler(AJ_BusAttachment* bus);
+AJ_Status Producer_ConnectedHandler(AJ_BusAttachment* bus);
 
 /**
  * If idle, do work
