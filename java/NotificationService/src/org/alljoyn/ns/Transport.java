@@ -514,14 +514,13 @@ class Transport implements AnnouncementHandler {
 		GenericLogger logger = getLogger();
 		
 		if ( busAttachment == null ) {
-			logger.error(TAG,"No BusAttachment defined,  can't execute shutdown");
-			throw new NotificationServiceException("No BusAttachment defined, can't execute shutdown");
+			logger.warn(TAG,"No BusAttachment defined, sender and receiver must be down, returning");
+			return;
 		}
 		
 		logger.debug(TAG, "Shutdown called, stopping sender and receiver transports");
 		stopSenderTransport(logger);
 		stopReceiverTransport(logger);
-		busAttachment = null;
 	}//shutdown
 	
 	/**
@@ -708,6 +707,12 @@ class Transport implements AnnouncementHandler {
 			}
 		}
 		
+		// clear the busAttachment only if the receiver is not running
+		if (! isReceiverTransportCalled) {
+			logger.debug(TAG, "Receiver not running, clearing busAttachment");
+			busAttachment = null;
+		}
+		
 		transportProducerChannels = null;
 		isSenderTransportCalled   = false;
 	}//cleanTransportProducerChannel
@@ -753,6 +758,11 @@ class Transport implements AnnouncementHandler {
 			receiverPool = null;
 		}
 		
+		// clear the busAttachment only if the sender is not running
+		if (! isSenderTransportCalled) {
+			logger.debug(TAG, "Sender not running, clearing busAttachment");
+			busAttachment = null;
+		}
 		isReceiverTransportCalled = false;
 	}//stopReceiverTransport
 	
