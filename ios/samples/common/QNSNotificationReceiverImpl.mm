@@ -15,34 +15,14 @@
  ******************************************************************************/
 
 #import "QNSNotificationReceiverImpl.h"
-//#import "QNSNotification.h"
 
 @implementation QNSNotificationReceiverImpl
 
-/**
- * creates and returns a NotificiationService
- * @return NotificiationService*
- */
-
-//
-//- (id)init {
-//    self = [super init];
-//    if (self) {
-//        //TODO initialize handler
-////        // perform initialization of object here
-//        
-//        NotificationReceiverImpl* notificationReceiverImpl = new NotificationReceiverImpl();
-//        notificationReceiverImpl->qnsNotificationReceiverHandler = (id)self;
-//    }
-//    return self;
-//}
-
-- (void)receive:(QNSNotification *)notification
+- (void)receive:(QNSNotification*) notification
 {
     NSLog(@"Calling: %@ on QNSNotificationReceiverImpl", NSStringFromSelector(_cmd));
     //TODO: this methods should print the QNSNotification using VC
     [self.ndelegate showQNSNotification:notification];
-    NSLog(@"post");
 }
 
 

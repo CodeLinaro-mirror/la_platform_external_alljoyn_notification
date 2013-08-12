@@ -66,7 +66,6 @@ static const uint16_t TTL_MAX = 43200;
 - (NSString*)convertToLangCode:(NSString*)value;
 - (NSString*)revertLangCode:(NSString*)code;
 - (void)showQNSNotification:(QNSNotification *)qnsNotification;
-- (NSString*)getQnsNTtext:(QNSNotificationMessageType) n;
 - (void)addUITextViewToScrollView:(NSString*)ntext;
 
 
@@ -145,7 +144,7 @@ int notificationCnt = 0;
     
     //save the default from GUI
     defaultTTL = self.ttlTextField.text;
-    defaultMessageType = self.messageTypeLabel.text;
+    defaultMessageType = self.messageTypeButton.titleLabel.text ;
     defaultAppNameTextLabel = self.appNameTextField.text; //save default caption text: "Application name"
     
     [ self showProducerElements: false];
@@ -235,6 +234,9 @@ int notificationCnt = 0;
 
 - (IBAction)didTouchSendNotificationButton:(id)sender
 {
+    //dismiss keyboard
+    [self touchesBegan:sender withEvent:nil];
+    
     //"collect" all relevant data
     /* set flags */
     hasEnNotificationText = false;
@@ -304,7 +306,7 @@ int notificationCnt = 0;
     //set color
     [customAttributesDictionary setValue:color forKey:@"color"];
     
-    if (((hasEnNotificationText || hasOtherLangNotificationText)) && ttlIsValid && (messageType != QNSUNSET))
+    if (((hasEnNotificationText || hasOtherLangNotificationText)) && ttlIsValid && (messageType != UNSET))
     {
         notification = [[ QNSNotification alloc] initWithMessageId:(-1) messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richIconUrl:richIconUrl richAudioUrl:richAudioUrlArray richIconObjectPath:(@"rich/Icon/Object/Path") richAudioObjectPath:@"rich/Audio/Object/Path" controlPanelServiceObjectPath:controlPanelServiceObjectPath];
         
@@ -371,6 +373,7 @@ int notificationCnt = 0;
             [self.colorButton setTitle:value forState:(UIControlStateNormal)];
         } else  if ([srcSegue isEqualToString:@"langSegue"]) {
             otherLang = [self convertToLangCode:(value)];
+            self.notificationLangTextField.alpha = 1;
             [self.langButton setTitle:(value) forState:(UIControlStateNormal)];
         }
     } else {
@@ -437,8 +440,9 @@ int notificationCnt = 0;
 //        
 //        nstr = [nstr stringByAppendingString:@" MessageType:"];
 //        if ([qnsNotification getMessageType]) {
-        NSLog(@"getMessageType: %@",   [self getQnsNTtext:[qnsNotification getMessageType]]);
-        nstr = [nstr stringByAppendingString:([self getQnsNTtext:([qnsNotification getMessageType])])];
+        
+        NSLog(@"getMessageType: %@",   [QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])]);
+        nstr = [nstr stringByAppendingString:([QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])])];
         nstr = [nstr stringByAppendingFormat:@": "];
 
 ////        }
@@ -518,17 +522,21 @@ int notificationCnt = 0;
     vc.delegate = self;
 }
 
-
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [textField resignFirstResponder];
-    return YES;
-}
+//
+//- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+//    [textField resignFirstResponder];
+//    return YES;
+//}
 
 //set dismiss keyboard for each UITextField
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
+    NSLog(@"**************touchesBegan");
     for (UIView *aSubview in [self.view subviews]) {
         if ([aSubview isKindOfClass:[UITextField class]])
+        {
             [(UITextField *)aSubview resignFirstResponder];
+            NSLog(@"----------resignFirstResponder");
+        }
     }
 }
 
@@ -749,7 +757,8 @@ int notificationCnt = 0;
     //1 - visable
     self.notificationEnTextField.alpha = pFlag;
     self.defaultLangLabel.alpha = pFlag;
-    self.notificationLangTextField.alpha = pFlag;
+//    self.notificationLangTextField.alpha = pFlag;
+    self.notificationLangTextField.alpha = 0;
     self.ttlLabel.alpha = pFlag;
     self.ttlTextField.alpha = pFlag;
     self.audioLabel.alpha = pFlag;
@@ -785,38 +794,13 @@ int notificationCnt = 0;
 - (QNSNotificationMessageType)convertMessageType:(NSString*) tMsgType
 {
     if ([tMsgType isEqualToString:@"INFO"]) {
-        return QNSINFO;
+        return INFO;
     } else if ([tMsgType isEqualToString:@"WARNING"]){
-        return QNSWARNING;
+        return WARNING;
     } else if ([tMsgType isEqualToString:@"EMERGENCY"]){
-        return QNSEMERGENCY;
+        return EMERGENCY;
     } else
-        return QNSUNSET;
-}
-
-- (NSString*)getQnsNTtext:(QNSNotificationMessageType) n
-{
-    switch (n) {
-        case 0:
-            return @"INFO";
-            break;
-        case 1:
-            return @"WARNING";
-            break;
-        case 2:
-            return @"EMERGENCY";
-            break;
-        default:
-            return @"UNSET";
-            break;
-    }
-        //Enum.TryParse
-//    QNSEMERGENCY = 0,            //!< EMERGENCY - Urgent Message
-//    QNSWARNING = 1,              //!< WARNING  - Warning Message
-//	QNSINFO = 2,                 //!< INFO - Informational Message
-//    QNSMESSAGE_TYPE_CNT = 3,     //!< MESSAGE_TYPE_CNT  - Number of Message Types Defined
-//    QNSUNSET = 4
-    
+        return UNSET;
 }
 
 - (NSString*)convertToLangCode:(NSString*)value
@@ -869,13 +853,11 @@ int notificationCnt = 0;
 {
     [self showProducerElements: true];
     [self.appNameTextField setTextColor:[UIColor grayColor]];
-    
-    self.messageTypeLabel.text = defaultMessageType;
     self.ttlTextField.text = defaultTTL;
-    
     [self.ttlTextField setKeyboardType:UIKeyboardTypeNumberPad];
     self.audioSwitch.on = false;
     self.iconSwitch.on = false;
+    messageType = [self convertMessageType:(defaultMessageType)];
 }
 
 - (void)producerPostSendView
@@ -887,13 +869,15 @@ int notificationCnt = 0;
     //self.appNameTextField.text save perv selection
     //lang field-save perv selection
     //color save perv selection
-    //ttl  save perv selection
     self.ttlTextField.text = defaultTTL;
     if (self.iconSwitch.on)
         self.iconSwitch.on = false;
     if (self.audioSwitch.on)
         self.audioSwitch.on = false;
-    //messageType - save perv selection;
+    [self.messageTypeButton setTitle:defaultMessageType forState:(UIControlStateNormal)];
+
+    messageType = [self convertMessageType:(defaultMessageType)];
+
 
     //clear TextFields:
 //    for (UIView *aSubview in [self.view subviews]) {
@@ -903,61 +887,24 @@ int notificationCnt = 0;
 
     //clear sent parameters:
     [notificationTextArr removeAllObjects];
-    
-    //   notification = [[ QNSNotification alloc] initAllParameters:-1 :messageType :device_id :device_name :app_id :appName :nsender :customAttributesDictionary :notificationTextArr :richAudioUrlArray :richIconUrl :controlPanelServiceObjectPath];
 }
         
-        
-//- (bool)prepareAJNBusAttachment
-//{
-//    self.busAttachment = [[AJNBusAttachment alloc]initWithApplicationName:(@"NotificationServiceApp") allowRemoteMessages:(true)];
-//    
-//    /* Start the BusAttachment */
-//    status = [self.busAttachment start];
-//    if (status != ER_OK) {
-//        if (myLogger)
-//            NSLog(@"Could not start BusAttachment. Status: %s",QCC_StatusText(status));
-//        return false;
-//    }
-//    
-//    /* connectWithArguments */
-//    status = [self.busAttachment connectWithArguments:(@"null:")];
-//    if (status != ER_OK) {
-//        if (myLogger)
-//            NSLog(@"Could not connect BusAttachment. Status: %s",QCC_StatusText(status));
-//        return false;
-//    }
-//    
-//    if (self.busAttachment == NULL) {
-//        NSLog(@"Could not initialize BusAttachment.");
-//        return false;
-//    }
-//    return true;
-//}
-
+/*
+ * set the Producer/Consumer layout
+ */
 - (void)setControllersUI
 {
-    NSLog(@"calling %@ method", NSStringFromSelector(_cmd));
-
     CGRect notificationFrame = self.notificationScrollView.frame;
-    
-//    langFrame.origin.y = 72; //in a producer/+consumer state
     notificationFrame.origin.y = 240; //in a producer/+consumer state
     
     //if only consumer
     if ((isConsumerOn) && (!isProducerOn)) {
         NSLog(@"only consumer");
         notificationFrame.origin.y = 40;
-//        langFrame.origin.y = 220;
     }
-//    self.langButton.frame = langFrame;
     self.notificationScrollView.frame = notificationFrame;
-    [self.notificationScrollView setScrollEnabled:YES];//add <UIScrollViewDelegate> and set delegate
-//    CGFloat w = self.notificationScrollView.frame.size.width;
-//    CGFloat h = self.notificationScrollView.frame.size.height;
-//    self.notificationScrollView.contentSize = CGSizeMake(w,h);
-//    NSLog(@"w:%f, h:%f",w,h);
-    self.notificationScrollView.contentSize = CGSizeMake(270,500); //TODO
+    [self.notificationScrollView setScrollEnabled:YES];
+    self.notificationScrollView.contentSize = CGSizeMake(270,500);
     [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
 }
 

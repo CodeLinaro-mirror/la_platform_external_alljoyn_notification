@@ -20,7 +20,7 @@
 
 @interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate>
 
-    @property (nonatomic, retain) NSMutableArray*messageTypeArray;
+@property (nonatomic, retain) NSMutableArray*messageTypeArray;
 @property (nonatomic, retain) NSMutableArray*colorArray;
 @property (nonatomic, retain) NSMutableArray*langArray;
 

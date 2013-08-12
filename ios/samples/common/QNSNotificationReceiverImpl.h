@@ -19,18 +19,13 @@
 
 @protocol QNSNotificationReceiverImplDelegate <NSObject>
 
--(void)showQNSNotification : (QNSNotification*)qnsNotification;
-
+- (void)showQNSNotification:(QNSNotification*) qnsNotification;
 
 @end
 
 @interface QNSNotificationReceiverImpl : NSObject <QNSNotificationReceiver>
-    @property (nonatomic) id<QNSNotificationReceiverImplDelegate> ndelegate;
-//class NotificationReceiverTestImpl: public NotificationReceiver {
 
-//- (id)init;
-//- (void)receive:(QNSNotification *)notification;
+@property (nonatomic) id<QNSNotificationReceiverImplDelegate> ndelegate;
 //- (void)setApplications:(NSString*)listOfApps;
-
 
 @end

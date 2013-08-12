@@ -17,18 +17,20 @@
 #ifndef QNSNOTIFICATIONENUMS_H_
 #define QNSNOTIFICATIONENUMS_H_
 
+@interface QNSNotificationEnums : NSObject
 
 /**
  * @name DBus RequestStatus return values
  */
-// @{
 typedef enum {
-    QNSEMERGENCY = 0,            //!< EMERGENCY - Urgent Message
-    QNSWARNING = 1,              //!< WARNING  - Warning Message
-    QNSINFO = 2,                     //!< INFO - Informational Message
-    QNSMESSAGE_TYPE_CNT = 3,     //!< MESSAGE_TYPE_CNT  - Number of Message Types Defined
-    QNSUNSET = 4
-
+    EMERGENCY = 0,            //!< EMERGENCY - Urgent Message
+    WARNING = 1,              //!< WARNING  - Warning Message
+    INFO = 2,                     //!< INFO - Informational Message
+    MESSAGE_TYPE_CNT = 3,     //!< MESSAGE_TYPE_CNT  - Number of Message Types Defined
+    UNSET = 4
 } QNSNotificationMessageType;
-// @}
+
++ (NSString*)qnsNMessageTypeToString:(QNSNotificationMessageType) qnsNMessageType;
+
+@end
 #endif

@@ -33,8 +33,6 @@
 
 - (IBAction)didTouchDoneButton:(id)sender {
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:self.prevSelected];
-    
-    
     [self.delegate didSelectValue:cell.textLabel.text usingSegue:self.srcSegue];
     NSLog(@"didTouchDoneButton");
     [self dismissViewControllerAnimated:NO completion:Nil];
