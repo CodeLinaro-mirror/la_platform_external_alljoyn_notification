@@ -18,7 +18,7 @@ samples_env = nsenv.Clone()
 
 samples_env.Append(CPPPATH = samples_env.Dir('common').srcnode())
 samples_env.Append(CPPDEFINES = 'USE_SAMPLE_LOGGER')
-samples_env.Append(LIBS = ['alljoyn_notification'])
+samples_env.Prepend(LIBS = ['alljoyn_notification', 'alljoyn_about'])
 if samples_env['BD'] == 'on':
     samples_env.Append(CPPDEFINES='QCC_USING_BD')
 
@@ -32,9 +32,9 @@ sample_dirs = [
     'TestService'
     ]
 
-returnValue = []
-for sampleapp in sample_dirs:
-    returnValue += samples_env.SConscript('%s/SConscript' % sampleapp, exports = { 'env': samples_env,
-                                                                                   'cobjs': cobjs })
 
-Return('returnValue')
+exports = { 'env':samples_env, 'cobjs': cobjs }
+
+progs = [ samples_env.SConscript('%s/SConscript' % sampleapp, exports = exports) for sampleapp in sample_dirs ]
+
+Return('progs')

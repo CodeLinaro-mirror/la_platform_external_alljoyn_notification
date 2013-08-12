@@ -12,38 +12,17 @@
 #    See the license for the specific language governing permissions and
 #    limitations under the license.
 
-Import('env')
+Import('nsenv')
 
-# Dependent Projects
-if not env.has_key('_ALLJOYNCORE_'):
-    env.SConscript('../../../alljoyn_core/SConscript')
-if not env.has_key('_ALLJOYN_ABOUT_'):
-    env.SConscript('../../about/cpp/SConscript')
-
-env['_ALLJOYN_NOTIFICATIONS_'] = True
-
-nsenv = env.Clone()
-
-nsenv['NS_DISTDIR'] = nsenv['DISTDIR'] + '/services'
-
-nsenv.Append(LIBS = ['alljoyn_about'])
-
-Export('nsenv')
-
-nsenv.Append(CPPPATH = ['$NS_DISTDIR/inc', 'inc'])
-nsenv.Append(LIBPATH = ['$NS_DISTDIR/lib'])
+nsenv['NS_DISTDIR'] = nsenv['DISTDIR'] + '/notification'
 
 nsenv.VariantDir('$OBJDIR', 'src', duplicate = 0)
 nsenv.VariantDir('$OBJDIR/samples', 'samples', duplicate = 0)
 
-headers = nsenv.Install('$NS_DISTDIR/inc/alljoyn/notification', nsenv.Glob('inc/alljoyn/notification/*.h'))
-libs = nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('$OBJDIR/SConscript'))
-samples = nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('$OBJDIR/samples/SConscript'))
+nsenv.Install('$NS_DISTDIR/inc/alljoyn/notification', nsenv.Glob('inc/alljoyn/notification/*.h'))
+nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('$OBJDIR/SConscript', exports = ['nsenv']))
+nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('$OBJDIR/samples/SConscript', exports = ['nsenv']))
 
 # Build docs
-installDocs = nsenv.SConscript('docs/SConscript')
-nsenv.Depends(installDocs, nsenv.Glob('*.h'));
-
-returnValue = libs + samples + headers + installDocs
-
-Return('returnValue')
+installDocs = nsenv.SConscript('docs/SConscript', exports = ['nsenv'])
+nsenv.Depends(installDocs, nsenv.Glob('$NS_DISTDIR/inc/alljoyn/notification/*.h'));

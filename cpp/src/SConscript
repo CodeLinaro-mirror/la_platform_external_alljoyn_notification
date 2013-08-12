@@ -18,12 +18,15 @@ Import('nsenv')
 
 srcs = nsenv.Glob('*.cc')
 
-shobjs = nsenv.SharedObject(srcs)
-shlib = nsenv.SharedLibrary('alljoyn_notification', shobjs)
+libs = []
 
+# Static library
 objs = nsenv.Object(srcs)
-lib = nsenv.StaticLibrary('alljoyn_notification', objs)
+libs.append(nsenv.StaticLibrary('alljoyn_notification', objs))
 
-libs = [shlib, lib]
+# Shared library
+if nsenv.get('LIBTYPE', 'static') != 'static':
+    shobjs = nsenv.SharedObject(srcs)
+    libs.append(nsenv.SharedLibrary('alljoyn_notification', shobjs))
 
 Return('libs')
