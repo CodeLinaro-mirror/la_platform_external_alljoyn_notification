@@ -16,6 +16,7 @@
 
 #include "alljoyn/notification/NSLogger.h"
 #include "alljoyn/notification/NotificationService.h"
+#include <qcc/Log.h>
 
 using namespace ajn;
 using namespace services;

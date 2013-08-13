@@ -20,7 +20,6 @@
 #include "alljoyn/notification/GenericLogger.h"
 #include <alljoyn/Status.h>
 #include <qcc/Debug.h>
-#include <qcc/Log.h>
 
 namespace ajn {
 namespace services {
