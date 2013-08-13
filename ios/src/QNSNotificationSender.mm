@@ -24,7 +24,7 @@
     //TODO - find a way to access the PropertyStore Handler of the Ipmlemented Object
     PropertyStoreImpl* tmpPropertyStore = nil;
     
-    self.senderHandler = new ajn::services::NotificationSender(tmpPropertyStore); 
+    self.senderHandler = new ajn::services::NotificationSender(tmpPropertyStore);
     return (self);
 }
 

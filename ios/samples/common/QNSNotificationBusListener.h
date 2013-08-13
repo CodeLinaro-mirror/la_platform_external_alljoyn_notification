@@ -35,13 +35,13 @@
  * @param opts - the session options
  * @return true/false
  */
-- (bool)AcceptSessionJoiner:(uint16_t)sessionPort joinWith:(NSString*)joiner andOpts:(ajn::SessionOpts)opts;
+- (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts;
 
 /**
  * Set the Value of the SessionPort associated with this SessionPortListener
  * @param sessionPort
  */
-- (void)setSessionPort:(uint16_t)sessionPort;
+- (void)setSessionPort:(uint16_t) sessionPort;
 
 /**
  * Get the SessionPort of the listener

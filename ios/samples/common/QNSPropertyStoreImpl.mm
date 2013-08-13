@@ -15,25 +15,10 @@
  ******************************************************************************/
 
 #import "QNSPropertyStoreImpl.h"
+#import "QNSConvertUtil.h"
+#import <alljoyn/about/PropertyStore.h> //TODO
 
 @implementation QNSPropertyStoreImpl
-
-
-//- (QNSPropertyStoreImpl*)preparePropertyStore:(NSString*)appIdHex :(NSString*)appName :(NSString*)deviceId :(NSString*)deviceName
-//{
-//    //convert NSString to qcc::String
-//    self.propertyStoreImplHandler = NotificationServiceSampleUtil::preparePropertyStore((qcc::String)[appIdHex UTF8String], (qcc::String)[appName UTF8String],   (qcc::String)[deviceId UTF8String], (qcc::String)[deviceName UTF8String]);
-//    return self;
-//}
-//
-//- (QStatus)prepareAboutService:(AJNBusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
-////- (QStatus)prepareAboutService:((ajn::BusAttachment)*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl :(int)port
-//{
-//    self.ajnBusAttachment = static_cast<ajn::BusAttachment*>(bus.handle);
-////    return(NotificationServiceSampleUtil::prepareAboutService(self.ajnBusAttachment, qnsPropertyStoreImpl.propertyStoreImplHandler, port)); //dalit3.2.0
-//    
-//    return ER_FAIL; //dalit3.2.0
-//}
 
 /**
  * Calls Reset() implemented only for  ConfigService
@@ -41,7 +26,7 @@
  */
 - (QStatus)Reset
 {
-    return ER_NOT_IMPLEMENTED;
+    return (self.propertyStoreImplHandler->Reset());
 }
 
 /**
@@ -51,8 +36,10 @@
  * @param[out] all reference to MsgArg
  * @return status
  */
-- (QStatus)ReadAll:(char*)languageTag :(QNSFilter)filter :(ajn::MsgArg)all
+- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg&) all
 {
+    //    QStatus PropertyStoreImpl::ReadAll(const char* languageTag, Filter filter, MsgArg& all)
+//    return (self.propertyStoreImplHandler->ReadAll([QNSConvertUtil convertNSStringToConstChar:(languageTag)], ( Filter)(filter), all));
     return ER_NOT_IMPLEMENTED;
 }
 /**
@@ -62,9 +49,9 @@
  * @param[in] value is a pointer to the data to change.
  * @return status
  */
-- (QStatus)Update:(char*) name :(char*)languageTag :(ajn::MsgArg*)value
+- (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn::MsgArg*)value
 {
-    return ER_NOT_IMPLEMENTED;
+    return (self.propertyStoreImplHandler->Update([QNSConvertUtil convertNSStringToConstChar:(name)], [QNSConvertUtil convertNSStringToConstChar:(languageTag)], value));
 }
 /**
  *
@@ -72,9 +59,9 @@
  * @param[in] languageTag is the language to use for the action can't be NULL.
  * @return[in] status
  */
-- (QStatus)Delete:(char*) name :(char*)languageTag
+- (QStatus)DeletePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag
 {
-    return ER_NOT_IMPLEMENTED;
+    return (self.propertyStoreImplHandler->Delete([QNSConvertUtil convertNSStringToConstChar:(name)], [QNSConvertUtil convertNSStringToConstChar:(languageTag)]));
 }
 
 @end

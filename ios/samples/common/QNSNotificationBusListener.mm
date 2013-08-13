@@ -15,6 +15,7 @@
  ******************************************************************************/
 
 #import "QNSNotificationBusListener.h"
+#import "QNSConvertUtil.h"
 
 
 @interface QNSNotificationBusListener()
@@ -44,16 +45,16 @@
  * @return true/false
  */
 //TODO: SessionOpts should be converted?
-- (bool)AcceptSessionJoiner:(uint16_t)sessionPort joinWith:(NSString*)joiner andOpts:(ajn::SessionOpts)opts
+- (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts
 {
-    return (self.notificationBusListenerHandler->AcceptSessionJoiner((ajn::SessionPort)sessionPort, [joiner cStringUsingEncoding: (NSUTF8StringEncoding)], opts));
+    return (self.notificationBusListenerHandler->AcceptSessionJoiner((ajn::SessionPort)sessionPort, [QNSConvertUtil convertNSStringToConstChar:(joiner)] , opts));
 }
 
 /**
  * Set the Value of the SessionPort associated with this SessionPortListener
  * @param sessionPort
  */
-- (void)setSessionPort:(uint16_t)sessionPort
+- (void)setSessionPort:(uint16_t) sessionPort
 {
     self.notificationBusListenerHandler->setSessionPort((ajn::SessionPort)sessionPort);
 }

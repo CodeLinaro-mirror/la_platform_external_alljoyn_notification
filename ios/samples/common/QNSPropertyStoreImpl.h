@@ -18,60 +18,15 @@
 #include "QNSPropertyStore.h"
 #include "PropertyStoreImpl.h"
 #include "NotificationServiceSampleUtil.h"
-#include "AJNBusAttachment.h"
+//#include "AJNBusAttachment.h"
 //#include "alljoyn/BusAttachment.h"
 //#include <alljoyn/Status.h>
-#include "AJNStatus.h"
+//#include "AJNStatus.h"
 
 
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
 @property PropertyStoreImpl* propertyStoreImplHandler; //TODO: used by prepareAboutService
-//@property (nonatomic) ajn::BusAttachment* ajnBusAttachment; //TODO: do we need this as a property?
-
-
-///**
-// * Filter has three possible values ANNOUNCE, READ,WRITE
-// * READ is for data that is marked as read
-// * ANNOUNCE is for data that is marked as announce
-// * WRITE is for data that is marked as write
-// */
-//typedef enum {
-//    QNSANNOUNCE, //!< ANNOUNCE Property that has  ANNOUNCE  enabled
-//    QNSREAD,    //!< READ     Property that has READ  enabled
-//    QNSWRITE,   //!< WRITE    Property that has  WRITE  enabled
-//} QNSFilter;
-
-
-/**
- * Calls Reset() implemented only for  ConfigService
- * @return status
- */
--(QStatus)Reset;
-
-/**
- *
- * @param[in] languageTag is the language to use for the action can be NULL meaning default.
- * @param[in] filter describe which properties to read.
- * @param[out] all reference to MsgArg
- * @return status
- */
--(QStatus)ReadAll : (char*)languageTag : (QNSFilter)filter : (ajn::MsgArg)all;
-/**
- *
- * @param[in] name of the property
- * @param[in] languageTag is the language to use for the action can be NULL meaning default.
- * @param[in] value is a pointer to the data to change.
- * @return status
- */
--(QStatus)Update : (char*) name : (char*)languageTag : (ajn::MsgArg*)value;
-/**
- *
- * @param[in] name of the property
- * @param[in] languageTag is the language to use for the action can't be NULL.
- * @return[in] status
- */
--(QStatus)Delete : (char*) name : (char*)languageTag;
 
 
 @end

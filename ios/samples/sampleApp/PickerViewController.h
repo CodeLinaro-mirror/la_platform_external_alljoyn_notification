@@ -24,7 +24,7 @@
 @end
 
 @interface PickerViewController : UITableViewController
-    @property (nonatomic, retain) NSArray* values;
+@property (nonatomic, retain) NSArray* values;
 @property (nonatomic, retain) NSString* srcSegue;
 @property (nonatomic, retain) NSIndexPath* prevSelected;
 

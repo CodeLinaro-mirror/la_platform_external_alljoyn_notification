@@ -100,10 +100,12 @@ NSString* defaultAppName = @"DISPLAY_ALL";
 NSString* defaultAppNameTextLabel;
 NSString* appName;
 NSString* defaultTTL;
+NSString* defaultConsumerButtonLabel;
 uint16_t nttl;
 NSString* nsender = @"iSkoot";
 NSString* controlPanelServiceObjectPath = @"c/p/s/ObjectPath"; //TODO - askIgal
 NSString* otherLang;
+NSString* consumerLang;
 NSString* color;
 NSString* richIconUrl;
 QNSNotificationMessageType messageType;
@@ -146,7 +148,7 @@ int notificationCnt = 0;
     defaultTTL = self.ttlTextField.text;
     defaultMessageType = self.messageTypeButton.titleLabel.text ;
     defaultAppNameTextLabel = self.appNameTextField.text; //save default caption text: "Application name"
-    
+    defaultConsumerButtonLabel = self.consumerLangButton.titleLabel.text;
     [ self showProducerElements: false];
     [ self showConsumerElements: false];
 }
@@ -221,15 +223,14 @@ int notificationCnt = 0;
     
     CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
     tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
-    UITextView *someView = [[UITextView alloc] initWithFrame:tvFrame];
-    [someView setBackgroundColor:[UIColor whiteColor]];
-    [someView setText:ntext];
-        someView.frame = tvFrame;    
-    [someView setScrollEnabled:NO];
-    [self.notificationScrollView addSubview:someView];
+    UITextView *newView = [[UITextView alloc] initWithFrame:tvFrame];
+    [newView setBackgroundColor:[UIColor whiteColor]];
+    [newView setText:ntext];
+    newView.frame = tvFrame;    
+    [newView setScrollEnabled:NO];
+    [self.notificationScrollView addSubview:newView];
      notificationCnt++;
     NSLog(@"*********UITextView has been added");
-
 }
 
 - (IBAction)didTouchSendNotificationButton:(id)sender
@@ -375,7 +376,12 @@ int notificationCnt = 0;
             otherLang = [self convertToLangCode:(value)];
             self.notificationLangTextField.alpha = 1;
             [self.langButton setTitle:(value) forState:(UIControlStateNormal)];
+        } else if ([srcSegue isEqualToString:@"consumerLangSegue"]) {
+            consumerLang = [self convertToLangCode:(value)];
+            [self.consumerLangButton setTitle:(value) forState:(UIControlStateNormal)];
+            
         }
+//( [[segue identifier] isEqualToString:@"consumerLangSegue)"])
     } else {
         NSLog(@"Segue returned value is nil");
     }
@@ -387,120 +393,127 @@ int notificationCnt = 0;
     //show QNSNotification on self.notificationScrollView
     NSLog(@"**************GOT NEW MESSAGE");
     NSString* nstr = @"";
+    NSString* lang;
+    bool matchLangFlag = false;
     
     //show notification only if (appName is DISPLAY_ALL) || (received app name matches appName)
-    if (([appName isEqualToString:defaultAppName]) || ( [ [qnsNotification getAppName] isEqualToString:appName ] )) {
-       
-//        nstr = [nstr stringByAppendingString:@"AppId:"];
-//        if ([qnsNotification getAppId]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getAppId])];
-//        }
-//        nstr = ([qnsNotification getAppId]) ? [nstr stringByAppendingString:([qnsNotification getAppId])] : @"";
+    if ( (([appName isEqualToString:defaultAppName]) || ([[qnsNotification getAppName] isEqualToString:appName]))) {
         
-//        
-//        nstr = [nstr stringByAppendingString:@" AppName:"];
-//        if ([qnsNotification getAppId]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getAppName])];
-//        }
-//        
-//        nstr = [nstr stringByAppendingString:@" DeviceId:"];
-//        if ([qnsNotification getDeviceId]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceId])];
-//        }
-//        
-//        nstr = [nstr stringByAppendingString:@" DeviceName:"];
-//        if ([qnsNotification getDeviceName]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceName])];
-//        }
-//        
-//        nstr = [nstr stringByAppendingString:@" MessageId:"];
-//        nstr = [nstr stringByAppendingString:([[NSNumber numberWithInt:([qnsNotification getMessageId]) ] stringValue])];
-//        
-//        nstr = [nstr stringByAppendingString:@" Sender:"];
-//        if ([qnsNotification getSenderBusName]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getSenderBusName])];
-//        }
-//        
-//        nstr = [nstr stringByAppendingString:@" CPSObj:"];
-//        if ([qnsNotification getControlPanelServiceObjectPath]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getControlPanelServiceObjectPath])];
-//        }
-//        
-//        nstr = [nstr stringByAppendingString:@" Icon:"];
-//        if ([qnsNotification getRichIconUrl]) {
-//            nstr = [nstr stringByAppendingString:([qnsNotification getRichIconUrl])];
-//        }
+        //        nstr = [nstr stringByAppendingString:@"AppId:"];
+        //        if ([qnsNotification getAppId]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getAppId])];
+        //        }
+        //        nstr = ([qnsNotification getAppId]) ? [nstr stringByAppendingString:([qnsNotification getAppId])] : @"";
         
-     
+        //
+        //        nstr = [nstr stringByAppendingString:@" AppName:"];
+        //        if ([qnsNotification getAppId]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getAppName])];
+        //        }
+        //
+        //        nstr = [nstr stringByAppendingString:@" DeviceId:"];
+        //        if ([qnsNotification getDeviceId]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceId])];
+        //        }
+        //
+        //        nstr = [nstr stringByAppendingString:@" DeviceName:"];
+        //        if ([qnsNotification getDeviceName]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceName])];
+        //        }
+        //
+        //        nstr = [nstr stringByAppendingString:@" MessageId:"];
+        //        nstr = [nstr stringByAppendingString:([[NSNumber numberWithInt:([qnsNotification getMessageId]) ] stringValue])];
+        //
+        //        nstr = [nstr stringByAppendingString:@" Sender:"];
+        //        if ([qnsNotification getSenderBusName]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getSenderBusName])];
+        //        }
+        //
+        //        nstr = [nstr stringByAppendingString:@" CPSObj:"];
+        //        if ([qnsNotification getControlPanelServiceObjectPath]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getControlPanelServiceObjectPath])];
+        //        }
+        //
+        //        nstr = [nstr stringByAppendingString:@" Icon:"];
+        //        if ([qnsNotification getRichIconUrl]) {
+        //            nstr = [nstr stringByAppendingString:([qnsNotification getRichIconUrl])];
+        //        }
+        
+        
         ///////////////////
-//        [qnsNotification getText];
-//        [qnsNotification getRichAudioUrl];
-//        [qnsNotification getCustomAttributes];
-//        
-//        
-//        nstr = [nstr stringByAppendingString:@" MessageType:"];
-//        if ([qnsNotification getMessageType]) {
+        //        [qnsNotification getText];
+        //        [qnsNotification getRichAudioUrl];
+        //        [qnsNotification getCustomAttributes];
+        //
+        //
+        //        nstr = [nstr stringByAppendingString:@" MessageType:"];
+        //        if ([qnsNotification getMessageType]) {
         
         NSLog(@"getMessageType: %@",   [QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])]);
         nstr = [nstr stringByAppendingString:([QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])])];
         nstr = [nstr stringByAppendingFormat:@": "];
-
-////        }
-       
-//
-//    NSString *m;
-//    NSString *n;
-//    NSLog(@"printing notificationTextArr ");
-//        NSMutableArray *tmp = [[NSMutableArray alloc] init];
-//        tmp = [qnsNotification getText];
         
-//    for (QNSNotificationText *nt in ([qnsNotification getText])) {
+        ////        }
+        
+        //
+        //    NSString *m;
+        //    NSString *n;
+        //    NSLog(@"printing notificationTextArr ");
+        //        NSMutableArray *tmp = [[NSMutableArray alloc] init];
+        //        tmp = [qnsNotification getText];
+        //    for (QNSNotificationText *nt in ([qnsNotification getText])) {
         for (QNSNotificationText *nt in qnsNotification.qnsntArr) {
-
-//        m = [nt getLanguage];
-//        NSLog(@"lang: %@, txt: %@",m,n);
-//        n = [nt getText];
-//        NSLog(@"lang: %@, txt: %@",m,n);
+            
+            //        m = [nt getLanguage];
+            //        NSLog(@"lang: %@, txt: %@",m,n);
+            //        n = [nt getText];
+            //        NSLog(@"lang: %@, txt: %@",m,n);
+            
+            lang = [nt getLanguage];
+            if (([lang isEqualToString:(consumerLang)]) || (consumerLang == nil))
+            {
+                //        nstr = [nstr stringByAppendingString:@" Lang:"];
+                //        nstr = [nstr stringByAppendingString:[nt getLanguage]];
+                nstr = [nstr stringByAppendingString:(lang)];
+                nstr = [nstr stringByAppendingFormat:@": "];
+                //        nstr = [nstr stringByAppendingString:@" Text:"];
+                nstr = [nstr stringByAppendingString:[nt getText]];
+                nstr = [nstr stringByAppendingFormat:@" "];
+                matchLangFlag = true;
+            }
+            
+        }
         
-//        nstr = [nstr stringByAppendingString:@" Lang:"];
-        nstr = [nstr stringByAppendingString:[nt getLanguage]];
-            nstr = [nstr stringByAppendingFormat:@": "];
-//        nstr = [nstr stringByAppendingString:@" Text:"];
-        nstr = [nstr stringByAppendingString:[nt getText]];
-            nstr = [nstr stringByAppendingFormat:@" "];
-
-    }
-
         NSLog(@"*** %@", nstr);
-        
         //[self.notificationScrollView setBackgroundColor:[UIColor grayColor]];
         
-//        UITextView * myTextView = [self addUITextViewToScrollView];
-        dispatch_async(dispatch_get_main_queue(), ^{
-//            [self doSomething:1 b:2 c:3 d:4 e:5];
-            [self addUITextViewToScrollView:nstr];
-        });
-       
-
-
-//        [self performSelectorOnMainThread:@selector(addUITextViewToScrollView) withObject:nil waitUntilDone:YES];
+        if (matchLangFlag) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self addUITextViewToScrollView:nstr];
+            });
+        }
         
         
-//        [myTextView setText:@"Hello"];Y
-//        [myTextView performSelectorOnMainThread:@selector(setText:) withObject:@"Hello" waitUntilDone:YES ];
-//        [self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
-    
-    
-    //    customAttributes:(NSMutableDictionary *) customAttributes
-    //    richAudioUrl:(NSMutableArray *) richAudioUrl
-    
-//    NSLog(@"nstr:%@",nstr);
-    
-    //[self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
-} else {
-    NSLog(@"got a signal from app that is not is my list !(DISPLAY_ALL || appName)");
-    NSLog(@"appName= %@, senderAppName = %@", appName,[qnsNotification getAppName]);
-}//app name
+        //        [self performSelectorOnMainThread:@selector(addUITextViewToScrollView) withObject:nil waitUntilDone:YES];
+        
+        
+        //        [myTextView setText:@"Hello"];Y
+        //        [myTextView performSelectorOnMainThread:@selector(setText:) withObject:@"Hello" waitUntilDone:YES ];
+        //        [self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
+        
+        
+        //    customAttributes:(NSMutableDictionary *) customAttributes
+        //    richAudioUrl:(NSMutableArray *) richAudioUrl
+        
+        //    NSLog(@"nstr:%@",nstr);
+        
+        //[self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
+    } else if (!matchLangFlag) {
+        NSLog(@"The received message lang does not match the cunsumer lang settings");
+    } else {
+        NSLog(@"got a signal from app that is not is my list !(DISPLAY_ALL || appName)");
+        NSLog(@"appName= %@, senderAppName = %@", appName,[qnsNotification getAppName]);
+    }//app name
 }
 
 #pragma mark-Built In methods
@@ -513,7 +526,7 @@ int notificationCnt = 0;
         vc.values = self.messageTypeArray;
     } else  if ([[segue identifier] isEqualToString:@"colorSegue"]) {
         vc.values = self.colorArray;
-    } else  if ([[segue identifier] isEqualToString:@"langSegue"]) {
+    } else  if (([[segue identifier] isEqualToString:@"langSegue"]) || ([[segue identifier] isEqualToString:@"consumerLangSegue"])) {
         vc.values = self.langArray;
     }
     //save the current segue identifier
@@ -522,20 +535,12 @@ int notificationCnt = 0;
     vc.delegate = self;
 }
 
-//
-//- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-//    [textField resignFirstResponder];
-//    return YES;
-//}
-
 //set dismiss keyboard for each UITextField
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
-    NSLog(@"**************touchesBegan");
     for (UIView *aSubview in [self.view subviews]) {
         if ([aSubview isKindOfClass:[UITextField class]])
         {
             [(UITextField *)aSubview resignFirstResponder];
-            NSLog(@"----------resignFirstResponder");
         }
     }
 }
@@ -774,21 +779,37 @@ int notificationCnt = 0;
     
     //change visability mode of langButton
     //only if requst is on OR request is off and consumer is off
-    if ((pFlag) || (!pFlag && !isConsumerOn)) {
+//    if ((pFlag) || (!pFlag && !isConsumerOn)) {
         self.langButton.alpha = pFlag;
-    }
-    
+//    }
 }
 
 - (void)showConsumerElements:(BOOL) pFlag
 {
+    //set consumer off:
+    if (!pFlag) {
+        //clear scrollview
+        for (UIView *nsview in [self.notificationScrollView subviews]) {
+            if([nsview isKindOfClass:[UITextView class]])
+                [nsview removeFromSuperview];
+        }
+        
+        //set notification counter to zero (affects scrollview new notification position)
+        notificationCnt =0;
+        
+        //clear consumer selection
+        consumerLang = nil;
+        
+        //set Button title to default
+        [self.consumerLangButton setTitle:(defaultConsumerButtonLabel) forState:(UIControlStateNormal)];
+    }
     self.notificationScrollView.alpha = pFlag;
-    
+    self.consumerLangButton.alpha = pFlag;
     //change visability mode of langButton
     //only if requst is on OR request is off and producer is off
-    if ((pFlag) || (!pFlag && !isProducerOn)) {
-        self.langButton.alpha = pFlag;
-    }
+//    if ((pFlag) || (!pFlag && !isProducerOn)) {
+//        self.langButton.alpha = pFlag;
+//    }
 }
 //enum convertMessageType
 - (QNSNotificationMessageType)convertMessageType:(NSString*) tMsgType
@@ -895,14 +916,16 @@ int notificationCnt = 0;
 - (void)setControllersUI
 {
     CGRect notificationFrame = self.notificationScrollView.frame;
-    notificationFrame.origin.y = 240; //in a producer/+consumer state
-    
+    CGRect consumerLangButtonFrame = self.consumerLangButton.frame;
+    notificationFrame.origin.y = 240; //in a producer/+consumer state    
     //if only consumer
     if ((isConsumerOn) && (!isProducerOn)) {
-        NSLog(@"only consumer");
         notificationFrame.origin.y = 40;
     }
+    consumerLangButtonFrame.origin.y = (notificationFrame.origin.y + notificationFrame.size.height + 5);
     self.notificationScrollView.frame = notificationFrame;
+    self.consumerLangButton.frame = consumerLangButtonFrame;
+    
     [self.notificationScrollView setScrollEnabled:YES];
     self.notificationScrollView.contentSize = CGSizeMake(270,500);
     [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
