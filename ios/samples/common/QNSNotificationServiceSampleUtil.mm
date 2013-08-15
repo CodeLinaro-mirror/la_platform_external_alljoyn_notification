@@ -33,9 +33,9 @@
     return self;
 }
 
-//TODO : implement QNSLogger and set it here
+//TODO INIOS-3 implement QNSLogger and set it here
 /**
- * static method that prepares the BusAttachment
+ * Prepares the BusAttachment
  * @param logger
  * @return the busattachment created. NULL if failed
  */
@@ -44,13 +44,12 @@
     self.ajnBusAttachment = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
 
     NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<>null" : @"null");
-    //if prepareBusAttachment succesfully made - return a referance to AJNBusAttachment
+    //if prepareBusAttachment succesfully made - return a referance to the bus
     return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
 }
 
-//TODO why do i have this method also at QNSPropertyStoreImpl
 /**
- * static method preparePropertyStore
+ * preparePropertyStore
  * @param appIdHex
  * @param appName
  * @param deviceId
@@ -65,9 +64,8 @@
       return (self.qnsPropertyStoreImplHandler);
 }
 
-//TODO why do i have this method also at QNSPropertyStoreImpl
 /**
- * static method prepareAboutService
+ * prepareAboutService
  * @param bus
  * @param propertyStoreImpl
  * @param busListener
@@ -82,7 +80,7 @@
 
 
 ///**
-// * static method aboutServiceAnnounce
+// * aboutServiceAnnounce
 // * @return Qstatus
 // */
 - (QStatus)aboutServiceAnnounce
@@ -91,7 +89,7 @@
 }
 
 /**
- * static method aboutServiceDestory
+ * aboutServiceDestory
  * @param bus
  * @param busListener
  * @param port

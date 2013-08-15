@@ -104,7 +104,6 @@
  * Get the map of customAttributes
  * @return customAttributes
  */
-//const std::map<qcc::String, qcc::String>& getCustomAttributes() const; //TODO
 - (NSMutableDictionary*)getCustomAttributes;
 
 /**
@@ -123,15 +122,12 @@
  * Get the MessageType
  * @return MessageType
  */
-//  const NotificationMessageType getMessageType() const; //TODO
 - (QNSNotificationMessageType)getMessageType;
 
 /**
  * Get the Notification Text
  * @return notificationText
  */
-//const std::vector<NotificationText>& getText; //TODO
-//- (std::vector<NotificationText>)getText;
 - (NSMutableArray*)getText;
 
 /**
@@ -156,7 +152,6 @@
  * Get the Rich Audio Urls
  * @return RichAudioUrl
  */
-//const std::vector<RichAudioUrl>& getRichAudioUrl() const; //TODO
 - (NSMutableArray*)getRichAudioUrl;
 
 /**

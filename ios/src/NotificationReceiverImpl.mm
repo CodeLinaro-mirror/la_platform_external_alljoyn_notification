@@ -20,17 +20,6 @@
 
 using namespace std;
 
-//@implementation NotificationReceiverImpl : NSObject
-
-//QNSNotificationReceiver *nr;
-
-
-//@property (nonathomic, strong) int *messageId;
-//@synthesize messageId = _messageId;
-//messageId = [notification getMessageId];
-
-
-
 NotificationReceiverImpl::NotificationReceiverImpl()
 {
     
@@ -43,17 +32,7 @@ void NotificationReceiverImpl::receive(ajn::services::Notification const& notifi
     QNSNotification* t_qnsNotification = [[QNSNotification alloc] init];
     t_qnsNotification.notificationHandler = const_cast<ajn::services::Notification*>(&notification);
     [t_qnsNotification createQnsNotificationTextArray];
-
     [qnsNotificationReceiverHandler receive:t_qnsNotification];
-    
-    //    const id<QNSNotificationReceiver>* qnsNotificationReceiverHandler;
-
-    
-    //Translate QNSNotification to Notification by setting each value
-    //Call the App writer receive method call
-    
-//    &qnsNotificationReceiverHandler receive(t_qnsNotification);
-    
 }
 
 //@end

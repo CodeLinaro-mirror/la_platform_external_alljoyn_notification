@@ -21,7 +21,7 @@
 #include "PropertyStoreImpl.h"
 #include "Status.h"
 
-@protocol QNSPropertyStore <NSObject> //TODO: this callas should be a protocol
+@protocol QNSPropertyStore <NSObject>
 
 /**
  * Filter has three possible values ANNOUNCE, READ,WRITE

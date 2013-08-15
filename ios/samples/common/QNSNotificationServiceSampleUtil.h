@@ -18,20 +18,19 @@
 #import "alljoyn/notification/../../../samples/common/NotificationServiceSampleUtil.h"
 #import "QNSNotificationBusListener.h"
 #import "QNSPropertyStoreImpl.h"
-#include "qcc/String.h"
 #import "QNSConvertUtil.h"
 
 @interface QNSNotificationServiceSampleUtil : NSObject
 
 /**
- * static method that prepares the BusAttachment
+ * prepares the BusAttachment
  * @param logger
  * @return the busattachment created. NULL if failed
  */
 - (ajn::BusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger;
 
 /**
- * static method preparePropertyStore
+ * preparePropertyStore
  * @param appIdHex
  * @param appName
  * @param deviceId
@@ -41,7 +40,7 @@
 - (QNSPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName;
 
 /**
- * static method prepareAboutService
+ * prepareAboutService
  * @param bus
  * @param propertyStoreImpl
  * @param busListener
@@ -52,13 +51,13 @@
                               :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
 
 ///**
-// * static method aboutServiceAnnounce
+// * aboutServiceAnnounce
 // * @return Qstatus
 // */
 -(QStatus)aboutServiceAnnounce;
 
 /**
- * static method aboutServiceDestory
+ * aboutServiceDestory
  * @param bus
  * @param busListener
  * @param port

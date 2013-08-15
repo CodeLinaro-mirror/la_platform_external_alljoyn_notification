@@ -21,9 +21,8 @@
 
 - (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*) propertyStore
 {
-    //TODO - find a way to access the PropertyStore Handler of the Ipmlemented Object
+    //TODO - INIOS-5: find a way to access the PropertyStore Handler of the Ipmlemented Object
     PropertyStoreImpl* tmpPropertyStore = nil;
-    
     self.senderHandler = new ajn::services::NotificationSender(tmpPropertyStore);
     return (self);
 }

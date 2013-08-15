@@ -96,8 +96,6 @@
 }
 
 //Getters
-//TODO: cleanup getters
-
 /**
  * Get the Version
  * @return version
@@ -147,15 +145,10 @@
  * Get the map of customAttributes
  * @return customAttributes
  */
-//const std::map<qcc::String, qcc::String>& getCustomAttributes() const //TODO
 - (NSMutableDictionary*)getCustomAttributes
 {
     std::map<qcc::String, qcc::String> customAttributesMap;
-    std::map<qcc::String, qcc::String>::iterator cIt;       //const_it?
-
-//    std::map<const char*, const char*> customAttributesMap;
-//    std::map<const char*, const char*>::iterator cIt;       //const_it?
-    
+    std::map<qcc::String, qcc::String>::iterator cIt;   
     NSMutableDictionary *customAttributesDictionary = [[NSMutableDictionary alloc] init];
 
     //call cpp getCustomAttributes(returns map)
@@ -165,7 +158,7 @@
     for(cIt=customAttributesMap.begin(); cIt!=customAttributesMap.end(); ++cIt)
     {
         //insert key/value into the dictionary
-//           [customAttributesDictionary setValue:([NSString stringWithUTF8String:(cIt->second)]) forKey:([NSString stringWithUTF8String:(cIt->first)])];
+        //TODO - INIOS-12 use ConvertUtil
         [customAttributesDictionary setValue:([NSString stringWithUTF8String:((cIt->second).c_str())]) forKey:([NSString stringWithUTF8String:((cIt->first).c_str())])];
     }
     return customAttributesDictionary;
@@ -193,13 +186,10 @@
  * Get the MessageType
  * @return MessageType
  */
-//  const NotificationMessageType getMessageType() const //TODO
 - (QNSNotificationMessageType)getMessageType
 {
     return (QNSNotificationMessageType)(self.notificationHandler->getMessageType());
 }
-
-
 
 /**
  * Get the Notification Text
@@ -207,11 +197,10 @@
  */
 - (NSMutableArray*)getText
 {
-//    std::vector<ajn::services::NotificationText> ntVect; //cpp vector
 ////    NSMutableArray *qnsntArr = [[NSMutableArray alloc] init];           //
 //
 //    ntVect = self.notificationHandler->getText();
-//    //convert cpp returned value to obj-c (std::vector<NotificationText> to NSMutableArray) // TODO
+//    //convert cpp returned value to obj-c (std::vector<NotificationText> to NSMutableArray) 
 //    //for ( size_t &i : nNotificationTextArr )
 //    
 //    for (size_t i=0; i < ntVect.size(); i++)
@@ -291,7 +280,6 @@
  * Get the Rich Audio Urls
  * @return RichAudioUrl
  */
-//const std::vector<RichAudioUrl>& getRichAudioUrl() const; //TODO
 - (NSMutableArray *)getRichAudioUrl
 {
     std::vector<ajn::services::RichAudioUrl> nRichAudioUrlVect;
@@ -452,7 +440,7 @@
     while ((key = [enumerator nextObject])) {
         /* put key and value in the map */
 //        nmap.insert(std::make_pair([key UTF8String],[[qnsCustomAttributes objectForKey:(key)] UTF8String]));
-        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding])); //TODO test as we switch from char* to qcc::String
+        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));  //TODO - INIOS-12 use ConvertUtil
     }
     return nmap;
 }

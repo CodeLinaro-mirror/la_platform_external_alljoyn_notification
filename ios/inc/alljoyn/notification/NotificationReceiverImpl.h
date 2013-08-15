@@ -20,17 +20,11 @@
 #include "QNSNotificationReceiver.h"
 #include "QNSNotificationReceiverImpl.h"
 
-//Dalit: copied from NotificationReceiverTestImpl
+//This class is based on NotificationReceiverTestImpl
 class NotificationReceiverImpl : public ajn::services::NotificationReceiver {
   public:
     NotificationReceiverImpl();
-    //NotificationReceiverImpl(QNSNotificationReceiver *qnsnr);  //TODO
     void receive(ajn::services::Notification const& notification);
-    //void setApplications(std::string const& listOfApps);
-
-//    ajn::services::Notification notificationHandler; //TODO //dalit
-    id<QNSNotificationReceiver> qnsNotificationReceiverHandler; //__autoreleasing
-    //TODO do we need distructor?
-
+    id<QNSNotificationReceiver> qnsNotificationReceiverHandler; 
 };
 

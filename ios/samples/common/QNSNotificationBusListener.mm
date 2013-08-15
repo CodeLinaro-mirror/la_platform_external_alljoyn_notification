@@ -44,7 +44,6 @@
  * @param opts - the session options
  * @return true/false
  */
-//TODO: SessionOpts should be converted?
 - (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts
 {
     return (self.notificationBusListenerHandler->AcceptSessionJoiner((ajn::SessionPort)sessionPort, [QNSConvertUtil convertNSStringToConstChar:(joiner)] , opts));

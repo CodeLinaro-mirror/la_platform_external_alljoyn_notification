@@ -165,7 +165,7 @@
     }
     
     NSLog(@"the selected row is %@", indexPath);
-    self.cancelButton.enabled = false; //TODO - set cancel to save the previus choice
+    self.cancelButton.enabled = false;
 }
 
 

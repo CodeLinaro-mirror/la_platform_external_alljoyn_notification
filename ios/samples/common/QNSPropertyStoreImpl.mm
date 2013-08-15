@@ -16,7 +16,7 @@
 
 #import "QNSPropertyStoreImpl.h"
 #import "QNSConvertUtil.h"
-#import <alljoyn/about/PropertyStore.h> //TODO
+#import <alljoyn/about/PropertyStore.h>
 
 @implementation QNSPropertyStoreImpl
 

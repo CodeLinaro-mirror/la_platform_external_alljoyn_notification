@@ -30,7 +30,8 @@
  */
 - (id)init;
 
-- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore:(ajn::MsgArg*) deviceId:(ajn::MsgArg*) deviceName:(ajn::MsgArg*) appId:(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
+- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore withDeviceId:(ajn::MsgArg*) deviceId andDeviceName:(ajn::MsgArg*) deviceName andAppId:(ajn::MsgArg*) appId andAppName:(ajn::MsgArg*) appName;
+
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
@@ -48,7 +49,7 @@
  * @param notificationReceiver
  * @return status
  */
-- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver; //TODO
+- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver;
 
 /**
  * Stops sender but leaves bus and other objects alive

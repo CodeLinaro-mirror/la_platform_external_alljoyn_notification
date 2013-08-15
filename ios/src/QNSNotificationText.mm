@@ -21,8 +21,8 @@
 - (QNSNotificationText *)initWithLang:(NSString*) language andText:(NSString*) text
 {
     self.notificationTextHandler = new ajn::services::NotificationText([QNSConvertUtil convertNSStringToQCCString:(language)], [QNSConvertUtil convertNSStringToQCCString:(text)]);
-    self.language = language; //TODO remove 
-    self.text = text; //TODO remove 
+    self.language = language; //TODO INIOS-13 remove 
+    self.text = text; //TODO INIOS-13 remove
     return self;
 }
 
@@ -33,7 +33,7 @@
 - (void)setLanguage:(NSString*) language
 {
 //    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(language)]);
-    _language = language;
+    _language = language; //TODO INIOS-13 remove
 }
 
 /**
@@ -53,7 +53,7 @@
 - (void)setText:(NSString*) text
 {
 //    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(text)]);
-    _text = text;
+    _text = text; //TODO INIOS-13 remove
 }
 
 /**

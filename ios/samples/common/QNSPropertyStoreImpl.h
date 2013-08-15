@@ -18,15 +18,10 @@
 #include "QNSPropertyStore.h"
 #include "PropertyStoreImpl.h"
 #include "NotificationServiceSampleUtil.h"
-//#include "AJNBusAttachment.h"
-//#include "alljoyn/BusAttachment.h"
-//#include <alljoyn/Status.h>
-//#include "AJNStatus.h"
-
 
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
-@property PropertyStoreImpl* propertyStoreImplHandler; //TODO: used by prepareAboutService
+@property PropertyStoreImpl* propertyStoreImplHandler;
 
 
 @end

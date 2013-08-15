@@ -21,26 +21,9 @@
 - (void)receive:(QNSNotification*) notification
 {
     NSLog(@"Calling: %@ on QNSNotificationReceiverImpl", NSStringFromSelector(_cmd));
-    //TODO: this methods should print the QNSNotification using VC
+    //Calling the delegate(VC) showQNSNotification method
     [self.ndelegate showQNSNotification:notification];
 }
 
-
-/**
-* receive a list of applications to filter by and set the filter
-* @param listOfApps
-*/
-
-//- (void)setApplications:(NSString*)listOfApps
-//{
-//    NSLog(@"calling setApplications method")
-    //void NotificationReceiverTestImpl::setApplications(qcc::String const& listOfApps) {
-    //    std::istringstream iss(listOfApps.c_str());
-    //    NSString* singleAppName;
-    //    while (std::getline(iss, singleAppName, ';')) {
-    //        //insert an element into a vector
-    //        m_Applications.push_back(singleAppName.c_str());
-    //}   
-//}
 
 @end

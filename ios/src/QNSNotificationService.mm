@@ -19,6 +19,7 @@
 @interface QNSNotificationService()
 
 @end
+
 @implementation QNSNotificationService
 
 /**
@@ -32,9 +33,10 @@
 }
 
 
-- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore :(ajn::MsgArg*) deviceId :(ajn::MsgArg*) deviceName :(ajn::MsgArg*) appId :(ajn::MsgArg*) appName; //TODO: change ajn::MsgArg
+- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore withDeviceId:(ajn::MsgArg*) deviceId andDeviceName:(ajn::MsgArg*) deviceName andAppId:(ajn::MsgArg*) appId andAppName:(ajn::MsgArg*) appName
 {
-//    self.notificationServiceHandler->getConfigData(myPropertyStore.propertyStoreImplHandler, deviceId, deviceName, appId, appName); //TODO
+    
+    //    self.notificationServiceHandler->getConfigData(myPropertyStore.propertyStoreImplHandler, deviceId, deviceName, appId, appName); //TODO INIOS-15
 }
 
 /**
@@ -45,9 +47,9 @@
  * @return NotificationSender instance
  */
 - (QNSNotificationSender *)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
-{    
-    QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];    
-    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler); 
+{
+    QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
+    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler);
     
     if (!qnsSender.senderHandler ) {
         NSLog(@"qnsSender.senderHandler is NULL");
@@ -70,11 +72,10 @@
         NSLog(@"qnsNotificationReceiver.notificationReceiverHandler in NIL");
         return ER_BAD_ARG_2;
     } else {
-    //cast AJNBussAttachment
         NotificationReceiverImpl* notificationReceiver = new NotificationReceiverImpl();
         notificationReceiver->qnsNotificationReceiverHandler=qnsNotificationReceiver;
         
-    return (self.notificationServiceHandler->initReceive(bus, notificationReceiver));
+        return (self.notificationServiceHandler->initReceive(bus, notificationReceiver));
     }
 }
 
@@ -156,7 +157,6 @@
 - (ajn::BusAttachment*)getBusAttachment
 {
     return(self.notificationServiceHandler->getBusAttachment());
-    //TODO: should i check if cpp return NULL?
 }
 
 /**

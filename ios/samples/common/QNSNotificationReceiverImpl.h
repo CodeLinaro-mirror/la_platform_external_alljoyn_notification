@@ -26,6 +26,5 @@
 @interface QNSNotificationReceiverImpl : NSObject <QNSNotificationReceiver>
 
 @property (nonatomic) id<QNSNotificationReceiverImplDelegate> ndelegate;
-//- (void)setApplications:(NSString*)listOfApps;
 
 @end
