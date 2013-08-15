@@ -37,7 +37,7 @@ void Consumer_SetupEnv(int8_t* superAgentMode)
         inputMode = atoi(value);
     if (inputMode) {
         char buf[1024];
-        printf("Please enter 1 if you want to run in SuperAgentMode. default is 0\n");
+        AJ_Printf("Please enter 1 if you want to run in SuperAgentMode. default is 0\n");
         if (AJ_GetLine(buf, 1024, stdin) != NULL) {
             if (strlen(buf)) {
                 *superAgentMode = atoi(buf);

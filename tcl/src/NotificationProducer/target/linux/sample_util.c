@@ -84,22 +84,22 @@ void GetNotificationFromUser()
     notificationContent.numAudioUrls = 0;
     notificationContent.ttl = TTL_MIN;
 
-    printf("Please enter the messageType.\n");
-    printf("Empty string or invalid input will default to 0\n");
+    AJ_Printf("Please enter the messageType.\n");
+    AJ_Printf("Empty string or invalid input will default to 0\n");
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
             notificationContent.messageType = atoi(buf);
             char stringType[8];
             sprintf(stringType, "%d", notificationContent.messageType);
             if (!(strcmp(buf, stringType) == 0)) {             //they do not match, it is not int
-                printf("Message Type is not an integer value. Defaulting to 0\n");
+                AJ_Printf("Message Type is not an integer value. Defaulting to 0\n");
                 notificationContent.messageType = 0;
             }
         }
     }
 
-    printf("Please enter the number of languages you wish to send the message in. Maximum %d\n", MAX_MSG);
-    printf("Empty string or invalid data will default to 1\n");
+    AJ_Printf("Please enter the number of languages you wish to send the message in. Maximum %d\n", MAX_MSG);
+    AJ_Printf("Empty string or invalid data will default to 1\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
@@ -113,14 +113,14 @@ void GetNotificationFromUser()
         char lang[BUF_SIZE] = "en";
         char msg[BUF_SIZE] = "Hello World";
 
-        printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
+        AJ_Printf("Please enter the message's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
                 strcpy(lang, buf);
         }
 
-        printf("Please enter the message's text in language %d. Max 499 characters, Empty string acceptable\n", i + 1);
+        AJ_Printf("Please enter the message's text in language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
@@ -131,8 +131,8 @@ void GetNotificationFromUser()
     }
     notificationContent.texts = texts;
 
-    printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n", MAX_MSG);
-    printf("Empty string or invalid data will default to 0\n");
+    AJ_Printf("Please enter the number of Custom Attributes you wish to send. Maximum %d\n", MAX_MSG);
+    AJ_Printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
@@ -146,14 +146,14 @@ void GetNotificationFromUser()
         char key[BUF_SIZE] = "key";
         char val[BUF_SIZE] = "val";
 
-        printf("Please enter the Custom Attribute key. Max 499 characters, Empty string acceptable\n");
+        AJ_Printf("Please enter the Custom Attribute key. Max 499 characters, Empty string acceptable\n");
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
                 strcpy(key, buf);
         }
 
-        printf("Please enter the Custom Attribute value. Max 499 characters, Empty string acceptable\n");
+        AJ_Printf("Please enter the Custom Attribute value. Max 499 characters, Empty string acceptable\n");
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
@@ -164,8 +164,8 @@ void GetNotificationFromUser()
     }
     notificationContent.customAttributes = customAttributes;
 
-    printf("Please enter the ttl.\n");
-    printf("Empty string input will default to 30\n");
+    AJ_Printf("Please enter the ttl.\n");
+    AJ_Printf("Empty string input will default to 30\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
@@ -173,8 +173,8 @@ void GetNotificationFromUser()
         }
     }
 
-    printf("Please enter an optional rich icon url. Max 499 characters.\n");
-    printf("Empty string will default to not setting this value\n");
+    AJ_Printf("Please enter an optional rich icon url. Max 499 characters.\n");
+    AJ_Printf("Empty string will default to not setting this value\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
@@ -182,8 +182,8 @@ void GetNotificationFromUser()
     }
     notificationContent.richIconUrl = richIconUrl;
 
-    printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n", MAX_MSG);
-    printf("Empty string or invalid data will default to 0\n");
+    AJ_Printf("Please enter the number of rich audio urls you wish to send. Maximum %d\n", MAX_MSG);
+    AJ_Printf("Empty string or invalid data will default to 0\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf)) {
@@ -197,14 +197,14 @@ void GetNotificationFromUser()
         char lang[1024] = "en";
         char url[1024] = "http://myAudioUrl.wv";
 
-        printf("Please enter the url's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
+        AJ_Printf("Please enter the url's language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
                 strcpy(lang, buf);
         }
 
-        printf("Please enter the url in language %d. Max 499 characters, Empty string acceptable\n", i + 1);
+        AJ_Printf("Please enter the url in language %d. Max 499 characters, Empty string acceptable\n", i + 1);
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf))
@@ -215,8 +215,8 @@ void GetNotificationFromUser()
     }
     notificationContent.richAudioUrls = richAudioUrls;
 
-    printf("Please enter an optional icon object path. Max 499 characters.\n");
-    printf("Empty string will default to not setting this value\n");
+    AJ_Printf("Please enter an optional icon object path. Max 499 characters.\n");
+    AJ_Printf("Empty string will default to not setting this value\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
@@ -224,8 +224,8 @@ void GetNotificationFromUser()
     }
     notificationContent.richIconObjectPath = richIconObjectPath;
 
-    printf("Please enter an optional audio object path. Max 499 characters.\n");
-    printf("Empty string will default to not setting this value\n");
+    AJ_Printf("Please enter an optional audio object path. Max 499 characters.\n");
+    AJ_Printf("Empty string will default to not setting this value\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
@@ -233,8 +233,8 @@ void GetNotificationFromUser()
     }
     notificationContent.richAudioObjectPath = richAudioObjectPath;
 
-    printf("Please enter an optional control panel service object path. Max 499 characters.\n");
-    printf("Empty string will default to not setting this value\n");
+    AJ_Printf("Please enter an optional control panel service object path. Max 499 characters.\n");
+    AJ_Printf("Empty string will default to not setting this value\n");
 
     if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
         if (strlen(buf))
@@ -265,15 +265,15 @@ void PossiblyDeleteNotification(uint16_t isMessageTime)
     if (isMessageTime == 1) {
         uint16_t delMsgType;
         char buf[BUF_SIZE];
-        printf("Please enter 0-2 to select message type you want to delete.\n");
-        printf("Empty string or invalid input will default to not sending delete message\n");
+        AJ_Printf("Please enter 0-2 to select message type you want to delete.\n");
+        AJ_Printf("Empty string or invalid input will default to not sending delete message\n");
 
         if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
             if (strlen(buf)) {
                 AJ_Status status = AJ_OK;
                 delMsgType = atoi(buf);
                 status = DeleteLastMsg(delMsgType);
-                printf("Delete Last Message Type: %d returned: '%s'\n\n", delMsgType, AJ_StatusText(status));
+                AJ_Printf("Delete Last Message Type: %d returned: '%s'\n\n", delMsgType, AJ_StatusText(status));
             }
         }
     }
