@@ -126,8 +126,10 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(msg, buf);
         }
-        asprintf((char**)&texts[i].key, "%s", lang);
-        asprintf((char**)&texts[i].value, "%s", msg);
+        if (asprintf((char**)&texts[i].key, "%s", lang)==-1)
+            break;
+        if (asprintf((char**)&texts[i].value, "%s", msg)==-1)
+            break;
     }
     notificationContent.texts = texts;
 
@@ -159,8 +161,10 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(val, buf);
         }
-        asprintf((char**)&customAttributes[i].key, "%s", key);
-        asprintf((char**)&customAttributes[i].value, "%s", val);
+        if (asprintf((char**)&customAttributes[i].key, "%s", key)==-1)
+            break;
+        if (asprintf((char**)&customAttributes[i].value, "%s", val)==-1)
+            break;
     }
     notificationContent.customAttributes = customAttributes;
 
@@ -210,8 +214,10 @@ void GetNotificationFromUser()
             if (strlen(buf))
                 strcpy(url, buf);
         }
-        asprintf((char**)&richAudioUrls[i].key, "%s", lang);
-        asprintf((char**)&richAudioUrls[i].value, "%s", url);
+        if (asprintf((char**)&richAudioUrls[i].key, "%s", lang)==-1)
+            break;
+        if (asprintf((char**)&richAudioUrls[i].value, "%s", url)==-1)
+            break;
     }
     notificationContent.richAudioUrls = richAudioUrls;
 
