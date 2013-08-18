@@ -49,7 +49,6 @@ static const uint16_t TTL_MAX = 43200;
 - (void)showProducerElements:(BOOL) pFlag;
 - (void)showConsumerElements:(BOOL) pFlag;
 - (bool)textFieldIsValid:(NSString *) txt;
-- (NSString*)revertMessageType:(QNSNotificationMessageType) qMsgType;
 - (NSString*)convertToLangCode:(NSString*)value;
 - (NSString*)revertLangCode:(NSString*)code;
 - (void)showQNSNotification:(QNSNotification *)qnsNotification;
