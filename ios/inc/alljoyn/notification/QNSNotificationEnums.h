@@ -17,6 +17,9 @@
 #ifndef QNSNOTIFICATIONENUMS_H_
 #define QNSNOTIFICATIONENUMS_H_
 
+/**
+ QNSNotificationEnums class overview
+ */
 @interface QNSNotificationEnums : NSObject
 
 /**

@@ -20,6 +20,9 @@
 #import "QNSPropertyStoreImpl.h"
 #import "QNSConvertUtil.h"
 
+/**
+ QNSNotificationServiceSampleUtil class overview
+ */
 @interface QNSNotificationServiceSampleUtil : NSObject
 
 /**

@@ -16,11 +16,13 @@
 
 #ifndef QNSNOTIFICATIONRECEIVER_H_
 #define QNSNOTIFICATIONRECEIVER_H_
-
 #import <Foundation/Foundation.h>
 #include "NotificationReceiver.h"
 #include "QNSNotification.h"
 
+/**
+ QNSNotificationReceiver class overview
+ */
 @protocol QNSNotificationReceiver <NSObject>
 
 /**

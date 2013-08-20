@@ -22,9 +22,15 @@
 #include "QNSNotification.h"
 #include "QNSPropertyStore.h"
 
-
+/**
+ QNSNotificationSender class overview
+ */
 @interface QNSNotificationSender : NSObject
 
+///---------------------
+/// @name Properties
+///---------------------
+/** cpp NotificationSender Handler*/
 @property ajn::services::NotificationSender* senderHandler;
 
 

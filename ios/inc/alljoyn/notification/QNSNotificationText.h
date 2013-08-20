@@ -17,10 +17,19 @@
 #import <Foundation/Foundation.h>
 #include "NotificationText.h"
 
+/**
+ QNSNotificationText class overview
+ */
 @interface QNSNotificationText : NSObject
 
+///---------------------
+/// @name Properties
+///---------------------
+/** cpp notificationText Handler*/
 @property ajn::services::NotificationText* notificationTextHandler;
+/** The notification language*/
 @property (nonatomic, strong) NSString* language;
+/** The notification text*/
 @property (nonatomic, strong) NSString* text;
 
 - (QNSNotificationText*)initWithLang:(NSString*) language andText:(NSString*) text;

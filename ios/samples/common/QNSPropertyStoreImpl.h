@@ -19,9 +19,15 @@
 #include "PropertyStoreImpl.h"
 #include "NotificationServiceSampleUtil.h"
 
+/**
+ QNSPropertyStoreImpl class overview
+ */
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 
+///---------------------
+/// @name Properties
+///---------------------
+/** cpp propertyStoreImpl Handler */
 @property PropertyStoreImpl* propertyStoreImplHandler;
-
 
 @end

@@ -143,7 +143,8 @@
 
 /**
  * Get the map of customAttributes
- * @return customAttributes
+@return customAttributes
+ @bug INIOS-12 use ConvertUtil
  */
 - (NSMutableDictionary*)getCustomAttributes
 {

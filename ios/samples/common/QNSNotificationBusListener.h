@@ -18,12 +18,25 @@
 #include "alljoyn/Session.h"
 #import "NotificationBusListener.h"
 
-@interface QNSNotificationBusListener : NSObject
-@property NotificationBusListener* notificationBusListenerHandler; 
-
 /**
- * Constructor of NotificationBusListener
- * @param sessionPort
+ QNSNotificationBusListener class overview
+ */
+@interface QNSNotificationBusListener : NSObject
+
+///---------------------
+/// @name Properties
+///---------------------
+/** cpp notificationBusListener Handler*/
+@property NotificationBusListener* notificationBusListenerHandler;
+
+
+///---------------------
+/// @name Initialization
+///---------------------
+/**
+ Designated initializer
+ Creates a NotificationBusListener object by creating the NotificationBusListener handler and populating it's variables with the given parameters
+ @param sessionPort session port
  */
 - (id)init;
 

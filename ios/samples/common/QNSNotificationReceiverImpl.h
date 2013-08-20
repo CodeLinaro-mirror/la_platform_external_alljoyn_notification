@@ -17,6 +17,9 @@
 #include "NotificationReceiverImpl.h"
 #import "QNSNotificationReceiver.h"
 
+/**
+ QNSNotificationReceiverImplDelegate class overview
+ */
 @protocol QNSNotificationReceiverImplDelegate <NSObject>
 
 - (void)showQNSNotification:(QNSNotification*) qnsNotification;
@@ -25,6 +28,10 @@
 
 @interface QNSNotificationReceiverImpl : NSObject <QNSNotificationReceiver>
 
+///---------------------
+/// @name Properties
+///---------------------
+/** QNSNotificationReceiverImplDelegate */
 @property (nonatomic) id<QNSNotificationReceiverImplDelegate> ndelegate;
 
 @end

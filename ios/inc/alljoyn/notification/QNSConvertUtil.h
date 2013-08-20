@@ -17,7 +17,9 @@
 #import <Foundation/Foundation.h>
 #include "qcc/String.h"
 
-
+/**
+ QNSConvertUtil class overview
+ */
 @interface QNSConvertUtil : NSObject
 + (qcc::String)convertNSStringToQCCString:(NSString*) nsstring;
 + (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring;

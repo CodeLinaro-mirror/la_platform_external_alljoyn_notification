@@ -17,37 +17,55 @@
 #import <Foundation/Foundation.h>
 #include "RichAudioUrl.h"
 
+/**
+QNSRichAudioUrl class stores RichAudio urls, a url per language
+ */
 @interface QNSRichAudioUrl : NSObject
+
+///---------------------
+/// @name Properties
+///---------------------
+/** cpp richAudioUrlHandler */
 @property ajn::services::RichAudioUrl* richAudioUrlHandler;
 
+#pragma mark – Initializers
+///---------------------
+/// @name Initialization
+///---------------------
+
 /**
- * Constructor for RichAudioUrl
- * @param language Language of Audio Content
- * @param text     Text of Audio Content
+ Designated initializer - Returns a QNSRichAudioUrl object by a given parameters.
+ @param language Language of Audio Content
+ @param url URL for Audio Content
  */
 - (QNSRichAudioUrl*)initRichAudioUrlWithLang:(NSString*) language andUrl:(NSString*) url;
 
+#pragma mark – Setters/Getters
+///---------------------
+/// @name Setters/Getters
+///---------------------
+
 /**
- * Set Language for Audio Content
- * @param language
+ Set Language for Audio Content
+ @param language Language of Audio Content
  */
 - (void)setLanguage:(NSString*) language;
 
 /**
- * Get Language for Audio Content
- * @return language
+ Get Language for Audio Content
+ @return Language of Audio Content
  */
 - (NSString*)getLanguage;
 
 /**
- * Set URL for Audio Content
- * @param url
+ Set URL for Audio Content
+ @param url URL for Audio Content
  */
 - (void)setUrl: (NSString*)url;
 
 /**
- * Get URL for Audio Content
- * @return url
+ Get URL for Audio Content
+ @return URL for Audio Content
  */
 - (NSString*)getUrl;
 
