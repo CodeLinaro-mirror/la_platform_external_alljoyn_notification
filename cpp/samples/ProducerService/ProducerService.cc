@@ -259,14 +259,14 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
                 std::cout << "Enter in a object path for rich audio or press 'enter' to use default:" << std::endl;
                 state = SetRichAudioObjectPath;
             } else {
-                std::cout << "Do you want to enter a control panel serbice object path? (press 'y' for yes or anything else for no)" << std::endl;
+                std::cout << "Do you want to enter a control panel service object path? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForControlPanelServiceObjectPath;
             }
             break;
 
         case SetRichAudioObjectPath:
             richAudioObjectPath = input.length() ? input.c_str() : defaultRichAudioObjectPath;
-            std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+            std::cout << "Do you want to enter a control panel service object path? (press 'y' for yes or anything else for no)" << std::endl;
             state = CheckForControlPanelServiceObjectPath;
             break;
 
