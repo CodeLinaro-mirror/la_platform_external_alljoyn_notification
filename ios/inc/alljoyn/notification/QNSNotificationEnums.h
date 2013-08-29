@@ -18,14 +18,14 @@
 #define QNSNOTIFICATIONENUMS_H_
 
 /**
- QNSNotificationEnums class overview
+ QNSNotificationEnums class
  */
 @interface QNSNotificationEnums : NSObject
 
 /**
- * @name DBus RequestStatus return values
+ * @constant QNSNotificationMessageType DBus request status return values
  */
-typedef enum {
+typedef enum { //TODO appledoc enum
     EMERGENCY = 0,            //!< EMERGENCY - Urgent Message
     WARNING = 1,              //!< WARNING  - Warning Message
     INFO = 2,                     //!< INFO - Informational Message
@@ -33,6 +33,11 @@ typedef enum {
     UNSET = 4
 } QNSNotificationMessageType;
 
+/**
+ Convet QNSNotificationMessageType to an NSString format
+ @param qnsNMessageType DBus request status
+ @return message type in an NSString format(Capital letters)
+ */
 + (NSString*)qnsNMessageTypeToString:(QNSNotificationMessageType) qnsNMessageType;
 
 @end

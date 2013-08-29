@@ -18,7 +18,7 @@
 #import "QNSNotificationReceiver.h"
 
 /**
- QNSNotificationReceiverImplDelegate class overview
+ QNSNotificationReceiverImplDelegate class
  */
 @protocol QNSNotificationReceiverImplDelegate <NSObject>
 

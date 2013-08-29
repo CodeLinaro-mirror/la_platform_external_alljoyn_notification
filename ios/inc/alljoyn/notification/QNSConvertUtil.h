@@ -18,11 +18,39 @@
 #include "qcc/String.h"
 
 /**
- QNSConvertUtil class overview
- */
+* QNSConvertUtil class includes string convert methods
+*/
 @interface QNSConvertUtil : NSObject
+
+///---------------------
+/// @name Class methods
+///---------------------
+
+/**
+* Convert NSString to qcc::String
+* @param nsstring String from type NSString
+* @return qcc::String
+*/
 + (qcc::String)convertNSStringToQCCString:(NSString*) nsstring;
-+ (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring;
+
+/**
+ * Convert qcc::String to NSString
+ * @param qccstring String from type qcc::String
+ * @return NSString
+ */
++ (NSString*)convertQCCStringtoNSString:(qcc::String) qccstring;
+
+/**
+ * Convert NSString to const char
+ * @param nsstring String from type NSString
+ * @return const char
+ */
 + (const char*)convertNSStringToConstChar:(NSString*) nsstring;
+
+/**
+ * Convert const char to NSString
+ * @param constchar const char
+ * @return NSString 
+ */
 + (NSString*)convertConstCharToNSString:(const char *) constchar;
 @end

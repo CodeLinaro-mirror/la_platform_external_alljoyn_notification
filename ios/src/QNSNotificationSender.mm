@@ -30,11 +30,10 @@
 /**
  * Send notification
  * @param notification
- * @param ttl
- * @return
+ * @param ttl message ttl
+ * @return status
  */
-- (QStatus)send:(QNSNotification*) qnsNotification
-            :(uint16_t) ttl
+- (QStatus)send:(QNSNotification*) qnsNotification :(uint16_t) ttl
 {
     NSLog(@"calling cpp send");
     return (self.senderHandler->send(*qnsNotification.notificationHandler, ttl));
@@ -43,7 +42,7 @@
 /**
  * Delete last message that was sent with given MessageType
  * @param messageType MessageType of message to be deleted
- * @return success/failure
+ * @return status
  */
 - (QStatus)deleteLastMsg:(QNSNotificationMessageType)messageType
 {

@@ -44,7 +44,7 @@
  */
 - (NSString*)getLanguage
 {
-    return ([QNSConvertUtil convertQCCStringtoNSStringTo:(self.richAudioUrlHandler->getLanguage())]);
+    return ([QNSConvertUtil convertQCCStringtoNSString:(self.richAudioUrlHandler->getLanguage())]);
 }
 
 /**
@@ -62,7 +62,7 @@
  */
 - (NSString*)getUrl
 {
-    return ([QNSConvertUtil convertQCCStringtoNSStringTo:(self.richAudioUrlHandler->getUrl())]);
+    return ([QNSConvertUtil convertQCCStringtoNSString:(self.richAudioUrlHandler->getUrl())]);
 }
 
 @end

@@ -25,7 +25,7 @@
 #include "QNSNotificationText.h"
 
 /**
- QNSNotification class overview
+ QNSNotification class
  */
 
 @interface QNSNotification : NSObject
@@ -33,7 +33,7 @@
 ///---------------------
 /// @name Properties
 ///---------------------
-/** cpp notificationHandler */
+/** notificationHandler */
 @property ajn::services::Notification* notificationHandler;
 
 /** Temporary array to hold incoming QNSNotificationText objects */

@@ -25,7 +25,7 @@ QNSRichAudioUrl class stores RichAudio urls, a url per language
 ///---------------------
 /// @name Properties
 ///---------------------
-/** cpp richAudioUrlHandler */
+/** richAudioUrlHandler */
 @property ajn::services::RichAudioUrl* richAudioUrlHandler;
 
 #pragma mark – Initializers

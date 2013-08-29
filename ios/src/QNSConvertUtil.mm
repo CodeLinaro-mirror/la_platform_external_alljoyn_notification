@@ -23,7 +23,7 @@
     return ((qcc::String)[nsstring UTF8String]);
 }
 
-+ (NSString*)convertQCCStringtoNSStringTo:(qcc::String) qccstring
++ (NSString*)convertQCCStringtoNSString:(qcc::String) qccstring
 {
     return ([NSString stringWithUTF8String:(qccstring.c_str())]);
 }

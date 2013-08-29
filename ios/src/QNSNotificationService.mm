@@ -65,7 +65,7 @@
  * @param notificationReceiver
  * @return status
  */
-- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver
+- (QStatus)startReceive:(ajn::BusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver
 {
     if (!qnsNotificationReceiver)
     {

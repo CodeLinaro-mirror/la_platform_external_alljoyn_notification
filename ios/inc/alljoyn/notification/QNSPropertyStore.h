@@ -43,9 +43,7 @@ typedef enum {
 } QNSFilter;
 
 #pragma mark – Protocol methods
-///---------------------
-/// @name Protocol methods
-///---------------------
+
 /**
  Calls Reset() implemented only for  ConfigService
  @return status
@@ -60,6 +58,7 @@ typedef enum {
  @return status
  */
 - (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg&) all;
+
 /**
  Update properties method
  @param name name of the property
@@ -68,6 +67,7 @@ typedef enum {
  @return status
  */
 - (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn::MsgArg*)value;
+
 /**
  Delete property method
  @param name name of the property

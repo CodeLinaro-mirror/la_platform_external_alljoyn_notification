@@ -22,14 +22,15 @@
 #include "QNSPropertyStoreImpl.h"
 
 /**
- QNSNotificationService class overview
+ QNSNotificationService class
  */
 @interface QNSNotificationService : NSObject
 
 ///---------------------
 /// @name Properties
 ///---------------------
-/** cpp notificationService Handler*/
+
+/** notificationService Handler*/
 @property ajn::services::NotificationService* notificationServiceHandler;
 
 /**
@@ -43,9 +44,9 @@
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
- * @param bus
- * @param store
- * @return NotificationSender instance
+ @param bus ajn bus
+ @param store property store
+ @return NotificationSender instance
  */
 
 - (QNSNotificationSender*)startSend:(ajn::BusAttachment* )bus :(QNSPropertyStoreImpl*)store;
@@ -53,11 +54,11 @@
 /**
  * Initialize Consumer side via Transport.
  * Set NotificationReceiver to given receiver
- * @param bus
- * @param notificationReceiver
+ * @param bus ajn bus
+ * @param notificationReceiver notification receiver
  * @return status
  */
-- (QStatus)startReceive:(ajn::BusAttachment*)bus :(id<QNSNotificationReceiver>)qnsNotificationReceiver;
+- (QStatus)startReceive:(ajn::BusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver;
 
 /**
  * Stops sender but leaves bus and other objects alive

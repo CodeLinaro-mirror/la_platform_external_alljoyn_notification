@@ -21,7 +21,7 @@
 #import "QNSConvertUtil.h"
 
 /**
- QNSNotificationServiceSampleUtil class overview
+ QNSNotificationServiceSampleUtil class
  */
 @interface QNSNotificationServiceSampleUtil : NSObject
 

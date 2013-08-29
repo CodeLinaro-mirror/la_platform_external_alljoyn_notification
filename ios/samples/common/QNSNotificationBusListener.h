@@ -19,14 +19,16 @@
 #import "NotificationBusListener.h"
 
 /**
- QNSNotificationBusListener class overview
+* QNSNotificationBusListener class
  */
 @interface QNSNotificationBusListener : NSObject
 
 ///---------------------
 /// @name Properties
 ///---------------------
-/** cpp notificationBusListener Handler*/
+/** 
+* notificationBusListener handler
+ */
 @property NotificationBusListener* notificationBusListenerHandler;
 
 
@@ -34,30 +36,32 @@
 /// @name Initialization
 ///---------------------
 /**
- Designated initializer
- Creates a NotificationBusListener object by creating the NotificationBusListener handler and populating it's variables with the given parameters
- @param sessionPort session port
- */
+* Designated initializer
+* Creates a QNSNotificationBusListener object and setting a NotificationBusListener handler 
+*/
 - (id)init;
 
+///---------------------
+/// @name Instance methods
+///---------------------
 /**
- * AcceptSessionJoiner - Receive request to join session and decide whether to accept it or not
- * @param sessionPort - the port of the request
- * @param joiner - the name of the joiner
- * @param opts - the session options
- * @return true/false
+ * AcceptSessionJoiner - receive request to join session and decide whether to accept it or not.
+ * @param sessionPort The port of the request
+ * @param joiner The name of the joiner
+ * @param opts The session options
+ * @return true - if the join session was accepted, otherwise - false.
  */
 - (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts;
 
 /**
  * Set the Value of the SessionPort associated with this SessionPortListener
- * @param sessionPort
+ * @param sessionPort session port
  */
 - (void)setSessionPort:(uint16_t) sessionPort;
 
 /**
  * Get the SessionPort of the listener
- * @return
+ * @return The SessionPort of the listener
  */
 - (uint16_t)getSessionPort;
 

@@ -21,7 +21,7 @@
 #include "QNSNotificationReceiverImpl.h"
 
 /**
- NotificationReceiverImpl class overview
+ NotificationReceiverImpl class
  */
 
 //This class is based on NotificationReceiverTestImpl

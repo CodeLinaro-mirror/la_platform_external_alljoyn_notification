@@ -675,7 +675,7 @@ int notificationCnt = 0;
     
     /* call "initReceive" */
     NSLog(@"calling startReceive");
-    status = [conService startReceive:self.busAttachment :Receiver];
+    status = [conService startReceive:self.busAttachment withReceiver:Receiver];
     if (status != ER_OK) {
         NSLog(@"Could not initialize receiver.");
         exit(1);

@@ -42,7 +42,7 @@
  */
 - (NSString*)getLanguage
 {
-//    return ([QNSConvertUtil  convertQCCStringtoNSStringTo:(self.notificationTextHandler->getLanguage())]);
+//    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getLanguage())]);
     return self.language;
 }
 
@@ -62,7 +62,7 @@
  */
 - (NSString*)getText
 {
-//    return ([QNSConvertUtil  convertQCCStringtoNSStringTo:(self.notificationTextHandler->getText())]);
+//    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getText())]);
     return self.text;
 }
 @end

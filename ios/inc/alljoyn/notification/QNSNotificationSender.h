@@ -23,36 +23,42 @@
 #include "QNSPropertyStore.h"
 
 /**
- QNSNotificationSender class overview
+ QNSNotificationSender class
  */
 @interface QNSNotificationSender : NSObject
 
 ///---------------------
 /// @name Properties
 ///---------------------
-/** cpp NotificationSender Handler*/
+/** NotificationSender Handler*/
 @property ajn::services::NotificationSender* senderHandler;
 
+///---------------------
+/// @name Initialization
+///---------------------
 
 /**
- * Constructor for NotificationSenderImpl
- * @param propertyStore
+ * Designated initializer
+ * @param propertyStore property store
  */
 - (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*) propertyStore;
 
+///---------------------
+/// @name Instance methods
+///---------------------
+
 /**
  * Send notification
- * @param notification
- * @param ttl
- * @return
+ * @param qnsNotification `qnsNotification` object
+ * @param ttl message ttl
+ * @return status
  */
-- (QStatus)send:(QNSNotification*) qnsNotification
-: (uint16_t ) ttl;
+- (QStatus)send:(QNSNotification*) qnsNotification :(uint16_t) ttl;
 
 /**
  * Delete last message that was sent with given MessageType
  * @param messageType MessageType of message to be deleted
- * @return success/failure
+ * @return status
  */
 - (QStatus)deleteLastMsg:(QNSNotificationMessageType) messageType;
 
