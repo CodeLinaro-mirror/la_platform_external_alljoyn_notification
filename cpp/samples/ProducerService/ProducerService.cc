@@ -38,11 +38,12 @@ using namespace ajn;
 using namespace services;
 using namespace qcc;
 
-NotificationService* prodService;
-SampleLogger* myLogger;
-BusAttachment* bus;
-NotificationBusListener* notificationBusListener;
-PropertyStoreImpl* propertyStoreImpl;
+NotificationService* prodService = 0;
+SampleLogger* myLogger = 0;
+BusAttachment* bus = 0;
+NotificationBusListener* notificationBusListener = 0;
+PropertyStoreImpl* propertyStoreImpl = 0;
+NotificationSender* Sender = 0;
 
 enum states {
     BeginNewNotification,
@@ -313,6 +314,8 @@ void cleanup()
     if (myLogger)
         delete myLogger;
 #endif
+    if (Sender)
+        delete Sender;
     NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
     if (notificationBusListener)
         delete notificationBusListener;
@@ -387,7 +390,7 @@ int main()
             std::cout << "Could not register bus object." << std::endl;
             return 1;
         }
-        NotificationSender* Sender = prodService->initSend(bus, propertyStoreImpl);
+        Sender = prodService->initSend(bus, propertyStoreImpl);
         if (!Sender) {
             std::cout << "Could not initialize the sender" << std::endl;
             continue;
@@ -416,6 +419,12 @@ int main()
         }
 
         std::cout << "Notification sent " << std::endl;
+
+        prodService->shutdownSender();
+        if (Sender) {
+            delete Sender;
+            Sender = 0;
+        }
 
         NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
         if (propertyStoreImpl) {
