@@ -44,8 +44,6 @@ class NotificationService {
      */
     ~NotificationService();
 
-    void getConfigData(ajn::services::PropertyStore* myPropertyStore,
-                       ajn::MsgArg* deviceId, ajn::MsgArg*  deviceName, ajn::MsgArg*  appId, ajn::MsgArg* appName);
     /**
      *  Initialize Producer side via Transport. Create and
      *  return NotificationSender.
