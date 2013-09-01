@@ -313,8 +313,12 @@ bool shutdownReceiver(std::map<qcc::String, qcc::String>& params)
 bool deleteLastMsg(std::map<qcc::String, qcc::String>& params)
 {
     NotificationMessageType deleteMessageType = (NotificationMessageType)atoi(params["type"].c_str());
-    Sender->deleteLastMsg(deleteMessageType);
-    std::cout << "Deleting last message of type " << params["type"].c_str() << std::endl;
+    QStatus status = Sender->deleteLastMsg(deleteMessageType);
+    if (status != ER_OK) {
+        std::cout << "Could not delete the message successfully" << std::endl;
+        return false;
+    }
+    std::cout << "Deleted last message of type " << params["type"].c_str() << std::endl;
     return true;
 }
 
