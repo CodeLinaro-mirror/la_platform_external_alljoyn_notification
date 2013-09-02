@@ -67,18 +67,22 @@ PropertyStoreImpl* NotificationServiceSampleUtil::preparePropertyStore(qcc::Stri
         appId.push_back(((p - chars) << 4) | (q - chars));
     }
 
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DefaultLanguage",
-                                                               PropertyStoreProperty("DefaultLanguage", MsgArg("s", DEFAULT_LANGUAGE.c_str()))));
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("SupportedLanguages",
-                                                               PropertyStoreProperty("SupportedLanguages", MsgArg("as", 1, SUPPORTED_LANGUAGES))));
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DeviceName",
-                                                               PropertyStoreProperty("DeviceName", MsgArg("s", deviceName.c_str()))));
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("DeviceId",
-                                                               PropertyStoreProperty("DeviceId", MsgArg("s", deviceId.c_str()))));
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("AppId",
-                                                               PropertyStoreProperty("AppId", MsgArg("ay", appId.size(), appId.c_str()))));
-    data.insert(std::pair<qcc::String, PropertyStoreProperty> ("AppName",
-                                                               PropertyStoreProperty("AppName", MsgArg("s", appName.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("DefaultLanguage", PropertyStoreProperty("DefaultLanguage", MsgArg("s", DEFAULT_LANGUAGE.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("SupportedLanguages", PropertyStoreProperty("SupportedLanguages", MsgArg("as", 1, SUPPORTED_LANGUAGES))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("DeviceName", PropertyStoreProperty("DeviceName", MsgArg("s", deviceName.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("DeviceId", PropertyStoreProperty("DeviceId", MsgArg("s", deviceId.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("AppId", PropertyStoreProperty("AppId", MsgArg("ay", appId.size(), appId.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("AppName", PropertyStoreProperty("AppName", MsgArg("s", appName.c_str()))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("Manufacturer", PropertyStoreProperty("Manufacturer", MsgArg("s", "Company"))));
+    data.insert(std::pair<qcc::String, PropertyStoreProperty>
+                    ("ModelNumber", PropertyStoreProperty("ModelNumber", MsgArg("s", "Wxfy388i"))));
 
     PropertyStoreImpl* propertyStoreImpl = new PropertyStoreImpl(data);
     return (propertyStoreImpl);
