@@ -15,18 +15,18 @@
  ******************************************************************************/
 
 #import "ViewController.h"
-#import "QNSNotificationService.h"  //Must?
 #import "SampleLogger.h"
-#import "QNSNotificationText.h"
+#import "BusAttachment.h"
 #import "PickerViewController.h"
+#import "QNSNotificationText.h"
+#import "QNSNotificationService.h"  //Must?
 #import "QNSNotificationReceiverImpl.h"
-#import "QNSPropertyStoreImpl.h"
-//#import "NotificationServiceSampleUtil.h"
 #import "QNSNotificationServiceSampleUtil.h"
 #import "QNSNotification.h"
 #import "QNSNotificationReceiver.h"
 #import "QNSNotificationReceiverImpl.h"
-#import "BusAttachment.h"
+#import "QNSPropertyStoreImpl.h"
+#import "QNSPasswordManager.h"
 
 #define APP_NAME "testappName"
 #define APP_ID "2826752ae35c416a82bcef272c55eace"
@@ -642,11 +642,9 @@ int notificationCnt = 0;
     // Initialize Service object and send it Notification Receiver object
     conService = [[QNSNotificationService alloc] init];
     
-    //TODO INIOS-6 set Daemon passowrd only for bundled app -
-    //#ifdef QCC_USING_BD
-    //    PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
-    //#endif
-    
+    /* Set Credentials */
+    [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
+
     /* Set Logger */
     [self setLogger:conService];
     
