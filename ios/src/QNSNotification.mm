@@ -63,18 +63,18 @@
 {
     self.notificationHandler = new ajn::services::Notification::Notification(messageId,
                                                                              [self convertQNSNMessageType:(messageType)],
-                                                                             [deviceId UTF8String],
-                                                                             [deviceName UTF8String],
-                                                                             [appId UTF8String],
-                                                                             [appName UTF8String],
-                                                                             [sender UTF8String],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(deviceId)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(deviceName)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(appId)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(appName)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(sender)],
                                                                              [self convertQNSCustomAttributes:(customAttributes)],
                                                                              [self convertQNSNotificationText:(notificationText)],
-                                                                             [richIconUrl UTF8String],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(richIconUrl)],
                                                                              [self convertQNSRichAudioUrl:(richAudioUrl)],
-                                                                             [richIconObjectPath UTF8String],
-                                                                             [richAudioObjectPath UTF8String],
-                                                                             [controlPanelServiceObjectPath UTF8String]);
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(richIconObjectPath)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(richAudioObjectPath)],
+                                                                             [QNSConvertUtil convertNSStringToConstChar:(controlPanelServiceObjectPath)]);
     //    [self createQnsNotificationTextArray ];
     return self;
 }
@@ -143,8 +143,7 @@
 
 /**
  * Get the map of customAttributes
-@return customAttributes
- @bug INIOS-12 use ConvertUtil
+ @return customAttributes
  */
 - (NSMutableDictionary*)getCustomAttributes
 {
@@ -159,8 +158,7 @@
     for(cIt=customAttributesMap.begin(); cIt!=customAttributesMap.end(); ++cIt)
     {
         //insert key/value into the dictionary
-        //TODO - INIOS-12 use ConvertUtil
-        [customAttributesDictionary setValue:([NSString stringWithUTF8String:((cIt->second).c_str())]) forKey:([NSString stringWithUTF8String:((cIt->first).c_str())])];
+        [customAttributesDictionary setValue:([QNSConvertUtil convertConstCharToNSString:((cIt->second).c_str())]) forKey:([QNSConvertUtil convertConstCharToNSString:((cIt->first).c_str())])];
     }
     return customAttributesDictionary;
 }
@@ -316,7 +314,7 @@
  */
 - (void)setAppId:(NSString*) appId
 {
-    self.notificationHandler->setAppId([appId UTF8String]);
+    self.notificationHandler->setAppId([QNSConvertUtil convertNSStringToConstChar:(appId)]);
 }
 
 /**
@@ -325,7 +323,7 @@
  */
 - (void)setAppName:(NSString*) appName
 {
-    self.notificationHandler->setAppName([appName UTF8String]);
+    self.notificationHandler->setAppName([QNSConvertUtil convertNSStringToConstChar:(appName)]);
 }
 
 /**
@@ -335,7 +333,7 @@
 - (void)setControlPanelServiceObjectPath:(NSString*) controlPanelServiceObjectPath
 {
     NSLog(@"setControlPanelServiceObjectPath");
-    self.notificationHandler->setControlPanelServiceObjectPath([controlPanelServiceObjectPath UTF8String]);
+    self.notificationHandler->setControlPanelServiceObjectPath([QNSConvertUtil convertNSStringToConstChar:(controlPanelServiceObjectPath)]);
 }
 
 /**
@@ -353,7 +351,7 @@
  */
 - (void)setDeviceId:(NSString*) deviceId
 {
-    self.notificationHandler->setDeviceId([deviceId UTF8String]);
+    self.notificationHandler->setDeviceId([QNSConvertUtil convertNSStringToConstChar:(deviceId)]);
 }
 
 /**
@@ -362,7 +360,7 @@
  */
 - (void)setDeviceName:(NSString*) deviceName
 {
-    self.notificationHandler->setDeviceName([deviceName UTF8String]);
+    self.notificationHandler->setDeviceName([QNSConvertUtil convertNSStringToConstChar:(deviceName)]);
 }
 
 /**
@@ -389,7 +387,7 @@
  */
 - (void)setRichIconUrl:(NSString*) richIconUrl
 {
-    self.notificationHandler->setRichIconUrl([richIconUrl UTF8String]);
+    self.notificationHandler->setRichIconUrl([QNSConvertUtil convertNSStringToConstChar:(richIconUrl)]);
 }
 
 /**
@@ -398,7 +396,7 @@
  */
 - (void)setRichIconObjectPath:(NSString*) richIconObjectPath
 {
-    self.notificationHandler->setRichIconObjectPath([richIconObjectPath UTF8String]);
+    self.notificationHandler->setRichIconObjectPath([QNSConvertUtil convertNSStringToConstChar:(richIconObjectPath)]);
 }
 
 /**
@@ -407,7 +405,7 @@
  */
 - (void)setRichAudioObjectPath:(NSString*) richAudioObjectPath
 {
-    self.notificationHandler->setRichAudioObjectPath([richAudioObjectPath UTF8String]);
+    self.notificationHandler->setRichAudioObjectPath([QNSConvertUtil convertNSStringToConstChar:(richAudioObjectPath)]);
 }
 
 /**
@@ -416,7 +414,7 @@
  */
 - (void)setSender:(NSString *) sender
 {
-    self.notificationHandler->setSender([sender UTF8String]);
+    self.notificationHandler->setSender([QNSConvertUtil convertNSStringToConstChar:(sender)]);
 }
 
 
@@ -436,12 +434,12 @@
 - (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
 {
     std::map<qcc::String, qcc::String> nmap;
-    NSEnumerator *enumerator = [qnsCustomAttributes keyEnumerator]; //must i use  NSFastEnumeration?
+    NSEnumerator *enumerator = [qnsCustomAttributes keyEnumerator]; //use  NSFastEnumeration?
     id key;
     while ((key = [enumerator nextObject])) {
         /* put key and value in the map */
 //        nmap.insert(std::make_pair([key UTF8String],[[qnsCustomAttributes objectForKey:(key)] UTF8String]));
-        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));  //TODO - INIOS-12 use ConvertUtil
+        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));
     }
     return nmap;
 }
@@ -501,10 +499,10 @@
         
         
         qcc::String cppl = ntVect.at(i).getLanguage();
-        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
+        NSString * ocl = [QNSConvertUtil convertConstCharToNSString:(cppl.c_str())];
         [qnsNt setLanguage:ocl];
         qcc::String cppt = ntVect.at(i).getText();
-        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
+        NSString * oct = [QNSConvertUtil convertConstCharToNSString:(cppt.c_str())];
         [qnsNt setText:oct];
         
         //lang using obj
