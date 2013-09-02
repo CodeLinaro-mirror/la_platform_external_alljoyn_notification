@@ -32,13 +32,6 @@
     return self;
 }
 
-
-- (void)getConfigData:(QNSPropertyStoreImpl*) myPropertyStore withDeviceId:(ajn::MsgArg*) deviceId andDeviceName:(ajn::MsgArg*) deviceName andAppId:(ajn::MsgArg*) appId andAppName:(ajn::MsgArg*) appName
-{
-    
-    //    self.notificationServiceHandler->getConfigData(myPropertyStore.propertyStoreImplHandler, deviceId, deviceName, appId, appName); //TODO INIOS-15
-}
-
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
