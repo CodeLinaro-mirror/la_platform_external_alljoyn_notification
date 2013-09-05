@@ -13,15 +13,18 @@
 #    limitations under the license.
 
 Import('nsenv')
+ 
+if not nsenv.has_key('_ALLJOYNCORE_'):
+    nsenv.Append(LIBS = ['alljoyn'])
+    if nsenv['OS'] == 'openwrt':
+        nsenv.AppendUnique(LIBS = [ 'stdc++', 'pthread' ])
 
 nsenv['NS_DISTDIR'] = nsenv['DISTDIR'] + '/notification'
 
-nsenv.VariantDir('$OBJDIR', 'src', duplicate = 0)
-nsenv.VariantDir('$OBJDIR/samples', 'samples', duplicate = 0)
-
 nsenv.Install('$NS_DISTDIR/inc/alljoyn/notification', nsenv.Glob('inc/alljoyn/notification/*.h'))
-nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('$OBJDIR/SConscript', exports = ['nsenv']))
-nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('$OBJDIR/samples/SConscript', exports = ['nsenv']))
+nsenv.Install('$NS_DISTDIR/lib', nsenv.SConscript('src/SConscript', exports = ['nsenv']))
+if nsenv['BUILD_SERVICES_SAMPLES'] == 'on':
+    nsenv.Install('$NS_DISTDIR/bin', nsenv.SConscript('samples/SConscript', exports = ['nsenv']))
 
 # Build docs
 installDocs = nsenv.SConscript('docs/SConscript', exports = ['nsenv'])
