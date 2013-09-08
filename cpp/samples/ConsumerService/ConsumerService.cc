@@ -39,7 +39,7 @@ ajn::BusAttachment* busAttachment = 0;
 SampleLogger* myLogger;
 #endif
 
-void signal_callback_handler(int32_t signum)
+void cleanup()
 {
     if (conService)
         conService->shutdown();
@@ -52,7 +52,11 @@ void signal_callback_handler(int32_t signum)
         delete myLogger;
 #endif
     std::cout << "Goodbye!" << std::endl;
+}
 
+void signal_callback_handler(int32_t signum)
+{
+    cleanup();
     exit(signum);
 }
 
@@ -91,6 +95,7 @@ int main()
     busAttachment = NotificationServiceSampleUtil::prepareBusAttachment(conService->getLogger());
     if (busAttachment == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
+        cleanup();
         return 1;
     }
     QStatus status;
@@ -98,12 +103,14 @@ int main()
     status = conService->initReceive(busAttachment, Receiver);
     if (status != ER_OK) {
         std::cout << "Could not initialize receiver." << std::endl;
+        cleanup();
         return 1;
     }
 
     status = NotificationServiceSampleUtil::addSessionlessMatch(busAttachment);
     if (status != ER_OK) {
         std::cout << "Could not add sessionless match." << std::endl;
+        cleanup();
         return 1;
     }
 

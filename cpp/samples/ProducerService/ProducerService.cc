@@ -309,14 +309,16 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
 
 void cleanup()
 {
-    prodService->shutdown();
+    if (prodService)
+        prodService->shutdown();
 #ifdef USE_SAMPLE_LOGGER
     if (myLogger)
         delete myLogger;
 #endif
     if (Sender)
         delete Sender;
-    NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+    if (bus && notificationBusListener)
+        NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
     if (notificationBusListener)
         delete notificationBusListener;
     if (propertyStoreImpl)
@@ -359,6 +361,7 @@ int main()
     bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
     if (bus == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
+        cleanup();
         return 1;
     }
 
@@ -388,6 +391,7 @@ int main()
                                                                     notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
+            cleanup();
             return 1;
         }
         Sender = prodService->initSend(bus, propertyStoreImpl);
@@ -399,6 +403,7 @@ int main()
         status = NotificationServiceSampleUtil::aboutServiceAnnounce();
         if (status != ER_OK) {
             std::cout << "Could not announce." << std::endl;
+            cleanup();
             return 1;
         }
 
@@ -439,9 +444,6 @@ int main()
     std::cout << "Waiting 10 seconds before exiting to allow the client to receive messages." << std::endl;
     sleep(10);
 
-    //clean up
     cleanup();
-
     return 0;
-
 }

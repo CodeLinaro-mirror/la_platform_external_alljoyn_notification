@@ -58,41 +58,69 @@ using namespace ajn;
 using namespace ajn;
 using namespace services;
 
-void exitApp(NotificationService* prodService)
+NotificationService* prodService = 0;
+SampleLogger* myLogger = 0;
+NotificationSender* Sender = 0;
+BusAttachment* bus = 0;
+PropertyStoreImpl* propertyStoreImpl = 0;
+NotificationBusListener*  busListener = 0;
+
+void cleanup()
 {
     // Clean up
-    prodService->shutdown();
+    if (prodService)
+        prodService->shutdown();
+#ifdef USE_SAMPLE_LOGGER
+    if (myLogger)
+        delete myLogger;
+#endif
+    if (bus && busListener)
+        NotificationServiceSampleUtil::aboutServiceDestroy(bus, busListener);
+    if (busListener)
+        delete busListener;
+    if (propertyStoreImpl)
+        delete (propertyStoreImpl);
+    if (bus)
+        delete bus;
     std::cout << "Goodbye!" << std::endl;
 }
 
+void signal_callback_handler(int32_t signum)
+{
+    cleanup();
+    exit(signum);
+}
 
 int main()
 {
+    // Allow CTRL+C to end application
+    signal(SIGINT, signal_callback_handler);
+
     // Initialize Service object and Sender Object
-    NotificationService* prodService = NotificationService::getInstance();
-//set Daemon passowrd only for bundled app
+    prodService = NotificationService::getInstance();
+
+//set Daemon password only for bundled app
 #ifdef QCC_USING_BD
     PasswordManager::SetCredentials("ALLJOYN_PIN_KEYX", "000000");
 #endif
-    NotificationSender* Sender;
     QStatus status;
 
 #ifdef USE_SAMPLE_LOGGER
     /* Optionally implement your own logger and instantiate it here */
-    SampleLogger* myLogger = new SampleLogger();
+    myLogger = new SampleLogger();
     prodService->setLogger(myLogger);
 #endif
     // change loglevel to debug:
     // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
 
-    BusAttachment* bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
+    bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
     if (bus == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
         return 1;
     }
 
-    PropertyStoreImpl* propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
-    NotificationBusListener*  busListener = new NotificationBusListener();
+    propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
+    busListener = new NotificationBusListener();
     status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
@@ -102,7 +130,7 @@ int main()
     Sender = prodService->initSend(bus, propertyStoreImpl);
     if (!Sender) {
         std::cout << "Could not initialize Sender - exiting application" << std::endl;
-        exitApp(prodService);
+        cleanup();
         return 1;
     }
 
@@ -153,7 +181,7 @@ int main()
     status = Sender->send(notification, 7200);
     if (status != ER_OK) {
         std::cout << "Notification was not sent successfully - exiting application" << std::endl;
-        exitApp(prodService);
+        cleanup();
         return 1;
     }
 
@@ -162,17 +190,6 @@ int main()
     std::cout << "Waiting 10 seconds before exiting to allow the client to receive the message." << std::endl;
     sleep(10);
 
-    exitApp(prodService);
-#ifdef USE_SAMPLE_LOGGER
-    if (myLogger)
-        delete myLogger;
-#endif
-    NotificationServiceSampleUtil::aboutServiceDestroy(bus, busListener);
-    if (busListener)
-        delete busListener;
-    if (propertyStoreImpl)
-        delete (propertyStoreImpl);
-    if (bus)
-        delete bus;
+    cleanup();
     return 0;
 }
