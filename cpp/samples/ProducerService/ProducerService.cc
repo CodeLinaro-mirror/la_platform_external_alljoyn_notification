@@ -25,8 +25,8 @@
 #include "alljoyn/notification/NotificationText.h"
 #include "alljoyn/notification/RichAudioUrl.h"
 #include "alljoyn/notification/GenericLogger.h"
-#include "../common/PropertyStoreImpl.h"
-#include "../common/NotificationServiceSampleUtil.h"
+#include "PropertyStoreImpl.h"
+#include "CommonSampleUtil.h"
 
 #ifdef USE_SAMPLE_LOGGER
 #include "../common/SampleLogger.h"
@@ -41,7 +41,7 @@ using namespace qcc;
 NotificationService* prodService = 0;
 SampleLogger* myLogger = 0;
 BusAttachment* bus = 0;
-NotificationBusListener* notificationBusListener = 0;
+CommonBusListener* notificationBusListener = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
 NotificationSender* Sender = 0;
 
@@ -318,7 +318,7 @@ void cleanup()
     if (Sender)
         delete Sender;
     if (bus && notificationBusListener)
-        NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+        CommonSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
     if (notificationBusListener)
         delete notificationBusListener;
     if (propertyStoreImpl)
@@ -336,7 +336,7 @@ void signal_callback_handler(int32_t signum)
 
 int main()
 {
-    notificationBusListener = new NotificationBusListener();
+    notificationBusListener = new CommonBusListener();
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
 
@@ -358,7 +358,7 @@ int main()
 
     std::cout << "Begin Producer Application. (Press CTRL+C to end application)" << std::endl;
 
-    bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
+    bus = CommonSampleUtil::prepareBusAttachment(/*prodService->getLogger()*/); // TODO
     if (bus == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
         cleanup();
@@ -386,8 +386,8 @@ int main()
                       richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, ttl, sleepTime))
             break;
 
-        propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
-        status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl,
+        propertyStoreImpl = CommonSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
+        status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl,
                                                                     notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
@@ -397,7 +397,7 @@ int main()
         Sender = prodService->initSend(bus, propertyStoreImpl);
         if (!Sender) {
             std::cout << "Could not initialize the sender" << std::endl;
-            NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+            CommonSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
             if (propertyStoreImpl) {
                 delete (propertyStoreImpl);
                 propertyStoreImpl = 0;
@@ -405,7 +405,7 @@ int main()
             continue;
         }
 
-        status = NotificationServiceSampleUtil::aboutServiceAnnounce();
+        status = CommonSampleUtil::aboutServiceAnnounce();
         if (status != ER_OK) {
             std::cout << "Could not announce." << std::endl;
             cleanup();
@@ -437,7 +437,7 @@ int main()
             Sender = 0;
         }
 
-        NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+        CommonSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
         if (propertyStoreImpl) {
             delete (propertyStoreImpl);
             propertyStoreImpl = 0;

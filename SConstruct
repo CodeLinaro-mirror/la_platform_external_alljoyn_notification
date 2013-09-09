@@ -25,6 +25,11 @@ vars.Add(EnumVariable('BUILD_SERVICES_SAMPLES',
 vars.Add(PathVariable('ALLJOYN_DISTDIR',
                       'Directory containing a built AllJoyn Core dist directory.',
                       os.environ.get('ALLJOYN_DISTDIR')))
+
+vars.Add(PathVariable('APP_COMMON_DIR',
+                      'Directory containing common sample application sources.',
+                      os.environ.get('APP_COMMON_DIR','../../applications/sample_apps')))
+
 vars.Update(env)
 Help(vars.GenerateHelpText(env))
 
@@ -35,6 +40,11 @@ if env.get('ALLJOYN_DISTDIR'):
                            env.Dir('$ALLJOYN_DISTDIR/about/inc') ])
     env.Append(LIBPATH = [ env.Dir('$ALLJOYN_DISTDIR/cpp/lib'),
                            env.Dir('$ALLJOYN_DISTDIR/about/lib') ])
+
+if env.get('APP_COMMON_DIR'):
+    # normalize APP_COMMON_DIR
+    env['APP_COMMON_DIR'] = env.Dir('$APP_COMMON_DIR')
+
 
 env['bindings'] = set([ b.strip() for b in env['BINDINGS'].split(',') ])
 

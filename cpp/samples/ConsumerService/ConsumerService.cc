@@ -21,7 +21,7 @@
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/GenericLogger.h"
 #include "../common/NotificationReceiverTestImpl.h"
-#include "../common/NotificationServiceSampleUtil.h"
+#include "CommonSampleUtil.h"
 #include "alljoyn/about/AnnouncementRegistrar.h"
 
 #ifdef USE_SAMPLE_LOGGER
@@ -92,7 +92,7 @@ int main()
     // Set the list of applications this receiver should receive notifications from
     Receiver->setApplications(listOfApps.c_str());
 
-    busAttachment = NotificationServiceSampleUtil::prepareBusAttachment(conService->getLogger());
+    busAttachment = CommonSampleUtil::prepareBusAttachment(); //TODO
     if (busAttachment == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
         cleanup();
@@ -107,7 +107,7 @@ int main()
         return 1;
     }
 
-    status = NotificationServiceSampleUtil::addSessionlessMatch(busAttachment);
+    status = CommonSampleUtil::addSessionlessMatch(busAttachment);
     if (status != ER_OK) {
         std::cout << "Could not add sessionless match." << std::endl;
         cleanup();

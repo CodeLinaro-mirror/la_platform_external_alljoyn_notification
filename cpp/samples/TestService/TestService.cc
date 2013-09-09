@@ -26,8 +26,8 @@
 #include "alljoyn/notification/RichAudioUrl.h"
 #include "alljoyn/notification/GenericLogger.h"
 #include "../common/NotificationReceiverTestImpl.h"
-#include "../common/NotificationServiceSampleUtil.h"
-#include "../common/PropertyStoreImpl.h"
+#include "CommonSampleUtil.h"
+#include "PropertyStoreImpl.h"
 #include "../common/SampleLogger.h"
 #include "TestFunction.h"
 
@@ -46,7 +46,7 @@ SampleLogger* myLogger = 0;
 GenericLogger* origLogger = 0;
 BusAttachment* testBus = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
-NotificationBusListener* notificationBusListener = 0;
+CommonBusListener* notificationBusListener = 0;
 NotificationMessageType messageType =  UNSET;
 std::vector<NotificationText> vecMessages;
 std::vector<RichAudioUrl> richAudioUrl;
@@ -80,7 +80,7 @@ bool createService(std::map<qcc::String, qcc::String>& params)
 {
     // Initialize Service object and sent it Notification Receiver object
     if (!testBus) {
-        testBus = NotificationServiceSampleUtil::prepareBusAttachment();
+        testBus = CommonSampleUtil::prepareBusAttachment();
         if (testBus == NULL) {
             std::cout << "Could not initialize BusAttachment." << std::endl;
             return 1;
@@ -98,14 +98,14 @@ bool createService(std::map<qcc::String, qcc::String>& params)
 
 bool initSend(std::map<qcc::String, qcc::String>& params)
 {
-    propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(params["app_id"].c_str(), params["app_name"].c_str(),
+    propertyStoreImpl = CommonSampleUtil::preparePropertyStore(params["app_id"].c_str(), params["app_name"].c_str(),
                                                                             params["device_id"].c_str(), params["device_name"].c_str());
 
     if (!notificationBusListener)
-        notificationBusListener = new NotificationBusListener();
+        notificationBusListener = new CommonBusListener();
 
     QStatus status;
-    status = NotificationServiceSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
+    status = CommonSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
                                                                 notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
@@ -116,7 +116,7 @@ bool initSend(std::map<qcc::String, qcc::String>& params)
         std::cout << "Could not initialize the sender";
         return false;
     }
-    status = NotificationServiceSampleUtil::aboutServiceAnnounce();
+    status = CommonSampleUtil::aboutServiceAnnounce();
     if (status != ER_OK) {
         std::cout << "Could not announce." << std::endl;
         return 1;
@@ -204,7 +204,7 @@ bool initReceive(std::map<qcc::String, qcc::String>& params)
     }
 
     QStatus status = ER_OK;
-    status = NotificationServiceSampleUtil::addSessionlessMatch(testBus);
+    status = CommonSampleUtil::addSessionlessMatch(testBus);
     if (status != ER_OK) {
         std::cout << "Could not add sessionless match." << std::endl;
         return false;
@@ -257,7 +257,7 @@ bool setControlPanelServiceObjectPath(std::map<qcc::String, qcc::String>& params
 
 bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 {
-    NotificationServiceSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
+    CommonSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
     if (propertyStoreImpl)
         delete (propertyStoreImpl);
 
@@ -269,7 +269,7 @@ bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 bool shutdown(std::map<qcc::String, qcc::String>& params)
 {
     // clean up
-    NotificationServiceSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
+    CommonSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
     if (notificationBusListener) {
         delete notificationBusListener;
         notificationBusListener = 0;

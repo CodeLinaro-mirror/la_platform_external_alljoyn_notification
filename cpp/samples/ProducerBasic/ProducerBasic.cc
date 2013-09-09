@@ -23,8 +23,8 @@
 #include "alljoyn/notification/RichAudioUrl.h"
 #include "alljoyn/notification/NotificationEnums.h"
 #include "alljoyn/notification/GenericLogger.h"
-#include "../common/NotificationServiceSampleUtil.h"
-#include "../common/PropertyStoreImpl.h"
+#include "CommonSampleUtil.h"
+#include "PropertyStoreImpl.h"
 #include "alljoyn/about/AboutServiceApi.h"
 
 #ifdef USE_SAMPLE_LOGGER
@@ -63,7 +63,7 @@ SampleLogger* myLogger = 0;
 NotificationSender* Sender = 0;
 BusAttachment* bus = 0;
 PropertyStoreImpl* propertyStoreImpl = 0;
-NotificationBusListener*  busListener = 0;
+CommonBusListener*  busListener = 0;
 
 void cleanup()
 {
@@ -75,7 +75,7 @@ void cleanup()
         delete myLogger;
 #endif
     if (bus && busListener)
-        NotificationServiceSampleUtil::aboutServiceDestroy(bus, busListener);
+        CommonSampleUtil::aboutServiceDestroy(bus, busListener);
     if (busListener)
         delete busListener;
     if (propertyStoreImpl)
@@ -113,15 +113,15 @@ int main()
     // change loglevel to debug:
     // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
 
-    bus = NotificationServiceSampleUtil::prepareBusAttachment(prodService->getLogger());
+    bus = CommonSampleUtil::prepareBusAttachment(/*prodService->getLogger()*/); //TODO
     if (bus == NULL) {
         std::cout << "Could not initialize BusAttachment." << std::endl;
         return 1;
     }
 
-    propertyStoreImpl = NotificationServiceSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
-    busListener = new NotificationBusListener();
-    status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
+    propertyStoreImpl = CommonSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
+    busListener = new CommonBusListener();
+    status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
@@ -134,7 +134,7 @@ int main()
         return 1;
     }
 
-    status = NotificationServiceSampleUtil::aboutServiceAnnounce();
+    status = CommonSampleUtil::aboutServiceAnnounce();
     if (status != ER_OK) {
         std::cout << "Could not announce." << std::endl;
         return 1;
