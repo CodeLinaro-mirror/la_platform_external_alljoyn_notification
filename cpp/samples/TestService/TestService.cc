@@ -99,14 +99,14 @@ bool createService(std::map<qcc::String, qcc::String>& params)
 bool initSend(std::map<qcc::String, qcc::String>& params)
 {
     propertyStoreImpl = CommonSampleUtil::preparePropertyStore(params["app_id"].c_str(), params["app_name"].c_str(),
-                                                                            params["device_id"].c_str(), params["device_name"].c_str());
+                                                               params["device_id"].c_str(), params["device_name"].c_str());
 
     if (!notificationBusListener)
         notificationBusListener = new CommonBusListener();
 
     QStatus status;
     status = CommonSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
-                                                                notificationBusListener, SERVICE_PORT);
+                                                   notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
         return 1;
