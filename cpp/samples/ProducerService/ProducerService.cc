@@ -397,6 +397,11 @@ int main()
         Sender = prodService->initSend(bus, propertyStoreImpl);
         if (!Sender) {
             std::cout << "Could not initialize the sender" << std::endl;
+            NotificationServiceSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
+            if (propertyStoreImpl) {
+                delete (propertyStoreImpl);
+                propertyStoreImpl = 0;
+            }
             continue;
         }
 
@@ -418,12 +423,13 @@ int main()
             notification.setRichAudioObjectPath(richAudioObjectPath.c_str());
         if (controlPanelServiceObjectPath.length())
             notification.setControlPanelServiceObjectPath(controlPanelServiceObjectPath.c_str());
+
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;
-            continue;
         }
-
-        std::cout << "Notification sent " << std::endl;
+        else {
+            std::cout << "Notification sent " << std::endl;
+        }
 
         prodService->shutdownSender();
         if (Sender) {
