@@ -426,7 +426,7 @@ int main()
 
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;
-        } else   {
+        } else {
             std::cout << "Notification sent " << std::endl;
         }
 
