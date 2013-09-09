@@ -388,7 +388,7 @@ int main()
 
         propertyStoreImpl = CommonSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
         status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl,
-                                                                    notificationBusListener, SERVICE_PORT);
+                                                       notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
             std::cout << "Could not register bus object." << std::endl;
             cleanup();
@@ -426,8 +426,7 @@ int main()
 
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;
-        }
-        else {
+        } else   {
             std::cout << "Notification sent " << std::endl;
         }
 
