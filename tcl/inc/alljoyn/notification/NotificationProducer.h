@@ -159,7 +159,7 @@ extern const char ServicePathInfo[];
 /*!
    \brief AllJoyn objects announced by the NotificationProducer
  */
-#define NOTIFICATION_ANNOUNCEOBJECTS  \
+#define NOTIFICATION_PRODUCER_ANNOUNCEOBJECTS  \
     { ServicePathEmergency,  NotificationInterfaces }, \
     { ServicePathWarning,    NotificationInterfaces }, \
     { ServicePathInfo,       NotificationInterfaces },

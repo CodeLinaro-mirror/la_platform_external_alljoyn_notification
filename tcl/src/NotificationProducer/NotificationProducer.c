@@ -16,10 +16,9 @@
 
 #include "alljoyn/notification/common.h"
 #include "alljoyn/notification/NotificationProducer.h"
-#include "alljoyn/about/ConfigStore.h"
+#include "alljoyn/services_common/PropertyStore.h"
 #include "aj_crypto.h"
 #include "aj_debug.h"
-#include "alljoyn/notification/common.h"
 
 /**
  * Static non consts.
@@ -48,10 +47,10 @@ AJ_Status SetNotification(notification*notificationContent)
     AJ_Printf("In SetNotification\n");
     AJ_Status status;
 
-    const char* deviceId = GetValueAtIndex(DeviceID);
-    const char* deviceName = GetValueAtIndex(DeviceName);
-    const char* appId = GetValueAtIndex(AppID);
-    const char* appName = GetValueAtIndex(AppName);
+    const char* deviceId = PropertyStore_GetValue(DeviceID);
+    const char* deviceName = PropertyStore_GetValue(DeviceName);
+    const char* appId = PropertyStore_GetValue(AppID);
+    const char* appName = PropertyStore_GetValue(AppName);
 
     if ((deviceId == 0) || (deviceName == 0) ||
         (appId == 0) || (appName == 0)) {
