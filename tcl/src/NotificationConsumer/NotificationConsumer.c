@@ -149,7 +149,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
         CHECK(AJ_UnmarshalArg(msg, &appIdArray));
 
         size_t appIdLen = ((appIdArray.len > UUID_LENGTH) ? UUID_LENGTH : appIdArray.len) * 2 + 1;
-        CHECK(AJ_RawToHex(appIdArray.val.v_byte, appIdArray.len, appId, appIdLen));
+        CHECK(AJ_RawToHex(appIdArray.val.v_byte, appIdArray.len, appId, appIdLen, FALSE));
 
         CHECK(AJ_UnmarshalArgs(msg, "s", &appName));
 
