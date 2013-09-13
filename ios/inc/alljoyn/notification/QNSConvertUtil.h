@@ -18,8 +18,8 @@
 #include "qcc/String.h"
 
 /**
-* QNSConvertUtil class includes string convert methods
-*/
+ * QNSConvertUtil class includes string convert methods
+ */
 @interface QNSConvertUtil : NSObject
 
 ///---------------------
@@ -27,10 +27,10 @@
 ///---------------------
 
 /**
-* Convert NSString to qcc::String
-* @param nsstring String from type NSString
-* @return qcc::String
-*/
+ * Convert NSString to qcc::String
+ * @param nsstring String from type NSString
+ * @return qcc::String
+ */
 + (qcc::String)convertNSStringToQCCString:(NSString*) nsstring;
 
 /**
@@ -50,7 +50,7 @@
 /**
  * Convert const char to NSString
  * @param constchar const char
- * @return NSString 
+ * @return NSString
  */
-+ (NSString*)convertConstCharToNSString:(const char *) constchar;
++ (NSString*)convertConstCharToNSString:(const char*) constchar;
 @end

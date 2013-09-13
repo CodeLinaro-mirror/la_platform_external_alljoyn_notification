@@ -19,15 +19,15 @@
 #import "NotificationBusListener.h"
 
 /**
-* QNSNotificationBusListener class
+ * QNSNotificationBusListener class
  */
 @interface QNSNotificationBusListener : NSObject
 
 ///---------------------
 /// @name Properties
 ///---------------------
-/** 
-* notificationBusListener handler
+/**
+ * notificationBusListener handler
  */
 @property NotificationBusListener* notificationBusListenerHandler;
 
@@ -36,9 +36,9 @@
 /// @name Initialization
 ///---------------------
 /**
-* Designated initializer
-* Creates a QNSNotificationBusListener object and setting a NotificationBusListener handler 
-*/
+ * Designated initializer
+ * Creates a QNSNotificationBusListener object and setting a NotificationBusListener handler
+ */
 - (id)init;
 
 ///---------------------

@@ -23,7 +23,7 @@
 #include "QNSPropertyStore.h"
 
 /**
- QNSNotificationSender class
+   QNSNotificationSender class
  */
 @interface QNSNotificationSender : NSObject
 
@@ -41,7 +41,7 @@
  * Designated initializer
  * @param propertyStore property store
  */
-- (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*) propertyStore;
+- (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*)propertyStore;
 
 ///---------------------
 /// @name Instance methods

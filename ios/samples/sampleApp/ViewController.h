@@ -44,7 +44,7 @@
 @property (weak, nonatomic) IBOutlet UIButton*sendNotificationButton;
 @property (weak, nonatomic) IBOutlet UIScrollView*notificationScrollView;
 @property (weak, nonatomic) IBOutlet UIButton*shutdownButton;
-@property (weak, nonatomic) IBOutlet UIButton *consumerLangButton;
+@property (weak, nonatomic) IBOutlet UIButton*consumerLangButton;
 @property (weak, nonatomic) IBOutlet UITextView*notificationTextView;
 
 -(IBAction)didTouchShutdownButton : (id)sender;

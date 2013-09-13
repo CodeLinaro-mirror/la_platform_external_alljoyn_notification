@@ -21,7 +21,7 @@
 #include "QNSNotification.h"
 
 /**
- QNSNotificationReceiver class
+   QNSNotificationReceiver class
  */
 @protocol QNSNotificationReceiver <NSObject>
 
