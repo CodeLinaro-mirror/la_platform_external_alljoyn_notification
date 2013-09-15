@@ -257,8 +257,8 @@
 /**
  * Populate a temporary array to hold incoming QNSNotificationText objects
  * This method is called when a new notification is coming
-  @warning When re-implementating this part-method should be removed.
-  @bug INIOS-13 QNSNotification: getText should be re-implemented 
+   @warning When re-implementating this part-method should be removed.
+   @bug INIOS-13 QNSNotification: getText should be re-implemented
  */
 - (void)createQnsNotificationTextArray;
 @end
