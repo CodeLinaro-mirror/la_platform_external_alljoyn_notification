@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <signal.h>
 #include <alljoyn/PasswordManager.h>
 #include "alljoyn/notification/NotificationService.h"
 #include "alljoyn/notification/NotificationSender.h"

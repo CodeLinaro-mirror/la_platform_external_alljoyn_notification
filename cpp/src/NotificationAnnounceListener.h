@@ -35,7 +35,7 @@ class NotificationAnnounceListener : public ajn::services::AnnounceHandler {
 
     ~NotificationAnnounceListener();
 
-    void Announce(int32_t version, int32_t port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData);
+    void Announce(uint16_t version, uint16_t port, const char* busName, const ObjectDescriptions& objectDescs, const AboutData& aboutData);
 
   private:
 
