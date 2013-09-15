@@ -68,7 +68,7 @@ QNSNotificationReceiverImpl *qnrImpl;
 
 
 //Producer
-QNSNotificationSender* nSender;
+QNSNotificationSender* Sender;
 QNSNotification* notification;
 QNSNotificationService* prodService;
 QNSNotificationServiceSampleUtil* qnsNSSUtil;
@@ -87,7 +87,7 @@ NSString* appName;
 NSString* defaultTTL;
 NSString* defaultConsumerButtonLabel;
 uint16_t nttl;
-NSString* nsender = @"iSkoot";
+NSString* nsender = @"iosTestApp";
 NSString* controlPanelServiceObjectPath = @"c/p/s/ObjectPath";
 NSString* otherLang;
 NSString* consumerLang;
@@ -171,7 +171,7 @@ int notificationCnt = 0;
     int appMode;
     
     appMode = self.appModeSegmentController.selectedSegmentIndex;
-    NSLog(@"selectedSegmentIndex is %ld", (long)self.appModeSegmentController.selectedSegmentIndex);
+//    NSLog(@"selectedSegmentIndex is %ld", (long)self.appModeSegmentController.selectedSegmentIndex);
     
     switch (appMode) {
         case 0: //producer
@@ -297,7 +297,7 @@ int notificationCnt = 0;
         
         //call send
         NSLog(@"Calling Send");
-        bool status1 = [nSender send:(notification) :(nttl)];
+        bool status1 = [Sender send:(notification) :(nttl)];
         if (status1) {
             NSLog(@"Send has failed");
         }
@@ -528,7 +528,6 @@ int notificationCnt = 0;
 #pragma mark-Util methods
 - (void)startProducer
 {
-    NSLog(@"calling %@", NSStringFromSelector(_cmd));
     /* Set application name */
     [self setApplicationName];
     
@@ -544,22 +543,21 @@ int notificationCnt = 0;
     [self setLogger:prodService];
     
     /* Create a bus is not exists */
-    if (!isConsumerOn) {
-        NSLog(@"create a bus for producer");
+//    if ((!isConsumerOn) && (self.busAttachment == nil)) {
+    if (self.busAttachment == nil) {
+        //NSLog(@"create a bus for producer");
         qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
         self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
-        if (self.busAttachment == NULL) {
+        if (self.busAttachment == nil) {
             NSLog(@"something went wrong on prepareBusAttachment");
             exit(1);
-        } else {
-            NSLog(@"prepareBusAttachment returned OK");
         }
-    } else {
+    }
+    else {
         NSLog(@"Consumer is on - using an existed bus ");
     }
     
     /* preparePropertyStore */
-    NSLog(@"preparePropertyStore");
     qnsPropertyStoreImpl = [[QNSPropertyStoreImpl alloc] init];
     qnsPropertyStoreImpl = [qnsNSSUtil preparePropertyStoreWithAppId:([NSString stringWithUTF8String:APP_ID]) AppName:appName deviceID:(@"ProducerBasic") deviceName:(@"ProducerBasicDeviceName")];
     
@@ -567,7 +565,6 @@ int notificationCnt = 0;
     qnsNotificationBusListener = [[QNSNotificationBusListener alloc] init];
     
     /* prepareAboutService */
-    NSLog(@"prepareAboutService");
     //status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
     status = [qnsNSSUtil prepareAboutService:(self.busAttachment) :(qnsPropertyStoreImpl) :(qnsNotificationBusListener) :(SERVICE_PORT)];
     if (status != ER_OK) {
@@ -576,17 +573,13 @@ int notificationCnt = 0;
     }
     
     /* call "initSend" */
-    NSLog(@"startSend");
-    nSender = [prodService startSend:self.busAttachment :qnsPropertyStoreImpl];
-    if (!nSender) {
+    Sender = [prodService startSend:self.busAttachment :qnsPropertyStoreImpl];
+    if (!Sender) {
         NSLog(@"Could not initialize Sender - exiting application");
         exit(1);
-    } else {
-        NSLog(@"initialize Sender successfully");
     }
     
     /* aboutServiceAnnounce */
-    NSLog(@"aboutServiceAnnounce");
     status = [qnsNSSUtil aboutServiceAnnounce];
     if (status != ER_OK) {
         NSLog(@"Could not announce.");
@@ -602,43 +595,33 @@ int notificationCnt = 0;
     /* Clean Producer UI */
     [self showProducerElements:(false)];
     
-    if (prodService)
-    {
-        [prodService shutdownSender];
-        prodService = nil;
+    [prodService shutdownSender];
+    
+    if (Sender) {
+        Sender = nil;
+        //delete Sender;
+        //Sender = 0;
     }
     
-    /* if this is the only service running */
-    if (!isConsumerOn)
+    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :qnsNotificationBusListener ];
+
+    if (qnsPropertyStoreImpl)
     {
-        //#ifdef USE_SAMPLE_LOGGER
-        if (myLogger)
-            //            delete myLogger;
-            myLogger = nil;
-        //#endif
-        self.busAttachment = NULL;
+        qnsPropertyStoreImpl = nil;
+        //delete (propertyStoreImpl);
+        //propertyStoreImpl = 0;
     }
     
-    /* set isProducerOn flag */
-    isProducerOn = false;
-    
-    //TO DO -release Tali?
-    //containers, flags
-    //qnsNSSUtil
-    //qnsPropertyStoreImpl
-    //nSender
-    //aboutServiceDestory ?
-    
+    isProducerOn = false;    
 }
+
+
 - (void)startConsumer
 {
-    
-    NSLog(@"calling %@", NSStringFromSelector(_cmd));
     /* Set application name */
     [self setApplicationName];
     
     /* prepare containers for QNSNotification Object */
-    NSLog(@"create conService");
     // Initialize Service object and send it Notification Receiver object
     conService = [[QNSNotificationService alloc] init];
     
@@ -648,7 +631,7 @@ int notificationCnt = 0;
     /* Set Logger */
     [self setLogger:conService];
     
-    NSLog(@"create Receiver");
+    /* Create Receiver */;
     Receiver = [[QNSNotificationReceiverImpl alloc] init];
     Receiver.ndelegate = self;
     
@@ -656,23 +639,19 @@ int notificationCnt = 0;
     [self showConsumerElements:(true)];
     
     /* Create a bus is not exists */
-    if (!isProducerOn) {
-        NSLog(@"create a bus for Consumer");
+//    if ((!isProducerOn) && (self.busAttachment == nil)){
+    if (self.busAttachment == nil) {
+        /* Create a bus for Consumer */
         qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
         self.busAttachment = [qnsNSSUtil prepareBusAttachment:([conService getLogger])];
         
-        if (self.busAttachment == NULL) {
+        if (self.busAttachment == nil) {
             NSLog(@"something went wrong on prepareBusAttachment");
             exit(1);
-        } else {
-            NSLog(@"prepareBusAttachment returned OK");
         }
-    } else {
-        NSLog(@"Producer is on - using an existed bus ");
     }
-    
+        
     /* call "initReceive" */
-    NSLog(@"calling startReceive");
     status = [conService startReceive:self.busAttachment withReceiver:Receiver];
     if (status != ER_OK) {
         NSLog(@"Could not initialize receiver.");
@@ -680,7 +659,6 @@ int notificationCnt = 0;
     }
     
     /* call addSessionlessMatch */
-    NSLog(@"calling addSessionlessMatch");
     status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
     if (status != ER_OK) {
         NSLog(@"Could not add sessionless match." );
@@ -699,29 +677,72 @@ int notificationCnt = 0;
     /* Clean Consumer UI */
     [self showConsumerElements:(false)];
     
-    if (conService)
-    {
-        [conService shutdownReceiver];
-        conService = nil;
-    }
-    
-    /* if this is the only service running */
-    if (!isProducerOn)
-    {
-        //#ifdef USE_SAMPLE_LOGGER
-        if (myLogger)
-            //            delete myLogger;
-            myLogger = nil;
-        //#endif
-        self.busAttachment = nil;
-    }
-    
+    [self consumerCleanup];
+   
     /* set isConsumerOn flag */
     isConsumerOn = false;
     
     //TO DO -release Tali?
     //Receiver
     //qnsNSSUtil
+    
+}
+
+- (void)producerCleanup
+{
+    if (prodService)
+        [prodService shutdown];
+#ifdef USE_SAMPLE_LOGGER
+    if (myLogger)
+        myLogger = nil;
+#endif
+    
+    if (Sender)
+        Sender = nil;
+    if (self.busAttachment && qnsNotificationBusListener)
+        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :qnsNotificationBusListener ];
+    if (qnsNotificationBusListener)
+        qnsNotificationBusListener = nil;
+    if (qnsPropertyStoreImpl)
+        qnsPropertyStoreImpl = nil;
+    
+    /* if this is the only service running */
+    if (!isConsumerOn)
+    {
+        //#ifdef USE_SAMPLE_LOGGER
+        if (myLogger)
+            myLogger = nil;
+        //#endif
+        
+        if (self.busAttachment)
+            self.busAttachment = nil;
+    }
+    
+}
+
+- (void)consumerCleanup
+{
+    //    if (conService)
+    //        [conService shutdown];
+    if (conService)
+    {
+        [conService shutdownReceiver];
+        conService = nil;
+    }
+    if (Receiver)
+        Receiver = nil;
+    
+    /* if this is the only service running */
+    if (!isProducerOn)
+    {
+        //#ifdef USE_SAMPLE_LOGGER
+        if (myLogger)
+            myLogger = nil;
+        //#endif
+        
+        if (self.busAttachment)
+            self.busAttachment = nil;
+    }
     
 }
 
@@ -921,7 +942,6 @@ int notificationCnt = 0;
         appName = defaultAppName; //displayAll
         hasAppName = true;
     }
-    NSLog(@"appName: %@",appName);
 }
 
 @end

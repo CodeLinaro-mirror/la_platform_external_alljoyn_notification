@@ -43,7 +43,7 @@
 {
     self.ajnBusAttachment = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
 
-    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<>null" : @"null");
+//    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<> null" : @"null");
     //if prepareBusAttachment succesfully made - return a referance to the bus
     return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
 }
