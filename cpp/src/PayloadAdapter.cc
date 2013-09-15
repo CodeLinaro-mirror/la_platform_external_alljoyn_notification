@@ -89,7 +89,7 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
     }
 
     MsgArg configArgs[1];
-    MsgArg*configEntries;
+    MsgArg* configEntries;
     size_t configNum;
     QStatus status;
 
@@ -102,7 +102,7 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
     }
 
     for (size_t i = 0; i < configNum; i++) {
-        char*keyChar;
+        char* keyChar;
         String key;
         MsgArg* variant;
 
@@ -142,6 +142,11 @@ QStatus PayloadAdapter::sendPayload(ajn::MsgArg deviceIdArg, ajn::MsgArg deviceN
     MsgArg versionArg;
     MsgArg messageIdArg;
     MsgArg messageTypeArg;
+    MsgArg richIconUrlArg;
+    MsgArg richAudioArg;
+    MsgArg richIconObjectPathArg;
+    MsgArg richAudioObjectPathArg;
+    MsgArg controlPanelServiceObjectPathArg;
 
     do {
         CHECK(versionArg.Set(AJPARAM_UINT16.c_str(), NotificationService::getVersion()));
@@ -169,9 +174,8 @@ QStatus PayloadAdapter::sendPayload(ajn::MsgArg deviceIdArg, ajn::MsgArg deviceN
         int32_t attrIndx = 0;
 
         if (richIconUrl) {
-            MsgArg* richIconUrlArg = new MsgArg(AJPARAM_STR.c_str(), richIconUrl);
-
-            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY, richIconUrlArg));
+            CHECK(richIconUrlArg.Set(AJPARAM_STR.c_str(), richIconUrl))
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_ICON_URL_ATTRIBUTE_KEY, &richIconUrlArg));
         }
 
         if (!richAudioUrl.empty()) {
@@ -191,25 +195,23 @@ QStatus PayloadAdapter::sendPayload(ajn::MsgArg deviceIdArg, ajn::MsgArg deviceN
             if (status != ER_OK)
                 break;
 
-            MsgArg* richAudioArg = new MsgArg(AJPARAM_ARR_STRUCT_STR_STR.c_str(), audioContent.size(), audioContent.data());
-            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY, richAudioArg));
+            CHECK(richAudioArg.Set(AJPARAM_ARR_STRUCT_STR_STR.c_str(), audioContent.size(), audioContent.data()))
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_URL_ATTRIBUTE_KEY, &richAudioArg));
         }
 
         if (richIconObjectPath) {
-            MsgArg* richIconObjectPathArg = new MsgArg(AJPARAM_STR.c_str(), richIconObjectPath);
-
-            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY, richIconObjectPathArg));
+            CHECK(richIconObjectPathArg.Set(AJPARAM_STR.c_str(), richIconObjectPath))
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_ICON_OBJECT_PATH_ATTRIBUTE_KEY, &richIconObjectPathArg));
         }
 
         if (richAudioObjectPath) {
-            MsgArg* richAudioObjectPathArg = new MsgArg(AJPARAM_STR.c_str(), richAudioObjectPath);
-
-            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY, richAudioObjectPathArg));
+            CHECK(richAudioObjectPathArg.Set(AJPARAM_STR.c_str(), richAudioObjectPath))
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), RICH_CONTENT_AUDIO_OBJECT_PATH_ATTRIBUTE_KEY, &richAudioObjectPathArg));
         }
 
         if (controlPanelServiceObjectPath) {
-            MsgArg* controlPanelServiceObjectPathArg = new MsgArg(AJPARAM_STR.c_str(), controlPanelServiceObjectPath);
-            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), CPS_OBJECT_PATH_ATTRIBUTE_KEY, controlPanelServiceObjectPathArg));
+            CHECK(controlPanelServiceObjectPathArg.Set(AJPARAM_STR.c_str(), controlPanelServiceObjectPath))
+            CHECK(attributes[attrIndx++].Set(AJPARAM_DICT_INT_VAR.c_str(), CPS_OBJECT_PATH_ATTRIBUTE_KEY, &controlPanelServiceObjectPathArg));
         }
 
         if (status != ER_OK)
