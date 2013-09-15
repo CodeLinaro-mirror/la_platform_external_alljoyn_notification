@@ -97,7 +97,7 @@ public class IoeNotificationApplication extends Application implements Notificat
 	/**
 	 * Rich content icon URL
 	 */
-	private static final String ICON_URL 	     = "http://richIcon.com?go=iskoot";
+	private static final String ICON_URL 	     = "http://richIcon.com?icon=alljoyn";
 	
 	/**
 	 * Rich content icon Object Path
