@@ -45,7 +45,7 @@
     
     //    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<> null" : @"null");
     //if prepareBusAttachment succesfully made - return a referance to the bus
-    return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
+    return self.ajnBusAttachment ? self.ajnBusAttachment : nil;
 }
 
 /**
@@ -75,7 +75,7 @@
 - (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
                               :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port
 {
-    return (self.notificationServiceSampleUtilHandler->prepareAboutService(bus, qnsPropertyStoreImpl.propertyStoreImplHandler , qnsBusListener.notificationBusListenerHandler, port));
+    return (self.notificationServiceSampleUtilHandler->prepareAboutService(bus, qnsPropertyStoreImpl.propertyStoreImplHandler, qnsBusListener.notificationBusListenerHandler, port));
 }
 
 

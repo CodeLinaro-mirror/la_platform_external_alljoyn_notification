@@ -34,7 +34,7 @@
 /// @name Properties
 ///---------------------
 /** notificationHandler */
-@property ajn::services::Notification* notificationHandler;
+@property ajn : : services : : Notification * notificationHandler;
 
 /** Temporary array to hold incoming QNSNotificationText objects */
 @property NSMutableArray* qnsntArr;
@@ -222,7 +222,7 @@
  Set the messageId of the Notification
  @param messageId The message id
  */
-- (void)setMessageId:(int32_t ) messageId;
+- (void)setMessageId:(int32_t) messageId;
 
 /**
  Set the richAudioUrl of the Notification

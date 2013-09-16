@@ -18,10 +18,10 @@
 #include "QNSConvertUtil.h"
 
 @implementation QNSNotificationText
-- (QNSNotificationText *)initWithLang:(NSString*) language andText:(NSString*) text
+- (QNSNotificationText*)initWithLang:(NSString*) language andText:(NSString*) text
 {
     self.notificationTextHandler = new ajn::services::NotificationText([QNSConvertUtil convertNSStringToQCCString:(language)], [QNSConvertUtil convertNSStringToQCCString:(text)]);
-    self.language = language; //TODO INIOS-13 remove 
+    self.language = language; //TODO INIOS-13 remove
     self.text = text; //TODO INIOS-13 remove
     return self;
 }
@@ -32,7 +32,7 @@
  */
 - (void)setLanguage:(NSString*) language
 {
-//    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(language)]);
+    //    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(language)]);
     _language = language; //TODO INIOS-13 remove
 }
 
@@ -42,7 +42,7 @@
  */
 - (NSString*)getLanguage
 {
-//    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getLanguage())]);
+    //    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getLanguage())]);
     return self.language;
 }
 
@@ -52,7 +52,7 @@
  */
 - (void)setText:(NSString*) text
 {
-//    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(text)]);
+    //    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(text)]);
     _text = text; //TODO INIOS-13 remove
 }
 
@@ -62,7 +62,7 @@
  */
 - (NSString*)getText
 {
-//    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getText())]);
+    //    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getText())]);
     return self.text;
 }
 @end

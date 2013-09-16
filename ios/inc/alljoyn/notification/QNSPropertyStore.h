@@ -57,7 +57,7 @@ typedef enum {
  @param all all reference to MsgArg
  @return status
  */
-- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg &)all;
+- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn ::MsgArg&)all;
 
 /**
  Update properties method
@@ -66,7 +66,7 @@ typedef enum {
  @param value value is a pointer to the data to change.
  @return status
  */
-- (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn::MsgArg*)value;
+- (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn ::MsgArg*)value;
 
 /**
  Delete property method

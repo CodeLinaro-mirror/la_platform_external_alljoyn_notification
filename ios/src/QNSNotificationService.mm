@@ -16,7 +16,7 @@
 
 #import "QNSNotificationService.h"
 
-@interface QNSNotificationService()
+@interface QNSNotificationService ()
 
 @end
 
@@ -39,12 +39,12 @@
  * @param store
  * @return NotificationSender instance
  */
-- (QNSNotificationSender *)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
+- (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
 {
     QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
     qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler);
     
-    if (!qnsSender.senderHandler ) {
+    if (!qnsSender.senderHandler) {
         NSLog(@"qnsSender.senderHandler is NULL");
         return nil;
     }
@@ -60,13 +60,12 @@
  */
 - (QStatus)startReceive:(ajn::BusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver
 {
-    if (!qnsNotificationReceiver)
-    {
+    if (!qnsNotificationReceiver) {
         NSLog(@"qnsNotificationReceiver.notificationReceiverHandler in NIL");
         return ER_BAD_ARG_2;
     } else {
         NotificationReceiverImpl* notificationReceiver = new NotificationReceiverImpl();
-        notificationReceiver->qnsNotificationReceiverHandler=qnsNotificationReceiver;
+        notificationReceiver->qnsNotificationReceiverHandler = qnsNotificationReceiver;
         
         return (self.notificationServiceHandler->initReceive(bus, notificationReceiver));
     }

@@ -30,7 +30,7 @@
  * @param logger
  * @return the busattachment created. NULL if failed
  */
-- (ajn::BusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger;
+- (ajn ::BusAttachment*)prepareBusAttachment:(ajn ::services ::GenericLogger*)logger;
 
 /**
  * preparePropertyStore
@@ -50,7 +50,7 @@
  * @param port
  * @return Qstatus
  */
-- (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
+- (QStatus)prepareAboutService:(ajn ::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
                               :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
 
 ///**
@@ -65,13 +65,13 @@
  * @param busListener
  * @param port
  */
-- (void)aboutServiceDestroy:(ajn::BusAttachment*)bus :(QNSNotificationBusListener*)busListener;
+- (void)aboutServiceDestroy:(ajn ::BusAttachment*)bus :(QNSNotificationBusListener*)busListener;
 
 /**
  * adds appropriate addMatch to Consumer application
  * @param bus
  * @return status - success/fail
  */
-- (QStatus)addSessionlessMatch:(ajn::BusAttachment*)bus;
+- (QStatus)addSessionlessMatch:(ajn ::BusAttachment*)bus;
 
 @end

@@ -20,9 +20,9 @@
 @interface QNSNotification ()
 
 - (ajn::services::NotificationMessageType)convertQNSNMessageType:(QNSNotificationMessageType) qnsnMessageType;
-- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes;
-- (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray *) qnsnTextArr;
-- (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray *) qnsRichAudioUrlArr;
+- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary*) qnsCustomAttributes;
+- (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray*) qnsnTextArr;
+- (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray*) qnsRichAudioUrlArr;
 - (void)createQnsNotificationTextArray;
 
 @end
@@ -148,15 +148,14 @@
 - (NSMutableDictionary*)getCustomAttributes
 {
     std::map<qcc::String, qcc::String> customAttributesMap;
-    std::map<qcc::String, qcc::String>::iterator cIt;   
-    NSMutableDictionary *customAttributesDictionary = [[NSMutableDictionary alloc] init];
-
+    std::map<qcc::String, qcc::String>::iterator cIt;
+    NSMutableDictionary*customAttributesDictionary = [[NSMutableDictionary alloc] init];
+    
     //call cpp getCustomAttributes(returns map)
     //returns const std::map<qcc::String, qcc::String>
     customAttributesMap = self.notificationHandler->getCustomAttributes();
     //translate cpp returned value to obj-c (map to dictionary)
-    for(cIt=customAttributesMap.begin(); cIt!=customAttributesMap.end(); ++cIt)
-    {
+    for (cIt = customAttributesMap.begin(); cIt != customAttributesMap.end(); ++cIt) {
         //insert key/value into the dictionary
         [customAttributesDictionary setValue:([QNSConvertUtil convertConstCharToNSString:((cIt->second).c_str())]) forKey:([QNSConvertUtil convertConstCharToNSString:((cIt->first).c_str())])];
     }
@@ -196,56 +195,56 @@
  */
 - (NSMutableArray*)getText
 {
-////    NSMutableArray *qnsntArr = [[NSMutableArray alloc] init];           //
-//
-//    ntVect = self.notificationHandler->getText();
-//    //convert cpp returned value to obj-c (std::vector<NotificationText> to NSMutableArray) 
-//    //for ( size_t &i : nNotificationTextArr )
-//    
-//    for (size_t i=0; i < ntVect.size(); i++)
-//    {
-//        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
-//        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
-//        
-//        qcc::String cl = qnsNt.notificationTextHandler->getLanguage();
-//        qcc::String ct = qnsNt.notificationTextHandler->getText();
-//        NSString *l = [NSString stringWithUTF8String:cl.c_str()];
-//        NSString *t = [NSString stringWithUTF8String:ct.c_str()];
-//        NSLog(@"lang: %@ txt: %@",l,t);
-//        
-//        [self.qnsntArr addObject:(qnsNt)];
-//   
-//    }
-//    
-//    for (QNSNotificationText *nt in qnsntArr)
-//    {
-//        //lang using obj
-//        NSLog(@"Lang Obj-c: %@", [nt getLanguage]);
-//        //lang direct cpp
-//        qcc::String cppl = nt.notificationTextHandler->getLanguage();
-//        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
-//        NSLog(@"Lang cpp: %@", ocl);
-//
-//        
-//        NSLog(@"Text Obj-c: %@", [nt getText]);
-//        //lang direct cpp
-//        qcc::String cppt = nt.notificationTextHandler->getText();
-//        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
-//        NSLog(@"Lang cpp: %@", oct);
-//    }
-
+    ////    NSMutableArray *qnsntArr = [[NSMutableArray alloc] init];           //
+    //
+    //    ntVect = self.notificationHandler->getText();
+    //    //convert cpp returned value to obj-c (std::vector<NotificationText> to NSMutableArray)
+    //    //for ( size_t &i : nNotificationTextArr )
+    //
+    //    for (size_t i=0; i < ntVect.size(); i++)
+    //    {
+    //        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
+    //        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
+    //
+    //        qcc::String cl = qnsNt.notificationTextHandler->getLanguage();
+    //        qcc::String ct = qnsNt.notificationTextHandler->getText();
+    //        NSString *l = [NSString stringWithUTF8String:cl.c_str()];
+    //        NSString *t = [NSString stringWithUTF8String:ct.c_str()];
+    //        NSLog(@"lang: %@ txt: %@",l,t);
+    //
+    //        [self.qnsntArr addObject:(qnsNt)];
+    //
+    //    }
+    //
+    //    for (QNSNotificationText *nt in qnsntArr)
+    //    {
+    //        //lang using obj
+    //        NSLog(@"Lang Obj-c: %@", [nt getLanguage]);
+    //        //lang direct cpp
+    //        qcc::String cppl = nt.notificationTextHandler->getLanguage();
+    //        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
+    //        NSLog(@"Lang cpp: %@", ocl);
+    //
+    //
+    //        NSLog(@"Text Obj-c: %@", [nt getText]);
+    //        //lang direct cpp
+    //        qcc::String cppt = nt.notificationTextHandler->getText();
+    //        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
+    //        NSLog(@"Lang cpp: %@", oct);
+    //    }
+    
     return self.qnsntArr;
-//    return [self.qnsntArr copy];
+    //    return [self.qnsntArr copy];
     
     
-//    for (size_t i=0; i < ntVect.size(); i++)
-//    {
-//        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
-//        qnsNt.notificationTextHandler = 
-//        qnsNt.notificationTextHandler = &ntVect.at(i);
-//        [qnsntArr addObject:(qnsNt)];
-//    }
-//    return qnsntArr;
+    //    for (size_t i=0; i < ntVect.size(); i++)
+    //    {
+    //        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
+    //        qnsNt.notificationTextHandler =
+    //        qnsNt.notificationTextHandler = &ntVect.at(i);
+    //        [qnsntArr addObject:(qnsNt)];
+    //    }
+    //    return qnsntArr;
 }
 
 /**
@@ -279,22 +278,21 @@
  * Get the Rich Audio Urls
  * @return RichAudioUrl
  */
-- (NSMutableArray *)getRichAudioUrl
+- (NSMutableArray*)getRichAudioUrl
 {
     std::vector<ajn::services::RichAudioUrl> nRichAudioUrlVect;
-    NSMutableArray *tmpArray = [[NSMutableArray alloc] init];
-    QNSRichAudioUrl *qnsRau = [[QNSRichAudioUrl alloc] init];
+    NSMutableArray*tmpArray = [[NSMutableArray alloc] init];
+    QNSRichAudioUrl*qnsRau = [[QNSRichAudioUrl alloc] init];
     
     //call cpp getRichAudioUrl (returns std::vector<RichAudioUrl>)
     nRichAudioUrlVect = self.notificationHandler->getRichAudioUrl();
     //for ( size_t &i : nRichAudioUrl )
     
-    for (size_t i=0; i < nRichAudioUrlVect.size(); i++)
-    {
+    for (size_t i = 0; i < nRichAudioUrlVect.size(); i++) {
         qnsRau.richAudioUrlHandler = &nRichAudioUrlVect.at(i);
         [tmpArray addObject:(qnsRau)];
     }
-    return tmpArray;   
+    return tmpArray;
 }
 
 /**
@@ -380,7 +378,7 @@
 {
     self.notificationHandler->setRichAudioUrl([self convertQNSRichAudioUrl:(richAudioUrl)]);
 }
-                                                                                                                                                                                                                                                                                                                                                                                                                                       
+
 /**
  * Set the richIconUrl of the Notification
  * @param richIconUrl
@@ -412,7 +410,7 @@
  * Set the sender of the Notification
  * @param sender
  */
-- (void)setSender:(NSString *) sender
+- (void)setSender:(NSString*) sender
 {
     self.notificationHandler->setSender([QNSConvertUtil convertNSStringToConstChar:(sender)]);
 }
@@ -431,15 +429,15 @@
  * Convert QNSCustomAttributes NSMutableDictionary to CustomAttributes std::map
  * @param qnsCustomAttributes
  */
-- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary *) qnsCustomAttributes
+- (std::map<qcc::String, qcc::String>)convertQNSCustomAttributes:(NSMutableDictionary*) qnsCustomAttributes
 {
     std::map<qcc::String, qcc::String> nmap;
-    NSEnumerator *enumerator = [qnsCustomAttributes keyEnumerator]; //use  NSFastEnumeration?
+    NSEnumerator*enumerator = [qnsCustomAttributes keyEnumerator];  //use  NSFastEnumeration?
     id key;
     while ((key = [enumerator nextObject])) {
         /* put key and value in the map */
-//        nmap.insert(std::make_pair([key UTF8String],[[qnsCustomAttributes objectForKey:(key)] UTF8String]));
-        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding],[[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));
+        //        nmap.insert(std::make_pair([key UTF8String],[[qnsCustomAttributes objectForKey:(key)] UTF8String]));
+        nmap.insert(std::make_pair([key cStringUsingEncoding:NSUTF8StringEncoding], [[qnsCustomAttributes objectForKey:(key)] cStringUsingEncoding:NSUTF8StringEncoding]));
     }
     return nmap;
 }
@@ -448,13 +446,12 @@
  * Convert QNSNotificationText NSMutableArray to NotificationText std::vector
  * @param qnsnTextArr
  */
-- (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray *) qnsnTextArr
+- (std::vector<ajn::services::NotificationText>)convertQNSNotificationText:(NSMutableArray*) qnsnTextArr
 {
     std::vector<ajn::services::NotificationText> nNotificationTextVect;
     //for ( auto &i : qnsnTextArr )
     
-    for (QNSNotificationText* t_QNSNotificationText in qnsnTextArr)
-    {
+    for (QNSNotificationText* t_QNSNotificationText in qnsnTextArr) {
         nNotificationTextVect.push_back(*(t_QNSNotificationText.notificationTextHandler));
     }
     
@@ -465,7 +462,7 @@
  * Convert QNSRichAudioUrl NSMutableArray to RichAudioUrl std::vector
  * @param qnsRichAudioUrlArr
  */
-- (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray *) qnsRichAudioUrlArr
+- (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray*) qnsRichAudioUrlArr
 {
     std::vector<ajn::services::RichAudioUrl> nRichAudioUrlVect;
     //for ( auto &i : qnsRichAudioUrlArr
@@ -473,8 +470,7 @@
     NSLog(@"convertQNSRichAudioUrl");
     
     //qnsRichAudioUrlArr has NSString -> we should translate ity into  QNSRichAudioUrl object
-    for (QNSRichAudioUrl* t_QNSRichAudioUrl in qnsRichAudioUrlArr)
-    {
+    for (QNSRichAudioUrl* t_QNSRichAudioUrl in qnsRichAudioUrlArr) {
         nRichAudioUrlVect.push_back(*(t_QNSRichAudioUrl.richAudioUrlHandler));
         NSLog(@"convertQNSRichAudioUrl - push_back");
     }
@@ -490,19 +486,18 @@
     
     ntVect = self.notificationHandler->getText();
     
-    for (size_t i=0; i < ntVect.size(); i++)
-    {
-        QNSNotificationText *qnsNt = [[QNSNotificationText alloc] init];
+    for (size_t i = 0; i < ntVect.size(); i++) {
+        QNSNotificationText*qnsNt = [[QNSNotificationText alloc] init];
         //        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
         
         //get lang and text from the object at i
         
         
         qcc::String cppl = ntVect.at(i).getLanguage();
-        NSString * ocl = [QNSConvertUtil convertConstCharToNSString:(cppl.c_str())];
+        NSString* ocl = [QNSConvertUtil convertConstCharToNSString:(cppl.c_str())];
         [qnsNt setLanguage:ocl];
         qcc::String cppt = ntVect.at(i).getText();
-        NSString * oct = [QNSConvertUtil convertConstCharToNSString:(cppt.c_str())];
+        NSString* oct = [QNSConvertUtil convertConstCharToNSString:(cppt.c_str())];
         [qnsNt setText:oct];
         
         //lang using obj

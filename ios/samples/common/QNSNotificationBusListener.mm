@@ -18,7 +18,7 @@
 #import "QNSConvertUtil.h"
 
 
-@interface QNSNotificationBusListener()
+@interface QNSNotificationBusListener ()
 @end
 
 @implementation QNSNotificationBusListener
@@ -30,8 +30,7 @@
 - (id)init
 {
     self = [super init];
-    if (self)
-    {
+    if (self) {
         self.notificationBusListenerHandler = new NotificationBusListener();
     }
     return self;
@@ -46,7 +45,7 @@
  */
 - (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts
 {
-    return (self.notificationBusListenerHandler->AcceptSessionJoiner((ajn::SessionPort)sessionPort, [QNSConvertUtil convertNSStringToConstChar:(joiner)] , opts));
+    return (self.notificationBusListenerHandler->AcceptSessionJoiner((ajn::SessionPort)sessionPort, [QNSConvertUtil convertNSStringToConstChar:(joiner)], opts));
 }
 
 /**

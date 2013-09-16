@@ -23,9 +23,9 @@
  * @param language Language of Audio Content
  * @param text     Text of Audio Content
  */
-- (QNSRichAudioUrl*)initRichAudioUrlWithLang:(NSString*) language  andUrl:(NSString*) url
+- (QNSRichAudioUrl*)initRichAudioUrlWithLang:(NSString*) language andUrl:(NSString*) url
 {
-    self.richAudioUrlHandler = new ajn::services::RichAudioUrl([QNSConvertUtil convertNSStringToQCCString:(language)],[QNSConvertUtil convertNSStringToQCCString:(url)]);
+    self.richAudioUrlHandler = new ajn::services::RichAudioUrl([QNSConvertUtil convertNSStringToQCCString:(language)], [QNSConvertUtil convertNSStringToQCCString:(url)]);
     return self;
 }
 
