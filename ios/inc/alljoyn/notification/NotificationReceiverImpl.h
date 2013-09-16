@@ -21,16 +21,16 @@
 #include "QNSNotificationReceiverImpl.h"
 
 /**
-   NotificationReceiverImpl class
+ NotificationReceiverImpl class
  */
 
 //This class is based on NotificationReceiverTestImpl
 class NotificationReceiverImpl : public ajn::services::NotificationReceiver {
-  public:
+public:
     ///---------------------
     /// @name Initialization
     ///---------------------
-
+    
     NotificationReceiverImpl();
     void receive(ajn::services::Notification const& notification);
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler;

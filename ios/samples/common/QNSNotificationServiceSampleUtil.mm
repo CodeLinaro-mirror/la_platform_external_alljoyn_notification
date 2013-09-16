@@ -42,8 +42,8 @@
 - (ajn::BusAttachment*)prepareBusAttachment:(ajn::services::GenericLogger*)logger
 {
     self.ajnBusAttachment = self.notificationServiceSampleUtilHandler->prepareBusAttachment(logger);
-
-//    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<> null" : @"null");
+    
+    //    NSLog(@"ajnBusAttachment is %@", self.ajnBusAttachment ? @"<> null" : @"null");
     //if prepareBusAttachment succesfully made - return a referance to the bus
     return self.ajnBusAttachment ? self.ajnBusAttachment: nil;
 }
@@ -61,7 +61,7 @@
     //returned value is PropertyStoreImpl*
     self.qnsPropertyStoreImplHandler = [[QNSPropertyStoreImpl alloc] init];
     self.qnsPropertyStoreImplHandler.propertyStoreImplHandler = self.notificationServiceSampleUtilHandler->preparePropertyStore([QNSConvertUtil convertNSStringToQCCString:appIdHex], [QNSConvertUtil convertNSStringToQCCString:appName], [QNSConvertUtil convertNSStringToQCCString:deviceId], [QNSConvertUtil convertNSStringToQCCString:deviceName]);
-      return (self.qnsPropertyStoreImplHandler);
+    return (self.qnsPropertyStoreImplHandler);
 }
 
 /**
@@ -73,8 +73,8 @@
  * @return Qstatus
  */
 - (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
-:(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port
-{    
+                              :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port
+{
     return (self.notificationServiceSampleUtilHandler->prepareAboutService(bus, qnsPropertyStoreImpl.propertyStoreImplHandler , qnsBusListener.notificationBusListenerHandler, port));
 }
 

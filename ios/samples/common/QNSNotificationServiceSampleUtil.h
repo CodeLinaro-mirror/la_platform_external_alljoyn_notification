@@ -21,7 +21,7 @@
 #import "QNSConvertUtil.h"
 
 /**
-   QNSNotificationServiceSampleUtil class
+ QNSNotificationServiceSampleUtil class
  */
 @interface QNSNotificationServiceSampleUtil : NSObject
 
@@ -51,7 +51,7 @@
  * @return Qstatus
  */
 - (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
-   :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
+                              :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
 
 ///**
 // * aboutServiceAnnounce

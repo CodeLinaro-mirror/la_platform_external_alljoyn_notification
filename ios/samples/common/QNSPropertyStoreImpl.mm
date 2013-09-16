@@ -39,7 +39,7 @@
 - (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg&) all
 {
     //    QStatus PropertyStoreImpl::ReadAll(const char* languageTag, Filter filter, MsgArg& all)
-//    return (self.propertyStoreImplHandler->ReadAll([QNSConvertUtil convertNSStringToConstChar:(languageTag)], ( Filter)(filter), all));
+    //    return (self.propertyStoreImplHandler->ReadAll([QNSConvertUtil convertNSStringToConstChar:(languageTag)], ( Filter)(filter), all));
     return ER_NOT_IMPLEMENTED;
 }
 /**
