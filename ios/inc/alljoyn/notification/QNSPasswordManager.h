@@ -19,26 +19,26 @@
 #include "qcc/String.h"
 
 /**
- QNSPasswordManager class
+   QNSPasswordManager class
  */
 @interface QNSPasswordManager : NSObject
 
 /**
- Set credentials used for the authentication of thin clients.
- @param authMechanism  Mechanism to use for authentication.
- @param password       Password to use for authentication.
- @return   Returns ER_OK if the credentials was successfully set.
+   Set credentials used for the authentication of thin clients.
+   @param authMechanism  Mechanism to use for authentication.
+   @param password       Password to use for authentication.
+   @return   Returns ER_OK if the credentials was successfully set.
  */
 + (QStatus)SetCredentialsWithAuthMechanism:(NSString*) authMechanism andPassword:(NSString*) password;
 
 /** internal Get the password set by the user/app
- @return Returns the password set by the user/app.
+   @return Returns the password set by the user/app.
  */
 + (NSString*)GetPassword;
 
 /**
- Get the authMechanism set by the user/app
- @return Returns the authMechanism set by the user/app.
+   Get the authMechanism set by the user/app
+   @return Returns the authMechanism set by the user/app.
  */
 + (NSString*)GetAuthMechanism;
 @end

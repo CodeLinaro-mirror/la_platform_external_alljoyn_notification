@@ -22,7 +22,7 @@
 #include "Status.h"
 
 /**
- QNSPropertyStore protocol overview
+   QNSPropertyStore protocol overview
  */
 @protocol QNSPropertyStore <NSObject>
 
@@ -45,34 +45,34 @@ typedef enum {
 #pragma mark – Protocol methods
 
 /**
- Calls Reset() implemented only for  ConfigService
- @return status
+   Calls Reset() implemented only for  ConfigService
+   @return status
  */
 - (QStatus)Reset;
 
 /**
- Reads all properties method
- @param languageTag is the language to use for the action can be NULL meaning default.
- @param filter filter describe which properties to read.
- @param all all reference to MsgArg
- @return status
+   Reads all properties method
+   @param languageTag is the language to use for the action can be NULL meaning default.
+   @param filter filter describe which properties to read.
+   @param all all reference to MsgArg
+   @return status
  */
-- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn ::MsgArg&)all;
+- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg &)all;
 
 /**
- Update properties method
- @param name name of the property
- @param languageTag languageTag is the language to use for the action can be NULL meaning default.
- @param value value is a pointer to the data to change.
- @return status
+   Update properties method
+   @param name name of the property
+   @param languageTag languageTag is the language to use for the action can be NULL meaning default.
+   @param value value is a pointer to the data to change.
+   @return status
  */
-- (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn ::MsgArg*)value;
+- (QStatus)UpdatePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag andValue:(ajn::MsgArg*)value;
 
 /**
- Delete property method
- @param name name of the property
- @param languageTag languageTag is the language to use for the action can't be NULL.
- @return status
+   Delete property method
+   @param name name of the property
+   @param languageTag languageTag is the language to use for the action can't be NULL.
+   @return status
  */
 - (QStatus)DeletePropertyName:(NSString*) name andLanguageTag:(NSString*)languageTag;
 

@@ -18,7 +18,7 @@
 #include "NotificationText.h"
 
 /**
- QNSNotificationText class
+   QNSNotificationText class
  */
 @interface QNSNotificationText : NSObject
 
