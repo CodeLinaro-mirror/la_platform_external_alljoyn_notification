@@ -34,5 +34,5 @@ class NotificationReceiverImpl : public ajn : : services : : NotificationReceive
     NotificationReceiverImpl();
     void receive(ajn : : services : : Notification const & notification);
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler;
-};
+              };
 
