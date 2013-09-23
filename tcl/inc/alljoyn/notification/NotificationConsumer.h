@@ -17,8 +17,8 @@
 #ifndef NOTIFICATIONCONSUMER_H_
 #define NOTIFICATIONCONSUMER_H_
 
-#include "Services_Handlers.h"
 #include "alljoyn/notification/common.h"
+#include "alljoyn/services_common/Services_Common.h"
 
 #ifndef NOTIFICATION_SERVICE_PRODUCER
    #define NOTIFICATION_SIGNAL_RECEIVED NOTIFICATION_SIGNAL
@@ -93,46 +93,6 @@ extern AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, voi
  */
 extern AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
 
-/*
- * Functions that the application needs to implement
- */
-
-/**
- * Initialize the Notification Service
- */
-void Consumer_Init();
-
-/**
- * Function called after service connects
- * @param bus
- * @return status success/failure
- */
-AJ_Status Consumer_ConnectedHandler(AJ_BusAttachment* bus);
-
-
-/**
- * If idle, do work
- * @param bus
- */
-void Consumer_IdleConnectedHandler(AJ_BusAttachment* bus);
-
-/**
- * Process the message received
- * @param bus
- * @param msg
- * @param msgStatus
- * @return status - was message handled
- */
-Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg, AJ_Status*msgStatus);
-
-/**
- * Notify that the session was accepted
- * @param sessionId
- * @param senderBusName
- * @return status - was message handled
- */
-Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName);
-
 /**
  * HandleNotify implemented by the application
  * @param protoVer
@@ -151,12 +111,6 @@ extern AJ_Status HandleNotify(uint16_t protoVer,
                               const char* deviceName,
                               const char* appId,
                               const char* appName);
-
-/**
- * Finish Consumer - called when bus disconnects
- * @param bus
- */
-void Consumer_Finish(AJ_BusAttachment* bus);
 
 #endif /* NOTIFICATIONCONSUMER_H_ */
 

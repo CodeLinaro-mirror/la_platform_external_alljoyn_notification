@@ -215,41 +215,4 @@ extern AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, 
  */
 extern AJ_Status SetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
 
-/*
- * Functions to be implemented by Application
- */
-
-/**
- * Initialize the Notification Service
- */
-void Producer_Init();
-
-/**
- * Function called after service connects
- * @param bus
- * @return status - was message handled
- */
-AJ_Status Producer_ConnectedHandler(AJ_BusAttachment* bus);
-
-/**
- * If idle, do work
- * @param bus
- */
-void Producer_DoWork(AJ_BusAttachment* bus);
-
-/**
- * MessageProcessor function for the producer
- * @param bus
- * @param msg
- * @param msgStatus
- * @return status - was message handled
- */
-Service_Status Producer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg, AJ_Status*msgStatus);
-
-/**
- * Finish Producer - called when bus disconnects
- * @param bus
- */
-void Producer_Finish(AJ_BusAttachment* bus);
-
 #endif /* NOTIFICATIONPRODUCER_H_ */

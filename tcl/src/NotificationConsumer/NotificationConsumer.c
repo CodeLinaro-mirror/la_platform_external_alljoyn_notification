@@ -14,17 +14,15 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/common.h"
 #include "alljoyn/notification/NotificationConsumer.h"
-#include "aj_debug.h"
 
 /**
  * Static constants.
  */
 static const char SuperagentInterfaceName[]  = "org.alljoyn.Notification.Superagent";
-
-char* notificationMatch = "interface='org.alljoyn.Notification'";
-char* superAgentMatch = "interface='org.alljoyn.Notification.Superagent'";
+static const char notificationMatch[] = "interface='org.alljoyn.Notification'";
+static const char superAgentMatch[] = "interface='org.alljoyn.Notification.Superagent'";
+static const char superAgentFilterMatch[] = "interface='org.alljoyn.Notification.Superagent',sender='";
 
 static const char* SuperagentInterface[] = {
     SuperagentInterfaceName,
@@ -88,7 +86,11 @@ AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const cha
         }
 
         char senderMatch[100];
-        snprintf(senderMatch, 100, "%s%s%s%s", superAgentMatch, ",sender='", senderBusName, "'");
+        size_t availableLen = sizeof(senderMatch);
+        availableLen -= strlen(strncpy(senderMatch, superAgentFilterMatch, availableLen));
+        availableLen -= strlen(strncat(senderMatch, senderBusName, availableLen));
+        availableLen -= strlen(strncat(senderMatch, "'", availableLen));
+
         AJ_Printf("Re-adding superagent match with sender bus name %s.\n", senderBusName);
 
         status = BusSetSignalRule(bus, senderMatch, AJ_BUS_SIGNAL_ALLOW);
@@ -322,3 +324,4 @@ AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* cont
 {
     return AJ_ERR_DISALLOWED;
 }
+
