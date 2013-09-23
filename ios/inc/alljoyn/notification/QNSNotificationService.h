@@ -22,7 +22,7 @@
 #include "QNSPropertyStoreImpl.h"
 
 /**
- QNSNotificationService class
+   QNSNotificationService class
  */
 @interface QNSNotificationService : NSObject
 
@@ -31,7 +31,7 @@
 ///---------------------
 
 /** notificationService Handler*/
-@property ajn::services::NotificationService * notificationServiceHandler;
+@property ajn::services::NotificationService* notificationServiceHandler;
 
 /**
  * Get Instance of QNSNotificationServiceImpl
@@ -42,9 +42,9 @@
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
- @param bus ajn bus
- @param store property store
- @return NotificationSender instance
+   @param bus ajn bus
+   @param store property store
+   @return NotificationSender instance
  */
 
 - (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store;

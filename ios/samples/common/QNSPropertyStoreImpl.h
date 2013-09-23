@@ -20,7 +20,7 @@
 #include "NotificationServiceSampleUtil.h"
 
 /**
- QNSPropertyStoreImpl class
+   QNSPropertyStoreImpl class
  */
 @interface QNSPropertyStoreImpl : NSObject  <QNSPropertyStore>
 

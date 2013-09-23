@@ -23,7 +23,7 @@
 #include "QNSPropertyStore.h"
 
 /**
- QNSNotificationSender class
+   QNSNotificationSender class
  */
 @interface QNSNotificationSender : NSObject
 
@@ -31,7 +31,7 @@
 /// @name Properties
 ///---------------------
 /** NotificationSender Handler*/
-@property ajn::services::NotificationSender * senderHandler;
+@property ajn::services::NotificationSender* senderHandler;
 
 ///---------------------
 /// @name Initialization
