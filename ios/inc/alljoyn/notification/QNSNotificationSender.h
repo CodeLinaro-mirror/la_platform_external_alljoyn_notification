@@ -31,7 +31,7 @@
 /// @name Properties
 ///---------------------
 /** NotificationSender Handler*/
-@property ajn : : services : : NotificationSender * senderHandler;
+@property ajn::services::NotificationSender * senderHandler;
 
 ///---------------------
 /// @name Initialization

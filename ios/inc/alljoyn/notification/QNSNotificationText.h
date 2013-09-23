@@ -26,7 +26,7 @@
 /// @name Properties
 ///---------------------
 /** cpp notificationText Handler*/
-@property ajn : : services : : NotificationText * notificationTextHandler;
+@property ajn::services::NotificationText * notificationTextHandler;
 /** The notification language*/
 @property (nonatomic, strong) NSString* language;
 /** The notification text*/
