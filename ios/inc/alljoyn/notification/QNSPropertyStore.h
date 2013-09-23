@@ -57,7 +57,7 @@ typedef enum {
  @param all all reference to MsgArg
  @return status
  */
-- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg &)all;
+- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg&)all;
 
 
 /**
