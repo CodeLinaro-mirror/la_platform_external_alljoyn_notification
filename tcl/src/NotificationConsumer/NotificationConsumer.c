@@ -53,7 +53,7 @@ const AJ_Object NotificationAppObject = { "*",   NotificationInterfaces };
 
 struct keyValue textsRecd[NUMALLOWEDTEXTS], customAttributesRecd[NUMALLOWEDCUSTOMATTRIBUTES], richAudiosRecd[NUMALLOWEDRICHNOTS];
 
-AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const char* senderBusName)
+AJ_Status ConsumerSetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const char* senderBusName)
 {
     AJ_Status status;
 
@@ -110,7 +110,7 @@ AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const cha
     return status;
 }
 
-AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
+AJ_Status ConsumerHandleNotifyMsgObj(AJ_Message* msg)
 {
     AJ_Status status;
     uint16_t protoVer;
@@ -307,7 +307,7 @@ AJ_Status HandleNotifyMsgObj(AJ_Message* msg)
     return status;
 }
 
-AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context)
+AJ_Status ConsumerPropGetHandler(AJ_Message* replyMsg, uint32_t propId, void* context)
 {
     AJ_Status status = AJ_ERR_UNEXPECTED;
 
@@ -320,7 +320,7 @@ AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* cont
     return status;
 }
 
-AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context)
+AJ_Status ConsumerPropSetHandler(AJ_Message* replyMsg, uint32_t propId, void* context)
 {
     return AJ_ERR_DISALLOWED;
 }

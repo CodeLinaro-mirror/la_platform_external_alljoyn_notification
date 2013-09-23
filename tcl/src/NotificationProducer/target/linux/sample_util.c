@@ -248,7 +248,7 @@ void GetNotificationFromUser()
     }
     notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
 
-    SetNotification(&notificationContent);
+    ProducerSetNotification(&notificationContent);
 
     for (i = 0; i < notificationContent.numTexts; i++) {
         free((char*)texts[i].key);
@@ -278,7 +278,7 @@ void PossiblyDeleteNotification(uint16_t isMessageTime)
             if (strlen(buf)) {
                 AJ_Status status = AJ_OK;
                 delMsgType = atoi(buf);
-                status = DeleteLastMsg(delMsgType);
+                status = ProducerDeleteLastMsg(delMsgType);
                 AJ_Printf("Delete Last Message Type: %d returned: '%s'\n\n", delMsgType, AJ_StatusText(status));
             }
         }

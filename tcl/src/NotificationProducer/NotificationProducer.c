@@ -42,7 +42,7 @@ static const uint16_t TTL_MAX   = 43200;
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SetNotification(notification*notificationContent)
+AJ_Status ProducerSetNotification(notification*notificationContent)
 {
     AJ_Printf("In SetNotification\n");
     AJ_Status status;
@@ -247,7 +247,7 @@ AJ_Status SetNotification(notification*notificationContent)
 /**
  * Set Notification - see notes in h file
  */
-AJ_Status SendNotifications()
+AJ_Status ProducerSendNotifications()
 {
     AJ_Printf("In SendNotification\n");
     AJ_Status status;
@@ -278,7 +278,7 @@ AJ_Status SendNotifications()
     return status;
 }
 
-AJ_Status DeleteLastMsg(uint16_t messageType)
+AJ_Status ProducerDeleteLastMsg(uint16_t messageType)
 {
     AJ_Printf("In DeleteLastMsg\n");
     AJ_Status status;
@@ -306,7 +306,7 @@ AJ_Status DeleteLastMsg(uint16_t messageType)
     return status;
 }
 
-AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context)
+AJ_Status ProducerPropGetHandler(AJ_Message* replyMsg, uint32_t propId, void* context)
 {
     AJ_Status status = AJ_ERR_UNEXPECTED;
 
@@ -320,7 +320,7 @@ AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* c
     return status;
 }
 
-AJ_Status SetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context)
+AJ_Status ProducerPropSetHandler(AJ_Message* replyMsg, uint32_t propId, void* context)
 {
     return AJ_ERR_DISALLOWED;
 }

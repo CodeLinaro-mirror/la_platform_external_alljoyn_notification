@@ -106,7 +106,7 @@ static void PossiblySetNotifications()
 {
     if (isMessageTime == 0) {
         if (!inputMode) {
-            SetNotification(&notificationContent);
+            ProducerSetNotification(&notificationContent);
         } else
             GetNotificationFromUser();
     }
@@ -118,7 +118,7 @@ static void PossiblySetNotifications()
 void Producer_DoWork(AJ_BusAttachment* bus)
 {
     PossiblySetNotifications();
-    SendNotifications();
+    ProducerSendNotifications();
     if (inputMode)
         PossiblyDeleteNotification(isMessageTime);
 }
@@ -131,14 +131,14 @@ Service_Status Producer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg,
     case EMERGENCY_NOTIFICATION_GET_PROPERTY:
     case WARNING_NOTIFICATION_GET_PROPERTY:
     case INFO_NOTIFICATION_GET_PROPERTY:
-        *msgStatus = AJ_BusPropGet(msg, GetNotificationProperty, NULL);
+        *msgStatus = AJ_BusPropGet(msg, ProducerPropGetHandler, NULL);
         service_Status = SERVICE_STATUS_HANDLED;
         break;
 
     case EMERGENCY_NOTIFICATION_SET_PROPERTY:
     case WARNING_NOTIFICATION_SET_PROPERTY:
     case INFO_NOTIFICATION_SET_PROPERTY:
-        *msgStatus = AJ_BusPropSet(msg, SetNotificationProperty, NULL);
+        *msgStatus = AJ_BusPropSet(msg, ProducerPropSetHandler, NULL);
         service_Status = SERVICE_STATUS_HANDLED;
         break;
 

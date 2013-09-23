@@ -60,38 +60,38 @@ extern const AJ_Object SuperAgentObject;
 extern const AJ_Object NotificationAppObject;
 
 /**
- * SetSignalRule, to add the correct filter for the required interface
+ * ConsumerSetSignalRules, to add the correct filter for the required interface
  * @param bus
  * @param superAgentMode
  * @param senderBusName
  * @return status
  */
-extern AJ_Status SetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const char* senderBusName);
+extern AJ_Status ConsumerSetSignalRules(AJ_BusAttachment* bus, int8_t superAgentMode, const char* senderBusName);
 
 /**
- * HandleNotifyMsgObj - receives message, unmarshals it and calls handleNotify
+ * ConsumerHandleNotifyMsgObj - receives message, unmarshals it and calls handleNotify
  * @param msg
  * @return
  */
-extern AJ_Status HandleNotifyMsgObj(AJ_Message* msg);
+extern AJ_Status ConsumerHandleNotifyMsgObj(AJ_Message* msg);
 
 /**
- * GetNotificationProperty
+ * ConsumerPropGetHandler - handle get property call
  * @param replyMsg
  * @param propId
  * @param context
  * @return the Alljoyn status
  */
-extern AJ_Status GetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+extern AJ_Status ConsumerPropGetHandler(AJ_Message* replyMsg, uint32_t propId, void* context);
 
 /**
- * SetNotificationProperty
+ * ConsumerPropSetHandler - handle set property call
  * @param replyMsg
  * @param propId
  * @param context
  * @return the Alljoyn status
  */
-extern AJ_Status SetInterfaceProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+extern AJ_Status ConsumerPropSetHandler(AJ_Message* replyMsg, uint32_t propId, void* context);
 
 /**
  * HandleNotify implemented by the application

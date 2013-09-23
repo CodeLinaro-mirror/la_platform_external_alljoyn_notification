@@ -170,13 +170,13 @@ extern const char ServicePathInfo[];
    \param notificationContent The content of the notification to be set
    \return AJ_Status
  */
-extern AJ_Status SetNotification(notification*notificationContent);
+extern AJ_Status ProducerSetNotification(notification* notificationContent);
 
 /*!
    \brief Send the notifications previously set with \ref SetNotification
    \return AJ_Status
  */
-extern AJ_Status SendNotifications();
+extern AJ_Status ProducerSendNotifications();
 
 /*!
    \brief Instruct the AllJoyn bus to remove last message of the specified message type from the bus
@@ -185,7 +185,7 @@ extern AJ_Status SendNotifications();
    \param messageType One of \ref INFO, \ref WARNING, or \ref EMERGENCY
    \return AJ_Status
  */
-extern AJ_Status DeleteLastMsg(uint16_t messageType);
+extern AJ_Status ProducerDeleteLastMsg(uint16_t messageType);
 
 /*!
    \brief Implementation of GetProperty functionality for the notification objects
@@ -199,7 +199,7 @@ extern AJ_Status DeleteLastMsg(uint16_t messageType);
    \param context For internal use
    \return AJ_Status
  */
-extern AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+extern AJ_Status ProducerPropGetHandler(AJ_Message* replyMsg, uint32_t propId, void* context);
 
 /*!
    \brief Implementation of SetProperty functionality for the notification objects
@@ -213,6 +213,6 @@ extern AJ_Status GetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, 
    \param context For internal use
    \return AJ_Status
  */
-extern AJ_Status SetNotificationProperty(AJ_Message* replyMsg, uint32_t propId, void* context);
+extern AJ_Status ProducerPropSetHandler(AJ_Message* replyMsg, uint32_t propId, void* context);
 
 #endif /* NOTIFICATIONPRODUCER_H_ */

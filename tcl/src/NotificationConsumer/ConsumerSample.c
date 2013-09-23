@@ -28,7 +28,7 @@ void Consumer_Init()
 
 AJ_Status Consumer_ConnectedHandler(AJ_BusAttachment* bus)
 {
-    return SetSignalRules(bus, superAgentMode, 0);
+    return ConsumerSetSignalRules(bus, superAgentMode, 0);
 }
 
 Service_Status Consumer_NotifySessionAccepted(uint32_t sessionId, const char*senderBusName)
@@ -41,24 +41,24 @@ Service_Status Consumer_MessageProcessor(AJ_BusAttachment* bus, AJ_Message* msg,
     switch (msg->msgId) {
     case NOTIFICATION_SIGNAL_RECEIVED:
         AJ_Printf("Received Producer signal.\n");
-        HandleNotifyMsgObj(msg);
+        ConsumerHandleNotifyMsgObj(msg);
         break;
 
     case SUPERAGENT_SIGNAL:
         AJ_Printf("Received Superagent Signal.\n");
-        *msgStatus = SetSignalRules(bus, superAgentMode, msg->sender);
+        *msgStatus = ConsumerSetSignalRules(bus, superAgentMode, msg->sender);
         if (AJ_OK == *msgStatus) {
             ProxyObjects[NUM_PRE_NOTIFICATION_CONSUMER_OBJECTS] = SuperAgentObject;
         }
-        HandleNotifyMsgObj(msg);
+        ConsumerHandleNotifyMsgObj(msg);
         break;
 
     case INTERFACE_GET_PROPERTY:
-        *msgStatus = AJ_BusPropGet(msg, GetInterfaceProperty, NULL);
+        *msgStatus = AJ_BusPropGet(msg, ConsumerPropGetHandler, NULL);
         break;
 
     case INTERFACE_SET_PROPERTY:
-        *msgStatus = AJ_BusPropSet(msg, SetInterfaceProperty, NULL);
+        *msgStatus = AJ_BusPropSet(msg, ConsumerPropSetHandler, NULL);
         break;
 
     default:
