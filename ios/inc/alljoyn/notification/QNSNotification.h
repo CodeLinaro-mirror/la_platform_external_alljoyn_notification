@@ -34,7 +34,7 @@
 /// @name Properties
 ///---------------------
 /** notificationHandler */
-@property ajn::services::Notification * notificationHandler;
+@property ajn : : services : : Notification * notificationHandler;
 
 /** Temporary array to hold incoming QNSNotificationText objects */
 @property NSMutableArray* qnsntArr;

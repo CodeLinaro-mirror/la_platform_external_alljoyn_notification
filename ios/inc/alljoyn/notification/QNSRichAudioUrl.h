@@ -26,7 +26,7 @@
 /// @name Properties
 ///---------------------
 /** richAudioUrlHandler */
-@property ajn::services::RichAudioUrl* richAudioUrlHandler;
+@property ajn : : services : : RichAudioUrl * richAudioUrlHandler;
 
 #pragma mark – Initializers
 ///---------------------
