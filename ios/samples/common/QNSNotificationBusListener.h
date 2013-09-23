@@ -51,7 +51,7 @@
  * @param opts The session options
  * @return true - if the join session was accepted, otherwise - false.
  */
-- (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn ::SessionOpts) opts;
+- (bool)AcceptSessionJoiner:(uint16_t) sessionPort joinWith:(NSString*) joiner andOpts:(ajn::SessionOpts) opts;
 
 /**
  * Set the Value of the SessionPort associated with this SessionPortListener
