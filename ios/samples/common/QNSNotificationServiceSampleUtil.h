@@ -15,7 +15,7 @@
  ******************************************************************************/
 
 #import <Foundation/Foundation.h>
-#import "alljoyn/notification/../../../samples/common/NotificationServiceSampleUtil.h"
+//#import "alljoyn/notification/../../../samples/common/NotificationServiceSampleUtil.h"
 #import "QNSNotificationBusListener.h"
 #import "QNSPropertyStoreImpl.h"
 #import "QNSConvertUtil.h"
