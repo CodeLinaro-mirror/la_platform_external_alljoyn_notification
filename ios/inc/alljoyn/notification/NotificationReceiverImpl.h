@@ -25,14 +25,23 @@
  */
 
 //This class is based on NotificationReceiverTestImpl
+<<<<<<< HEAD
 class NotificationReceiverImpl : public ajn : : services : : NotificationReceiver {
   public:
+=======
+class NotificationReceiverImpl : public ajn::services::NotificationReceiver {
+public:
+>>>>>>> fix :: w/s problem
     ///---------------------
     /// @name Initialization
     ///---------------------
 
     NotificationReceiverImpl();
+<<<<<<< HEAD
     void receive(ajn : : services : : Notification const & notification);
+=======
+    void receive(ajn::services::Notification const& notification);
+>>>>>>> fix :: w/s problem
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler;
               };
 

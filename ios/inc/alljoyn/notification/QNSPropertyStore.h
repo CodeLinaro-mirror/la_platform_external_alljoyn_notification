@@ -18,7 +18,7 @@
 #define QNSPROPERTYSTORE_H_
 
 #import <Foundation/Foundation.h>
-#include "PropertyStoreImpl.h"
+//#include "PropertyStoreImpl.h"
 #include "Status.h"
 
 /**
@@ -57,7 +57,11 @@ typedef enum {
    @param all all reference to MsgArg
    @return status
  */
+<<<<<<< HEAD
 - (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg &)all;
+=======
+- (QStatus)ReadAllWithLanguageTag:(NSString*) languageTag andFilter:(QNSFilter) filter andAllMsgArg:(ajn::MsgArg&)all;
+>>>>>>> fix :: w/s problem
 
 /**
    Update properties method
