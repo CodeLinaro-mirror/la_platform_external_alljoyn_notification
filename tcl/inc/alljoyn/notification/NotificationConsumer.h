@@ -17,8 +17,8 @@
 #ifndef NOTIFICATIONCONSUMER_H_
 #define NOTIFICATIONCONSUMER_H_
 
-#include "alljoyn/notification/common.h"
-#include "alljoyn/services_common/Services_Common.h"
+#include <alljoyn/notification/common.h>
+#include <alljoyn/services_common/Services_Common.h>
 
 #ifndef NOTIFICATION_SERVICE_PRODUCER
    #define NOTIFICATION_SIGNAL_RECEIVED NOTIFICATION_SIGNAL

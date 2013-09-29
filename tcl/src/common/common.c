@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/common.h"
+#include <alljoyn/notification/common.h>
 
 /**
  * Static non consts.

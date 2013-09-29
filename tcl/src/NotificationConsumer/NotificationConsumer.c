@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/NotificationConsumer.h"
+#include <alljoyn/notification/NotificationConsumer.h>
 
 /**
  * Static constants.

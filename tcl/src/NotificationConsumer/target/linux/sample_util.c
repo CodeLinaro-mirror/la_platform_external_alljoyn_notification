@@ -14,17 +14,12 @@
  *    limitations under the license.
  ******************************************************************************/
 
-// _GNU_SOURCE for asprintf (see man asprintf)
-#ifndef _GNU_SOURCE
-#define _GNU_SOURCE
-#endif
-
-#include "aj_target.h"
-#include "aj_status.h"
+#include <aj_target.h>
+#include <aj_status.h>
 #include <stdlib.h>
-#include "alljoyn/notification/NotificationConsumer.h"
-#include "alljoyn/notification/ConsumerSample.h"
-#include "alljoyn/notification/consumer_sample_util.h"
+#include <alljoyn/notification/NotificationConsumer.h>
+#include <alljoyn/notification/ConsumerSample.h>
+#include <alljoyn/notification/consumer_sample_util.h>
 
 /**
  * A function that allows us to enter InputMode

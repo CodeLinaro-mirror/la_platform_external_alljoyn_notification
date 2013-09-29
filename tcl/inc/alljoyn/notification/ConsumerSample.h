@@ -17,7 +17,7 @@
 #ifndef CONSUMERSAMPLE_H_
 #define CONSUMERSAMPLE_H_
 
-#include "Apps_Common.h"
+#include <Apps_Common.h>
 
 /*
  * Functions that the application needs to implement

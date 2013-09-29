@@ -20,11 +20,11 @@
 #endif
 
 #include <stdlib.h>
-#include "aj_target.h"
-#include "aj_status.h"
-#include "aj_debug.h"
-#include "alljoyn/notification/NotificationProducer.h"
-#include "alljoyn/notification/producer_sample_util.h"
+#include <aj_target.h>
+#include <aj_status.h>
+#include <aj_debug.h>
+#include <alljoyn/notification/NotificationProducer.h>
+#include <alljoyn/notification/producer_sample_util.h>
 
 #define BUF_SIZE 500
 #define TTL_MIN 30

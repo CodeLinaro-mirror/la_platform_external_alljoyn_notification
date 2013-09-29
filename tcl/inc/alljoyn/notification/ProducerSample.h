@@ -17,7 +17,7 @@
 #ifndef PRODUCERSAMPLE_H_
 #define PRODUCERSAMPLE_H_
 
-#include "Apps_Common.h"
+#include <Apps_Common.h>
 
 /*
  * Functions to be implemented by Application

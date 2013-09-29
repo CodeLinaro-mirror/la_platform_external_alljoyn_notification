@@ -17,7 +17,7 @@
 #ifndef COMMON_H_
 #define COMMON_H_
 
-#include "alljoyn.h"
+#include <alljoyn.h>
 
 /**
  * Definitions

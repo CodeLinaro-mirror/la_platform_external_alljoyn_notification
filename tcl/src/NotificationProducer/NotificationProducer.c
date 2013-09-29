@@ -14,11 +14,11 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/common.h"
-#include "alljoyn/notification/NotificationProducer.h"
-#include "alljoyn/services_common/PropertyStore.h"
-#include "aj_crypto.h"
-#include "aj_debug.h"
+#include <alljoyn/notification/common.h>
+#include <alljoyn/notification/NotificationProducer.h>
+#include <alljoyn/services_common/PropertyStore.h>
+#include <aj_crypto.h>
+#include <aj_debug.h>
 
 /**
  * Static non consts.
