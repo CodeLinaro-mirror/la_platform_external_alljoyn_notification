@@ -24,8 +24,8 @@
 #ifndef NOTIFICATIONPRODUCER_H_
 #define NOTIFICATIONPRODUCER_H_
 
-#include "Services_Handlers.h"
 #include "alljoyn/notification/common.h"
+#include "alljoyn/services_common/Services_Common.h"
 
 /*!
    \brief Constant for messageType  parameter to \ref SetNotification
