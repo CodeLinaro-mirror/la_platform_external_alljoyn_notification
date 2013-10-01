@@ -26,10 +26,10 @@
 /**
  * Static non consts - sample application specirfic
  */
-const static char* langEng  = "en";
-const static char* langSpan = "es_SP";
-const static char* helloEng = "Hello AJL World";
-const static char* helloSpan = "Hola AJL Munda";
+const static char* lang1  = "en";
+const static char* lang2 = "de-AT";
+const static char* hello1 = "Hello AJL World";
+const static char* hello2 = "Hallo AJL Welt";
 const static char* onKey = "On";
 const static char* offKey = "Off";
 const static char* HelloVal = "Hello";
@@ -61,16 +61,16 @@ static void InitNotification()
     notificationContent.customAttributes = customAttributesToSend;
 
     notificationContent.numTexts = NUM_TEXTS;
-    textToSend[0].key   = langEng;
-    textToSend[0].value = helloEng;
-    textToSend[1].key   = langSpan;
-    textToSend[1].value = helloSpan;
+    textToSend[0].key   = lang1;
+    textToSend[0].value = hello1;
+    textToSend[1].key   = lang2;
+    textToSend[1].value = hello2;
     notificationContent.texts = textToSend;
 
     notificationContent.numAudioUrls = NUM_RICH_AUDIO;
-    richAudioUrls[0].key   = langEng;
+    richAudioUrls[0].key   = lang1;
     richAudioUrls[0].value = Audio1URL;
-    richAudioUrls[1].key   = langSpan;
+    richAudioUrls[1].key   = lang2;
     richAudioUrls[1].value = Audio2URL;
     notificationContent.richAudioUrls = richAudioUrls;
 
