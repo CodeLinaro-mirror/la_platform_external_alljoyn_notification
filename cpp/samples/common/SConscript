@@ -18,7 +18,8 @@ import os
 srcs = env.Glob('*.cc')
 objs = env.Object(srcs)
 
-cobjs = env.SConscript('$APP_COMMON_DIR/cpp/samples_common/SConscript', {'env': env})
+env.VariantDir('AppCommon', '$APP_COMMON_DIR/cpp/samples_common/', duplicate = 0)
+cobjs = env.SConscript('AppCommon/SConscript', {'env': env})
 objs.extend(cobjs)
     
 Return('objs')
