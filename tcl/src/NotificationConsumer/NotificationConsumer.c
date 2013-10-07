@@ -116,11 +116,11 @@ AJ_Status ConsumerHandleNotifyMsgObj(AJ_Message* msg)
     uint16_t protoVer;
     notification notificationContent;
 
-    uint32_t messageId;
-    char* deviceId;
-    char* deviceName;
+    uint32_t messageId = 0;
+    char* deviceId = NULL;
+    char* deviceName = NULL;
     char appId[UUID_LENGTH * 2 + 1];
-    char* appName;
+    char* appName = NULL;
 
     AJ_Arg attrbtArray;
     AJ_Arg appIdArray;
