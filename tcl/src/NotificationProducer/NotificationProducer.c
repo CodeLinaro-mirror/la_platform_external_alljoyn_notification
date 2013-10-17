@@ -289,7 +289,7 @@ AJ_Status ProducerDeleteLastMsg(uint16_t messageType)
     }
 
     if (LastSerialNum[messageType] == 0) {
-        AJ_Printf("Could not Delete Message - no message do delete\n");
+        AJ_Printf("Could not Delete Message - no message to delete\n");
         return AJ_OK;
     }
 
