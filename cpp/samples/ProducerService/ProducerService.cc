@@ -196,14 +196,14 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
                 std::cout << "Enter in a url for rich icon or press 'enter' to use default:" << std::endl;
                 state = SetRichIconUrl;
             } else {
-                std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+                std::cout << "Do you want to enter a rich content audio url? (press 'y' for yes or anything else for no)" << std::endl;
                 state = CheckForNewRichAudioUrl;
             }
             break;
 
         case SetRichIconUrl:
             richIconUrl = input.length() ? input.c_str() : defaultRichIconUrl;
-            std::cout << "Do you want to enter rich audio content? (press 'y' for yes or anything else for no)" << std::endl;
+            std::cout << "Do you want to enter a rich content audio url? (press 'y' for yes or anything else for no)" << std::endl;
             state = CheckForNewRichAudioUrl;
             break;
 
