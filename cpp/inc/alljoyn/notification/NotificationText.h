@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONTEXT_H_
 #define NOTIFICATIONTEXT_H_
 
-#include "qcc/String.h"
+#include <qcc/String.h>
 
 namespace ajn {
 namespace services {

@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/RichAudioUrl.h"
+#include <alljoyn/notification/RichAudioUrl.h>
 
 using namespace ajn;
 using namespace services;

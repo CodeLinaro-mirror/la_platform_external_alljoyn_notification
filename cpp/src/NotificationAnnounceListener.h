@@ -17,8 +17,8 @@
 #ifndef NOTIFICATIONANNOUNCELISTENER_H_
 #define NOTIFICATIONANNOUNCELISTENER_H_
 
-#include "alljoyn/about/AnnounceHandler.h"
-#include "alljoyn/about/AnnouncementRegistrar.h"
+#include <alljoyn/about/AnnounceHandler.h>
+#include <alljoyn/about/AnnouncementRegistrar.h>
 
 namespace ajn {
 namespace services {

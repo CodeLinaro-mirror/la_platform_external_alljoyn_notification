@@ -18,11 +18,11 @@
 #include <sstream>
 #include <signal.h>
 #include <alljoyn/PasswordManager.h>
-#include "alljoyn/notification/NotificationService.h"
-#include "alljoyn/notification/GenericLogger.h"
+#include <alljoyn/notification/NotificationService.h>
+#include <alljoyn/notification/GenericLogger.h>
 #include "../common/NotificationReceiverTestImpl.h"
 #include "CommonSampleUtil.h"
-#include "alljoyn/about/AnnouncementRegistrar.h"
+#include <alljoyn/about/AnnouncementRegistrar.h>
 
 #ifdef USE_SAMPLE_LOGGER
 #include "../common/SampleLogger.h"

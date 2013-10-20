@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/GenericLogger.h"
+#include <alljoyn/notification/GenericLogger.h>
 
 using namespace ajn;
 using namespace services;

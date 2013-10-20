@@ -19,9 +19,9 @@
 
 #include <vector>
 #include <map>
-#include "alljoyn/notification/NotificationText.h"
-#include "alljoyn/notification/NotificationEnums.h"
-#include "alljoyn/notification/RichAudioUrl.h"
+#include <alljoyn/notification/NotificationText.h>
+#include <alljoyn/notification/NotificationEnums.h>
+#include <alljoyn/notification/RichAudioUrl.h>
 
 namespace ajn {
 namespace services {

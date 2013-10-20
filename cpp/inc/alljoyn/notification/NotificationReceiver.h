@@ -17,7 +17,7 @@
 #ifndef NOTIFICATIONRECEIVER_H_
 #define NOTIFICATIONRECEIVER_H_
 
-#include "alljoyn/notification/Notification.h"
+#include <alljoyn/notification/Notification.h>
 
 namespace ajn {
 namespace services {

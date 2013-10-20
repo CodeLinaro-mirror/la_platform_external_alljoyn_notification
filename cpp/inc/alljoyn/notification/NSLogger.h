@@ -17,7 +17,7 @@
 #ifndef NSLOGGER_H_
 #define NSLOGGER_H_
 
-#include "alljoyn/notification/GenericLogger.h"
+#include <alljoyn/notification/GenericLogger.h>
 #include <alljoyn/Status.h>
 #include <qcc/Debug.h>
 

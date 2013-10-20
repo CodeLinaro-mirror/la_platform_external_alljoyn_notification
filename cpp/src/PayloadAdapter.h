@@ -20,12 +20,12 @@
 #include <iostream>
 #include <vector>
 #include <map>
-#include "alljoyn/Message.h"
-#include "alljoyn/MsgArg.h"
-#include "alljoyn/notification/NotificationText.h"
-#include "alljoyn/notification/RichAudioUrl.h"
-#include "alljoyn/notification/NotificationEnums.h"
-#include "alljoyn/about/PropertyStore.h"
+#include <alljoyn/Message.h>
+#include <alljoyn/MsgArg.h>
+#include <alljoyn/notification/NotificationText.h>
+#include <alljoyn/notification/RichAudioUrl.h>
+#include <alljoyn/notification/NotificationEnums.h>
+#include <alljoyn/about/PropertyStore.h>
 
 namespace ajn {
 namespace services {

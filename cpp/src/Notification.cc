@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/Notification.h"
-#include "alljoyn/notification/NotificationService.h"
+#include <alljoyn/notification/Notification.h>
+#include <alljoyn/notification/NotificationService.h>
 
 using namespace ajn;
 using namespace services;

@@ -19,9 +19,9 @@
 
 #include <vector>
 #include <map>
-#include "alljoyn/notification/Notification.h"
-#include "alljoyn/Status.h"
-#include "alljoyn/about/PropertyStore.h"
+#include <alljoyn/notification/Notification.h>
+#include <alljoyn/Status.h>
+#include <alljoyn/about/PropertyStore.h>
 
 namespace ajn {
 namespace services {

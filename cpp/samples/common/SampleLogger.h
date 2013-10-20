@@ -18,7 +18,7 @@
 #define TESTLOGGER_H_
 
 #include <iostream>
-#include "alljoyn/notification/GenericLogger.h"
+#include <alljoyn/notification/GenericLogger.h>
 
 /**
  * An example of a Logger class implementing the Generic Logger

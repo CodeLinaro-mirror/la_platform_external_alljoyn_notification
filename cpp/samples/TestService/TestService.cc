@@ -19,12 +19,12 @@
 #include <sstream>
 
 #include <alljoyn/PasswordManager.h>
-#include "alljoyn/notification/NotificationService.h"
-#include "alljoyn/notification/NotificationSender.h"
-#include "alljoyn/notification/NotificationEnums.h"
-#include "alljoyn/notification/NotificationText.h"
-#include "alljoyn/notification/RichAudioUrl.h"
-#include "alljoyn/notification/GenericLogger.h"
+#include <alljoyn/notification/NotificationService.h>
+#include <alljoyn/notification/NotificationSender.h>
+#include <alljoyn/notification/NotificationEnums.h>
+#include <alljoyn/notification/NotificationText.h>
+#include <alljoyn/notification/RichAudioUrl.h>
+#include <alljoyn/notification/GenericLogger.h>
 #include "../common/NotificationReceiverTestImpl.h"
 #include "CommonSampleUtil.h"
 #include "PropertyStoreImpl.h"

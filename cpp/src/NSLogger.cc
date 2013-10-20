@@ -14,8 +14,8 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "alljoyn/notification/NSLogger.h"
-#include "alljoyn/notification/NotificationService.h"
+#include <alljoyn/notification/NSLogger.h>
+#include <alljoyn/notification/NotificationService.h>
 #include <qcc/Log.h>
 
 using namespace ajn;
