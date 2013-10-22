@@ -73,7 +73,7 @@ void GetNotificationFromUser()
     char richIconUrl[BUF_SIZE] = "/richIconUrl";
     char richIconObjectPath[BUF_SIZE] = "/richIconObjectPath";
     char richAudioObjectPath[BUF_SIZE] = "/richAudioObjectPath";
-    char controlPanelServiceObjectPath[BUF_SIZE] = "/controlPanelServiceObjectPath";
+    char controlPanelServiceObjectPath[BUF_SIZE];
 
     char buf[BUF_SIZE];
     int8_t i;
@@ -242,11 +242,11 @@ void GetNotificationFromUser()
     AJ_Printf("Please enter an optional control panel service object path. Max 499 characters.\n");
     AJ_Printf("Empty string will default to not setting this value\n");
 
-    if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL) {
-        if (strlen(buf))
-            strcpy(controlPanelServiceObjectPath, buf);
-    }
-    notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
+    if (NS_GetLine(buf, BUF_SIZE, stdin) != NULL && strlen(buf)) {
+        strcpy(controlPanelServiceObjectPath, buf);
+        notificationContent.controlPanelServiceObjectPath = controlPanelServiceObjectPath;
+    } else
+        notificationContent.controlPanelServiceObjectPath = NULL;
 
     ProducerSetNotification(&notificationContent);
 
