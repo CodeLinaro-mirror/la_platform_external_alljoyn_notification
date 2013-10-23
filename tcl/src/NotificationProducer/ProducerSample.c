@@ -106,6 +106,7 @@ static void PossiblySetNotifications()
 {
     if (isMessageTime == 0) {
         if (!inputMode) {
+            notificationContent.controlPanelServiceObjectPath = ((notificationContent.controlPanelServiceObjectPath == NULL) ? controlPanelServiceObjectPath : NULL); // Toggle notification with action ON/OFF
             ProducerSetNotification(&notificationContent);
         } else
             GetNotificationFromUser();
