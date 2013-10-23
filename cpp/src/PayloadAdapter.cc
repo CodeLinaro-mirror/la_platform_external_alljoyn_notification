@@ -120,8 +120,52 @@ QStatus PayloadAdapter::sendPayload(PropertyStore* propertyStore,
             appNameArg = *variant;
         }
     }
-    if (status != ER_OK)
+
+    if (status != ER_OK) {
+        logger->warn(TAG, "Something went wrong unmarshalling the propertystore.");
         return status;
+    }
+
+    /* Validate Arguments */
+
+    if (deviceIdArg.typeId != ALLJOYN_STRING) {
+        if (logger)
+            logger->warn(TAG, "DeviceId argument is not correct type.");
+        return ER_BAD_ARG_1;
+    }
+    if (deviceIdArg.v_string.str == 0 || deviceIdArg.v_string.len == 0) {
+        if (logger)
+            logger->warn(TAG, "DeviceId argument can not be NULL or an empty String.");
+        return ER_BAD_ARG_1;
+    }
+
+    if (deviceNameArg.typeId != ALLJOYN_STRING) {
+        if (logger)
+            logger->warn(TAG, "DeviceName argument is not correct type.");
+        return ER_BAD_ARG_1;
+    }
+    if (deviceNameArg.v_string.str == 0 || deviceNameArg.v_string.len == 0) {
+        if (logger)
+            logger->warn(TAG, "DeviceName argument can not be NULL or an empty String.");
+        return ER_BAD_ARG_1;
+    }
+
+    if (appIdArg.typeId != ALLJOYN_BYTE_ARRAY) {
+        if (logger)
+            logger->warn(TAG, "ApplicationId argument is not correct type.");
+        return ER_BAD_ARG_1;
+    }
+
+    if (appNameArg.typeId != ALLJOYN_STRING) {
+        if (logger)
+            logger->warn(TAG, "ApplicationName argument is not correct type.");
+        return ER_BAD_ARG_1;
+    }
+    if (appNameArg.v_string.str == 0 || appNameArg.v_string.len == 0) {
+        if (logger)
+            logger->warn(TAG, "ApplicationName argument can not be NULL or an empty String.");
+        return ER_BAD_ARG_1;
+    }
 
     return (sendPayload(deviceIdArg, deviceNameArg, appIdArg, appNameArg, messageType, notificationText, customAttributes, ttl, richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, ++m_MessageId));
 }
