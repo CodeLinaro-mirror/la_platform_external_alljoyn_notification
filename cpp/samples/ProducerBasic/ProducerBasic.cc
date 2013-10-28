@@ -25,7 +25,6 @@
 #include <alljoyn/notification/NotificationEnums.h>
 #include <alljoyn/notification/GenericLogger.h>
 #include "CommonSampleUtil.h"
-#include "PropertyStoreImpl.h"
 #include <alljoyn/about/AboutServiceApi.h>
 
 #ifdef USE_SAMPLE_LOGGER
@@ -63,7 +62,7 @@ NotificationService* prodService = 0;
 SampleLogger* myLogger = 0;
 NotificationSender* Sender = 0;
 BusAttachment* bus = 0;
-PropertyStoreImpl* propertyStoreImpl = 0;
+AboutPropertyStoreImpl* propertyStoreImpl = 0;
 CommonBusListener*  busListener = 0;
 
 void cleanup()
@@ -120,11 +119,19 @@ int main()
         return 1;
     }
 
-    propertyStoreImpl = CommonSampleUtil::preparePropertyStore(APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
+    propertyStoreImpl = new AboutPropertyStoreImpl();
+    status = CommonSampleUtil::fillPropertyStore(propertyStoreImpl, APP_ID, APP_NAME, "ProducerBasic", "ProducerBasicDeviceName");
+    if (status != ER_OK) {
+        std::cout << "Could not fill PropertyStore." << std::endl;
+        cleanup();
+        return 1;
+    }
+
     busListener = new CommonBusListener();
     status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
+        cleanup();
         return 1;
     }
 
@@ -138,6 +145,7 @@ int main()
     status = CommonSampleUtil::aboutServiceAnnounce();
     if (status != ER_OK) {
         std::cout << "Could not announce." << std::endl;
+        cleanup();
         return 1;
     }
     // Prepare message type

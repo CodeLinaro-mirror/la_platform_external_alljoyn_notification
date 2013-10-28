@@ -25,7 +25,6 @@
 #include <alljoyn/notification/NotificationText.h>
 #include <alljoyn/notification/RichAudioUrl.h>
 #include <alljoyn/notification/GenericLogger.h>
-#include "PropertyStoreImpl.h"
 #include "CommonSampleUtil.h"
 
 #ifdef USE_SAMPLE_LOGGER
@@ -42,7 +41,7 @@ NotificationService* prodService = 0;
 SampleLogger* myLogger = 0;
 BusAttachment* bus = 0;
 CommonBusListener* notificationBusListener = 0;
-PropertyStoreImpl* propertyStoreImpl = 0;
+AboutPropertyStoreImpl* propertyStoreImpl = 0;
 NotificationSender* Sender = 0;
 
 enum states {
@@ -337,6 +336,8 @@ void signal_callback_handler(int32_t signum)
 int main()
 {
     notificationBusListener = new CommonBusListener();
+    propertyStoreImpl = new AboutPropertyStoreImpl();
+
     // Allow CTRL+C to end application
     signal(SIGINT, signal_callback_handler);
 
@@ -386,7 +387,13 @@ int main()
                       richIconUrl, richAudioUrl, richIconObjectPath, richAudioObjectPath, controlPanelServiceObjectPath, ttl, sleepTime))
             break;
 
-        propertyStoreImpl = CommonSampleUtil::preparePropertyStore(app_id, app_name, device_id, device_name);
+        status = CommonSampleUtil::fillPropertyStore(propertyStoreImpl, app_id, app_name, device_id, device_name);
+        if (status != ER_OK) {
+            std::cout << "Could not fill PropertyStore." << std::endl;
+            cleanup();
+            return 1;
+        }
+
         status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl,
                                                        notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
@@ -398,10 +405,6 @@ int main()
         if (!Sender) {
             std::cout << "Could not initialize the sender" << std::endl;
             CommonSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
-            if (propertyStoreImpl) {
-                delete (propertyStoreImpl);
-                propertyStoreImpl = 0;
-            }
             continue;
         }
 
@@ -437,11 +440,6 @@ int main()
         }
 
         CommonSampleUtil::aboutServiceDestroy(bus, notificationBusListener);
-        if (propertyStoreImpl) {
-            delete (propertyStoreImpl);
-            propertyStoreImpl = 0;
-        }
-
         sleep(sleepTime);
     }
 

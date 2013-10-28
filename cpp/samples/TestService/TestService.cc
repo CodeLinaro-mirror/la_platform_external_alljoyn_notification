@@ -27,7 +27,6 @@
 #include <alljoyn/notification/GenericLogger.h>
 #include "../common/NotificationReceiverTestImpl.h"
 #include "CommonSampleUtil.h"
-#include "PropertyStoreImpl.h"
 #include "../common/SampleLogger.h"
 #include "TestFunction.h"
 
@@ -45,7 +44,7 @@ NotificationReceiverTestImpl* Receiver = 0;
 SampleLogger* myLogger = 0;
 GenericLogger* origLogger = 0;
 BusAttachment* testBus = 0;
-PropertyStoreImpl* propertyStoreImpl = 0;
+AboutPropertyStoreImpl* propertyStoreImpl = 0;
 CommonBusListener* notificationBusListener = 0;
 NotificationMessageType messageType =  UNSET;
 std::vector<NotificationText> vecMessages;
@@ -98,29 +97,39 @@ bool createService(std::map<qcc::String, qcc::String>& params)
 
 bool initSend(std::map<qcc::String, qcc::String>& params)
 {
-    propertyStoreImpl = CommonSampleUtil::preparePropertyStore(params["app_id"].c_str(), params["app_name"].c_str(),
-                                                               params["device_id"].c_str(), params["device_name"].c_str());
-
     if (!notificationBusListener)
         notificationBusListener = new CommonBusListener();
 
+    if (!propertyStoreImpl)
+        propertyStoreImpl = new AboutPropertyStoreImpl();
+
     QStatus status;
+    status = CommonSampleUtil::fillPropertyStore(propertyStoreImpl, params["app_id"].c_str(), params["app_name"].c_str(),
+                                                 params["device_id"].c_str(), params["device_name"].c_str());
+    if (status != ER_OK) {
+        std::cout << "Could not fill PropertyStore." << std::endl;
+        return false;
+    }
+
     status = CommonSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
                                                    notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
         std::cout << "Could not register bus object." << std::endl;
-        return 1;
+        return false;
     }
+
     Sender = Service->initSend(testBus, propertyStoreImpl);
     if (!Sender) {
         std::cout << "Could not initialize the sender";
         return false;
     }
+
     status = CommonSampleUtil::aboutServiceAnnounce();
     if (status != ER_OK) {
         std::cout << "Could not announce." << std::endl;
         return 1;
     }
+
     didInitSend = true;
     std::cout << "Sender Initialized" << std::endl;
     return true;
@@ -258,8 +267,6 @@ bool setControlPanelServiceObjectPath(std::map<qcc::String, qcc::String>& params
 bool shutdownSender(std::map<qcc::String, qcc::String>& params)
 {
     CommonSampleUtil::aboutServiceDestroy(testBus, notificationBusListener);
-    if (propertyStoreImpl)
-        delete (propertyStoreImpl);
 
     Service->shutdownSender();
     std::cout << "service sender stopped" << std::endl;
