@@ -22,7 +22,7 @@ common_source_files = [
 	'target/' + notif_env['TARG'] + '/sample_util.c',
 ]
 source_files = [
-	'ProducerSample.c',
+	'SimpleProducerSample.c',
 ]
 
 # Producer define string, in case others need it (such as
