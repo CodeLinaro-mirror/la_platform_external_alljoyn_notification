@@ -397,7 +397,7 @@ int main()
         status = CommonSampleUtil::prepareAboutService(bus, propertyStoreImpl,
                                                        notificationBusListener, SERVICE_PORT);
         if (status != ER_OK) {
-            std::cout << "Could not register bus object." << std::endl;
+            std::cout << "Could not set up the AboutService." << std::endl;
             cleanup();
             return 1;
         }

@@ -114,7 +114,7 @@ bool initSend(std::map<qcc::String, qcc::String>& params)
     status = CommonSampleUtil::prepareAboutService(testBus, propertyStoreImpl,
                                                    notificationBusListener, SERVICE_PORT);
     if (status != ER_OK) {
-        std::cout << "Could not register bus object." << std::endl;
+        std::cout << "Could not set up the AboutService." << std::endl;
         return false;
     }
 
