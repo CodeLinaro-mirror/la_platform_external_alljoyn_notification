@@ -19,7 +19,7 @@
 
 #include <alljoyn/notification/NotificationSender.h>
 #include <alljoyn/notification/NotificationService.h>
-#include <alljoyn/notification/NSLogger.h>
+#include <alljoyn/services_common/ServicesLoggerImpl.h>
 
 #include "NotificationConstants.h"
 #include "Transport.h"
@@ -28,6 +28,8 @@ using namespace ajn;
 using namespace services;
 using namespace qcc;
 using namespace nsConsts;
+
+#define CALLBACKTAG "AllJoynInternal"
 
 NotificationService* NotificationService::s_Instance(0);
 uint16_t const NotificationService::NOTIFICATION_SERVICE_VERSION = 1;
@@ -43,7 +45,7 @@ NotificationService* NotificationService::getInstance()
 NotificationService::NotificationService() :
     logger(0), TAG(TAG_NOTSERVICE)
 {
-    NSLogger*nsLogger = new NSLogger();
+    ServicesLoggerImpl* nsLogger = new ServicesLoggerImpl();
     setLogger(nsLogger);
 }
 
@@ -148,7 +150,7 @@ GenericLogger* NotificationService::setLogger(GenericLogger* newLogger)
     if (logger) {
         setLogLevel(prevLogLevel);
         // reroute internal AJ logging to logger
-        NSLogger::RegisterCallBack(logger);
+        ServicesLoggerImpl::RegisterCallBack(logger, &GenericLoggerCallBack, NULL);
     }
     return prevLogger;
 }
@@ -160,11 +162,50 @@ GenericLogger* NotificationService::getLogger()
 
 Log::LogLevel NotificationService::setLogLevel(Log::LogLevel newLogLevel)
 {
-    return logger ? logger->setLogLevel(newLogLevel) : NSLogger::getDefaultLogLevel();
+    return logger ? logger->setLogLevel(newLogLevel) : ServicesLoggerImpl::getDefaultLogLevel();
 }
 
 Log::LogLevel NotificationService::getLogLevel()
 {
-    return logger ? logger->getLogLevel() : NSLogger::getDefaultLogLevel();
+    return logger ? logger->getLogLevel() : ServicesLoggerImpl::getDefaultLogLevel();
 }
 
+void NotificationService::GenericLoggerCallBack(DbgMsgType type, const char* module, const char* msg, void* context)
+{
+    GenericLogger* logger = NotificationService::getInstance()->getLogger();
+    if (logger) {
+        Log::LogLevel currLogLevel = logger->getLogLevel();
+        switch (type) {
+        case DBG_LOCAL_ERROR:
+        case DBG_REMOTE_ERROR:
+            if (currLogLevel >= Log::LEVEL_ERROR)
+                logger->error(CALLBACKTAG, msg);
+            break;
+
+        case DBG_GEN_MESSAGE:
+            if (currLogLevel >= Log::LEVEL_INFO)
+                logger->info(CALLBACKTAG, msg);
+            break;
+
+        case DBG_API_TRACE:
+            if (currLogLevel >= Log::LEVEL_DEBUG)
+                logger->debug(CALLBACKTAG, msg);
+            break;
+
+        case DBG_HIGH_LEVEL:
+            if (currLogLevel >= Log::LEVEL_WARN)
+                logger->warn(CALLBACKTAG, msg);
+            break;
+
+        case DBG_REMOTE_DATA:
+        case DBG_LOCAL_DATA:
+            if (currLogLevel >= Log::LEVEL_DEBUG)
+                logger->debug(CALLBACKTAG, msg);
+            break;
+
+        default:
+            if (currLogLevel >= Log::LEVEL_DEBUG)
+                logger->debug(CALLBACKTAG, msg);
+        }
+    }
+} // void NSLogger::GenericLoggerCallBack

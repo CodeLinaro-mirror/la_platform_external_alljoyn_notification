@@ -17,6 +17,7 @@
 #ifndef NOTIFICATIONSERVICE_H_
 #define NOTIFICATIONSERVICE_H_
 
+#include <qcc/Debug.h>
 #include <alljoyn/BusAttachment.h>
 #include <alljoyn/services_common/GenericLogger.h>
 #include <alljoyn/notification/NotificationReceiver.h>
@@ -122,6 +123,15 @@ class NotificationService {
      * @return the NotificationService version
      */
     static uint16_t getVersion();
+
+    /**
+     * A callback passed to the Generic Logger when the default logger is replaced by a different logger
+     * @param type - message type
+     * @param module - module of the message
+     * @param msg - message
+     * @param context - context passed in by the application
+     */
+    static void GenericLoggerCallBack(DbgMsgType type, const char* module, const char* msg, void* context);
 
   private:
 
