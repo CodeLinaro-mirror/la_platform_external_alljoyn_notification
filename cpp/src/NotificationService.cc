@@ -208,4 +208,4 @@ void NotificationService::GenericLoggerCallBack(DbgMsgType type, const char* mod
                 logger->debug(CALLBACKTAG, msg);
         }
     }
-} // void NSLogger::GenericLoggerCallBack
+}
