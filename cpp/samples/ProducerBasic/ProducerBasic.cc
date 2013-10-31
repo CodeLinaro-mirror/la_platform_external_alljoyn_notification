@@ -23,7 +23,7 @@
 #include <alljoyn/notification/NotificationText.h>
 #include <alljoyn/notification/RichAudioUrl.h>
 #include <alljoyn/notification/NotificationEnums.h>
-#include <alljoyn/notification/GenericLogger.h>
+#include <alljoyn/services_common/GenericLogger.h>
 #include "CommonSampleUtil.h"
 #include <alljoyn/about/AboutServiceApi.h>
 

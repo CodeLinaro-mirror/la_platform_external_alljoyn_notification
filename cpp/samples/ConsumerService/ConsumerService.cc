@@ -19,7 +19,7 @@
 #include <signal.h>
 #include <alljoyn/PasswordManager.h>
 #include <alljoyn/notification/NotificationService.h>
-#include <alljoyn/notification/GenericLogger.h>
+#include <alljoyn/services_common/GenericLogger.h>
 #include "../common/NotificationReceiverTestImpl.h"
 #include "CommonSampleUtil.h"
 #include <alljoyn/about/AnnouncementRegistrar.h>

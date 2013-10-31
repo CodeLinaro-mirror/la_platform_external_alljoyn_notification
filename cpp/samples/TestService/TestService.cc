@@ -24,7 +24,7 @@
 #include <alljoyn/notification/NotificationEnums.h>
 #include <alljoyn/notification/NotificationText.h>
 #include <alljoyn/notification/RichAudioUrl.h>
-#include <alljoyn/notification/GenericLogger.h>
+#include <alljoyn/services_common/GenericLogger.h>
 #include "../common/NotificationReceiverTestImpl.h"
 #include "CommonSampleUtil.h"
 #include "../common/SampleLogger.h"

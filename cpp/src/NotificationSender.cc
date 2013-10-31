@@ -16,7 +16,7 @@
 
 #include <alljoyn/notification/NotificationSender.h>
 #include <alljoyn/notification/NotificationService.h>
-#include <alljoyn/notification/GenericLogger.h>
+#include <alljoyn/services_common/GenericLogger.h>
 
 #include "PayloadAdapter.h"
 #include "Transport.h"
