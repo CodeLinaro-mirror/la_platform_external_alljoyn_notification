@@ -374,7 +374,7 @@ int main()
         qcc::String richIconObjectPath = "";
         qcc::String richAudioObjectPath = "";
         qcc::String controlPanelServiceObjectPath = "";
-        NotificationMessageType messageType;
+        NotificationMessageType messageType = NotificationMessageType(INFO);
         std::vector<NotificationText> vecMessages;
         std::map<qcc::String, qcc::String> customAttributes;
         std::vector<RichAudioUrl> richAudioUrl;

@@ -48,8 +48,9 @@ void NotificationAnnounceListener::Announce(uint16_t version, uint16_t port, con
 
         for (interfaceIter = interfaces.begin(); interfaceIter != interfaces.end(); ++interfaceIter) {
 
-            logger->debug(TAG, "Received announce of interface " + *interfaceIter +
-                          " for objectpath " + it->first);
+            if (logger)
+                logger->debug(TAG, "Received announce of interface " + *interfaceIter +
+                              " for objectpath " + it->first);
 
             if (0 == interfaceIter->compare(AJ_SA_INTERFACE_NAME)) {
                 if (logger)
