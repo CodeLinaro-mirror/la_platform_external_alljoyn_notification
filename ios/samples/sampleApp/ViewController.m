@@ -15,18 +15,20 @@
  ******************************************************************************/
 
 #import "ViewController.h"
-#import "SampleLogger.h"
+//#import "SampleLogger.h"
 #import "BusAttachment.h"
 #import "PickerViewController.h"
 #import "QNSNotificationText.h"
 #import "QNSNotificationService.h"  //Must?
 #import "QNSNotificationReceiverImpl.h"
-#import "QNSNotificationServiceSampleUtil.h"
+//#import "QNSNotificationServiceSampleUtil.h"
 #import "QNSNotification.h"
 #import "QNSNotificationReceiver.h"
 #import "QNSNotificationReceiverImpl.h"
-#import "QNSPropertyStoreImpl.h"
+#import "QASPropertyStoreImpl.h"
 #import "QNSPasswordManager.h"
+
+#import "QAPCommonBusListener.h"
 
 #define APP_NAME "testappName"
 #define APP_ID "2826752ae35c416a82bcef272c55eace"
@@ -71,8 +73,8 @@ QNSNotificationReceiverImpl *qnrImpl; //TODO do we need that?
 QNSNotificationSender* Sender;
 QNSNotification* notification;
 QNSNotificationService* prodService;
-QNSNotificationServiceSampleUtil* qnsNSSUtil;
-QNSNotificationBusListener* qnsNotificationBusListener;
+//QNSNotificationServiceSampleUtil* qnsNSSUtil;
+QAPCommonBusListener* commonBusListener;
 NSMutableArray *notificationTextArr;
 NSMutableDictionary* customAttributesDictionary;
 NSMutableArray *richAudioUrlArray;
@@ -103,8 +105,8 @@ bool isProducerOn = false;
 bool isConsumerOn = false;
 bool hasAppName = false;
 
-SampleLogger* myLogger;
-QNSPropertyStoreImpl* qnsPropertyStoreImpl;
+//SampleLogger* myLogger;
+QASPropertyStoreImpl* qasPropertyStoreImpl;
 QStatus status;
 UIAlertView* alert;
 int notificationCnt = 0;
@@ -540,14 +542,14 @@ int notificationCnt = 0;
     [self producerFirstLaunchView];
     
     /* Set Logger */
-    [self setLogger:prodService];
+//    [self setLogger:prodService];
     
     /* Create a bus is not exists */
 //    if ((!isConsumerOn) && (self.busAttachment == nil)) {
     if (self.busAttachment == nil) {
         //NSLog(@"create a bus for producer");
-        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
-        self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
+//        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
+//        self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
         if (self.busAttachment == nil) {
             NSLog(@"something went wrong on prepareBusAttachment");
             exit(1);
@@ -558,29 +560,29 @@ int notificationCnt = 0;
     }
     
     /* preparePropertyStore */
-    qnsPropertyStoreImpl = [[QNSPropertyStoreImpl alloc] init];
-    qnsPropertyStoreImpl = [qnsNSSUtil preparePropertyStoreWithAppId:([NSString stringWithUTF8String:APP_ID]) AppName:appName deviceID:(@"ProducerBasic") deviceName:(@"ProducerBasicDeviceName")];
+    qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] init];
+//    qasPropertyStoreImpl = [qnsNSSUtil preparePropertyStoreWithAppId:([NSString stringWithUTF8String:APP_ID]) AppName:appName deviceID:(@"ProducerBasic") deviceName:(@"ProducerBasicDeviceName")];
     
     /* prepareQNSBusListener */
-    qnsNotificationBusListener = [[QNSNotificationBusListener alloc] init];
+    commonBusListener = [[QAPCommonBusListener alloc] init];
     
     /* prepareAboutService */
     //status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
-    status = [qnsNSSUtil prepareAboutService:(self.busAttachment) :(qnsPropertyStoreImpl) :(qnsNotificationBusListener) :(SERVICE_PORT)];
+//    status = [qnsNSSUtil prepareAboutService:(self.busAttachment) :(qasPropertyStoreImpl) :(commonBusListener) :(SERVICE_PORT)];
     if (status != ER_OK) {
         NSLog(@"Could not register bus object.");
         exit(1);
     }
     
     /* call "initSend" */
-    Sender = [prodService startSend:self.busAttachment :qnsPropertyStoreImpl];
+    Sender = [prodService startSend:self.busAttachment :qasPropertyStoreImpl];
     if (!Sender) {
         NSLog(@"Could not initialize Sender - exiting application");
         exit(1);
     }
     
     /* aboutServiceAnnounce */
-    status = [qnsNSSUtil aboutServiceAnnounce];
+//    status = [qnsNSSUtil aboutServiceAnnounce];
     if (status != ER_OK) {
         NSLog(@"Could not announce.");
         exit(1);
@@ -603,11 +605,11 @@ int notificationCnt = 0;
         //Sender = 0;
     }
     
-    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :qnsNotificationBusListener ];
+//    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
 
-    if (qnsPropertyStoreImpl)
+    if (qasPropertyStoreImpl)
     {
-        qnsPropertyStoreImpl = nil;
+        qasPropertyStoreImpl = nil;
         //delete (propertyStoreImpl);
         //propertyStoreImpl = 0;
     }
@@ -629,7 +631,7 @@ int notificationCnt = 0;
     [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
 
     /* Set Logger */
-    [self setLogger:conService];
+//    [self setLogger:conService];
     
     /* Create Receiver */;
     Receiver = [[QNSNotificationReceiverImpl alloc] init];
@@ -642,8 +644,8 @@ int notificationCnt = 0;
 //    if ((!isProducerOn) && (self.busAttachment == nil)){
     if (self.busAttachment == nil) {
         /* Create a bus for Consumer */
-        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
-        self.busAttachment = [qnsNSSUtil prepareBusAttachment:([conService getLogger])];
+//        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
+//        self.busAttachment = [qnsNSSUtil prepareBusAttachment:([conService getLogger])];
         
         if (self.busAttachment == nil) {
             NSLog(@"something went wrong on prepareBusAttachment");
@@ -659,7 +661,7 @@ int notificationCnt = 0;
     }
     
     /* call addSessionlessMatch */
-    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
+//    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
     if (status != ER_OK) {
         NSLog(@"Could not add sessionless match." );
         exit(1);
@@ -692,26 +694,26 @@ int notificationCnt = 0;
 {
     if (prodService)
         [prodService shutdown];
-#ifdef USE_SAMPLE_LOGGER
-    if (myLogger)
-        myLogger = nil;
-#endif
+//#ifdef USE_SAMPLE_LOGGER
+//    if (myLogger)
+//        myLogger = nil;
+//#endif
     
     if (Sender)
         Sender = nil;
-    if (self.busAttachment && qnsNotificationBusListener)
-        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :qnsNotificationBusListener ];
-    if (qnsNotificationBusListener)
-        qnsNotificationBusListener = nil;
-    if (qnsPropertyStoreImpl)
-        qnsPropertyStoreImpl = nil;
+    if (self.busAttachment && commonBusListener)
+//        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
+    if (commonBusListener)
+        commonBusListener = nil;
+    if (qasPropertyStoreImpl)
+        qasPropertyStoreImpl = nil;
     
     /* if this is the only service running */
     if (!isConsumerOn)
     {
         //#ifdef USE_SAMPLE_LOGGER
-        if (myLogger)
-            myLogger = nil;
+//        if (myLogger)
+//            myLogger = nil;
         //#endif
         
         if (self.busAttachment)
@@ -736,8 +738,8 @@ int notificationCnt = 0;
     if (!isProducerOn)
     {
         //#ifdef USE_SAMPLE_LOGGER
-        if (myLogger)
-            myLogger = nil;
+//        if (myLogger)
+//            myLogger = nil;
         //#endif
         
         if (self.busAttachment)
@@ -925,11 +927,11 @@ int notificationCnt = 0;
 {
     //#ifdef USE_SAMPLE_LOGGER
     /* Optionally implement your own logger and instantiate it here */
-    if (!(myLogger))
-    {
-        myLogger = new SampleLogger();
-    }
-    qnsNotificationService.notificationServiceHandler->setLogger(myLogger);
+//    if (!(myLogger))
+//    {
+////        myLogger = new SampleLogger();
+//    }
+//    qnsNotificationService.notificationServiceHandler->setLogger(myLogger);
     // change loglevel to debug:
     qnsNotificationService.notificationServiceHandler->getLogger()->setLogLevel(ajn::services::Log::LEVEL_DEBUG);
     //#endif

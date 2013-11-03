@@ -18,7 +18,6 @@
 #define QNSPROPERTYSTORE_H_
 
 #import <Foundation/Foundation.h>
-//#include "PropertyStoreImpl.h"
 #include "Status.h"
 
 /**

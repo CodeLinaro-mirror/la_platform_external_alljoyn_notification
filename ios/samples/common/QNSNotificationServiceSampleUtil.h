@@ -16,8 +16,8 @@
 
 #import <Foundation/Foundation.h>
 //#import "alljoyn/notification/../../../samples/common/NotificationServiceSampleUtil.h"
-#import "QNSNotificationBusListener.h"
-#import "QNSPropertyStoreImpl.h"
+#import "QAPCommonBusListener.h"
+#import "QASPropertyStoreImpl.h"
 #import "QNSConvertUtil.h"
 
 /**
@@ -40,7 +40,7 @@
  * @param deviceName
  * @return the property store created. NULL if failed
  */
-- (QNSPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName;
+- (QASPropertyStoreImpl*)preparePropertyStoreWithAppId:(NSString*)appIdHex AppName:(NSString*)appName deviceID:(NSString*)deviceId deviceName:(NSString*)deviceName;
 
 /**
  * prepareAboutService
@@ -50,8 +50,8 @@
  * @param port
  * @return Qstatus
  */
-- (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)qnsPropertyStoreImpl
-   :(QNSNotificationBusListener*)qnsBusListener :(uint16_t)port;
+- (QStatus)prepareAboutService:(ajn::BusAttachment*)bus :(QASPropertyStoreImpl*)qnsPropertyStoreImpl
+   :(QAPCommonBusListener*)qnsBusListener :(uint16_t)port;
 
 ///**
 // * aboutServiceAnnounce
@@ -65,7 +65,7 @@
  * @param busListener
  * @param port
  */
-- (void)aboutServiceDestroy:(ajn::BusAttachment*)bus :(QNSNotificationBusListener*)busListener;
+- (void)aboutServiceDestroy:(ajn::BusAttachment*)bus :(QAPCommonBusListener*)busListener;
 
 /**
  * adds appropriate addMatch to Consumer application

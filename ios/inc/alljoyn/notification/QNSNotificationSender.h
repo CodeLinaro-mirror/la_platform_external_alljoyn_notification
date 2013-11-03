@@ -20,7 +20,7 @@
 #include "NotificationEnums.h"
 #include "QNSNotificationEnums.h"
 #include "QNSNotification.h"
-#include "QNSPropertyStore.h"
+#include "QASPropertyStore.h"
 
 /**
    QNSNotificationSender class
@@ -41,7 +41,7 @@
  * Designated initializer
  * @param propertyStore property store
  */
-- (QNSNotificationSender*)initWith:(id<QNSPropertyStore>*)propertyStore;
+- (QNSNotificationSender*)initWith:(id<QASPropertyStore>*)propertyStore;
 
 ///---------------------
 /// @name Instance methods

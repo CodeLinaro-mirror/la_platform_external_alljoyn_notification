@@ -39,10 +39,10 @@
  * @param store
  * @return NotificationSender instance
  */
-- (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QNSPropertyStoreImpl*)store
+- (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QASPropertyStoreImpl*)store
 {
     QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
-    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store.propertyStoreImplHandler);
+//    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store); TODO: dalit
     
     if (!qnsSender.senderHandler) {
         NSLog(@"qnsSender.senderHandler is NULL");
@@ -110,46 +110,46 @@
  * @param logger Implementation of GenericLogger
  * @return previous logger
  */
-- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger
-{
-    return(self.notificationServiceHandler->setLogger(logger));
-}
+//- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger
+//{
+//    return(self.notificationServiceHandler->setLogger(logger));
+//}
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-- (ajn::services::GenericLogger*)getLogger
-{
-    return(self.notificationServiceHandler->getLogger());
-}
+//- (ajn::services::GenericLogger*)getLogger
+//{
+//    return(self.notificationServiceHandler->getLogger());
+//}
 
 /**
  * Set log level filter for subsequent logging messages
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
-{
-    return(self.notificationServiceHandler->setLogLevel(newLogLevel));
-}
+//- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
+//{
+//    return(self.notificationServiceHandler->setLogLevel(newLogLevel));
+//}
 
 /**
  * Get log level filter value currently in effect
  * @return logLevel enum value currently in effect
  */
-- (ajn::services::Log::LogLevel)getLogLevel
-{
-    return(self.notificationServiceHandler->getLogLevel());
-}
+//- (ajn::services::Log::LogLevel)getLogLevel
+//{
+//    return(self.notificationServiceHandler->getLogLevel());
+//}
 
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (ajn::BusAttachment*)getBusAttachment
-{
-    return(self.notificationServiceHandler->getBusAttachment());
-}
+//- (ajn::BusAttachment*)getBusAttachment
+//{
+//    return(self.notificationServiceHandler->getBusAttachment());
+//}
 
 /**
  * Get the Version of the NotificationService
