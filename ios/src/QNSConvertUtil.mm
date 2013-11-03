@@ -36,6 +36,10 @@
 
 + (NSString*)convertConstCharToNSString:(const char*) constchar
 {
+    if ((constchar == NULL) || (constchar[0] == 0)) { //TODO - check above methods
+        return @"";
+    } else {
     return([NSString stringWithUTF8String:(constchar)]);
+    }
 }
 @end

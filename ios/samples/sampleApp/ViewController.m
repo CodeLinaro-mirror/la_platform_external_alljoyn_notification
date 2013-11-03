@@ -64,7 +64,7 @@ static const uint16_t TTL_MAX = 43200;
 @implementation ViewController
 
 PickerViewController *vc;
-QNSNotificationReceiverImpl *qnrImpl;
+QNSNotificationReceiverImpl *qnrImpl; //TODO do we need that?
 
 
 //Producer
