@@ -32,7 +32,7 @@ class RichAudioUrl {
     /**
      * Constructor for RichAudioUrl
      * @param language Language of Audio Content
-     * @param text     Text of Audio Content
+     * @param url      Url of Audio Content
      */
     RichAudioUrl(qcc::String const& language, qcc::String const& url);
 

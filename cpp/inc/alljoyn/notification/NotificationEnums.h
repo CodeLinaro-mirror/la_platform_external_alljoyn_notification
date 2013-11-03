@@ -42,7 +42,7 @@ class MessageTypeUtil {
 
     /**
      * Get MessageType String back based on int received
-     * @param MessageType
+     * @param messageType - MessageType to convert
      * @return String that represents MessageType Enum
      */
     static qcc::String const& getMessageTypeString(int32_t messageType);
@@ -50,7 +50,7 @@ class MessageTypeUtil {
     /**
      * Get MessageType int and convert to enum
      * To prevent ugly casting in many places
-     * @param MessageType to convert
+     * @param messageType - MessageType to convert
      * @return Enum MessageType
      */
     static NotificationMessageType getMessageType(int32_t messageType);

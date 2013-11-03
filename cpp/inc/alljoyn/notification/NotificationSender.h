@@ -34,10 +34,8 @@ class NotificationSender {
 
     /**
      * Constructor for NotificationSenderImpl
-     * @param deviceId
-     * @param deviceName
-     * @param appId
-     * @param appName
+     * @param propertyStore - propertyStoreImplementation that includes entries
+     * for deviceId, deviceName, appId and appName
      */
     NotificationSender(ajn::services::PropertyStore* propertyStore);
 
