@@ -20,6 +20,9 @@
 #include "QNSNotificationReceiver.h"
 #include "QNSNotificationSender.h"
 #include "QASPropertyStoreImpl.h"
+#import "AJNBusAttachment.h"
+#import "GenericLoggerAdapter.h"
+#import "GenericLoggerHandler.h"
 
 /**
    QNSNotificationService class
@@ -47,8 +50,7 @@
    @return NotificationSender instance
  */
 
-- (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QASPropertyStoreImpl*)store;
-
+- (QNSNotificationSender*)startSendWithBus:(AJNBusAttachment*)bus andPropertyStore:(id<QASPropertyStore>)store;
 /**
  * Initialize Consumer side via Transport.
  * Set NotificationReceiver to given receiver
@@ -85,36 +87,39 @@
  * @param logger Implementation of GenericLogger
  * @return previous logger
  */
-//- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger;
+//- (id<GenericLoggerHandler>*)setLogger:(id<GenericLoggerHandler>*) logger; //TODO
+- (void)setLogger:(id<GenericLoggerHandler>*) logger;
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (ajn::services::GenericLogger*)getLogger;
+//- (id<GenericLoggerHandler>*)logger; //TODO
+- (void)logger;
+
 
 /**
  * Set log level filter for subsequent logging messages
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-//- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
+- (QLogLevel)setLogLevel:(QLogLevel) newLogLevel;
 
 /**
  * Get log level filter value currently in effect
  * @return logLevel enum value currently in effect
  */
-//- (ajn::services::Log::LogLevel)getLogLevel;
+- (QLogLevel)logLevel;
 
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (ajn::BusAttachment*)getBusAttachment;
+- (ajn::BusAttachment*)busAttachment;
 
 /**
  * Get the Version of the NotificationService
  * @return the NotificationService version
  */
-- (uint16_t)getVersion;
+- (uint16_t)version;
 
 @end

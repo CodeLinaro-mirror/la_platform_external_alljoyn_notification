@@ -20,10 +20,6 @@
 
 @interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate>
 
-@property (nonatomic, retain) NSMutableArray*messageTypeArray;
-@property (nonatomic, retain) NSMutableArray*colorArray;
-@property (nonatomic, retain) NSMutableArray*langArray;
-
 @property (weak, nonatomic) IBOutlet UITextField*appNameTextField;
 @property (weak, nonatomic) IBOutlet UISegmentedControl*appModeSegmentController;
 @property (weak, nonatomic) IBOutlet UITextField*notificationEnTextField;

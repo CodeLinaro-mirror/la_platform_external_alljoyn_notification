@@ -15,12 +15,19 @@
  ******************************************************************************/
 
 #import "QNSNotificationService.h"
+#import "PropertyStoreAdapter.h"
 
 @interface QNSNotificationService ()
+
+@property GenericLoggerAdapter* genericLoggerAdapter;
+@property GenericLoggerAdapter* prevLogger;
+//@property ajn::services::GenericLogger* prevLogger;
+@property id<GenericLoggerHandler> prevGenericLoggerHandler;
 
 @end
 
 @implementation QNSNotificationService
+QNSNotificationSender* qnsSender;
 
 /**
  * Get Instance of NotificationServiceImpl - singleton implementation
@@ -28,6 +35,7 @@
  */
 - (id)init
 {
+    //TODO: should be a singelton
     self.notificationServiceHandler = ajn::services::NotificationService::getInstance();
     return self;
 }
@@ -39,16 +47,17 @@
  * @param store
  * @return NotificationSender instance
  */
-- (QNSNotificationSender*)startSend:(ajn::BusAttachment*)bus :(QASPropertyStoreImpl*)store
+- (QNSNotificationSender*)startSendWithBus:(AJNBusAttachment*)bus andPropertyStore:(id<QASPropertyStore>)store
 {
-    QNSNotificationSender* qnsSender = [[QNSNotificationSender alloc] init];
-//    qnsSender.senderHandler = self.notificationServiceHandler->initSend(bus, store); TODO: dalit
+    qnsSender = [[QNSNotificationSender alloc] initWithPropertyStore:store];
     
-    if (!qnsSender.senderHandler) {
-        NSLog(@"qnsSender.senderHandler is NULL");
-        return nil;
+    //NotificationSender* NotificationService::initSend(BusAttachment* bus, PropertyStore* store)
+    if (qnsSender)
+    {
+        qnsSender.senderHandler = self.notificationServiceHandler->initSend((ajn::BusAttachment*)bus.handle,(ajn::services::PropertyStore*)qnsSender.propertyStoreAdapter);
     }
-    return qnsSender;
+    
+    return qnsSender.senderHandler ? qnsSender : nil;
 }
 
 /**
@@ -105,57 +114,75 @@
     return (self.notificationServiceHandler->disableSuperAgent());
 }
 
+
+#pragma mark *** Logger methods ***
+
+
+//GenericLogger* setLogger(GenericLogger* logger);
+//GenericLogger* getLogger();
+
 /**
  * Receive GenericLogger* to use for logging
  * @param logger Implementation of GenericLogger
  * @return previous logger
  */
-//- (ajn::services::GenericLogger*)setLogger:(ajn::services::GenericLogger*) logger
-//{
-//    return(self.notificationServiceHandler->setLogger(logger));
-//}
+//- (void)setLogger:(id<GenericLoggerHandler>*) logger
+
+//- (id<GenericLoggerHandler>)setLogger:(id<GenericLoggerHandler>*) logger //TODO
+- (void)setLogger:(id<GenericLoggerHandler>*) logger //TODO
+{
+    self.genericLoggerAdapter = new GenericLoggerAdapter(*logger);
+    self.prevLogger = (GenericLoggerAdapter*)self.notificationServiceHandler->setLogger((ajn::services::GenericLogger*)self.genericLoggerAdapter);
+//    self.prevLogger->setGenericLoggerAdapterHandler(self.prevGenericLoggerHandler);
+//    return self.prevGenericLoggerHandler; //TODO dalit
+    NSLog(@"[QNSNotificationService] setLogLevel not implemented");
+}
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (ajn::services::GenericLogger*)getLogger
-//{
-//    return(self.notificationServiceHandler->getLogger());
-//}
+//- (id<GenericLoggerHandler>*)logger; /TODO
+- (void)logger;
+{
+//    (GenericLoggerAdapter*)self.notificationServiceHandler->getLogger(); //TODO
+    NSLog(@"[QNSNotificationService] logger not implemented");
+
+}
 
 /**
  * Set log level filter for subsequent logging messages
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-//- (ajn::services::Log::LogLevel)setLogLevel:(ajn::services::Log::LogLevel) newLogLevel;
-//{
-//    return(self.notificationServiceHandler->setLogLevel(newLogLevel));
-//}
+- (QLogLevel)setLogLevel:(QLogLevel) newLogLevel;
+{
+    return ((QLogLevel)self.notificationServiceHandler->setLogLevel((ajn::services::Log::LogLevel)newLogLevel));
+}
 
 /**
  * Get log level filter value currently in effect
  * @return logLevel enum value currently in effect
  */
-//- (ajn::services::Log::LogLevel)getLogLevel
-//{
-//    return(self.notificationServiceHandler->getLogLevel());
-//}
+- (QLogLevel)logLevel;
+{
+    return ((QLogLevel)self.notificationServiceHandler->getLogLevel());
+}
 
+#pragma mark *** ***
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-//- (ajn::BusAttachment*)getBusAttachment
-//{
-//    return(self.notificationServiceHandler->getBusAttachment());
-//}
+- (ajn::BusAttachment*)busAttachment
+{
+    return(self.notificationServiceHandler->getBusAttachment());
+}
 
 /**
  * Get the Version of the NotificationService
  * @return the NotificationService version
  */
-- (uint16_t)getVersion
+- (uint16_t)version
 {
     return self.notificationServiceHandler->getVersion();
 }

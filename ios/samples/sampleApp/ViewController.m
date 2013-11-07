@@ -29,9 +29,20 @@
 #import "QNSPasswordManager.h"
 
 #import "QAPCommonBusListener.h"
+#import "AJNBusAttachment.h"
+#import "AJNAuthenticationListener.h"
+#import "AJNMessageArgument.h"
+#import "AJNVersion.h"
+#import "QASAboutServiceApi.h"
+#import "GenericLoggerHandlerImpl.h"
+#import "QASProperty.h"
+#import "QNSConvertUtil.h"
 
-#define APP_NAME "testappName"
-#define APP_ID "2826752ae35c416a82bcef272c55eace"
+#define APP_NAME @"testappName"
+#define APP_ID @"2826752ae35c416a82bcef272c55eace"
+#define DEVICE_ID @"ProducerBasic"
+#define DEVICE_NAME @"ProducerBasicDeviceName"
+#define DEFAULT_LANG @"en"
 #define SERVICE_PORT 900
 
 static const uint16_t TTL_MIN = 30;
@@ -45,21 +56,27 @@ static const uint16_t TTL_MAX = 43200;
     //Consumer
     QNSNotificationService* conService;
     QNSNotificationReceiverImpl* Receiver;
+    /* prepare containers for QNSNotification Object */
+    NSMutableArray* messageTypeArray;
+    NSMutableArray* colorArray;
+    NSMutableArray*langArray;
 }
 
-- (void)printNotificationTextArr:(NSMutableArray *) arr;
-- (void)showProducerElements:(BOOL) pFlag;
-- (void)showConsumerElements:(BOOL) pFlag;
-- (bool)textFieldIsValid:(NSString *) txt;
-- (NSString*)convertToLangCode:(NSString*)value;
-- (NSString*)revertLangCode:(NSString*)code;
-- (void)showQNSNotification:(QNSNotification *)qnsNotification;
-- (void)addUITextViewToScrollView:(NSString*)ntext;
+//- (void)printNotificationTextArr:(NSMutableArray *) arr;
+//- (void)showProducerElements:(BOOL) pFlag;
+//- (void)showConsumerElements:(BOOL) pFlag;
+//- (bool)textFieldIsValid:(NSString *) txt;
+//- (NSString*)convertToLangCode:(NSString*)value;
+//- (NSString*)revertLangCode:(NSString*)code;
+//- (void)showQNSNotification:(QNSNotification *)qnsNotification;
+//- (void)addUITextViewToScrollView:(NSString*)ntext;
 
 
 
 //About
-@property (nonatomic) ajn::BusAttachment* busAttachment;
+//@property (nonatomic) ajn::BusAttachment* busAttachment;
+@property (nonatomic) AJNBusAttachment* busAttachment;
+@property QASAboutServiceApi* aboutService;
 
 @end
 
@@ -119,7 +136,10 @@ int notificationCnt = 0;
 
 - (void)loadNewSession
 {
-    self.langArray = [[NSMutableArray alloc] initWithObjects:@"English",@"Hebrew",@"Russian",nil];
+    langArray = [[NSMutableArray alloc] initWithObjects:@"English",@"Hebrew",@"Russian",nil];
+    messageTypeArray = [[NSMutableArray alloc]initWithObjects:@"INFO", @"WARNING",@"EMERGENCY",nil];
+    colorArray = [[NSMutableArray alloc] initWithObjects:@"Red",@"Green",@"Blue", nil ];
+    
     self.appModeSegmentController.momentary = true;
     [self.appNameTextField setTextColor:[UIColor grayColor]];
     
@@ -173,7 +193,7 @@ int notificationCnt = 0;
     int appMode;
     
     appMode = self.appModeSegmentController.selectedSegmentIndex;
-//    NSLog(@"selectedSegmentIndex is %ld", (long)self.appModeSegmentController.selectedSegmentIndex);
+    //    NSLog(@"selectedSegmentIndex is %ld", (long)self.appModeSegmentController.selectedSegmentIndex);
     
     switch (appMode) {
         case 0: //producer
@@ -213,7 +233,7 @@ int notificationCnt = 0;
     [newView setScrollEnabled:NO];
     [self.notificationScrollView addSubview:newView];
     notificationCnt++;
-    NSLog(@"*********UITextView has been added");
+    //    NSLog(@"*********UITextView has been added");
 }
 
 - (IBAction)didTouchSendNotificationButton:(id)sender
@@ -505,11 +525,11 @@ int notificationCnt = 0;
     //send the relevant array per segue
     if ([[segue identifier] isEqualToString:@"messageTypeSegue"]) {
         // Get reference to the destination view controller
-        vc.values = self.messageTypeArray;
+        vc.values = messageTypeArray;
     } else  if ([[segue identifier] isEqualToString:@"colorSegue"]) {
-        vc.values = self.colorArray;
+        vc.values = colorArray;
     } else  if (([[segue identifier] isEqualToString:@"langSegue"]) || ([[segue identifier] isEqualToString:@"consumerLangSegue"])) {
-        vc.values = self.langArray;
+        vc.values = langArray;
     }
     //save the current segue identifier
     vc.srcSegue = [segue identifier];
@@ -533,56 +553,75 @@ int notificationCnt = 0;
     /* Set application name */
     [self setApplicationName];
     
-    /* prepare containers for QNSNotification Object */
-    self.messageTypeArray = [[NSMutableArray alloc] initWithObjects:@"INFO", @"WARNING",@"EMERGENCY",nil];
-    self.colorArray = [[NSMutableArray alloc] initWithObjects:@"Red",@"Green",@"Blue", nil ];
+    /* Initialize a QNSNotificationService object */
     prodService =  [[QNSNotificationService alloc] init];
     
     /* Set UI */
     [self producerFirstLaunchView];
     
+    status = [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
+    
+    if (status != ER_OK) {
+        NSLog(@"Failed to SetCredentials");
+    }
+    
     /* Set Logger */
-//    [self setLogger:prodService];
+    //    GenericLoggerHandlerImpl* myLogger = [[GenericLoggerHandlerImpl alloc] init];
+    //    [prodService setLogger:myLogger];
     
     /* Create a bus is not exists */
-//    if ((!isConsumerOn) && (self.busAttachment == nil)) {
-    if (self.busAttachment == nil) {
-        //NSLog(@"create a bus for producer");
-//        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
-//        self.busAttachment = [qnsNSSUtil prepareBusAttachment:myLogger];
-        if (self.busAttachment == nil) {
-            NSLog(@"something went wrong on prepareBusAttachment");
+    if (self.busAttachment == nil)
+    {
+        NSLog(@"create a bus for producer");
+        self.busAttachment = [self prepareBusAttachment:nil];
+        
+        if (self.busAttachment == nil)
+        {
+            NSLog(@"Could not initialize BusAttachment.");
+            [self stopProducer];
             exit(1);
         }
-    }
-    else {
-        NSLog(@"Consumer is on - using an existed bus ");
+    } else {
+        NSLog(@"bus already exist - using existed one");
     }
     
-    /* preparePropertyStore */
-    qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] init];
-//    qasPropertyStoreImpl = [qnsNSSUtil preparePropertyStoreWithAppId:([NSString stringWithUTF8String:APP_ID]) AppName:appName deviceID:(@"ProducerBasic") deviceName:(@"ProducerBasicDeviceName")];
+    /* preparePropertyStore */ //TODO dalit
+    NSMutableDictionary* propertyStoreData = [[NSMutableDictionary alloc] init];
+    status = [self preparePropertyStoreData:&propertyStoreData withAppId:APP_ID andAppName:APP_NAME andDeviceId:DEVICE_ID andDeviceName:DEVICE_NAME andDefaultLanguage:DEFAULT_LANG];
+    if (status != ER_OK) {
+        NSLog(@"Could not fill PropertyStore.");
+        [self stopProducer];
+        exit(1);
+    }
+
+    qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] initWithData:&propertyStoreData];
+
+    /* set port */
+    NSLog(@"using port %u",SERVICE_PORT);
     
     /* prepareQNSBusListener */
     commonBusListener = [[QAPCommonBusListener alloc] init];
+    if (commonBusListener) {
+        [self.busAttachment registerBusListener:commonBusListener];
+    }
     
     /* prepareAboutService */
-    //status = NotificationServiceSampleUtil::prepareAboutService(bus, propertyStoreImpl, busListener, SERVICE_PORT);
-//    status = [qnsNSSUtil prepareAboutService:(self.busAttachment) :(qasPropertyStoreImpl) :(commonBusListener) :(SERVICE_PORT)];
+    status = [self prepareAboutServiceWithBus:self.busAttachment andAboutPropertyStore:qasPropertyStoreImpl andBusListener:commonBusListener andServicePort:SERVICE_PORT];
     if (status != ER_OK) {
         NSLog(@"Could not register bus object.");
         exit(1);
     }
     
-    /* call "initSend" */
-    Sender = [prodService startSend:self.busAttachment :qasPropertyStoreImpl];
+//    /* initSend */
+    Sender = [prodService startSendWithBus:self.busAttachment andPropertyStore:qasPropertyStoreImpl];
     if (!Sender) {
         NSLog(@"Could not initialize Sender - exiting application");
         exit(1);
     }
     
     /* aboutServiceAnnounce */
-//    status = [qnsNSSUtil aboutServiceAnnounce];
+    status = [self aboutServiceAnnounce];
+    
     if (status != ER_OK) {
         NSLog(@"Could not announce.");
         exit(1);
@@ -590,8 +629,265 @@ int notificationCnt = 0;
     
     /* set isProducerOn flag */
     isProducerOn = true;
+    //    [data removeAllObjects];
+    //    data = nil;
+} /* startProducer */
+
+
+-(AJNBusAttachment*)prepareBusAttachment:(id<AJNAuthenticationListener>) authListener
+{
+    AJNBusAttachment* bus = [[AJNBusAttachment alloc] initWithApplicationName:@"CommonServiceApp" allowRemoteMessages:true];
+    
+    /* Start the BusAttachment */
+    QStatus pStatus = [bus start];
+    if (status != ER_OK) {
+        NSLog(@"start failed");
+        [bus destroy];
+        return nil;
+    }
+    
+    /* Connect to the daemon using address provided*/
+    pStatus = [bus connectWithArguments:nil];
+    if (status != ER_OK) {
+        [bus destroy];
+        return nil;
+    }
+    
+    if (authListener) {
+        pStatus = [bus enablePeerSecurity:@"ALLJOYN_PIN_KEYX ALLJOYN_SRP_KEYX" authenticationListener:authListener];
+        if (status != ER_OK) {
+            [bus destroy];
+            return nil;
+        }
+    }
+    return bus;
 }
 
+-(QStatus)prepareAboutServiceWithBus:(AJNBusAttachment*) bus andAboutPropertyStore:(QASPropertyStoreImpl*) propertyStore andBusListener:(QAPCommonBusListener*) busListener andServicePort:(AJNSessionPort) port
+{
+    if (!bus)
+        return ER_BAD_ARG_1;
+    
+    if (!propertyStore)
+        return ER_BAD_ARG_2;
+    
+    if (!busListener)
+        return ER_BAD_ARG_3;
+    
+    NSLog(@"Create aboutServiceApi");
+    
+    self.aboutService = [[QASAboutServiceApi alloc] initWithBus:(bus) andPropertyStore:propertyStore]; //TODO singelton!!!
+    
+    if (!self.aboutService)
+        return ER_BUS_NOT_ALLOWED;
+    
+    [busListener setSessionPort:port];
+    [bus registerBusListener:busListener]; //TODO *busListener?
+    
+    
+    AJNSessionOptions* opt = [[AJNSessionOptions alloc ] initWithTrafficType:(kAJNTrafficMessages) supportsMultipoint:(false) proximity:(kAJNProximityAny) transportMask:(kAJNTransportMaskAny)];
+    QStatus aboutStatus = [bus bindSessionOnPort:SERVICE_PORT withOptions:opt withDelegate:busListener];
+    if (aboutStatus == ER_ALLJOYN_BINDSESSIONPORT_REPLY_ALREADY_EXISTS)
+        NSLog(@"bind status [ER_ALLJOYN_BINDSESSIONPORT_REPLY_ALREADY_EXISTS]");
+    if (aboutStatus != ER_OK)
+        return aboutStatus;
+    return [self.aboutService registerPort:(SERVICE_PORT)];
+}
+
+
+-(QStatus)aboutServiceAnnounce
+{
+    if (!self.aboutService)
+        return ER_BUS_NOT_ALLOWED;
+    return ([self.aboutService announce]);
+}
+
+-(AJNMessageArgument*)setAJNMsgArgValueWithString:(NSString*) value
+{
+    AJNMessageArgument* ajnMsgArg;
+    ajnMsgArg = [[AJNMessageArgument alloc] init];
+    QStatus t_status;
+    t_status = [ajnMsgArg setValue:@"s", value];
+    if (t_status != ER_OK) {
+        NSLog(@"value [%@]",value);
+        return nil;
+    }
+    [ajnMsgArg setOwnershipFlags:1 shouldApplyRecursively:true];
+    [ajnMsgArg stabilize];
+    return ajnMsgArg;
+}
+
+-(QStatus)preparePropertyStoreData:(NSMutableDictionary**) data withAppId:(NSString*) applicationId andAppName:(NSString*) applicationName andDeviceId:(NSString*) deviceId andDeviceName:(NSString*) deviceName andDefaultLanguage:(NSString*) defaultLang
+{
+    AJNMessageArgument* tajnMsgArg;
+    QASProperty* qasProperty;
+    NSString* keyName;
+    NSMutableDictionary* propertyDict = [[NSMutableDictionary alloc] init];
+    tajnMsgArg = [[AJNMessageArgument alloc] init];
+    
+    //"DefaultLanguage"
+    keyName = @"DefaultLanguage";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:defaultLang];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"DeviceName"
+    keyName = @"DeviceName";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:deviceName];
+//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Screen2.1"];
+
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    
+    //"DeviceId"
+    keyName = @"DeviceId";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:deviceId];
+//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"1231232145667745675477"];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"Description"
+    keyName = @"Description";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"This is the best screen"];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+
+    //"AppId"
+    keyName = @"AppId";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self createAJNMsgArgByteArrayWithString:applicationId];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+    [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+
+    //"AppName"
+    keyName = @"AppName";
+    propertyDict = [NSMutableDictionary dictionary];
+//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-default"];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:applicationName];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@""];
+    }
+    
+    //"AppName" EN
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-EN"];
+    if (tajnMsgArg != nil) {
+    qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+    [propertyDict setValue:qasProperty forKey:@"en"];
+    }
+    
+    if (propertyDict != nil) {
+    [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"Manufacturer"
+    keyName = @"Manufacturer";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Company"];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
+    [propertyDict setValue:qasProperty forKey:@""];
+    [*data setValue:propertyDict forKey:keyName];
+    }
+  
+    //"ModelNumber"
+    keyName = @"ModelNumber";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Wxfy388i" ];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"SupportedLanguages"
+    keyName = @"SupportedLanguages";
+    propertyDict = [NSMutableDictionary dictionary];
+    NSArray* langArr = @[@"en", @"sp", @"ru"];
+    tajnMsgArg = [self createAJNMsgArgStringArray:langArr];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+   
+    //"DateOfManufacture"
+    //
+    keyName = @"DateOfManufacture";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"10/1/2199"];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+
+    //"SoftwareVersion"
+    //
+    keyName = @"SoftwareVersion";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"12.20.44 build 44454" ];
+    if (tajnMsgArg != nil) {
+    qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+    [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"AJSoftwareVersion"
+    keyName = @"AJSoftwareVersion";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:([AJNVersion versionInformation])];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+    
+    //"HardwareVersion"
+    keyName = @"HardwareVersion";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"355.499. b" ];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+   
+    //"SupportUrl"
+    keyName = @"SupportUrl";
+    propertyDict = [NSMutableDictionary dictionary];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"http://www.alljoyn.org" ];
+    if (tajnMsgArg != nil) {
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
+    }
+
+    if ([*data count] == 0)
+        return ER_FAIL;
+    
+    return ER_OK;
+}
 - (void)stopProducer
 {
     /* Clean Producer UI */
@@ -605,8 +901,8 @@ int notificationCnt = 0;
         //Sender = 0;
     }
     
-//    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
-
+    //    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
+    
     if (qasPropertyStoreImpl)
     {
         qasPropertyStoreImpl = nil;
@@ -614,7 +910,7 @@ int notificationCnt = 0;
         //propertyStoreImpl = 0;
     }
     
-    isProducerOn = false;    
+    isProducerOn = false;
 }
 
 
@@ -629,50 +925,49 @@ int notificationCnt = 0;
     
     /* Set Credentials */
     [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
-
+    
     /* Set Logger */
-//    [self setLogger:conService];
-    
-    /* Create Receiver */;
-    Receiver = [[QNSNotificationReceiverImpl alloc] init];
-    Receiver.ndelegate = self;
-    
-    /* Set UI */
-    [self showConsumerElements:(true)];
+    // change loglevel to debug:
+    // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
     
     /* Create a bus is not exists */
-//    if ((!isProducerOn) && (self.busAttachment == nil)){
     if (self.busAttachment == nil) {
         /* Create a bus for Consumer */
-//        qnsNSSUtil = [[QNSNotificationServiceSampleUtil alloc] init];
-//        self.busAttachment = [qnsNSSUtil prepareBusAttachment:([conService getLogger])];
-        
-        if (self.busAttachment == nil) {
-            NSLog(@"something went wrong on prepareBusAttachment");
-            exit(1);
-        }
+        self.busAttachment = [self prepareBusAttachment:nil];
     }
-        
-    /* call "initReceive" */
-    status = [conService startReceive:self.busAttachment withReceiver:Receiver];
-    if (status != ER_OK) {
-        NSLog(@"Could not initialize receiver.");
+    if (self.busAttachment == nil) {
+        NSLog(@"Could not initialize BusAttachment.");
         exit(1);
     }
-    
-    /* call addSessionlessMatch */
-//    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
-    if (status != ER_OK) {
-        NSLog(@"Could not add sessionless match." );
-        exit(1);
-    }
-    
-    NSLog(@"Waiting for notifications.");
-    
-    /* set isProducerOn flag */
-    isConsumerOn = true;
 }
-
+/*
+ // call "initReceive"
+ status = [conService startReceive:self.busAttachment withReceiver:Receiver];
+ if (status != ER_OK) {
+ NSLog(@"Could not initialize receiver.");
+ exit(1);
+ }
+ 
+ // call addSessionlessMatch
+ //    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
+ if (status != ER_OK) {
+ NSLog(@"Could not add sessionless match." );
+ exit(1);
+ }
+ 
+ // Create a Receiver delegate
+ Receiver = [[QNSNotificationReceiverImpl alloc] init];
+ Receiver.ndelegate = self;
+ 
+ // Set UI
+ [self showConsumerElements:(true)];
+ 
+ NSLog(@"Waiting for notifications.");
+ 
+ // set isProducerOn flag
+ isConsumerOn = true;
+ }
+ */
 - (void)stopConsumer
 {
     
@@ -680,7 +975,7 @@ int notificationCnt = 0;
     [self showConsumerElements:(false)];
     
     [self consumerCleanup];
-   
+    
     /* set isConsumerOn flag */
     isConsumerOn = false;
     
@@ -694,17 +989,17 @@ int notificationCnt = 0;
 {
     if (prodService)
         [prodService shutdown];
-//#ifdef USE_SAMPLE_LOGGER
-//    if (myLogger)
-//        myLogger = nil;
-//#endif
+    //#ifdef USE_SAMPLE_LOGGER
+    //    if (myLogger)
+    //        myLogger = nil;
+    //#endif
     
     if (Sender)
         Sender = nil;
     if (self.busAttachment && commonBusListener)
-//        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
-    if (commonBusListener)
-        commonBusListener = nil;
+        //        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
+        if (commonBusListener)
+            commonBusListener = nil;
     if (qasPropertyStoreImpl)
         qasPropertyStoreImpl = nil;
     
@@ -712,8 +1007,8 @@ int notificationCnt = 0;
     if (!isConsumerOn)
     {
         //#ifdef USE_SAMPLE_LOGGER
-//        if (myLogger)
-//            myLogger = nil;
+        //        if (myLogger)
+        //            myLogger = nil;
         //#endif
         
         if (self.busAttachment)
@@ -738,8 +1033,8 @@ int notificationCnt = 0;
     if (!isProducerOn)
     {
         //#ifdef USE_SAMPLE_LOGGER
-//        if (myLogger)
-//            myLogger = nil;
+        //        if (myLogger)
+        //            myLogger = nil;
         //#endif
         
         if (self.busAttachment)
@@ -923,20 +1218,6 @@ int notificationCnt = 0;
     [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
 }
 
-- (void)setLogger:(QNSNotificationService*) qnsNotificationService
-{
-    //#ifdef USE_SAMPLE_LOGGER
-    /* Optionally implement your own logger and instantiate it here */
-//    if (!(myLogger))
-//    {
-////        myLogger = new SampleLogger();
-//    }
-//    qnsNotificationService.notificationServiceHandler->setLogger(myLogger);
-    // change loglevel to debug:
-    qnsNotificationService.notificationServiceHandler->getLogger()->setLogLevel(ajn::services::Log::LEVEL_DEBUG);
-    //#endif
-}
-
 - (void)setApplicationName
 {
     if (!hasAppName)
@@ -944,6 +1225,110 @@ int notificationCnt = 0;
         appName = defaultAppName; //displayAll
         hasAppName = true;
     }
+}
+
+
+
+#pragma mark *** AJNMessageArg helpers ***
+-(void)HexStringToBytes:(const qcc::String&) hex  outBytes:(uint8_t*) outBytes len:(size_t) len
+{
+    unsigned char achar, bchar;
+    for (size_t i = 0; i < len; i++) {
+        
+        achar = [self HexToChar:(hex[i * 2])];
+        bchar = [self HexToChar:(hex[i * 2 + 1])];
+        outBytes[i] = ((achar << 4) | bchar);
+    }
+}
+
+
+-(char)HexToChar:(char) c
+{
+    if ('0' <= c && c <= '9') {
+        return c - '0';
+    } else if ('a' <= c && c <= 'f') {
+        return c + 10 - 'a';
+    } else if ('A' <= c && c <= 'F') {
+        return c + 10 - 'A';
+    }
+    
+    return -1;
+}
+
+-(AJNMessageArgument*)createAJNMsgArgByteArrayWithString:(NSString*) value
+{
+    NSUUID* uuid = [NSUUID UUID];
+    ////    uuid_t appIdBytes; //unsigned char 16
+    ////    [uuid getUUIDBytes:appIdBytes]; //Get the individual bytes of the receiver
+    //    NSString* uuidString = [uuid UUIDString];
+    
+    //TODO is value is empty or invalid - generate a UUID
+    
+    NSString* uuidString = @"D081132A9A0A4FCCA6693A9AFC63688C";
+    uint8_t bArray[16];
+    
+    size_t len = sizeof(bArray) / sizeof(*bArray);
+    const qcc::String hex = [QNSConvertUtil convertNSStringToConstChar:uuidString];
+    
+    uint8_t AppId[16];
+    [self HexStringToBytes:hex outBytes:AppId len:16];
+    
+    NSLog(@"UUID [%@]",uuidString);
+    ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
+    QStatus status = tmpMsgArg->Set("ay",len, AppId);
+    
+    if (status != ER_OK) {
+        NSLog(@"return status is [%u]", status);
+        return nil;
+    }
+    
+    AJNMessageArgument* baMsgArg = [[AJNMessageArgument alloc] initWithHandle:tmpMsgArg shouldDeleteHandleOnDealloc:true];
+    [baMsgArg setOwnershipFlags:2 shouldApplyRecursively:true];
+    [baMsgArg stabilize];
+    
+    return baMsgArg;
+}
+
+-(AJNMessageArgument*)createAJNMsgArgStringArray:(NSArray*) languages
+{
+    NSInteger languagesSize;
+    
+    if ( languages == nil)
+    {
+        return nil;
+    }
+    
+    languagesSize = [languages count];
+    if (languagesSize <= 0) {
+        return nil;
+    }
+    
+    char** languagesArr;
+    
+    languagesArr = (char **)malloc(sizeof(*languagesArr) * (languagesSize + 1));
+    
+    int cnt = 0;
+    for (NSString* lang in languages)
+    {
+        if (![lang isEqualToString:@"nil"]) {
+            languagesArr[cnt] = strdup([lang UTF8String]);
+            cnt++;
+        }
+    }
+    languagesArr[cnt] = NULL;
+    
+    ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
+    QStatus status = tmpMsgArg->Set("as",(size_t)languagesSize, languagesArr);
+    //    tmpMsgArg->SetOwnershipFlags(ajn::MsgArg::OwnsArgs, true);
+    if (status != ER_OK) {
+        NSLog(@"return status is [%u]", status);
+        return nil;
+    }
+    
+    AJNMessageArgument* langMsgArg = [[AJNMessageArgument alloc] initWithHandle:tmpMsgArg shouldDeleteHandleOnDealloc:true];
+    [langMsgArg setOwnershipFlags:2 shouldApplyRecursively:true];
+    [langMsgArg stabilize];
+    return langMsgArg;
 }
 
 @end

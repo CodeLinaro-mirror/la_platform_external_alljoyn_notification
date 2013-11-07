@@ -21,17 +21,20 @@
 #include "QNSNotificationEnums.h"
 #include "QNSNotification.h"
 #include "QASPropertyStore.h"
+#import "PropertyStoreAdapter.h"
 
 /**
    QNSNotificationSender class
  */
 @interface QNSNotificationSender : NSObject
-
 ///---------------------
 /// @name Properties
 ///---------------------
 /** NotificationSender Handler*/
 @property ajn::services::NotificationSender* senderHandler;
+
+@property PropertyStoreAdapter* propertyStoreAdapter;
+
 
 ///---------------------
 /// @name Initialization
@@ -41,7 +44,7 @@
  * Designated initializer
  * @param propertyStore property store
  */
-- (QNSNotificationSender*)initWith:(id<QASPropertyStore>*)propertyStore;
+- (QNSNotificationSender*)initWithPropertyStore:(id<QASPropertyStore>)propertyStore;
 
 ///---------------------
 /// @name Instance methods

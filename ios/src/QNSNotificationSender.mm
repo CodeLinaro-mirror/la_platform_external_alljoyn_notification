@@ -15,18 +15,25 @@
  ******************************************************************************/
 
 #import "QNSNotificationSender.h"
+#import "PropertyStoreAdapter.h"
+
+@interface QNSNotificationSender ()
+
+
+@end
 
 @implementation QNSNotificationSender
 
 
-- (QNSNotificationSender*)initWith:(id<QASPropertyStore>*) propertyStore
+- (QNSNotificationSender*)initWithPropertyStore:(id<QASPropertyStore>) propertyStore
 {
-    
     //TODO - INIOS-5: find a way to access the PropertyStore Handler of the Ipmlemented Object
-//    PropertyStoreImpl* tmpPropertyStore = nil;
-    
-//    self.senderHandler = new ajn::services::NotificationSender((propertyStore)*propertyStore);//TODO dalit
-    return (self);
+    self.propertyStoreAdapter =  new PropertyStoreAdapter(propertyStore);
+    if ( self.propertyStoreAdapter) {
+        self.senderHandler = new ajn::services::NotificationSender(self.propertyStoreAdapter);//TODO dalit
+        return self;
+    }
+    return nil;
 }
 
 /**
@@ -50,5 +57,6 @@
 {
     return(self.senderHandler->deleteLastMsg((ajn::services::NotificationMessageType)messageType));
 }
+
 
 @end
