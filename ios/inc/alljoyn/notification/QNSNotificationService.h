@@ -16,7 +16,7 @@
 
 #import <Foundation/Foundation.h>
 #import "NotificationService.h"
-#import "NotificationReceiverImpl.h"
+#import "NotificationReceiverAdapter.h"
 #include "QNSNotificationReceiver.h"
 #include "QNSNotificationSender.h"
 #include "QASPropertyStoreImpl.h"
@@ -40,7 +40,7 @@
  * Get Instance of QNSNotificationServiceImpl
  * @return instance
  */
-- (id)init;
++ (id)sharedInstance;
 
 /**
  *  Initialize Producer side via Transport. Create and
@@ -58,7 +58,7 @@
  * @param notificationReceiver notification receiver
  * @return status
  */
-- (QStatus)startReceive:(ajn::BusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver;
+- (QStatus)startReceive:(AJNBusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver;
 
 /**
  * Stops sender but leaves bus and other objects alive

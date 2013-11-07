@@ -20,7 +20,7 @@
 
 - (void)receive:(QNSNotification*) notification
 {
-    NSLog(@"Calling: %@ on QNSNotificationReceiverImpl", NSStringFromSelector(_cmd));
+    NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
     //Calling the delegate(VC) showQNSNotification method
     [self.ndelegate showQNSNotification:notification];
 }

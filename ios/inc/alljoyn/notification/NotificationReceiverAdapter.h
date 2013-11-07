@@ -14,26 +14,26 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#import "NotificationReceiverImpl.h"
+#include <vector>
+#include "alljoyn/notification/NotificationReceiver.h"
+#include "alljoyn/notification/Notification.h"
 #include "QNSNotificationReceiver.h"
+#include "QNSNotificationReceiverImpl.h"
 
+/**
+   NotificationReceiverAdapter class
+ */
 
-using namespace std;
+//This class is based on NotificationReceiverTestImpl
 
-NotificationReceiverImpl::NotificationReceiverImpl()
-{
-    
-}
+class NotificationReceiverAdapter : public ajn::services::NotificationReceiver {
+  public:
+    ///---------------------
+    /// @name Initialization
+    ///---------------------
 
-void NotificationReceiverImpl::receive(ajn::services::Notification const& notification) {
-    
-    NSLog(@"calling receive on the NotificationReceiverImpl");
-    
-    QNSNotification* t_qnsNotification = [[QNSNotification alloc] init];
-    t_qnsNotification.notificationHandler = const_cast<ajn::services::Notification*>(&notification);
-    [t_qnsNotification createQnsNotificationTextArray];
-    [qnsNotificationReceiverHandler receive:t_qnsNotification];
-}
-
-//@end
+    NotificationReceiverAdapter(id<QNSNotificationReceiver> qnsNotificationReceiverHandler);
+    void receive(ajn::services::Notification const& notification);
+    id<QNSNotificationReceiver> qnsNotificationReceiverHandler;
+};
 

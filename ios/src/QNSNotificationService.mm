@@ -33,12 +33,31 @@ QNSNotificationSender* qnsSender;
  * Get Instance of NotificationServiceImpl - singleton implementation
  * @return instance
  */
+
++ (id)sharedInstance
+{
+    static QNSNotificationService* qnsNotificationService;
+    static dispatch_once_t donce;
+    dispatch_once(&donce, ^{
+        qnsNotificationService = [[self alloc] init];
+    });
+    return qnsNotificationService;
+}
+
 - (id)init
 {
-    //TODO: should be a singelton
-    self.notificationServiceHandler = ajn::services::NotificationService::getInstance();
+    if(self = [super init]) {
+        NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
+    }
     return self;
 }
+
+//- (id)init
+//{
+//    //TODO: should be a singelton
+//    self.notificationServiceHandler = ajn::services::NotificationService::getInstance();
+//    return self;
+//}
 
 /**
  *  Initialize Producer side via Transport. Create and
@@ -67,17 +86,19 @@ QNSNotificationSender* qnsSender;
  * @param notificationReceiver
  * @return status
  */
-- (QStatus)startReceive:(ajn::BusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver
-{
-    if (!qnsNotificationReceiver) {
-        NSLog(@"qnsNotificationReceiver.notificationReceiverHandler in NIL");
-        return ER_BAD_ARG_2;
-    } else {
-        NotificationReceiverImpl* notificationReceiver = new NotificationReceiverImpl();
-        notificationReceiver->qnsNotificationReceiverHandler = qnsNotificationReceiver;
-        
-        return (self.notificationServiceHandler->initReceive(bus, notificationReceiver));
+- (QStatus)startReceive:(AJNBusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver
+{  
+    if (!bus) {
+        return ER_BAD_ARG_1;
     }
+    
+    if (!qnsNotificationReceiver) {
+        return ER_BAD_ARG_2;
+    }
+    
+    NotificationReceiverAdapter* notificationReceiverAdapter = new NotificationReceiverAdapter(qnsNotificationReceiver);
+    
+   return (ajn::services::NotificationService::getInstance()->initReceive((ajn::BusAttachment*)bus.handle, notificationReceiverAdapter));    
 }
 
 /**

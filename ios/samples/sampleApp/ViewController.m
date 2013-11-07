@@ -241,7 +241,8 @@ int notificationCnt = 0;
     //dismiss keyboard
     [self touchesBegan:sender withEvent:nil];
     
-    //"collect" all relevant data
+    //build notification object
+    
     /* set flags */
     hasEnNotificationText = false;
     hasOtherLangNotificationText = false;
@@ -252,34 +253,30 @@ int notificationCnt = 0;
     customAttributesDictionary = [[ NSMutableDictionary alloc] init];
     richAudioUrlArray = [[NSMutableArray alloc] init];
     
-    //set default english message
+    //set enNotificationText
     if ([self textFieldIsValid:(self.notificationEnTextField.text)]){
-        NSString* tEn;
-        tEn = self.notificationEnTextField.text;
+        NSString* enNotificationText;
+        enNotificationText = self.notificationEnTextField.text;
         //insert into the array text and lang
         //        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(@"en") andText:(self.notificationEnTextField.text)])];
-        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(@"en") andText:(tEn)])];
+        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(@"en") andText:(enNotificationText)])];
         hasEnNotificationText = true;
     } else {
-        
         //Create UIAlertView alert
         alert = [[UIAlertView alloc] initWithTitle:@"Error" message:@"At least one of the messages should be sent in english" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles: nil];
         [alert show];
-        NSLog(@"At least one of the messages should be sent in english");
     }
     
     //set other lang message
     if ([self textFieldIsValid:(self.notificationLangTextField.text)] && otherLang ){
-        NSString* tLang;
-        tLang = self.notificationLangTextField.text;
+        NSString* langNotificationText;
+        langNotificationText = self.notificationLangTextField.text;
         //        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(otherLang) andText:(self.notificationLangTextField.text)])];
-        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(otherLang) andText:(tLang)])];
+        [notificationTextArr addObject:([[QNSNotificationText alloc] initWithLang:(otherLang) andText:(langNotificationText)])];
         hasOtherLangNotificationText = true;
-    } else {
-        NSLog(@"no other lang notification has set...");
     }
     
-    //ttl
+    //set ttl
     nttl = [[self.ttlTextField text] intValue];
     if((nttl > TTL_MIN) && (nttl < TTL_MAX)){
         ttlIsValid = true;
@@ -295,8 +292,6 @@ int notificationCnt = 0;
         NSLog(@"inserting %@ into the array", self.audioTextField.text);
         QNSRichAudioUrl* richAudioUrlObj = [[QNSRichAudioUrl alloc] initRichAudioUrlWithLang:(@"en") andUrl:(self.audioTextField.text)];
         [richAudioUrlArray addObject:richAudioUrlObj];
-    } else {
-        NSLog(@"No audio url");
     }
     
     //set icon
@@ -304,30 +299,30 @@ int notificationCnt = 0;
     {
         richIconUrl = self.iconTextField.text;
     }
-    else {
-        NSLog(@"No icon url");
-    }
+ 
     //set color
     [customAttributesDictionary setValue:color forKey:@"color"];
     
+    //set the Notification object
     if (((hasEnNotificationText || hasOtherLangNotificationText)) && ttlIsValid && (messageType != UNSET))
     {
         notification = [[ QNSNotification alloc] initWithMessageId:(-1) messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richIconUrl:richIconUrl richAudioUrl:richAudioUrlArray richIconObjectPath:(@"rich/Icon/Object/Path") richAudioObjectPath:@"rich/Audio/Object/Path" controlPanelServiceObjectPath:controlPanelServiceObjectPath];
         
-        NSLog(@"NotificationParams: messageType:%u device_id:%@ device_name:%@ app_id:%@ appName:%@ nsender:%@ richIconUrl:%@ controlPanelServiceObjectPath%@" ,messageType, device_id, device_name, app_id, appName, nsender,richIconUrl, controlPanelServiceObjectPath);
+        NSLog(@"NotificationObj:\n messageType:%u\n device_id:%@\n device_name:%@\n app_id:%@\n appName:%@\n nsender:%@\n richIconUrl:%@\n controlPanelServiceObjectPath%@\n" ,messageType, device_id, device_name, app_id, appName, nsender,richIconUrl, controlPanelServiceObjectPath);
         [self printNotificationTextArr:notificationTextArr];
         
         //call send
-        NSLog(@"Calling Send");
+        NSLog(@"[%@] [%@] Calling Send", [[self class] description], NSStringFromSelector(_cmd));
         bool status1 = [Sender send:(notification) :(nttl)];
         if (status1) {
-            NSLog(@"Send has failed");
+            NSLog(@"[%@] [%@] Send has failed", [[self class] description], NSStringFromSelector(_cmd));
         }
+        
         [self producerPostSendView];
     } else {
-        NSLog(@"check your iput: EnNotificationText=%u, OtherLangNotificationText=%u, ttlIsValid=%u hasMessageType=%u",hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType);
+        NSLog(@"[%@] [%@] Check your iput: EnNotificationText=%u, OtherLangNotificationText=%u, ttlIsValid=%u hasMessageType=%u", [[self class] description], NSStringFromSelector(_cmd),hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType);
     }
-}
+} /* didTouchSendNotificationButton */
 
 //clear the app Name input text and set color to gray
 - (IBAction)appNameDidBegin:(id)sender {
@@ -511,10 +506,9 @@ int notificationCnt = 0;
         
         //[self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
     } else if (!matchLangFlag) {
-        NSLog(@"The received message lang does not match the cunsumer lang settings");
+        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
     } else {
-        NSLog(@"got a signal from app that is not is my list !(DISPLAY_ALL || appName)");
-        NSLog(@"appName= %@, senderAppName = %@", appName,[qnsNotification getAppName]);
+        NSLog(@"[%@] [%@] got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@", [[self class] description], NSStringFromSelector(_cmd),appName,[qnsNotification getAppName]);
     }//app name
 }
 
@@ -550,6 +544,8 @@ int notificationCnt = 0;
 #pragma mark-Util methods
 - (void)startProducer
 {
+    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));
+
     /* Set application name */
     [self setApplicationName];
     
@@ -562,7 +558,7 @@ int notificationCnt = 0;
     status = [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
     
     if (status != ER_OK) {
-        NSLog(@"Failed to SetCredentials");
+           NSLog(@"[%@] [%@] Failed to SetCredentials", [[self class] description], NSStringFromSelector(_cmd));
     }
     
     /* Set Logger */
@@ -572,24 +568,27 @@ int notificationCnt = 0;
     /* Create a bus is not exists */
     if (self.busAttachment == nil)
     {
-        NSLog(@"create a bus for producer");
+        NSLog(@"[%@] [%@] create a bus", [[self class] description], NSStringFromSelector(_cmd));
+
         self.busAttachment = [self prepareBusAttachment:nil];
         
         if (self.busAttachment == nil)
         {
-            NSLog(@"Could not initialize BusAttachment.");
+            NSLog(@"[%@] [%@] Could not initialize BusAttachment.", [[self class] description], NSStringFromSelector(_cmd));
+
             [self stopProducer];
             exit(1);
         }
     } else {
-        NSLog(@"bus already exist - using existed one");
+        NSLog(@"[%@] [%@] Bus already exist - using the existed one.", [[self class] description], NSStringFromSelector(_cmd));
     }
     
     /* preparePropertyStore */ //TODO dalit
     NSMutableDictionary* propertyStoreData = [[NSMutableDictionary alloc] init];
     status = [self preparePropertyStoreData:&propertyStoreData withAppId:APP_ID andAppName:APP_NAME andDeviceId:DEVICE_ID andDeviceName:DEVICE_NAME andDefaultLanguage:DEFAULT_LANG];
     if (status != ER_OK) {
-        NSLog(@"Could not fill PropertyStore.");
+        NSLog(@"[%@] [%@] Could not fill PropertyStore.", [[self class] description], NSStringFromSelector(_cmd));
+
         [self stopProducer];
         exit(1);
     }
@@ -597,7 +596,7 @@ int notificationCnt = 0;
     qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] initWithData:&propertyStoreData];
 
     /* set port */
-    NSLog(@"using port %u",SERVICE_PORT);
+    NSLog(@"[%@] [%@] using port %u.", [[self class] description], NSStringFromSelector(_cmd),SERVICE_PORT);
     
     /* prepareQNSBusListener */
     commonBusListener = [[QAPCommonBusListener alloc] init];
@@ -608,22 +607,22 @@ int notificationCnt = 0;
     /* prepareAboutService */
     status = [self prepareAboutServiceWithBus:self.busAttachment andAboutPropertyStore:qasPropertyStoreImpl andBusListener:commonBusListener andServicePort:SERVICE_PORT];
     if (status != ER_OK) {
-        NSLog(@"Could not register bus object.");
+        NSLog(@"[%@] [%@] Could not register bus object.", [[self class] description], NSStringFromSelector(_cmd));
+
         exit(1);
     }
     
 //    /* initSend */
     Sender = [prodService startSendWithBus:self.busAttachment andPropertyStore:qasPropertyStoreImpl];
     if (!Sender) {
-        NSLog(@"Could not initialize Sender - exiting application");
+        NSLog(@"[%@] [%@] Could not initialize Sender - exiting application.", [[self class] description], NSStringFromSelector(_cmd));
         exit(1);
     }
     
     /* aboutServiceAnnounce */
     status = [self aboutServiceAnnounce];
-    
     if (status != ER_OK) {
-        NSLog(@"Could not announce.");
+        NSLog(@"[%@] [%@] Could not announce.", [[self class] description], NSStringFromSelector(_cmd));
         exit(1);
     }
     
@@ -631,6 +630,8 @@ int notificationCnt = 0;
     isProducerOn = true;
     //    [data removeAllObjects];
     //    data = nil;
+    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
+
 } /* startProducer */
 
 
@@ -674,9 +675,10 @@ int notificationCnt = 0;
     if (!busListener)
         return ER_BAD_ARG_3;
     
-    NSLog(@"Create aboutServiceApi");
+    NSLog(@"[%@] [%@] Create aboutServiceApi.", [[self class] description], NSStringFromSelector(_cmd));
+    self.aboutService = [QASAboutServiceApi sharedInstance];
     
-    self.aboutService = [[QASAboutServiceApi alloc] initWithBus:(bus) andPropertyStore:propertyStore]; //TODO singelton!!!
+    [self.aboutService startWithBus:bus andPropertyStore:propertyStore];
     
     if (!self.aboutService)
         return ER_BUS_NOT_ALLOWED;
@@ -709,7 +711,6 @@ int notificationCnt = 0;
     QStatus t_status;
     t_status = [ajnMsgArg setValue:@"s", value];
     if (t_status != ER_OK) {
-        NSLog(@"value [%@]",value);
         return nil;
     }
     [ajnMsgArg setOwnershipFlags:1 shouldApplyRecursively:true];
@@ -856,7 +857,8 @@ int notificationCnt = 0;
     //"AJSoftwareVersion"
     keyName = @"AJSoftwareVersion";
     propertyDict = [NSMutableDictionary dictionary];
-    tajnMsgArg = [self setAJNMsgArgValueWithString:([AJNVersion versionInformation])];
+//    NSString* verInfo = [AJNVersion versionInformation];
+    tajnMsgArg = [self setAJNMsgArgValueWithString:@"v3.3.2"];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
@@ -916,12 +918,13 @@ int notificationCnt = 0;
 
 - (void)startConsumer
 {
+    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));
     /* Set application name */
     [self setApplicationName];
     
     /* prepare containers for QNSNotification Object */
     // Initialize Service object and send it Notification Receiver object
-    conService = [[QNSNotificationService alloc] init];
+    conService = [QNSNotificationService sharedInstance];
     
     /* Set Credentials */
     [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
@@ -939,38 +942,39 @@ int notificationCnt = 0;
         NSLog(@"Could not initialize BusAttachment.");
         exit(1);
     }
-}
-/*
- // call "initReceive"
- status = [conService startReceive:self.busAttachment withReceiver:Receiver];
- if (status != ER_OK) {
- NSLog(@"Could not initialize receiver.");
- exit(1);
- }
- 
+    
+    // Create a Receiver delegate
+    Receiver = [[QNSNotificationReceiverImpl alloc] init];
+    Receiver.ndelegate = self;
+    
+
+    // call "initReceive"
+    status = [conService startReceive:self.busAttachment withReceiver:Receiver];
+    if (status != ER_OK) {
+        NSLog(@"Could not initialize receiver.");
+        exit(1);
+    }
+    
  // call addSessionlessMatch
  //    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
  if (status != ER_OK) {
  NSLog(@"Could not add sessionless match." );
  exit(1);
  }
- 
- // Create a Receiver delegate
- Receiver = [[QNSNotificationReceiverImpl alloc] init];
- Receiver.ndelegate = self;
- 
- // Set UI
+  // Set UI
  [self showConsumerElements:(true)];
  
  NSLog(@"Waiting for notifications.");
  
  // set isProducerOn flag
  isConsumerOn = true;
- }
- */
+
+NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
+}
+
 - (void)stopConsumer
 {
-    
+    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));    
     /* Clean Consumer UI */
     [self showConsumerElements:(false)];
     
@@ -982,7 +986,8 @@ int notificationCnt = 0;
     //TO DO -release Tali?
     //Receiver
     //qnsNSSUtil
-    
+    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
+
 }
 
 - (void)producerCleanup
@@ -1255,30 +1260,30 @@ int notificationCnt = 0;
     return -1;
 }
 
--(AJNMessageArgument*)createAJNMsgArgByteArrayWithString:(NSString*) value
+-(AJNMessageArgument*)createAJNMsgArgByteArrayWithString:(NSString*) uuidString
 {
-    NSUUID* uuid = [NSUUID UUID];
-    ////    uuid_t appIdBytes; //unsigned char 16
-    ////    [uuid getUUIDBytes:appIdBytes]; //Get the individual bytes of the receiver
-    //    NSString* uuidString = [uuid UUIDString];
+    uuidString = @"D081132A9A0A4FCCA6693A9AFC63688C";
     
-    //TODO is value is empty or invalid - generate a UUID
+    if ([uuidString length] == 0)
+    {
+        // generate a uuid string
+        uuidString = [[NSUUID UUID] UUIDString];
+    }
     
-    NSString* uuidString = @"D081132A9A0A4FCCA6693A9AFC63688C";
+//    NSLog(@"[%@] [%@] UUID:%@", [[self class] description], NSStringFromSelector(_cmd),uuidString);
+    
     uint8_t bArray[16];
-    
     size_t len = sizeof(bArray) / sizeof(*bArray);
     const qcc::String hex = [QNSConvertUtil convertNSStringToConstChar:uuidString];
     
     uint8_t AppId[16];
     [self HexStringToBytes:hex outBytes:AppId len:16];
     
-    NSLog(@"UUID [%@]",uuidString);
     ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
     QStatus status = tmpMsgArg->Set("ay",len, AppId);
     
     if (status != ER_OK) {
-        NSLog(@"return status is [%u]", status);
+        NSLog(@"[%@] [%@] Failed to Set MsgArg", [[self class] description], NSStringFromSelector(_cmd));
         return nil;
     }
     
@@ -1319,9 +1324,8 @@ int notificationCnt = 0;
     
     ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
     QStatus status = tmpMsgArg->Set("as",(size_t)languagesSize, languagesArr);
-    //    tmpMsgArg->SetOwnershipFlags(ajn::MsgArg::OwnsArgs, true);
     if (status != ER_OK) {
-        NSLog(@"return status is [%u]", status);
+        NSLog(@"[%@] [%@] Failed to Set MsgArg", [[self class] description], NSStringFromSelector(_cmd));
         return nil;
     }
     
@@ -1331,4 +1335,18 @@ int notificationCnt = 0;
     return langMsgArg;
 }
 
+
+-(BOOL)shouldAutorotate{
+    return YES;
+}
+
+/* limit app rotation to portrait */
+-(NSInteger)supportedInterfaceOrientations{
+
+//    UIInterfaceOrientationMaskLandscape; //24
+//    UIInterfaceOrientationMaskLandscapeLeft; //16
+//    UIInterfaceOrientationMaskLandscapeRight;// 8
+//    UIInterfaceOrientationMaskPortrait; //2
+    return UIInterfaceOrientationMaskPortrait;
+}
 @end

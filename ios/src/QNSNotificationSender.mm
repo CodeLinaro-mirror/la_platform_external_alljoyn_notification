@@ -44,7 +44,7 @@
  */
 - (QStatus)send:(QNSNotification*) qnsNotification :(uint16_t) ttl
 {
-    NSLog(@"calling cpp send");
+    NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
     return (self.senderHandler->send(*qnsNotification.notificationHandler, ttl));
 }
 

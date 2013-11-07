@@ -34,10 +34,8 @@
 - (IBAction)didTouchDoneButton:(id)sender {
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:self.prevSelected];
     [self.delegate didSelectValue:cell.textLabel.text usingSegue:self.srcSegue];
-    NSLog(@"didTouchDoneButton");
     [self dismissViewControllerAnimated:NO completion:Nil];
-    //save the user input
-    //return to the originator screen
+    //save the user input and return to the originator screen
 }
 
 - (IBAction)didTouchCancelButton:(id)sender {

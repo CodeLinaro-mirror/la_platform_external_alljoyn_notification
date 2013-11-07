@@ -14,7 +14,7 @@
  *    limitations under the license.
  ******************************************************************************/
 
-#include "NotificationReceiverImpl.h"
+#include "NotificationReceiverAdapter.h"
 #import "QNSNotificationReceiver.h"
 
 /**
