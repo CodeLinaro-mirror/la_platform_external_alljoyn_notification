@@ -17,22 +17,14 @@
 #import "NotificationReceiverAdapter.h"
 #include "QNSNotificationReceiver.h"
 
-
-using namespace std;
-NotificationReceiverAdapter::NotificationReceiverAdapter(id<QNSNotificationReceiver> qnsNotificationReceiverHandler) {
-    qnsNotificationReceiverHandler = qnsNotificationReceiverHandler;
+NotificationReceiverAdapter::NotificationReceiverAdapter(id<QNSNotificationReceiver> notificationReceiverHandler) {
+    qnsNotificationReceiverHandler = notificationReceiverHandler;
 
 }
 
 void NotificationReceiverAdapter::receive(ajn::services::Notification const& notification) {
-    
-    NSLog(@"calling receive on the NotificationReceiverImpl");
-    
     QNSNotification* t_qnsNotification = [[QNSNotification alloc] init];
     t_qnsNotification.notificationHandler = const_cast<ajn::services::Notification*>(&notification);
     [t_qnsNotification createQnsNotificationTextArray];
     [qnsNotificationReceiverHandler receive:t_qnsNotification];
 }
-
-//@end
-

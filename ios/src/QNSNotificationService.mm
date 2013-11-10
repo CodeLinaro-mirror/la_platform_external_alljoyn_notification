@@ -47,7 +47,7 @@ QNSNotificationSender* qnsSender;
 - (id)init
 {
     if(self = [super init]) {
-        NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
+//        NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
     }
     return self;
 }
@@ -97,8 +97,12 @@ QNSNotificationSender* qnsSender;
     }
     
     NotificationReceiverAdapter* notificationReceiverAdapter = new NotificationReceiverAdapter(qnsNotificationReceiver);
+    if (!notificationReceiverAdapter) {
+        NSLog(@"[%@] [%@] Failed to create adapter.", [[self class] description], NSStringFromSelector(_cmd));
+        return ER_FAIL;
+    }
     
-   return (ajn::services::NotificationService::getInstance()->initReceive((ajn::BusAttachment*)bus.handle, notificationReceiverAdapter));    
+   return (ajn::services::NotificationService::getInstance()->initReceive((ajn::BusAttachment*)bus.handle, notificationReceiverAdapter));
 }
 
 /**

@@ -465,11 +465,8 @@
 - (std::vector<ajn::services::RichAudioUrl>)convertQNSRichAudioUrl:(NSMutableArray*) qnsRichAudioUrlArr
 {
     std::vector<ajn::services::RichAudioUrl> nRichAudioUrlVect;
-    //for ( auto &i : qnsRichAudioUrlArr
-    
-    NSLog(@"convertQNSRichAudioUrl");
-    
-    //qnsRichAudioUrlArr has NSString -> we should translate ity into  QNSRichAudioUrl object
+
+    //convert qnsRichAudioUrlArr(NSString)to QNSRichAudioUrl object
     for (QNSRichAudioUrl* t_QNSRichAudioUrl in qnsRichAudioUrlArr) {
         nRichAudioUrlVect.push_back(*(t_QNSRichAudioUrl.richAudioUrlHandler));
         NSLog(@"convertQNSRichAudioUrl - push_back");
@@ -483,45 +480,19 @@
 {
     self.qnsntArr = [[NSMutableArray alloc] init];
     std::vector<ajn::services::NotificationText> ntVect; //cpp vector
-    
     ntVect = self.notificationHandler->getText();
-    
+
     for (size_t i = 0; i < ntVect.size(); i++) {
         QNSNotificationText*qnsNt = [[QNSNotificationText alloc] init];
         //        qnsNt.notificationTextHandler = &(ntVect.at(i));         //cpp
         
         //get lang and text from the object at i
-        
-        
         qcc::String cppl = ntVect.at(i).getLanguage();
         NSString* ocl = [QNSConvertUtil convertConstCharToNSString:(cppl.c_str())];
         [qnsNt setLanguage:ocl];
         qcc::String cppt = ntVect.at(i).getText();
         NSString* oct = [QNSConvertUtil convertConstCharToNSString:(cppt.c_str())];
         [qnsNt setText:oct];
-        
-        //lang using obj
-        //        NSLog(@"Lang Obj-c: %@", [nt getLanguage]);
-        //        //lang direct cpp
-        //        qcc::String cppl = nt.notificationTextHandler->getLanguage();
-        //        //        NSString * ocl = [NSString stringWithUTF8String:cppl.c_str()];
-        //        NSLog(@"Lang cpp: %@", ocl);
-        //
-        //
-        //        NSLog(@"Text Obj-c: %@", [nt getText]);
-        //        //lang direct cpp
-        //        qcc::String cppt = nt.notificationTextHandler->getText();
-        //        NSString * oct = [NSString stringWithUTF8String:cppt.c_str()];
-        //        NSLog(@"Lang cpp: %@", oct);
-        
-        
-        //read the cpp lan&text
-        //        qcc::String cl = qnsNt.notificationTextHandler->getLanguage();
-        //        qcc::String ct = qnsNt.notificationTextHandler->getText();
-        //        NSString *l = [NSString stringWithUTF8String:cl.c_str()];
-        //        NSString *t = [NSString stringWithUTF8String:ct.c_str()];
-        //        NSLog(@"lang: %@ txt: %@",l,t);
-        //
         [self.qnsntArr addObject:(qnsNt)];
     }
     

@@ -15,31 +15,31 @@
  ******************************************************************************/
 
 #import "ViewController.h"
-//#import "SampleLogger.h"
-#import "BusAttachment.h"
-#import "PickerViewController.h"
-#import "QNSNotificationText.h"
-#import "QNSNotificationService.h"  //Must?
-#import "QNSNotificationReceiverImpl.h"
-//#import "QNSNotificationServiceSampleUtil.h"
-#import "QNSNotification.h"
-#import "QNSNotificationReceiver.h"
-#import "QNSNotificationReceiverImpl.h"
-#import "QASPropertyStoreImpl.h"
-#import "QNSPasswordManager.h"
-
-#import "QAPCommonBusListener.h"
-#import "AJNBusAttachment.h"
 #import "AJNAuthenticationListener.h"
+#import "AJNBusAttachment.h"
 #import "AJNMessageArgument.h"
 #import "AJNVersion.h"
-#import "QASAboutServiceApi.h"
-#import "GenericLoggerHandlerImpl.h"
-#import "QASProperty.h"
+#import "QNSNotification.h"
+#import "QNSNotificationText.h"
+#import "QNSNotificationService.h"  
+#import "QNSNotificationReceiverImpl.h"
+#import "QNSNotificationReceiver.h"
+#import "QNSNotificationReceiverImpl.h"
+#import "QNSPasswordManager.h"
 #import "QNSConvertUtil.h"
 
-#define APP_NAME @"testappName"
+#import "QAPCommonBusListener.h"
+#import "QASProperty.h"
+#import "QASPropertyStoreImpl.h"
+#import "QASAboutServiceApi.h"
+
+#import "GenericLoggerHandlerImpl.h"
+#import "PickerViewController.h"
+
+#pragma mark About default parameters
+
 #define APP_ID @"2826752ae35c416a82bcef272c55eace"
+#define APP_NAME @"testappName"
 #define DEVICE_ID @"ProducerBasic"
 #define DEVICE_NAME @"ProducerBasicDeviceName"
 #define DEFAULT_LANG @"en"
@@ -48,8 +48,6 @@
 static const uint16_t TTL_MIN = 30;
 static const uint16_t TTL_MAX = 43200;
 
-
-//__autoreleasing id<QNSNotificationReceiver>* Receiver;
 
 @interface ViewController ()
 {
@@ -61,73 +59,55 @@ static const uint16_t TTL_MAX = 43200;
     NSMutableArray* colorArray;
     NSMutableArray*langArray;
 }
-
-//- (void)printNotificationTextArr:(NSMutableArray *) arr;
-//- (void)showProducerElements:(BOOL) pFlag;
-//- (void)showConsumerElements:(BOOL) pFlag;
-//- (bool)textFieldIsValid:(NSString *) txt;
-//- (NSString*)convertToLangCode:(NSString*)value;
-//- (NSString*)revertLangCode:(NSString*)code;
-//- (void)showQNSNotification:(QNSNotification *)qnsNotification;
-//- (void)addUITextViewToScrollView:(NSString*)ntext;
-
-
-
-//About
-//@property (nonatomic) ajn::BusAttachment* busAttachment;
 @property (nonatomic) AJNBusAttachment* busAttachment;
 @property QASAboutServiceApi* aboutService;
 
 @end
 
 @implementation ViewController
-
 PickerViewController *vc;
-QNSNotificationReceiverImpl *qnrImpl; //TODO do we need that?
-
 
 //Producer
 QNSNotificationSender* Sender;
 QNSNotification* notification;
 QNSNotificationService* prodService;
-//QNSNotificationServiceSampleUtil* qnsNSSUtil;
 QAPCommonBusListener* commonBusListener;
 NSMutableArray *notificationTextArr;
 NSMutableDictionary* customAttributesDictionary;
 NSMutableArray *richAudioUrlArray;
 
 //Producerdefault parameter
+uint16_t nttl;
 NSString* device_id = @"123456";
 NSString* device_name = @"testdeviceName";
 NSString* app_id = @"2826752ae35c416a82bcef272c55eace";
+NSString* appName;
 NSString* defaultAppName = @"DISPLAY_ALL";
 NSString* defaultAppNameTextLabel;
-NSString* appName;
 NSString* defaultTTL;
 NSString* defaultConsumerButtonLabel;
-uint16_t nttl;
 NSString* nsender = @"iosTestApp";
 NSString* controlPanelServiceObjectPath = @"c/p/s/ObjectPath";
 NSString* otherLang;
 NSString* consumerLang;
 NSString* color;
 NSString* richIconUrl;
-QNSNotificationMessageType messageType;
 NSString* defaultMessageType;
+QNSNotificationMessageType messageType;
 
-bool hasEnNotificationText;
-bool hasOtherLangNotificationText;
 bool ttlIsValid;
 bool isProducerOn = false;
 bool isConsumerOn = false;
 bool hasAppName = false;
+bool hasEnNotificationText;
+bool hasOtherLangNotificationText;
 
-//SampleLogger* myLogger;
 QASPropertyStoreImpl* qasPropertyStoreImpl;
 QStatus status;
 UIAlertView* alert;
 int notificationCnt = 0;
 
+#pragma mark - Built In methods
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -165,24 +145,60 @@ int notificationCnt = 0;
     // Dispose of any resources that can be recreated.
 }
 
+-(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+    vc = [segue destinationViewController];
+    //send the relevant array per segue
+    if ([[segue identifier] isEqualToString:@"messageTypeSegue"]) {
+        // Get reference to the destination view controller
+        vc.values = messageTypeArray;
+    } else  if ([[segue identifier] isEqualToString:@"colorSegue"]) {
+        vc.values = colorArray;
+    } else  if (([[segue identifier] isEqualToString:@"langSegue"]) || ([[segue identifier] isEqualToString:@"consumerLangSegue"])) {
+        vc.values = langArray;
+    }
+    //save the current segue identifier
+    vc.srcSegue = [segue identifier];
+    //set the segue destination delegatet o self
+    vc.delegate = self;
+}
 
-//- (void)applicationWillTerminate:(UIApplication *)application
-//{
-//    NSLog(@"applicationWillTerminate");
-//    [self didTouchShutdownButton:nil];
-//}
+//set dismiss keyboard for each UITextField
+- (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
+    for (UIView *aSubview in [self.view subviews]) {
+        if ([aSubview isKindOfClass:[UITextField class]])
+        {
+            [(UITextField *)aSubview resignFirstResponder];
+        }
+    }
+}
 
-#pragma mark-IBAction Methods
+/* Autorotation support */
+-(BOOL)shouldAutorotate{
+    return YES;
+}
+
+/* limit app rotation to portrait */
+-(NSInteger)supportedInterfaceOrientations{
+    
+    //    UIInterfaceOrientationMaskLandscape; //24
+    //    UIInterfaceOrientationMaskLandscapeLeft; //16
+    //    UIInterfaceOrientationMaskLandscapeRight;// 8
+    //    UIInterfaceOrientationMaskPortrait; //2
+    return UIInterfaceOrientationMaskPortrait;
+}
+
+#pragma mark - IBAction Methods
 - (IBAction)didTouchShutdownButton:(id)sender
 {
     if (isConsumerOn)
         [self stopConsumer];
     if (isProducerOn)
         [self stopProducer];
-    
     self.shutdownButton.alpha = false;
 }
 
+/* application mode (consumer/producer)*/
 - (IBAction)appModeSegmentCtrlValueChanged:(id)sender
 {
     // selectedSegmentIndex - titleForSegmentAtIndex
@@ -191,24 +207,22 @@ int notificationCnt = 0;
     // 2 - Both
     
     int appMode;
-    
     appMode = self.appModeSegmentController.selectedSegmentIndex;
     //    NSLog(@"selectedSegmentIndex is %ld", (long)self.appModeSegmentController.selectedSegmentIndex);
     
     switch (appMode) {
         case 0: //producer
-            if (isProducerOn) {
-                [self stopProducer];
-            }
-            else {
+            if (!isProducerOn) {
                 [self startProducer];
+            } else {
+                [self stopProducer];
             }
             break;
         case 1:
-            if (isConsumerOn) {
-                [self stopConsumer];
-            } else {
+            if (!isConsumerOn) {
                 [self startConsumer];
+            } else {
+                [self stopConsumer];
             }
             break;
     }
@@ -216,26 +230,7 @@ int notificationCnt = 0;
     [self setControllersUI];
 }
 
-- (void)addUITextViewToScrollView:(NSString*)ntext
-{
-    CGRect scrollViewFrame = self.notificationScrollView.frame;
-    CGFloat txtViewHeight = 15;
-    CGFloat txtViewSpace = 1;
-    CGFloat txtViewOriginX = 0;
-    CGFloat txtViewOriginY = 0;
-    
-    CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
-    tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
-    UITextView *newView = [[UITextView alloc] initWithFrame:tvFrame];
-    [newView setBackgroundColor:[UIColor whiteColor]];
-    [newView setText:ntext];
-    newView.frame = tvFrame;
-    [newView setScrollEnabled:NO];
-    [self.notificationScrollView addSubview:newView];
-    notificationCnt++;
-    //    NSLog(@"*********UITextView has been added");
-}
-
+/* send a notification */
 - (IBAction)didTouchSendNotificationButton:(id)sender
 {
     //dismiss keyboard
@@ -308,29 +303,30 @@ int notificationCnt = 0;
     {
         notification = [[ QNSNotification alloc] initWithMessageId:(-1) messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richIconUrl:richIconUrl richAudioUrl:richAudioUrlArray richIconObjectPath:(@"rich/Icon/Object/Path") richAudioObjectPath:@"rich/Audio/Object/Path" controlPanelServiceObjectPath:controlPanelServiceObjectPath];
         
-        NSLog(@"NotificationObj:\n messageType:%u\n device_id:%@\n device_name:%@\n app_id:%@\n appName:%@\n nsender:%@\n richIconUrl:%@\n controlPanelServiceObjectPath%@\n" ,messageType, device_id, device_name, app_id, appName, nsender,richIconUrl, controlPanelServiceObjectPath);
+        /* printing notification data
+        NSLog(@"[%@] [%@] NotificationObj:\n  -messageType:%u\n  -device_id:%@\n  -device_name:%@\n  -app_id:%@\n  -appName:%@\n  -nsender:%@\n  -richIconUrl:%@\n  -controlPanelServiceObjectPath:%@\n" ,[[self class] description], NSStringFromSelector(_cmd), messageType, device_id, device_name, app_id, appName, nsender,richIconUrl, controlPanelServiceObjectPath);
         [self printNotificationTextArr:notificationTextArr];
+        */
         
         //call send
-        NSLog(@"[%@] [%@] Calling Send", [[self class] description], NSStringFromSelector(_cmd));
-        bool status1 = [Sender send:(notification) :(nttl)];
-        if (status1) {
+        bool sendStatus = [Sender send:(notification) :(nttl)];
+        if (sendStatus) {
             NSLog(@"[%@] [%@] Send has failed", [[self class] description], NSStringFromSelector(_cmd));
         }
         
         [self producerPostSendView];
     } else {
-        NSLog(@"[%@] [%@] Check your iput: EnNotificationText=%u, OtherLangNotificationText=%u, ttlIsValid=%u hasMessageType=%u", [[self class] description], NSStringFromSelector(_cmd),hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType);
+        NSLog(@"[%@] [%@] Check your input:\n EnNotificationText=%u\n OtherLangNotificationText=%u\n ttlIsValid=%u\n hasMessageType=%u", [[self class] description], NSStringFromSelector(_cmd),hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType);
     }
 } /* didTouchSendNotificationButton */
 
-//clear the app Name input text and set color to gray
+/* clear the app Name input text and set color to gray */
 - (IBAction)appNameDidBegin:(id)sender {
     [sender setText:nil];
     [sender setTextColor:[UIColor blackColor]];
 }
 
-//if app Name is valid-update  appName
+/* set app name*/
 - (IBAction)appNameDidEndEditing:(id)sender {
     //appNameTextField is not empty/nil
     if([self textFieldIsValid:(self.appNameTextField.text)]){
@@ -352,10 +348,9 @@ int notificationCnt = 0;
 
 - (IBAction)didChangeIconSwitchValue:(id)sender {
     self.iconTextField.alpha = self.iconSwitch.on;
-    
 }
 
-#pragma mark-Delegate method
+#pragma mark - Delegate methods
 -(void)didSelectValue:(NSString *)value usingSegue:(NSString *)srcSegue
 {
     //this method will be called by the segue destinationViewController and will attached the selected value
@@ -384,96 +379,25 @@ int notificationCnt = 0;
     }
 }
 
-
+/* parse QNSNotification into a string */
 - (void)showQNSNotification:(QNSNotification*)qnsNotification
 {
     //show QNSNotification on self.notificationScrollView
-    NSLog(@"**************GOT NEW MESSAGE");
     NSString* nstr = @"";
     NSString* lang;
     bool matchLangFlag = false;
     
     //show notification only if (appName is DISPLAY_ALL) || (received app name matches appName)
     if ( (([appName isEqualToString:defaultAppName]) || ([[qnsNotification getAppName] isEqualToString:appName]))) {
-        
-        //        nstr = [nstr stringByAppendingString:@"AppId:"];
-        //        if ([qnsNotification getAppId]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getAppId])];
-        //        }
-        //        nstr = ([qnsNotification getAppId]) ? [nstr stringByAppendingString:([qnsNotification getAppId])] : @"";
-        
-        //
-        //        nstr = [nstr stringByAppendingString:@" AppName:"];
-        //        if ([qnsNotification getAppId]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getAppName])];
-        //        }
-        //
-        //        nstr = [nstr stringByAppendingString:@" DeviceId:"];
-        //        if ([qnsNotification getDeviceId]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceId])];
-        //        }
-        //
-        //        nstr = [nstr stringByAppendingString:@" DeviceName:"];
-        //        if ([qnsNotification getDeviceName]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getDeviceName])];
-        //        }
-        //
-        //        nstr = [nstr stringByAppendingString:@" MessageId:"];
-        //        nstr = [nstr stringByAppendingString:([[NSNumber numberWithInt:([qnsNotification getMessageId]) ] stringValue])];
-        //
-        //        nstr = [nstr stringByAppendingString:@" Sender:"];
-        //        if ([qnsNotification getSenderBusName]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getSenderBusName])];
-        //        }
-        //
-        //        nstr = [nstr stringByAppendingString:@" CPSObj:"];
-        //        if ([qnsNotification getControlPanelServiceObjectPath]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getControlPanelServiceObjectPath])];
-        //        }
-        //
-        //        nstr = [nstr stringByAppendingString:@" Icon:"];
-        //        if ([qnsNotification getRichIconUrl]) {
-        //            nstr = [nstr stringByAppendingString:([qnsNotification getRichIconUrl])];
-        //        }
-        
-        
-        ///////////////////
-        //        [qnsNotification getText];
-        //        [qnsNotification getRichAudioUrl];
-        //        [qnsNotification getCustomAttributes];
-        //
-        //
-        //        nstr = [nstr stringByAppendingString:@" MessageType:"];
-        //        if ([qnsNotification getMessageType]) {
-        
-        NSLog(@"getMessageType: %@",   [QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])]);
         nstr = [nstr stringByAppendingString:([QNSNotificationEnums qnsNMessageTypeToString:([qnsNotification getMessageType])])];
-        nstr = [nstr stringByAppendingFormat:@": "];
+        nstr = [nstr stringByAppendingFormat:@" "];
         
-        ////        }
-        
-        //
-        //    NSString *m;
-        //    NSString *n;
-        //    NSLog(@"printing notificationTextArr ");
-        //        NSMutableArray *tmp = [[NSMutableArray alloc] init];
-        //        tmp = [qnsNotification getText];
-        //    for (QNSNotificationText *nt in ([qnsNotification getText])) {
         for (QNSNotificationText *nt in qnsNotification.qnsntArr) {
-            
-            //        m = [nt getLanguage];
-            //        NSLog(@"lang: %@, txt: %@",m,n);
-            //        n = [nt getText];
-            //        NSLog(@"lang: %@, txt: %@",m,n);
-            
             lang = [nt getLanguage];
             if (([lang isEqualToString:(consumerLang)]) || (consumerLang == nil))
             {
-                //        nstr = [nstr stringByAppendingString:@" Lang:"];
-                //        nstr = [nstr stringByAppendingString:[nt getLanguage]];
                 nstr = [nstr stringByAppendingString:(lang)];
                 nstr = [nstr stringByAppendingFormat:@": "];
-                //        nstr = [nstr stringByAppendingString:@" Text:"];
                 nstr = [nstr stringByAppendingString:[nt getText]];
                 nstr = [nstr stringByAppendingFormat:@" "];
                 matchLangFlag = true;
@@ -481,71 +405,24 @@ int notificationCnt = 0;
             
         }
         
-        NSLog(@"*** %@", nstr);
-        //[self.notificationScrollView setBackgroundColor:[UIColor grayColor]];
-        
+        NSLog(@"GOT NEW MESSAGE:\n %@", nstr);
         if (matchLangFlag) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self addUITextViewToScrollView:nstr];
             });
         }
-        
-        
-        //        [self performSelectorOnMainThread:@selector(addUITextViewToScrollView) withObject:nil waitUntilDone:YES];
-        
-        
-        //        [myTextView setText:@"Hello"];Y
-        //        [myTextView performSelectorOnMainThread:@selector(setText:) withObject:@"Hello" waitUntilDone:YES ];
-        //        [self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
-        
-        
-        //    customAttributes:(NSMutableDictionary *) customAttributes
-        //    richAudioUrl:(NSMutableArray *) richAudioUrl
-        
-        //    NSLog(@"nstr:%@",nstr);
-        
-        //[self.notificationTextView performSelectorOnMainThread:@selector(setText:) withObject:nstr waitUntilDone:YES];
     } else if (!matchLangFlag) {
         NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
     } else {
         NSLog(@"[%@] [%@] got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@", [[self class] description], NSStringFromSelector(_cmd),appName,[qnsNotification getAppName]);
-    }//app name
-}
-
-#pragma mark-Built In methods
--(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
-{
-    vc = [segue destinationViewController];
-    //send the relevant array per segue
-    if ([[segue identifier] isEqualToString:@"messageTypeSegue"]) {
-        // Get reference to the destination view controller
-        vc.values = messageTypeArray;
-    } else  if ([[segue identifier] isEqualToString:@"colorSegue"]) {
-        vc.values = colorArray;
-    } else  if (([[segue identifier] isEqualToString:@"langSegue"]) || ([[segue identifier] isEqualToString:@"consumerLangSegue"])) {
-        vc.values = langArray;
-    }
-    //save the current segue identifier
-    vc.srcSegue = [segue identifier];
-    //set the segue destination delegatet o self
-    vc.delegate = self;
-}
-
-//set dismiss keyboard for each UITextField
-- (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
-    for (UIView *aSubview in [self.view subviews]) {
-        if ([aSubview isKindOfClass:[UITextField class]])
-        {
-            [(UITextField *)aSubview resignFirstResponder];
-        }
     }
 }
 
-#pragma mark-Util methods
+#pragma mark - Producer methods
+
 - (void)startProducer
 {
-    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));
-
+    NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
     /* Set application name */
     [self setApplicationName];
     
@@ -568,7 +445,7 @@ int notificationCnt = 0;
     /* Create a bus is not exists */
     if (self.busAttachment == nil)
     {
-        NSLog(@"[%@] [%@] create a bus", [[self class] description], NSStringFromSelector(_cmd));
+//        NSLog(@"[%@] [%@] create a bus", [[self class] description], NSStringFromSelector(_cmd));
 
         self.busAttachment = [self prepareBusAttachment:nil];
         
@@ -596,7 +473,7 @@ int notificationCnt = 0;
     qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] initWithData:&propertyStoreData];
 
     /* set port */
-    NSLog(@"[%@] [%@] using port %u.", [[self class] description], NSStringFromSelector(_cmd),SERVICE_PORT);
+//    NSLog(@"[%@] [%@] using port %u.", [[self class] description], NSStringFromSelector(_cmd),SERVICE_PORT);
     
     /* prepareQNSBusListener */
     commonBusListener = [[QAPCommonBusListener alloc] init];
@@ -630,11 +507,296 @@ int notificationCnt = 0;
     isProducerOn = true;
     //    [data removeAllObjects];
     //    data = nil;
-    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
-
+    
 } /* startProducer */
 
 
+- (void)stopProducer
+{
+    /* Clean Producer UI */
+    [self showProducerElements:(false)];
+    
+    [prodService shutdownSender];
+    
+    if (Sender) {
+        Sender = nil;
+        //delete Sender;
+        //Sender = 0;
+    }
+    
+    //    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
+    
+    if (qasPropertyStoreImpl)
+    {
+        qasPropertyStoreImpl = nil;
+        //delete (propertyStoreImpl);
+        //propertyStoreImpl = 0;
+    }
+    
+    isProducerOn = false;
+}
+
+- (void)producerCleanup
+{
+    if (prodService)
+        [prodService shutdown];
+    //#ifdef USE_SAMPLE_LOGGER
+    //    if (myLogger)
+    //        myLogger = nil;
+    //#endif
+    
+    if (Sender)
+        Sender = nil;
+    if (self.busAttachment && commonBusListener)
+        //        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
+        if (commonBusListener)
+            commonBusListener = nil;
+    if (qasPropertyStoreImpl)
+        qasPropertyStoreImpl = nil;
+    
+    /* if this is the only service running */
+    if (!isConsumerOn)
+    {
+        //#ifdef USE_SAMPLE_LOGGER
+        //        if (myLogger)
+        //            myLogger = nil;
+        //#endif
+        
+        if (self.busAttachment)
+            self.busAttachment = nil;
+    }
+    
+}
+
+- (void)showProducerElements:(BOOL) pFlag
+{
+    //0 - not visable
+    //1 - visable
+    self.notificationEnTextField.alpha = pFlag;
+    self.defaultLangLabel.alpha = pFlag;
+    //    self.notificationLangTextField.alpha = pFlag;
+    self.notificationLangTextField.alpha = 0;
+    self.ttlLabel.alpha = pFlag;
+    self.ttlTextField.alpha = pFlag;
+    self.audioLabel.alpha = pFlag;
+    self.audioSwitch.alpha = pFlag;
+    self.iconLabel.alpha = pFlag;
+    self.iconSwitch.alpha = pFlag;
+    self.sendNotificationButton.alpha = pFlag;
+    self.messageTypeLabel.alpha  = pFlag;
+    self.messageTypeButton.alpha = pFlag;
+    self.colorButton.alpha = pFlag;
+    self.audioTextField.alpha = false;
+    self.iconTextField.alpha = false;
+    
+    //change visability mode of langButton
+    //only if requst is on OR request is off and consumer is off
+    //    if ((pFlag) || (!pFlag && !isConsumerOn)) {
+    self.langButton.alpha = pFlag;
+    //    }
+}
+
+- (void)producerFirstLaunchView
+{
+    [self showProducerElements: true];
+    [self.appNameTextField setTextColor:[UIColor grayColor]];
+    self.ttlTextField.text = defaultTTL;
+    [self.ttlTextField setKeyboardType:UIKeyboardTypeNumberPad];
+    self.audioSwitch.on = false;
+    self.iconSwitch.on = false;
+    messageType = [self convertMessageType:(defaultMessageType)];
+}
+
+- (void)producerPostSendView
+{
+    self.notificationEnTextField.text = nil;
+    self.notificationLangTextField.text = nil;
+    self.iconTextField.text = nil;
+    self.audioTextField.text = nil;
+    //self.appNameTextField.text save perv selection
+    //lang field-save perv selection
+    //color save perv selection
+    self.ttlTextField.text = defaultTTL;
+    if (self.iconSwitch.on)
+        self.iconSwitch.on = false;
+    if (self.audioSwitch.on)
+        self.audioSwitch.on = false;
+    [self.messageTypeButton setTitle:defaultMessageType forState:(UIControlStateNormal)];
+    
+    messageType = [self convertMessageType:(defaultMessageType)];
+    
+    //clear sent parameters:
+    [notificationTextArr removeAllObjects];
+}
+
+#pragma mark Producer util methods
+
+//print NotificationTextArr
+- (void)printNotificationTextArr:(NSMutableArray *) arr
+{
+    NSString *l;
+    NSString *t;
+    NSLog(@"printing notificationTextArr ");
+    for (QNSNotificationText *nt in arr) {
+        l = [nt getLanguage];
+        t = [nt getText];
+        //NSLog(@"index: %lu, lang: %s, txt: %s", (unsigned long)[arr indexOfObject:nt],l,t);
+        NSLog(@"lang: %@, txt: %@",l,t);
+    }
+}
+
+#pragma mark - Consumer methods
+
+- (void)startConsumer
+{
+    NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
+    /* Set application name */
+    [self setApplicationName];
+    
+    /* prepare containers for QNSNotification Object */
+    // Initialize Service object and send it Notification Receiver object
+    conService = [QNSNotificationService sharedInstance];
+    
+    /* Set Credentials */
+    [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
+    
+    /* Set Logger */
+    // change loglevel to debug:
+    // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
+    
+    /* Create a bus is not exists */
+    if (self.busAttachment == nil) {
+        /* Create a bus for Consumer */
+        self.busAttachment = [self prepareBusAttachment:nil];
+    }
+    if (self.busAttachment == nil) {
+        NSLog(@"Could not initialize BusAttachment.");
+        exit(1);
+    }
+    
+    // Create a Receiver delegate
+    Receiver = [[QNSNotificationReceiverImpl alloc] init];
+    Receiver.ndelegate = self;
+    
+
+    // call "initReceive"
+    status = [conService startReceive:self.busAttachment withReceiver:Receiver];
+    if (status != ER_OK) {
+        NSLog(@"Could not initialize receiver.");
+        exit(1);
+    }
+    
+ // call addSessionlessMatch
+    if (!self.busAttachment) {
+        NSLog(@"[%@] [%@] No bus attachment", [[self class] description], NSStringFromSelector(_cmd));
+        exit(1);
+    }
+    status = [self.busAttachment addMatchRule:@"sessionless='t',type='error'"];
+    if (status != ER_OK) {
+     NSLog(@"[%@] [%@] Could not add sessionless match.", [[self class] description], NSStringFromSelector(_cmd));
+     exit(1);
+ }
+  // Set UI
+ [self showConsumerElements:(true)];
+    NSLog(@"[%@] [%@] Waiting for notifications.", [[self class] description], NSStringFromSelector(_cmd)); 
+ // set isProducerOn flag
+ isConsumerOn = true;
+
+}
+
+- (void)stopConsumer
+{
+    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));    
+    /* Clean Consumer UI */
+    [self showConsumerElements:(false)];
+    
+    [self consumerCleanup];
+    
+    /* set isConsumerOn flag */
+    isConsumerOn = false;
+    
+    //TO DO -release Tali?
+    //Receiver
+    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
+
+}
+
+- (void)consumerCleanup
+{
+    if (conService)
+    {
+        [conService shutdownReceiver];
+        conService = nil;
+    }
+    if (Receiver)
+        Receiver = nil;
+    
+    /* if this is the only service running */
+    if (!isProducerOn)
+    {
+        //#ifdef USE_SAMPLE_LOGGER
+        //        if (myLogger)
+        //            myLogger = nil;
+        //#endif
+        
+        if (self.busAttachment)
+            self.busAttachment = nil;
+    }
+    
+}
+
+- (void)showConsumerElements:(BOOL) pFlag
+{
+    //set consumer off:
+    if (!pFlag) {
+        //clear scrollview
+        for (UIView *nsview in [self.notificationScrollView subviews]) {
+            if([nsview isKindOfClass:[UITextView class]])
+                [nsview removeFromSuperview];
+        }
+        
+        //set notification counter to zero (affects scrollview new notification position)
+        notificationCnt =0;
+        
+        //clear consumer selection
+        consumerLang = nil;
+        
+        //set Button title to default
+        [self.consumerLangButton setTitle:(defaultConsumerButtonLabel) forState:(UIControlStateNormal)];
+    }
+    self.notificationScrollView.alpha = pFlag;
+    self.consumerLangButton.alpha = pFlag;
+    //change visability mode of langButton
+    //only if requst is on OR request is off and producer is off
+    //    if ((pFlag) || (!pFlag && !isProducerOn)) {
+    //        self.langButton.alpha = pFlag;
+    //    }
+}
+
+
+#pragma mark Consumer util methods
+
+/* add QNSNotification text to the scroll view*/
+- (void)addUITextViewToScrollView:(NSString*)ntext
+{
+    CGRect scrollViewFrame = self.notificationScrollView.frame;
+    CGFloat txtViewHeight = 15;
+    CGFloat txtViewSpace = 1;
+    CGFloat txtViewOriginX = 0;
+    CGFloat txtViewOriginY = 0;
+    
+    CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
+    tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
+    UITextView *newView = [[UITextView alloc] initWithFrame:tvFrame];
+    [newView setBackgroundColor:[UIColor whiteColor]];
+    [newView setText:ntext];
+    newView.frame = tvFrame;
+    [newView setScrollEnabled:NO];
+    [self.notificationScrollView addSubview:newView];
+    notificationCnt++;
+}
+
+#pragma mark - Application util methods
 -(AJNBusAttachment*)prepareBusAttachment:(id<AJNAuthenticationListener>) authListener
 {
     AJNBusAttachment* bus = [[AJNBusAttachment alloc] initWithApplicationName:@"CommonServiceApp" allowRemoteMessages:true];
@@ -664,6 +826,81 @@ int notificationCnt = 0;
     return bus;
 }
 
+//validate a string (not empty or nil)
+- (bool)textFieldIsValid:(NSString *) txt
+{
+    return (!([txt isEqualToString:(@"")]) && txt != nil);
+}
+
+/*
+ * set the Producer/Consumer layout
+ */
+- (void)setControllersUI
+{
+    CGRect notificationFrame = self.notificationScrollView.frame;
+    CGRect consumerLangButtonFrame = self.consumerLangButton.frame;
+    notificationFrame.origin.y = 240; //in a producer/+consumer state
+    //if only consumer
+    if ((isConsumerOn) && (!isProducerOn)) {
+        notificationFrame.origin.y = 40;
+    }
+    consumerLangButtonFrame.origin.y = (notificationFrame.origin.y + notificationFrame.size.height + 5);
+    self.notificationScrollView.frame = notificationFrame;
+    self.consumerLangButton.frame = consumerLangButtonFrame;
+    
+    [self.notificationScrollView setScrollEnabled:YES];
+    self.notificationScrollView.contentSize = CGSizeMake(270,500);
+    [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
+}
+
+- (void)setApplicationName
+{
+    if (!hasAppName)
+    {
+        appName = defaultAppName; //displayAll
+        hasAppName = true;
+    }
+}
+
+//enum convertMessageType
+- (QNSNotificationMessageType)convertMessageType:(NSString*) tMsgType
+{
+    if ([tMsgType isEqualToString:@"INFO"]) {
+        return INFO;
+    } else if ([tMsgType isEqualToString:@"WARNING"]){
+        return WARNING;
+    } else if ([tMsgType isEqualToString:@"EMERGENCY"]){
+        return EMERGENCY;
+    } else
+        return UNSET;
+}
+
+- (NSString*)convertToLangCode:(NSString*)value
+{
+    if ([value isEqualToString:@"English"]) {
+        return @"en";
+    } else if ([value isEqualToString:@"Hebrew"]) {
+        return @"he";
+    } else if ([value isEqualToString:@"Russian"]) {
+        return @"ru";
+    }
+    return nil;
+}
+
+- (NSString*)revertLangCode:(NSString*)code
+{
+    if ([code isEqualToString:@"en"]) {
+        return @"English";
+    } else if ([code isEqualToString:@"he"]) {
+        return @"Hebrew";
+    } else if ([code isEqualToString:@"ru"]) {
+        return @"Russian";
+    }
+    return nil;
+}
+
+#pragma mark - About Service methods
+
 -(QStatus)prepareAboutServiceWithBus:(AJNBusAttachment*) bus andAboutPropertyStore:(QASPropertyStoreImpl*) propertyStore andBusListener:(QAPCommonBusListener*) busListener andServicePort:(AJNSessionPort) port
 {
     if (!bus)
@@ -675,7 +912,7 @@ int notificationCnt = 0;
     if (!busListener)
         return ER_BAD_ARG_3;
     
-    NSLog(@"[%@] [%@] Create aboutServiceApi.", [[self class] description], NSStringFromSelector(_cmd));
+//    NSLog(@"[%@] [%@] Create aboutServiceApi.", [[self class] description], NSStringFromSelector(_cmd));
     self.aboutService = [QASAboutServiceApi sharedInstance];
     
     [self.aboutService startWithBus:bus andPropertyStore:propertyStore];
@@ -695,7 +932,6 @@ int notificationCnt = 0;
         return aboutStatus;
     return [self.aboutService registerPort:(SERVICE_PORT)];
 }
-
 
 -(QStatus)aboutServiceAnnounce
 {
@@ -740,8 +976,8 @@ int notificationCnt = 0;
     keyName = @"DeviceName";
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:deviceName];
-//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Screen2.1"];
-
+    //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Screen2.1"];
+    
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
@@ -753,7 +989,7 @@ int notificationCnt = 0;
     keyName = @"DeviceId";
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:deviceId];
-//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"1231232145667745675477"];
+    //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"1231232145667745675477"];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
@@ -769,21 +1005,21 @@ int notificationCnt = 0;
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-
+    
     //"AppId"
     keyName = @"AppId";
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self createAJNMsgArgByteArrayWithString:applicationId];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
-    [propertyDict setValue:qasProperty forKey:@""];
+        [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-
+    
     //"AppName"
     keyName = @"AppName";
     propertyDict = [NSMutableDictionary dictionary];
-//    tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-default"];
+    //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-default"];
     tajnMsgArg = [self setAJNMsgArgValueWithString:applicationName];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
@@ -793,12 +1029,12 @@ int notificationCnt = 0;
     //"AppName" EN
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-EN"];
     if (tajnMsgArg != nil) {
-    qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
-    [propertyDict setValue:qasProperty forKey:@"en"];
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        [propertyDict setValue:qasProperty forKey:@"en"];
     }
     
     if (propertyDict != nil) {
-    [*data setValue:propertyDict forKey:keyName];
+        [*data setValue:propertyDict forKey:keyName];
     }
     
     //"Manufacturer"
@@ -807,10 +1043,10 @@ int notificationCnt = 0;
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"Company"];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
-    [propertyDict setValue:qasProperty forKey:@""];
-    [*data setValue:propertyDict forKey:keyName];
+        [propertyDict setValue:qasProperty forKey:@""];
+        [*data setValue:propertyDict forKey:keyName];
     }
-  
+    
     //"ModelNumber"
     keyName = @"ModelNumber";
     propertyDict = [NSMutableDictionary dictionary];
@@ -831,7 +1067,7 @@ int notificationCnt = 0;
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-   
+    
     //"DateOfManufacture"
     //
     keyName = @"DateOfManufacture";
@@ -842,22 +1078,22 @@ int notificationCnt = 0;
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-
+    
     //"SoftwareVersion"
     //
     keyName = @"SoftwareVersion";
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"12.20.44 build 44454" ];
     if (tajnMsgArg != nil) {
-    qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
-    [propertyDict setValue:qasProperty forKey:@""];
+        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
     
     //"AJSoftwareVersion"
     keyName = @"AJSoftwareVersion";
     propertyDict = [NSMutableDictionary dictionary];
-//    NSString* verInfo = [AJNVersion versionInformation];
+    //    NSString* verInfo = [AJNVersion versionInformation];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"v3.3.2"];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
@@ -874,7 +1110,7 @@ int notificationCnt = 0;
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-   
+    
     //"SupportUrl"
     keyName = @"SupportUrl";
     propertyDict = [NSMutableDictionary dictionary];
@@ -884,354 +1120,12 @@ int notificationCnt = 0;
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
-
+    
     if ([*data count] == 0)
         return ER_FAIL;
     
     return ER_OK;
 }
-- (void)stopProducer
-{
-    /* Clean Producer UI */
-    [self showProducerElements:(false)];
-    
-    [prodService shutdownSender];
-    
-    if (Sender) {
-        Sender = nil;
-        //delete Sender;
-        //Sender = 0;
-    }
-    
-    //    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
-    
-    if (qasPropertyStoreImpl)
-    {
-        qasPropertyStoreImpl = nil;
-        //delete (propertyStoreImpl);
-        //propertyStoreImpl = 0;
-    }
-    
-    isProducerOn = false;
-}
-
-
-- (void)startConsumer
-{
-    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));
-    /* Set application name */
-    [self setApplicationName];
-    
-    /* prepare containers for QNSNotification Object */
-    // Initialize Service object and send it Notification Receiver object
-    conService = [QNSNotificationService sharedInstance];
-    
-    /* Set Credentials */
-    [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
-    
-    /* Set Logger */
-    // change loglevel to debug:
-    // prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
-    
-    /* Create a bus is not exists */
-    if (self.busAttachment == nil) {
-        /* Create a bus for Consumer */
-        self.busAttachment = [self prepareBusAttachment:nil];
-    }
-    if (self.busAttachment == nil) {
-        NSLog(@"Could not initialize BusAttachment.");
-        exit(1);
-    }
-    
-    // Create a Receiver delegate
-    Receiver = [[QNSNotificationReceiverImpl alloc] init];
-    Receiver.ndelegate = self;
-    
-
-    // call "initReceive"
-    status = [conService startReceive:self.busAttachment withReceiver:Receiver];
-    if (status != ER_OK) {
-        NSLog(@"Could not initialize receiver.");
-        exit(1);
-    }
-    
- // call addSessionlessMatch
- //    status = [qnsNSSUtil addSessionlessMatch:self.busAttachment];
- if (status != ER_OK) {
- NSLog(@"Could not add sessionless match." );
- exit(1);
- }
-  // Set UI
- [self showConsumerElements:(true)];
- 
- NSLog(@"Waiting for notifications.");
- 
- // set isProducerOn flag
- isConsumerOn = true;
-
-NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
-}
-
-- (void)stopConsumer
-{
-    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));    
-    /* Clean Consumer UI */
-    [self showConsumerElements:(false)];
-    
-    [self consumerCleanup];
-    
-    /* set isConsumerOn flag */
-    isConsumerOn = false;
-    
-    //TO DO -release Tali?
-    //Receiver
-    //qnsNSSUtil
-    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
-
-}
-
-- (void)producerCleanup
-{
-    if (prodService)
-        [prodService shutdown];
-    //#ifdef USE_SAMPLE_LOGGER
-    //    if (myLogger)
-    //        myLogger = nil;
-    //#endif
-    
-    if (Sender)
-        Sender = nil;
-    if (self.busAttachment && commonBusListener)
-        //        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
-        if (commonBusListener)
-            commonBusListener = nil;
-    if (qasPropertyStoreImpl)
-        qasPropertyStoreImpl = nil;
-    
-    /* if this is the only service running */
-    if (!isConsumerOn)
-    {
-        //#ifdef USE_SAMPLE_LOGGER
-        //        if (myLogger)
-        //            myLogger = nil;
-        //#endif
-        
-        if (self.busAttachment)
-            self.busAttachment = nil;
-    }
-    
-}
-
-- (void)consumerCleanup
-{
-    //    if (conService)
-    //        [conService shutdown];
-    if (conService)
-    {
-        [conService shutdownReceiver];
-        conService = nil;
-    }
-    if (Receiver)
-        Receiver = nil;
-    
-    /* if this is the only service running */
-    if (!isProducerOn)
-    {
-        //#ifdef USE_SAMPLE_LOGGER
-        //        if (myLogger)
-        //            myLogger = nil;
-        //#endif
-        
-        if (self.busAttachment)
-            self.busAttachment = nil;
-    }
-    
-}
-
-- (void)showProducerElements:(BOOL) pFlag
-{
-    //0 - not visable
-    //1 - visable
-    self.notificationEnTextField.alpha = pFlag;
-    self.defaultLangLabel.alpha = pFlag;
-    //    self.notificationLangTextField.alpha = pFlag;
-    self.notificationLangTextField.alpha = 0;
-    self.ttlLabel.alpha = pFlag;
-    self.ttlTextField.alpha = pFlag;
-    self.audioLabel.alpha = pFlag;
-    self.audioSwitch.alpha = pFlag;
-    self.iconLabel.alpha = pFlag;
-    self.iconSwitch.alpha = pFlag;
-    self.sendNotificationButton.alpha = pFlag;
-    self.messageTypeLabel.alpha  = pFlag;
-    self.messageTypeButton.alpha = pFlag;
-    self.colorButton.alpha = pFlag;
-    self.audioTextField.alpha = false;
-    self.iconTextField.alpha = false;
-    
-    //change visability mode of langButton
-    //only if requst is on OR request is off and consumer is off
-    //    if ((pFlag) || (!pFlag && !isConsumerOn)) {
-    self.langButton.alpha = pFlag;
-    //    }
-}
-
-- (void)showConsumerElements:(BOOL) pFlag
-{
-    //set consumer off:
-    if (!pFlag) {
-        //clear scrollview
-        for (UIView *nsview in [self.notificationScrollView subviews]) {
-            if([nsview isKindOfClass:[UITextView class]])
-                [nsview removeFromSuperview];
-        }
-        
-        //set notification counter to zero (affects scrollview new notification position)
-        notificationCnt =0;
-        
-        //clear consumer selection
-        consumerLang = nil;
-        
-        //set Button title to default
-        [self.consumerLangButton setTitle:(defaultConsumerButtonLabel) forState:(UIControlStateNormal)];
-    }
-    self.notificationScrollView.alpha = pFlag;
-    self.consumerLangButton.alpha = pFlag;
-    //change visability mode of langButton
-    //only if requst is on OR request is off and producer is off
-    //    if ((pFlag) || (!pFlag && !isProducerOn)) {
-    //        self.langButton.alpha = pFlag;
-    //    }
-}
-//enum convertMessageType
-- (QNSNotificationMessageType)convertMessageType:(NSString*) tMsgType
-{
-    if ([tMsgType isEqualToString:@"INFO"]) {
-        return INFO;
-    } else if ([tMsgType isEqualToString:@"WARNING"]){
-        return WARNING;
-    } else if ([tMsgType isEqualToString:@"EMERGENCY"]){
-        return EMERGENCY;
-    } else
-        return UNSET;
-}
-
-- (NSString*)convertToLangCode:(NSString*)value
-{
-    if ([value isEqualToString:@"English"]) {
-        return @"en";
-    } else if ([value isEqualToString:@"Hebrew"]) {
-        return @"he";
-    } else if ([value isEqualToString:@"Russian"]) {
-        return @"ru";
-    }
-    return nil;
-}
-
-- (NSString*)revertLangCode:(NSString*)code
-{
-    if ([code isEqualToString:@"en"]) {
-        return @"English";
-    } else if ([code isEqualToString:@"he"]) {
-        return @"Hebrew";
-    } else if ([code isEqualToString:@"ru"]) {
-        return @"Russian";
-    }
-    return nil;
-}
-
-
-//print NotificationTextArr
-- (void)printNotificationTextArr:(NSMutableArray *) arr
-{
-    NSString *l;
-    NSString *t;
-    NSLog(@"printing notificationTextArr ");
-    for (QNSNotificationText *nt in arr) {
-        l = [nt getLanguage];
-        t = [nt getText];
-        //NSLog(@"index: %lu, lang: %s, txt: %s", (unsigned long)[arr indexOfObject:nt],l,t);
-        NSLog(@"lang: %@, txt: %@",l,t);
-    }
-}
-
-//cehck is string is empty or nil
-- (bool)textFieldIsValid:(NSString *) txt
-{
-    return (!([txt isEqualToString:(@"")]) && txt != nil);
-}
-
-
-- (void)producerFirstLaunchView
-{
-    [self showProducerElements: true];
-    [self.appNameTextField setTextColor:[UIColor grayColor]];
-    self.ttlTextField.text = defaultTTL;
-    [self.ttlTextField setKeyboardType:UIKeyboardTypeNumberPad];
-    self.audioSwitch.on = false;
-    self.iconSwitch.on = false;
-    messageType = [self convertMessageType:(defaultMessageType)];
-}
-
-- (void)producerPostSendView
-{
-    self.notificationEnTextField.text = nil;
-    self.notificationLangTextField.text = nil;
-    self.iconTextField.text = nil;
-    self.audioTextField.text = nil;
-    //self.appNameTextField.text save perv selection
-    //lang field-save perv selection
-    //color save perv selection
-    self.ttlTextField.text = defaultTTL;
-    if (self.iconSwitch.on)
-        self.iconSwitch.on = false;
-    if (self.audioSwitch.on)
-        self.audioSwitch.on = false;
-    [self.messageTypeButton setTitle:defaultMessageType forState:(UIControlStateNormal)];
-    
-    messageType = [self convertMessageType:(defaultMessageType)];
-    
-    
-    //clear TextFields:
-    //    for (UIView *aSubview in [self.view subviews]) {
-    //        if ([aSubview isKindOfClass:[UITextField class]])
-    //            [(UITextField *)aSubview setText:nil];
-    //    }
-    
-    //clear sent parameters:
-    [notificationTextArr removeAllObjects];
-}
-
-/*
- * set the Producer/Consumer layout
- */
-- (void)setControllersUI
-{
-    CGRect notificationFrame = self.notificationScrollView.frame;
-    CGRect consumerLangButtonFrame = self.consumerLangButton.frame;
-    notificationFrame.origin.y = 240; //in a producer/+consumer state
-    //if only consumer
-    if ((isConsumerOn) && (!isProducerOn)) {
-        notificationFrame.origin.y = 40;
-    }
-    consumerLangButtonFrame.origin.y = (notificationFrame.origin.y + notificationFrame.size.height + 5);
-    self.notificationScrollView.frame = notificationFrame;
-    self.consumerLangButton.frame = consumerLangButtonFrame;
-    
-    [self.notificationScrollView setScrollEnabled:YES];
-    self.notificationScrollView.contentSize = CGSizeMake(270,500);
-    [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
-}
-
-- (void)setApplicationName
-{
-    if (!hasAppName)
-    {
-        appName = defaultAppName; //displayAll
-        hasAppName = true;
-    }
-}
-
 
 
 #pragma mark *** AJNMessageArg helpers ***
@@ -1336,17 +1230,4 @@ NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelecto
 }
 
 
--(BOOL)shouldAutorotate{
-    return YES;
-}
-
-/* limit app rotation to portrait */
--(NSInteger)supportedInterfaceOrientations{
-
-//    UIInterfaceOrientationMaskLandscape; //24
-//    UIInterfaceOrientationMaskLandscapeLeft; //16
-//    UIInterfaceOrientationMaskLandscapeRight;// 8
-//    UIInterfaceOrientationMaskPortrait; //2
-    return UIInterfaceOrientationMaskPortrait;
-}
 @end

@@ -32,7 +32,7 @@ class NotificationReceiverAdapter : public ajn::services::NotificationReceiver {
     /// @name Initialization
     ///---------------------
 
-    NotificationReceiverAdapter(id<QNSNotificationReceiver> qnsNotificationReceiverHandler);
+    NotificationReceiverAdapter(id<QNSNotificationReceiver> notificationReceiverHandler);
     void receive(ajn::services::Notification const& notification);
     id<QNSNotificationReceiver> qnsNotificationReceiverHandler;
 };
