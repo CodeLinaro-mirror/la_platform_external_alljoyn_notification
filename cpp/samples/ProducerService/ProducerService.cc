@@ -288,7 +288,7 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             break;
 
         case SetTTL:
-            ttl = input.length() ? atoi(input.c_str()) : defaultTTL;
+            ttl = input.length() ? ((uint16_t)atoi(input.c_str())) : defaultTTL;
             std::cout << "Enter in sleep time between messages (in milliseconds) or press 'enter' to end notification:" << std::endl;
             state = SetSleepTime;
             break;

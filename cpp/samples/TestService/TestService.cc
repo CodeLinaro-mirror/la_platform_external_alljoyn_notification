@@ -145,7 +145,7 @@ bool send(std::map<qcc::String, qcc::String>& params)
     }
 
     messageType = (NotificationMessageType)atoi(params["type"].c_str());
-    ttl = atoi(params["ttl"].c_str());
+    ttl = ((uint16_t)atoi(params["ttl"].c_str()));
 
     Notification notification(messageType, vecMessages);
     notification.setCustomAttributes(customAttributes);
