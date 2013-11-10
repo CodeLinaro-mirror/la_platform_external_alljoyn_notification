@@ -33,9 +33,6 @@
 /// @name Properties
 ///---------------------
 
-/** notificationService Handler*/
-@property ajn::services::NotificationService* notificationServiceHandler;
-
 /**
  * Get Instance of QNSNotificationServiceImpl
  * @return instance
@@ -114,7 +111,7 @@
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (ajn::BusAttachment*)busAttachment;
+- (AJNBusAttachment*)busAttachment;
 
 /**
  * Get the Version of the NotificationService

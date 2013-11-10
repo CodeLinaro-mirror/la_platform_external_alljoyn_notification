@@ -67,7 +67,7 @@ QNSNotificationSender* qnsSender;
     //NotificationSender* NotificationService::initSend(BusAttachment* bus, PropertyStore* store)
     if (qnsSender)
     {
-        qnsSender.senderHandler = self.notificationServiceHandler->initSend((ajn::BusAttachment*)bus.handle,(ajn::services::PropertyStore*)qnsSender.propertyStoreAdapter);
+        qnsSender.senderHandler = ajn::services::NotificationService::getInstance()->initSend((ajn::BusAttachment*)bus.handle,(ajn::services::PropertyStore*)qnsSender.propertyStoreAdapter);
     }
     
     return qnsSender.senderHandler ? qnsSender : nil;
@@ -104,7 +104,7 @@ QNSNotificationSender* qnsSender;
  */
 - (void) shutdownSender
 {
-    self.notificationServiceHandler->shutdownSender();
+    ajn::services::NotificationService::getInstance()->shutdownSender();
 }
 
 /**
@@ -112,7 +112,7 @@ QNSNotificationSender* qnsSender;
  */
 - (void) shutdownReceiver
 {
-    self.notificationServiceHandler->shutdownReceiver();
+    ajn::services::NotificationService::getInstance()->shutdownReceiver();
 }
 
 /**
@@ -120,7 +120,7 @@ QNSNotificationSender* qnsSender;
  */
 - (void)shutdown
 {
-    self.notificationServiceHandler->shutdown();
+    ajn::services::NotificationService::getInstance()->shutdown();
 }
 
 /**
@@ -130,7 +130,7 @@ QNSNotificationSender* qnsSender;
  */
 - (QStatus)disableSuperAgent
 {
-    return (self.notificationServiceHandler->disableSuperAgent());
+    return (ajn::services::NotificationService::getInstance()->disableSuperAgent());
 }
 
 
@@ -151,7 +151,7 @@ QNSNotificationSender* qnsSender;
 - (void)setLogger:(id<GenericLoggerHandler>*) logger //TODO
 {
     self.genericLoggerAdapter = new GenericLoggerAdapter(*logger);
-    self.prevLogger = (GenericLoggerAdapter*)self.notificationServiceHandler->setLogger((ajn::services::GenericLogger*)self.genericLoggerAdapter);
+    self.prevLogger = (GenericLoggerAdapter*)ajn::services::NotificationService::getInstance()->setLogger((ajn::services::GenericLogger*)self.genericLoggerAdapter);
 //    self.prevLogger->setGenericLoggerAdapterHandler(self.prevGenericLoggerHandler);
 //    return self.prevGenericLoggerHandler; //TODO dalit
     NSLog(@"[QNSNotificationService] setLogLevel not implemented");
@@ -164,7 +164,7 @@ QNSNotificationSender* qnsSender;
 //- (id<GenericLoggerHandler>*)logger; /TODO
 - (void)logger;
 {
-//    (GenericLoggerAdapter*)self.notificationServiceHandler->getLogger(); //TODO
+//    (GenericLoggerAdapter*)ajn::services::NotificationService::getInstance()->getLogger(); //TODO
     NSLog(@"[QNSNotificationService] logger not implemented");
 
 }
@@ -176,7 +176,7 @@ QNSNotificationSender* qnsSender;
  */
 - (QLogLevel)setLogLevel:(QLogLevel) newLogLevel;
 {
-    return ((QLogLevel)self.notificationServiceHandler->setLogLevel((ajn::services::Log::LogLevel)newLogLevel));
+    return ((QLogLevel)ajn::services::NotificationService::getInstance()->setLogLevel((ajn::services::Log::LogLevel)newLogLevel));
 }
 
 /**
@@ -185,16 +185,18 @@ QNSNotificationSender* qnsSender;
  */
 - (QLogLevel)logLevel;
 {
-    return ((QLogLevel)self.notificationServiceHandler->getLogLevel());
+    return ((QLogLevel)ajn::services::NotificationService::getInstance()->getLogLevel());
 }
 
 #pragma mark *** ***
 /**
  * Virtual method to get the busAttachment used in the service.
  */
-- (ajn::BusAttachment*)busAttachment
+- (AJNBusAttachment*)busAttachment
 {
-    return(self.notificationServiceHandler->getBusAttachment());
+    AJNBusAttachment* ajnBusAttachment;
+    ajnBusAttachment = [[AJNBusAttachment alloc] initWithHandle:(ajn::services::NotificationService::getInstance()->getBusAttachment())];
+    return ajnBusAttachment;
 }
 
 /**
@@ -203,7 +205,7 @@ QNSNotificationSender* qnsSender;
  */
 - (uint16_t)version
 {
-    return self.notificationServiceHandler->getVersion();
+    return ajn::services::NotificationService::getInstance()->getVersion();
 }
 
 @end
