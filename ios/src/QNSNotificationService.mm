@@ -52,12 +52,6 @@ QNSNotificationSender* qnsSender;
     return self;
 }
 
-//- (id)init
-//{
-//    //TODO: should be a singelton
-//    self.notificationServiceHandler = ajn::services::NotificationService::getInstance();
-//    return self;
-//}
 
 /**
  *  Initialize Producer side via Transport. Create and

@@ -17,8 +17,9 @@
 #import "ViewController.h"
 #import "AJNAuthenticationListener.h"
 #import "AJNBusAttachment.h"
-#import "AJNMessageArgument.h"
 #import "AJNVersion.h"
+#import "AJNMessageArgument.h"
+
 #import "QNSNotification.h"
 #import "QNSNotificationText.h"
 #import "QNSNotificationService.h"  
@@ -29,9 +30,13 @@
 #import "QNSConvertUtil.h"
 
 #import "QAPCommonBusListener.h"
+#import "QAPCommonAJNMsgArgArray.h"
 #import "QASProperty.h"
 #import "QASPropertyStoreImpl.h"
 #import "QASAboutServiceApi.h"
+#import "QASAnnouncementListenerImpl.h"
+#import "QASAnnouncementReceiver.h"
+
 
 #import "GenericLoggerHandlerImpl.h"
 #import "PickerViewController.h"
@@ -411,8 +416,8 @@ int notificationCnt = 0;
                 [self addUITextViewToScrollView:nstr];
             });
         }
-    } else if (!matchLangFlag) {
-        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
+//    } else if (!matchLangFlag) {
+//        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
     } else {
         NSLog(@"[%@] [%@] got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@", [[self class] description], NSStringFromSelector(_cmd),appName,[qnsNotification getAppName]);
     }
@@ -673,7 +678,7 @@ int notificationCnt = 0;
         NSLog(@"Could not initialize BusAttachment.");
         exit(1);
     }
-    
+        
     // Create a Receiver delegate
     Receiver = [[QNSNotificationReceiverImpl alloc] init];
     Receiver.ndelegate = self;
@@ -1009,7 +1014,7 @@ int notificationCnt = 0;
     //"AppId"
     keyName = @"AppId";
     propertyDict = [NSMutableDictionary dictionary];
-    tajnMsgArg = [self createAJNMsgArgByteArrayWithString:applicationId];
+    tajnMsgArg = [QAPCommonAJNMsgArgArray  createAJNMsgArgByteArrayWithString:applicationId];
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
@@ -1061,7 +1066,8 @@ int notificationCnt = 0;
     keyName = @"SupportedLanguages";
     propertyDict = [NSMutableDictionary dictionary];
     NSArray* langArr = @[@"en", @"sp", @"ru"];
-    tajnMsgArg = [self createAJNMsgArgStringArray:langArr];
+    tajnMsgArg = [QAPCommonAJNMsgArgArray createAJNMsgArgStringArray:langArr];
+    
     if (tajnMsgArg != nil) {
         qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
@@ -1069,7 +1075,6 @@ int notificationCnt = 0;
     }
     
     //"DateOfManufacture"
-    //
     keyName = @"DateOfManufacture";
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"10/1/2199"];
@@ -1125,108 +1130,6 @@ int notificationCnt = 0;
         return ER_FAIL;
     
     return ER_OK;
-}
-
-
-#pragma mark *** AJNMessageArg helpers ***
--(void)HexStringToBytes:(const qcc::String&) hex  outBytes:(uint8_t*) outBytes len:(size_t) len
-{
-    unsigned char achar, bchar;
-    for (size_t i = 0; i < len; i++) {
-        
-        achar = [self HexToChar:(hex[i * 2])];
-        bchar = [self HexToChar:(hex[i * 2 + 1])];
-        outBytes[i] = ((achar << 4) | bchar);
-    }
-}
-
-
--(char)HexToChar:(char) c
-{
-    if ('0' <= c && c <= '9') {
-        return c - '0';
-    } else if ('a' <= c && c <= 'f') {
-        return c + 10 - 'a';
-    } else if ('A' <= c && c <= 'F') {
-        return c + 10 - 'A';
-    }
-    
-    return -1;
-}
-
--(AJNMessageArgument*)createAJNMsgArgByteArrayWithString:(NSString*) uuidString
-{
-    uuidString = @"D081132A9A0A4FCCA6693A9AFC63688C";
-    
-    if ([uuidString length] == 0)
-    {
-        // generate a uuid string
-        uuidString = [[NSUUID UUID] UUIDString];
-    }
-    
-//    NSLog(@"[%@] [%@] UUID:%@", [[self class] description], NSStringFromSelector(_cmd),uuidString);
-    
-    uint8_t bArray[16];
-    size_t len = sizeof(bArray) / sizeof(*bArray);
-    const qcc::String hex = [QNSConvertUtil convertNSStringToConstChar:uuidString];
-    
-    uint8_t AppId[16];
-    [self HexStringToBytes:hex outBytes:AppId len:16];
-    
-    ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
-    QStatus status = tmpMsgArg->Set("ay",len, AppId);
-    
-    if (status != ER_OK) {
-        NSLog(@"[%@] [%@] Failed to Set MsgArg", [[self class] description], NSStringFromSelector(_cmd));
-        return nil;
-    }
-    
-    AJNMessageArgument* baMsgArg = [[AJNMessageArgument alloc] initWithHandle:tmpMsgArg shouldDeleteHandleOnDealloc:true];
-    [baMsgArg setOwnershipFlags:2 shouldApplyRecursively:true];
-    [baMsgArg stabilize];
-    
-    return baMsgArg;
-}
-
--(AJNMessageArgument*)createAJNMsgArgStringArray:(NSArray*) languages
-{
-    NSInteger languagesSize;
-    
-    if ( languages == nil)
-    {
-        return nil;
-    }
-    
-    languagesSize = [languages count];
-    if (languagesSize <= 0) {
-        return nil;
-    }
-    
-    char** languagesArr;
-    
-    languagesArr = (char **)malloc(sizeof(*languagesArr) * (languagesSize + 1));
-    
-    int cnt = 0;
-    for (NSString* lang in languages)
-    {
-        if (![lang isEqualToString:@"nil"]) {
-            languagesArr[cnt] = strdup([lang UTF8String]);
-            cnt++;
-        }
-    }
-    languagesArr[cnt] = NULL;
-    
-    ajn::MsgArg* tmpMsgArg = new ajn::MsgArg();
-    QStatus status = tmpMsgArg->Set("as",(size_t)languagesSize, languagesArr);
-    if (status != ER_OK) {
-        NSLog(@"[%@] [%@] Failed to Set MsgArg", [[self class] description], NSStringFromSelector(_cmd));
-        return nil;
-    }
-    
-    AJNMessageArgument* langMsgArg = [[AJNMessageArgument alloc] initWithHandle:tmpMsgArg shouldDeleteHandleOnDealloc:true];
-    [langMsgArg setOwnershipFlags:2 shouldApplyRecursively:true];
-    [langMsgArg stabilize];
-    return langMsgArg;
 }
 
 
