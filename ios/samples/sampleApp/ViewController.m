@@ -711,7 +711,7 @@ int notificationCnt = 0;
 
 - (void)stopConsumer
 {
-    NSLog(@"[%@] [%@]----------START", [[self class] description], NSStringFromSelector(_cmd));    
+    NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));    
     /* Clean Consumer UI */
     [self showConsumerElements:(false)];
     
@@ -722,8 +722,6 @@ int notificationCnt = 0;
     
     //TO DO -release Tali?
     //Receiver
-    NSLog(@"[%@] [%@]----------END", [[self class] description], NSStringFromSelector(_cmd));
-
 }
 
 - (void)consumerCleanup
