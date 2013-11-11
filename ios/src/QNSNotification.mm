@@ -276,7 +276,7 @@
 
 /**
  * Get the Rich Audio Urls
- * @return RichAudioUrl
+ * @return RichAudioUrl - NSMutableArray of QNSRichAudioUrl objects
  */
 - (NSMutableArray*)getRichAudioUrl
 {

@@ -50,6 +50,8 @@
 #define DEFAULT_LANG @"en"
 #define SERVICE_PORT 900
 
+#define CONSUMER_DEFAULT_LANG @"en"
+
 static const uint16_t TTL_MIN = 30;
 static const uint16_t TTL_MAX = 43200;
 
@@ -399,7 +401,10 @@ int notificationCnt = 0;
         
         for (QNSNotificationText *nt in qnsNotification.qnsntArr) {
             lang = [nt getLanguage];
-            if (([lang isEqualToString:(consumerLang)]) || (consumerLang == nil))
+            if (consumerLang == nil) {
+                consumerLang = CONSUMER_DEFAULT_LANG;
+            }
+            if ([lang isEqualToString:(consumerLang)]) 
             {
                 nstr = [nstr stringByAppendingString:(lang)];
                 nstr = [nstr stringByAppendingFormat:@": "];
@@ -407,8 +412,20 @@ int notificationCnt = 0;
                 nstr = [nstr stringByAppendingFormat:@" "];
                 matchLangFlag = true;
             }
-            
         }
+        
+        NSString* richIconUrl = [qnsNotification getRichIconUrl];
+        NSLog(@"richIconUrl[%@]",richIconUrl);
+        if ([self textFieldIsValid:richIconUrl] )
+        {
+            nstr = [nstr stringByAppendingFormat:@"icon: %@",richIconUrl];
+        }
+//
+//        NSMutableArray* richAudioUrlArray = [qnsNotification getRichAudioUrl];
+//        for (QNSRichAudioUrl *qnsRichAudioUrl in richAudioUrlArray) {
+//            NSLog(@"lang[%@]",[qnsRichAudioUrl getLanguage]);
+//            NSLog(@"lang[%@]",[qnsRichAudioUrl getUrl]);
+//        }
         
         NSLog(@"GOT NEW MESSAGE:\n %@", nstr);
         if (matchLangFlag) {
@@ -416,8 +433,8 @@ int notificationCnt = 0;
                 [self addUITextViewToScrollView:nstr];
             });
         }
-//    } else if (!matchLangFlag) {
-//        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
+    } else if (!matchLangFlag) {
+        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
     } else {
         NSLog(@"[%@] [%@] got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@", [[self class] description], NSStringFromSelector(_cmd),appName,[qnsNotification getAppName]);
     }
@@ -759,7 +776,7 @@ int notificationCnt = 0;
         }
         
         //set notification counter to zero (affects scrollview new notification position)
-        notificationCnt =0;
+        notificationCnt = 0;
         
         //clear consumer selection
         consumerLang = nil;
@@ -924,8 +941,7 @@ int notificationCnt = 0;
         return ER_BUS_NOT_ALLOWED;
     
     [busListener setSessionPort:port];
-    [bus registerBusListener:busListener]; //TODO *busListener?
-    
+    [bus registerBusListener:busListener];
     
     AJNSessionOptions* opt = [[AJNSessionOptions alloc ] initWithTrafficType:(kAJNTrafficMessages) supportsMultipoint:(false) proximity:(kAJNProximityAny) transportMask:(kAJNTransportMaskAny)];
     QStatus aboutStatus = [bus bindSessionOnPort:SERVICE_PORT withOptions:opt withDelegate:busListener];
