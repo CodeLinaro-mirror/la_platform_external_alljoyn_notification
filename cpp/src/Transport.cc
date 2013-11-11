@@ -156,6 +156,12 @@ QStatus Transport::startSenderTransport(BusAttachment* bus, bool startSuperAgent
     }
 
     AboutServiceApi* aboutService = AboutServiceApi::getInstance();
+    if (!aboutService) {
+        if (logger)
+            logger->info(TAG, "AboutService is not defined");
+        return ER_FAIL;
+    }
+
 
     for (int32_t messageTypeIndx = 0; messageTypeIndx < MESSAGE_TYPE_CNT; messageTypeIndx++) {
         status = ER_OK;
