@@ -16,13 +16,15 @@
 
 #import "QNSNotificationService.h"
 #import "PropertyStoreAdapter.h"
+#import "QASGenericLogger.h"
+#import "QASGenericLoggerDefaultImpl.h"
 
 @interface QNSNotificationService ()
 
 @property GenericLoggerAdapter* genericLoggerAdapter;
+@property id<QASGenericLogger> currentLogger;
 @property GenericLoggerAdapter* prevLogger;
-//@property ajn::services::GenericLogger* prevLogger;
-@property id<GenericLoggerHandler> prevGenericLoggerHandler;
+//@property QLogLevel currentLogLevel;
 
 @end
 
@@ -47,7 +49,9 @@ QNSNotificationSender* qnsSender;
 - (id)init
 {
     if(self = [super init]) {
-//        NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
+        /* set a default logger with a default log level*/
+        id<QASGenericLogger> logger = [[QASGenericLoggerDefaultImpl alloc] init];
+        [self setLogger:logger];
     }
     return self;
 }
@@ -81,7 +85,7 @@ QNSNotificationSender* qnsSender;
  * @return status
  */
 - (QStatus)startReceive:(AJNBusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver
-{  
+{    
     if (!bus) {
         return ER_BAD_ARG_1;
     }
@@ -92,7 +96,8 @@ QNSNotificationSender* qnsSender;
     
     NotificationReceiverAdapter* notificationReceiverAdapter = new NotificationReceiverAdapter(qnsNotificationReceiver);
     if (!notificationReceiverAdapter) {
-        NSLog(@"[%@] [%@] Failed to create adapter.", [[self class] description], NSStringFromSelector(_cmd));
+        if (self.logger)
+            [self.logger warnTag:([NSString stringWithFormat:@"%@",[[self class] description]]) text:@"Failed to create adapter."];
         return ER_FAIL;
     }
     
@@ -136,37 +141,34 @@ QNSNotificationSender* qnsSender;
 
 #pragma mark *** Logger methods ***
 
-
-//GenericLogger* setLogger(GenericLogger* logger);
-//GenericLogger* getLogger();
-
 /**
  * Receive GenericLogger* to use for logging
  * @param logger Implementation of GenericLogger
- * @return previous logger
  */
-//- (void)setLogger:(id<GenericLoggerHandler>*) logger
 
-//- (id<GenericLoggerHandler>)setLogger:(id<GenericLoggerHandler>*) logger //TODO
-- (void)setLogger:(id<GenericLoggerHandler>*) logger //TODO
+- (void)setLogger:(id<QASGenericLogger>) logger
 {
-    self.genericLoggerAdapter = new GenericLoggerAdapter(*logger);
-    self.prevLogger = (GenericLoggerAdapter*)ajn::services::NotificationService::getInstance()->setLogger((ajn::services::GenericLogger*)self.genericLoggerAdapter);
-//    self.prevLogger->setGenericLoggerAdapterHandler(self.prevGenericLoggerHandler);
-//    return self.prevGenericLoggerHandler; //TODO dalit
-    NSLog(@"[QNSNotificationService] setLogLevel not implemented");
+    if (logger) {
+        /* save curret logger */
+        self.currentLogger = logger;
+        /* create GenericLoggerAdapter adapter */
+        self.genericLoggerAdapter = new GenericLoggerAdapter(logger);
+        /* call setLoger with the adapter and save the prev Logger*/
+        self.prevLogger = (GenericLoggerAdapter*)ajn::services::NotificationService::getInstance()->setLogger(self.genericLoggerAdapter);
+    } else {
+        if (self.currentLogger) {
+            [self.currentLogger warnTag:([NSString stringWithFormat:@"%@",[[self class] description]]) text:@"Failed set a logger"];
+        }
+    }
 }
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (id<GenericLoggerHandler>*)logger; /TODO
-- (void)logger;
+- (id<QASGenericLogger>)logger
 {
-//    (GenericLoggerAdapter*)ajn::services::NotificationService::getInstance()->getLogger(); //TODO
-    NSLog(@"[QNSNotificationService] logger not implemented");
-
+    return self.currentLogger;
 }
 
 /**
@@ -174,9 +176,9 @@ QNSNotificationSender* qnsSender;
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-- (QLogLevel)setLogLevel:(QLogLevel) newLogLevel;
+- (void)setLogLevel:(QLogLevel) newLogLevel;
 {
-    return ((QLogLevel)ajn::services::NotificationService::getInstance()->setLogLevel((ajn::services::Log::LogLevel)newLogLevel));
+    [self.currentLogger setLogLevel:newLogLevel];
 }
 
 /**
@@ -185,7 +187,7 @@ QNSNotificationSender* qnsSender;
  */
 - (QLogLevel)logLevel;
 {
-    return ((QLogLevel)ajn::services::NotificationService::getInstance()->getLogLevel());
+    return [self.currentLogger logLevel];
 }
 
 #pragma mark *** ***

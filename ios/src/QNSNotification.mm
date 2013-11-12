@@ -469,7 +469,6 @@
     //convert qnsRichAudioUrlArr(NSString)to QNSRichAudioUrl object
     for (QNSRichAudioUrl* t_QNSRichAudioUrl in qnsRichAudioUrlArr) {
         nRichAudioUrlVect.push_back(*(t_QNSRichAudioUrl.richAudioUrlHandler));
-        NSLog(@"convertQNSRichAudioUrl - push_back");
     }
     
     return nRichAudioUrlVect;

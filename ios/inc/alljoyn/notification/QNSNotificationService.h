@@ -22,7 +22,6 @@
 #include "QASPropertyStoreImpl.h"
 #import "AJNBusAttachment.h"
 #import "GenericLoggerAdapter.h"
-#import "GenericLoggerHandler.h"
 
 /**
    QNSNotificationService class
@@ -82,17 +81,15 @@
 /**
  * Receive GenericLogger* to use for logging
  * @param logger Implementation of GenericLogger
- * @return previous logger
  */
-//- (id<GenericLoggerHandler>*)setLogger:(id<GenericLoggerHandler>*) logger; //TODO
-- (void)setLogger:(id<GenericLoggerHandler>*) logger;
+- (void)setLogger:(id<QASGenericLogger>) logger;
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-//- (id<GenericLoggerHandler>*)logger; //TODO
-- (void)logger;
+- (id<QASGenericLogger>)logger;
+
 
 
 /**
@@ -100,7 +97,7 @@
  * @param newLogLevel enum value
  * @return logLevel enum value that was in effect prior to this change
  */
-- (QLogLevel)setLogLevel:(QLogLevel) newLogLevel;
+- (void)setLogLevel:(QLogLevel) newLogLevel;
 
 /**
  * Get log level filter value currently in effect
