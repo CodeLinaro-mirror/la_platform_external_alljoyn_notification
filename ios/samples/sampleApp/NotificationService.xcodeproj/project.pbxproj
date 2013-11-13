@@ -25,99 +25,151 @@
 		1918E02917AE7C2D0082AB83 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E02817AE7C2D0082AB83 /* Foundation.framework */; };
 		1918E02B17AE7C2D0082AB83 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E02A17AE7C2D0082AB83 /* CoreGraphics.framework */; };
 		1918E03117AE7C2D0082AB83 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1918E02F17AE7C2D0082AB83 /* InfoPlist.strings */; };
-		1918E03317AE7C2D0082AB83 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E03217AE7C2D0082AB83 /* main.m */; };
 		1918E03917AE7C2D0082AB83 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03817AE7C2D0082AB83 /* Default.png */; };
 		1918E03B17AE7C2D0082AB83 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03A17AE7C2D0082AB83 /* Default@2x.png */; };
 		1918E03D17AE7C2D0082AB83 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03C17AE7C2D0082AB83 /* Default-568h@2x.png */; };
 		1918E04317AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1918E04117AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard */; };
 		1918E04F17AE84C40082AB83 /* libstdc++.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E04E17AE84C40082AB83 /* libstdc++.dylib */; };
-		1918E08D17AE89D10082AB83 /* AJNAuthenticationListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E05317AE89D10082AB83 /* AJNAuthenticationListenerImpl.mm */; };
-		1918E08E17AE89D10082AB83 /* AJNBus.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E05517AE89D10082AB83 /* AJNBus.m */; };
-		1918E08F17AE89D10082AB83 /* AJNBusAttachment.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E05717AE89D10082AB83 /* AJNBusAttachment.mm */; };
-		1918E09017AE89D10082AB83 /* AJNBusListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E05C17AE89D10082AB83 /* AJNBusListenerImpl.mm */; };
-		1918E09117AE89D10082AB83 /* AJNBusObject.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E05E17AE89D10082AB83 /* AJNBusObject.mm */; };
-		1918E09217AE89D10082AB83 /* AJNBusObjectImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06017AE89D10082AB83 /* AJNBusObjectImpl.mm */; };
-		1918E09317AE89D10082AB83 /* AJNClientController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06217AE89D10082AB83 /* AJNClientController.m */; };
-		1918E09417AE89D10082AB83 /* AJNInterfaceDescription.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06517AE89D10082AB83 /* AJNInterfaceDescription.mm */; };
-		1918E09517AE89D10082AB83 /* AJNInterfaceMember.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06717AE89D10082AB83 /* AJNInterfaceMember.mm */; };
-		1918E09617AE89D10082AB83 /* AJNInterfaceProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06917AE89D10082AB83 /* AJNInterfaceProperty.mm */; };
-		1918E09717AE89D10082AB83 /* AJNKeyStoreListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06C17AE89D10082AB83 /* AJNKeyStoreListenerImpl.mm */; };
-		1918E09817AE89D10082AB83 /* AJNMessage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E06E17AE89D10082AB83 /* AJNMessage.mm */; };
-		1918E09917AE89D10082AB83 /* AJNMessageArgument.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07017AE89D10082AB83 /* AJNMessageArgument.mm */; };
-		1918E09A17AE89D10082AB83 /* AJNMessageHeaderFields.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07217AE89D10082AB83 /* AJNMessageHeaderFields.mm */; };
-		1918E09B17AE89D10082AB83 /* AJNObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07417AE89D10082AB83 /* AJNObject.m */; };
-		1918E09C17AE89D10082AB83 /* AJNProxyBusObject.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07617AE89D10082AB83 /* AJNProxyBusObject.mm */; };
-		1918E09D17AE89D10082AB83 /* AJNSecurityCredentials.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07817AE89D10082AB83 /* AJNSecurityCredentials.mm */; };
-		1918E09E17AE89D10082AB83 /* AJNServiceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07A17AE89D10082AB83 /* AJNServiceController.m */; };
-		1918E09F17AE89D10082AB83 /* AJNSessionListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07D17AE89D10082AB83 /* AJNSessionListenerImpl.mm */; };
-		1918E0A017AE89D10082AB83 /* AJNSessionOptions.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E07F17AE89D10082AB83 /* AJNSessionOptions.mm */; };
-		1918E0A117AE89D10082AB83 /* AJNSessionPortListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E08217AE89D10082AB83 /* AJNSessionPortListenerImpl.mm */; };
-		1918E0A217AE89D10082AB83 /* AJNSignalHandlerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E08517AE89D10082AB83 /* AJNSignalHandlerImpl.mm */; };
-		1918E0A317AE89D10082AB83 /* AJNStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E08717AE89D10082AB83 /* AJNStatus.m */; };
-		1918E0A417AE89D10082AB83 /* AJNTransportMask.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E08917AE89D10082AB83 /* AJNTransportMask.m */; };
-		1918E0A517AE89D10082AB83 /* AJNVersion.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E08C17AE89D10082AB83 /* AJNVersion.mm */; };
 		1918E0A817AE8BFB0082AB83 /* libstdc++.6.0.9.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E0A617AE8BFB0082AB83 /* libstdc++.6.0.9.dylib */; };
 		1918E0A917AE8BFB0082AB83 /* libstdc++.6.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E0A717AE8BFB0082AB83 /* libstdc++.6.dylib */; };
-		1918E0C417AE91820082AB83 /* AboutClient.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0BC17AE91820082AB83 /* AboutClient.cc */; };
-		1918E0C517AE91820082AB83 /* AboutIconClient.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0BD17AE91820082AB83 /* AboutIconClient.cc */; };
-		1918E0C617AE91820082AB83 /* AboutIconService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0BE17AE91820082AB83 /* AboutIconService.cc */; };
-		1918E0C717AE91820082AB83 /* AboutService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0BF17AE91820082AB83 /* AboutService.cc */; };
-		1918E0C817AE91820082AB83 /* AboutServiceApi.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0C017AE91820082AB83 /* AboutServiceApi.cc */; };
-		1918E0C917AE91820082AB83 /* AnnounceHandler.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0C117AE91820082AB83 /* AnnounceHandler.cc */; };
-		1918E0CA17AE91820082AB83 /* AnnouncementRegistrar.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0C217AE91820082AB83 /* AnnouncementRegistrar.cc */; };
-		1918E0F617AE91BE0082AB83 /* Notification.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0DB17AE91BE0082AB83 /* Notification.cc */; };
-		1918E0F717AE91BE0082AB83 /* NotificationAnnounceListener.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0DC17AE91BE0082AB83 /* NotificationAnnounceListener.cc */; };
-		1918E0F817AE91BE0082AB83 /* NotificationConstants.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0DE17AE91BE0082AB83 /* NotificationConstants.cc */; };
-		1918E0F917AE91BE0082AB83 /* NotificationEnums.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E017AE91BE0082AB83 /* NotificationEnums.cc */; };
-		1918E0FA17AE91BE0082AB83 /* NotificationReceiver.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E117AE91BE0082AB83 /* NotificationReceiver.cc */; };
-		1918E0FB17AE91BE0082AB83 /* NotificationSender.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E217AE91BE0082AB83 /* NotificationSender.cc */; };
-		1918E0FC17AE91BE0082AB83 /* NotificationService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E317AE91BE0082AB83 /* NotificationService.cc */; };
-		1918E0FD17AE91BE0082AB83 /* NotificationText.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E417AE91BE0082AB83 /* NotificationText.cc */; };
-		1918E0FE17AE91BE0082AB83 /* NotificationTransport.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E517AE91BE0082AB83 /* NotificationTransport.cc */; };
-		1918E0FF17AE91BE0082AB83 /* NotificationTransportConsumer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E717AE91BE0082AB83 /* NotificationTransportConsumer.cc */; };
-		1918E10017AE91BE0082AB83 /* NotificationTransportProducer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0E917AE91BE0082AB83 /* NotificationTransportProducer.cc */; };
-		1918E10117AE91BE0082AB83 /* NotificationTransportSuperAgent.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0EB17AE91BE0082AB83 /* NotificationTransportSuperAgent.cc */; };
-		1918E10317AE91BE0082AB83 /* PayloadAdapter.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0EE17AE91BE0082AB83 /* PayloadAdapter.cc */; };
-		1918E10417AE91BE0082AB83 /* RichAudioUrl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0F017AE91BE0082AB83 /* RichAudioUrl.cc */; };
-		1918E10617AE91BE0082AB83 /* Transport.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E0F217AE91BE0082AB83 /* Transport.cc */; };
-		1918E11617AF83DF0082AB83 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E11317AF83DF0082AB83 /* AppDelegate.m */; };
-		1918E11717AF83DF0082AB83 /* PickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E11417AF83DF0082AB83 /* PickerViewController.m */; };
-		1918E11817AF83DF0082AB83 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1918E11517AF83DF0082AB83 /* ViewController.m */; };
-		1918E11D17AF84320082AB83 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1918E11A17AF84320082AB83 /* MainStoryboard_iPhone.storyboard */; };
-		1918E12F17AF89710082AB83 /* NotificationReceiverAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12917AF89710082AB83 /* NotificationReceiverAdapter.mm */; };
-		1918E13017AF89710082AB83 /* QNSNotification.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12A17AF89710082AB83 /* QNSNotification.mm */; };
-		1918E13117AF89710082AB83 /* QNSNotificationSender.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12B17AF89710082AB83 /* QNSNotificationSender.mm */; };
-		1918E13217AF89710082AB83 /* QNSNotificationService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12C17AF89710082AB83 /* QNSNotificationService.mm */; };
-		1918E13317AF89710082AB83 /* QNSNotificationText.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12D17AF89710082AB83 /* QNSNotificationText.mm */; };
-		1918E13417AF89710082AB83 /* QNSRichAudioUrl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E12E17AF89710082AB83 /* QNSRichAudioUrl.mm */; };
-		1918E13B17AF89860082AB83 /* QNSNotificationReceiverImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E13617AF89860082AB83 /* QNSNotificationReceiverImpl.mm */; };
-		1918E15E17B0ED930082AB83 /* NotificationReceiverTestImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 1918E15317B0ED930082AB83 /* NotificationReceiverTestImpl.cc */; };
-		1918E16817B105DC0082AB83 /* QNSConvertUtil.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E16717B105DC0082AB83 /* QNSConvertUtil.mm */; };
-		1918E17117B8F9A60082AB83 /* QNSNotificationEnums.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1918E17017B8F9A40082AB83 /* QNSNotificationEnums.mm */; };
-		192B9F2217D4C5FF00ED5BDC /* QNSPasswordManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 192B9F2117D4C5FF00ED5BDC /* QNSPasswordManager.mm */; };
-		194C645D1826B2B00043D164 /* QAPCommonBusListener.mm in Sources */ = {isa = PBXBuildFile; fileRef = 194C645C1826B2B00043D164 /* QAPCommonBusListener.mm */; };
-		194C64701828FD060043D164 /* GenericLogger.cc in Sources */ = {isa = PBXBuildFile; fileRef = 194C646E1828FD060043D164 /* GenericLogger.cc */; };
-		194C64711828FD060043D164 /* ServicesLoggerImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 194C646F1828FD060043D164 /* ServicesLoggerImpl.cc */; };
 		1958161C17C2670E00DC6AB4 /* libc++.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1958161917C2670E00DC6AB4 /* libc++.1.dylib */; };
 		1958161D17C2670E00DC6AB4 /* libc++.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1958161A17C2670E00DC6AB4 /* libc++.dylib */; };
 		1958161E17C2670E00DC6AB4 /* libc++abi.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1958161B17C2670E00DC6AB4 /* libc++abi.dylib */; };
 		1958165A17C3927600DC6AB4 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E04C17AE84B60082AB83 /* SystemConfiguration.framework */; };
-		197E66451826805D0045B408 /* QASAnnouncementListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E66401826805D0045B408 /* QASAnnouncementListenerImpl.mm */; };
-		197E66461826805D0045B408 /* QASProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E66421826805D0045B408 /* QASProperty.mm */; };
-		197E66471826805D0045B408 /* QASPropertyStoreImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E66441826805D0045B408 /* QASPropertyStoreImpl.mm */; };
-		197E666818268B980045B408 /* AnnounceHandlerAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E665E18268B980045B408 /* AnnounceHandlerAdapter.mm */; };
-		197E666918268B980045B408 /* PropertyStoreAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E665F18268B980045B408 /* PropertyStoreAdapter.mm */; };
-		197E666A18268B980045B408 /* QASAboutClient.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666018268B980045B408 /* QASAboutClient.mm */; };
-		197E666B18268B980045B408 /* QASAboutDataParser.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666118268B980045B408 /* QASAboutDataParser.mm */; };
-		197E666C18268B980045B408 /* QASAboutIconService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666218268B980045B408 /* QASAboutIconService.mm */; };
-		197E666D18268B980045B408 /* QASAboutService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666318268B980045B408 /* QASAboutService.mm */; };
-		197E666E18268B980045B408 /* QASAboutServiceApi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666418268B980045B408 /* QASAboutServiceApi.mm */; };
-		197E667018268B980045B408 /* QASAnnouncement.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666618268B980045B408 /* QASAnnouncement.mm */; };
-		197E667118268B980045B408 /* QASAnnouncementReceiver.mm in Sources */ = {isa = PBXBuildFile; fileRef = 197E666718268B980045B408 /* QASAnnouncementReceiver.mm */; };
-		19F666C1183375A200F90AE9 /* QAPCommonAJNMsgArgArray.mm in Sources */ = {isa = PBXBuildFile; fileRef = 19F666C0183375A200F90AE9 /* QAPCommonAJNMsgArgArray.mm */; };
-		19F666C9183375F600F90AE9 /* GenericLoggerAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 19F666C6183375F600F90AE9 /* GenericLoggerAdapter.mm */; };
-		19F666CA183375F600F90AE9 /* QSCGenericLoggerDefaultImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 19F666C7183375F600F90AE9 /* QSCGenericLoggerDefaultImpl.mm */; };
-		19F666CB183375F600F90AE9 /* QSCGenericLoggerUtil.mm in Sources */ = {isa = PBXBuildFile; fileRef = 19F666C8183375F600F90AE9 /* QSCGenericLoggerUtil.mm */; };
+		9A0566E518339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A0566E218339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm */; };
+		9A0566E618339CCE00A77A36 /* QAPCommonBusListener.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A0566E418339CCE00A77A36 /* QAPCommonBusListener.mm */; };
+		9A05682E18339D1200A77A36 /* doxygen.css in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566EB18339D1200A77A36 /* doxygen.css */; };
+		9A05682F18339D1200A77A36 /* Doxygen_html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566EC18339D1200A77A36 /* Doxygen_html */; };
+		9A05683018339D1200A77A36 /* footer.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566ED18339D1200A77A36 /* footer.html */; };
+		9A05683118339D1200A77A36 /* header.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566EE18339D1200A77A36 /* header.html */; };
+		9A05683218339D1200A77A36 /* quic.sty in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566EF18339D1200A77A36 /* quic.sty */; };
+		9A05683318339D1200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566F018339D1200A77A36 /* SConscript */; };
+		9A05683418339D1200A77A36 /* NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9A0566FB18339D1200A77A36 /* NOTICE.txt */; };
+		9A05684818339D1200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A05671818339D1200A77A36 /* SConscript */; };
+		9A05684918339D1200A77A36 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 9A05671A18339D1200A77A36 /* .gitignore */; };
+		9A05684A18339D1200A77A36 /* Notification.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05671B18339D1200A77A36 /* Notification.cc */; };
+		9A05684B18339D1200A77A36 /* NotificationAnnounceListener.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05671C18339D1200A77A36 /* NotificationAnnounceListener.cc */; };
+		9A05684C18339D1200A77A36 /* NotificationConstants.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05671E18339D1200A77A36 /* NotificationConstants.cc */; };
+		9A05684D18339D1200A77A36 /* NotificationEnums.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672018339D1200A77A36 /* NotificationEnums.cc */; };
+		9A05684E18339D1200A77A36 /* NotificationReceiver.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672118339D1200A77A36 /* NotificationReceiver.cc */; };
+		9A05684F18339D1200A77A36 /* NotificationSender.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672218339D1200A77A36 /* NotificationSender.cc */; };
+		9A05685018339D1200A77A36 /* NotificationService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672318339D1200A77A36 /* NotificationService.cc */; };
+		9A05685118339D1200A77A36 /* NotificationText.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672418339D1200A77A36 /* NotificationText.cc */; };
+		9A05685218339D1200A77A36 /* NotificationTransport.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672518339D1200A77A36 /* NotificationTransport.cc */; };
+		9A05685318339D1200A77A36 /* NotificationTransportConsumer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672718339D1200A77A36 /* NotificationTransportConsumer.cc */; };
+		9A05685418339D1200A77A36 /* NotificationTransportProducer.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672918339D1200A77A36 /* NotificationTransportProducer.cc */; };
+		9A05685518339D1200A77A36 /* NotificationTransportSuperAgent.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672B18339D1200A77A36 /* NotificationTransportSuperAgent.cc */; };
+		9A05685618339D1200A77A36 /* PayloadAdapter.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672D18339D1200A77A36 /* PayloadAdapter.cc */; };
+		9A05685718339D1200A77A36 /* RichAudioUrl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05672F18339D1200A77A36 /* RichAudioUrl.cc */; };
+		9A05685818339D1200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A05673018339D1200A77A36 /* SConscript */; };
+		9A05685918339D1200A77A36 /* Transport.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05673118339D1200A77A36 /* Transport.cc */; };
+		9A05685A18339D1200A77A36 /* QNSNotificationReceiverImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05674518339D1200A77A36 /* QNSNotificationReceiverImpl.mm */; };
+		9A05686818339D1200A77A36 /* NotificationReceiverAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676018339D1200A77A36 /* NotificationReceiverAdapter.mm */; };
+		9A05686918339D1200A77A36 /* QNSConvertUtil.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676118339D1200A77A36 /* QNSConvertUtil.mm */; };
+		9A05686A18339D1200A77A36 /* QNSNotification.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676218339D1200A77A36 /* QNSNotification.mm */; };
+		9A05686B18339D1200A77A36 /* QNSNotificationEnums.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676318339D1200A77A36 /* QNSNotificationEnums.mm */; };
+		9A05686C18339D1200A77A36 /* QNSNotificationSender.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676418339D1200A77A36 /* QNSNotificationSender.mm */; };
+		9A05686D18339D1200A77A36 /* QNSNotificationService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676518339D1200A77A36 /* QNSNotificationService.mm */; };
+		9A05686E18339D1200A77A36 /* QNSNotificationText.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676618339D1200A77A36 /* QNSNotificationText.mm */; };
+		9A05686F18339D1200A77A36 /* QNSPasswordManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676718339D1200A77A36 /* QNSPasswordManager.mm */; };
+		9A05687018339D1200A77A36 /* QNSRichAudioUrl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05676818339D1200A77A36 /* QNSRichAudioUrl.mm */; };
+		9A0569BA18339D4200A77A36 /* doxygen.css in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568DC18339D4200A77A36 /* doxygen.css */; };
+		9A0569BB18339D4200A77A36 /* Doxygen_html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568DD18339D4200A77A36 /* Doxygen_html */; };
+		9A0569BC18339D4200A77A36 /* footer.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568DE18339D4200A77A36 /* footer.html */; };
+		9A0569BD18339D4200A77A36 /* header.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568DF18339D4200A77A36 /* header.html */; };
+		9A0569BE18339D4200A77A36 /* quic.sty in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568E018339D4200A77A36 /* quic.sty */; };
+		9A0569BF18339D4200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568E118339D4200A77A36 /* SConscript */; };
+		9A0569C018339D4200A77A36 /* NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568EF18339D4200A77A36 /* NOTICE.txt */; };
+		9A0569C118339D4200A77A36 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9A0568F018339D4200A77A36 /* README.md */; };
+		9A0569CC18339D4200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A05690318339D4200A77A36 /* SConscript */; };
+		9A0569CD18339D4200A77A36 /* AboutClient.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690518339D4200A77A36 /* AboutClient.cc */; };
+		9A0569CE18339D4200A77A36 /* AboutIconClient.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690618339D4200A77A36 /* AboutIconClient.cc */; };
+		9A0569CF18339D4200A77A36 /* AboutIconService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690718339D4200A77A36 /* AboutIconService.cc */; };
+		9A0569D018339D4200A77A36 /* AboutPropertyStoreImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690818339D4200A77A36 /* AboutPropertyStoreImpl.cc */; };
+		9A0569D118339D4200A77A36 /* AboutService.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690918339D4200A77A36 /* AboutService.cc */; };
+		9A0569D218339D4200A77A36 /* AboutServiceApi.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690A18339D4200A77A36 /* AboutServiceApi.cc */; };
+		9A0569D318339D4200A77A36 /* AnnounceHandler.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690B18339D4200A77A36 /* AnnounceHandler.cc */; };
+		9A0569D418339D4200A77A36 /* AnnouncementRegistrar.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690C18339D4200A77A36 /* AnnouncementRegistrar.cc */; };
+		9A0569D518339D4200A77A36 /* PropertyStoreProperty.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A05690D18339D4200A77A36 /* PropertyStoreProperty.cc */; };
+		9A0569D618339D4200A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A05690E18339D4200A77A36 /* SConscript */; };
+		9A0569DD18339D4200A77A36 /* AnnounceHandlerAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05692C18339D4200A77A36 /* AnnounceHandlerAdapter.mm */; };
+		9A0569DE18339D4200A77A36 /* PropertyStoreAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05692D18339D4200A77A36 /* PropertyStoreAdapter.mm */; };
+		9A0569DF18339D4200A77A36 /* QASAboutClient.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05692E18339D4200A77A36 /* QASAboutClient.mm */; };
+		9A0569E018339D4200A77A36 /* QASAboutDataParser.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05692F18339D4200A77A36 /* QASAboutDataParser.mm */; };
+		9A0569E118339D4200A77A36 /* QASAboutIconService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05693018339D4200A77A36 /* QASAboutIconService.mm */; };
+		9A0569E218339D4200A77A36 /* QASAboutService.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05693118339D4200A77A36 /* QASAboutService.mm */; };
+		9A0569E318339D4200A77A36 /* QASAboutServiceApi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05693218339D4200A77A36 /* QASAboutServiceApi.mm */; };
+		9A0569E418339D4200A77A36 /* QASAnnouncement.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05693318339D4200A77A36 /* QASAnnouncement.mm */; };
+		9A0569E518339D4200A77A36 /* QASAnnouncementReceiver.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A05693418339D4200A77A36 /* QASAnnouncementReceiver.mm */; };
+		9A056A7218339D8D00A77A36 /* doxygen.css in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A3E18339D8D00A77A36 /* doxygen.css */; };
+		9A056A7318339D8D00A77A36 /* Doxygen_html in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A3F18339D8D00A77A36 /* Doxygen_html */; };
+		9A056A7418339D8D00A77A36 /* footer.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4018339D8D00A77A36 /* footer.html */; };
+		9A056A7518339D8D00A77A36 /* header.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4118339D8D00A77A36 /* header.html */; };
+		9A056A7618339D8D00A77A36 /* quic.sty in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4218339D8D00A77A36 /* quic.sty */; };
+		9A056A7718339D8D00A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4318339D8D00A77A36 /* SConscript */; };
+		9A056A7818339D8D00A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4918339D8D00A77A36 /* SConscript */; };
+		9A056A7918339D8D00A77A36 /* GenericLogger.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A4B18339D8D00A77A36 /* GenericLogger.cc */; };
+		9A056A7A18339D8D00A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056A4C18339D8D00A77A36 /* SConscript */; };
+		9A056A7B18339D8D00A77A36 /* ServicesLoggerImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A4D18339D8D00A77A36 /* ServicesLoggerImpl.cc */; };
+		9A056A7C18339D8D00A77A36 /* GenericLoggerAdapter.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A5718339D8D00A77A36 /* GenericLoggerAdapter.mm */; };
+		9A056A7D18339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A5818339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.mm */; };
+		9A056A7E18339D8D00A77A36 /* QSCGenericLoggerUtil.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A5918339D8D00A77A36 /* QSCGenericLoggerUtil.mm */; };
+		9A056ACD1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A8F1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.mm */; };
+		9A056ACE1833A0AF00A77A36 /* AJNBus.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A911833A0AF00A77A36 /* AJNBus.m */; };
+		9A056ACF1833A0AF00A77A36 /* AJNBusAttachment.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A931833A0AF00A77A36 /* AJNBusAttachment.mm */; };
+		9A056AD01833A0AF00A77A36 /* AJNBusListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A981833A0AF00A77A36 /* AJNBusListenerImpl.mm */; };
+		9A056AD11833A0AF00A77A36 /* AJNBusObject.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A9A1833A0AF00A77A36 /* AJNBusObject.mm */; };
+		9A056AD21833A0AF00A77A36 /* AJNBusObjectImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A9C1833A0AF00A77A36 /* AJNBusObjectImpl.mm */; };
+		9A056AD31833A0AF00A77A36 /* AJNClientController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056A9E1833A0AF00A77A36 /* AJNClientController.m */; };
+		9A056AD41833A0AF00A77A36 /* AJNInterfaceDescription.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AA11833A0AF00A77A36 /* AJNInterfaceDescription.mm */; };
+		9A056AD51833A0AF00A77A36 /* AJNInterfaceMember.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AA31833A0AF00A77A36 /* AJNInterfaceMember.mm */; };
+		9A056AD61833A0AF00A77A36 /* AJNInterfaceProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AA51833A0AF00A77A36 /* AJNInterfaceProperty.mm */; };
+		9A056AD71833A0AF00A77A36 /* AJNKeyStoreListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AA81833A0AF00A77A36 /* AJNKeyStoreListenerImpl.mm */; };
+		9A056AD81833A0AF00A77A36 /* AJNMessage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AAA1833A0AF00A77A36 /* AJNMessage.mm */; };
+		9A056AD91833A0AF00A77A36 /* AJNMessageArgument.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AAC1833A0AF00A77A36 /* AJNMessageArgument.mm */; };
+		9A056ADA1833A0AF00A77A36 /* AJNMessageHeaderFields.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AAE1833A0AF00A77A36 /* AJNMessageHeaderFields.mm */; };
+		9A056ADB1833A0AF00A77A36 /* AJNObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AB01833A0AF00A77A36 /* AJNObject.m */; };
+		9A056ADC1833A0AF00A77A36 /* AJNPasswordManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AB21833A0AF00A77A36 /* AJNPasswordManager.mm */; };
+		9A056ADD1833A0AF00A77A36 /* AJNProxyBusObject.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AB41833A0AF00A77A36 /* AJNProxyBusObject.mm */; };
+		9A056ADE1833A0AF00A77A36 /* AJNSecurityCredentials.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AB61833A0AF00A77A36 /* AJNSecurityCredentials.mm */; };
+		9A056ADF1833A0AF00A77A36 /* AJNServiceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AB81833A0AF00A77A36 /* AJNServiceController.m */; };
+		9A056AE01833A0AF00A77A36 /* AJNSessionListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056ABB1833A0AF00A77A36 /* AJNSessionListenerImpl.mm */; };
+		9A056AE11833A0AF00A77A36 /* AJNSessionOptions.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056ABD1833A0AF00A77A36 /* AJNSessionOptions.mm */; };
+		9A056AE21833A0AF00A77A36 /* AJNSessionPortListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AC01833A0AF00A77A36 /* AJNSessionPortListenerImpl.mm */; };
+		9A056AE31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AC31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm */; };
+		9A056AE41833A0AF00A77A36 /* AJNStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AC51833A0AF00A77A36 /* AJNStatus.m */; };
+		9A056AE51833A0AF00A77A36 /* AJNTransportMask.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056AC71833A0AF00A77A36 /* AJNTransportMask.m */; };
+		9A056AE61833A0AF00A77A36 /* AJNVersion.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056ACA1833A0AF00A77A36 /* AJNVersion.mm */; };
+		9A056AE71833A0AF00A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056ACC1833A0AF00A77A36 /* SConscript */; };
+		9A056B2F1833A28900A77A36 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B0A1833A28900A77A36 /* .gitignore */; };
+		9A056B301833A28900A77A36 /* AnnounceHandlerImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B0B1833A28900A77A36 /* AnnounceHandlerImpl.cc */; };
+		9A056B311833A28900A77A36 /* AsyncSessionJoiner.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B0D1833A28900A77A36 /* AsyncSessionJoiner.cc */; };
+		9A056B321833A28900A77A36 /* CommonBusListener.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B0F1833A28900A77A36 /* CommonBusListener.cc */; };
+		9A056B331833A28900A77A36 /* CommonSampleUtil.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B111833A28900A77A36 /* CommonSampleUtil.cc */; };
+		9A056B341833A28900A77A36 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B131833A28900A77A36 /* config.xml */; };
+		9A056B351833A28900A77A36 /* IniParser.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B141833A28900A77A36 /* IniParser.cc */; };
+		9A056B361833A28900A77A36 /* PropertyStoreImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B161833A28900A77A36 /* PropertyStoreImpl.cc */; };
+		9A056B371833A28900A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B181833A28900A77A36 /* SConscript */; };
+		9A056B381833A28900A77A36 /* SessionListenerImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B191833A28900A77A36 /* SessionListenerImpl.cc */; };
+		9A056B391833A28900A77A36 /* SrpKeyXListener.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B1B1833A28900A77A36 /* SrpKeyXListener.cc */; };
+		9A056B3A1833A28900A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B1D1833A28900A77A36 /* SConscript */; };
+		9A056B551833B40000A77A36 /* docset-installed.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B3C1833B40000A77A36 /* docset-installed.txt */; };
+		9A056B561833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */; };
+		9A056B571833B40000A77A36 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B401833B40000A77A36 /* AppDelegate.m */; };
+		9A056B581833B40000A77A36 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B411833B40000A77A36 /* Default-568h@2x.png */; };
+		9A056B591833B40000A77A36 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B421833B40000A77A36 /* Default.png */; };
+		9A056B5A1833B40000A77A36 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B431833B40000A77A36 /* Default@2x.png */; };
+		9A056B5B1833B40000A77A36 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B441833B40000A77A36 /* InfoPlist.strings */; };
+		9A056B5C1833B40000A77A36 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */; };
+		9A056B5D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */; };
+		9A056B5E1833B40000A77A36 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B4A1833B40000A77A36 /* main.m */; };
+		9A056B5F1833B40000A77A36 /* NotificationService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */; };
+		9A056B601833B40000A77A36 /* team1.developerprofile in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B4D1833B40000A77A36 /* team1.developerprofile */; };
+		9A056B611833B40000A77A36 /* PickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B521833B40000A77A36 /* PickerViewController.m */; };
+		9A056B621833B40000A77A36 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B541833B40000A77A36 /* ViewController.m */; };
+		9A056B701833B44100A77A36 /* QASAnnouncementListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */; };
+		9A056B711833B44100A77A36 /* QASProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B671833B44100A77A36 /* QASProperty.mm */; };
+		9A056B721833B44100A77A36 /* QASPropertyStoreImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -127,7 +179,6 @@
 		1918E02A17AE7C2D0082AB83 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		1918E02E17AE7C2D0082AB83 /* NotificationService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "NotificationService-Info.plist"; sourceTree = "<group>"; };
 		1918E03017AE7C2D0082AB83 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		1918E03217AE7C2D0082AB83 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		1918E03417AE7C2D0082AB83 /* NotificationService-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NotificationService-Prefix.pch"; sourceTree = "<group>"; };
 		1918E03817AE7C2D0082AB83 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		1918E03A17AE7C2D0082AB83 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
@@ -135,188 +186,254 @@
 		1918E04217AE7C2D0082AB83 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
 		1918E04C17AE84B60082AB83 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		1918E04E17AE84C40082AB83 /* libstdc++.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.dylib"; path = "usr/lib/libstdc++.dylib"; sourceTree = SDKROOT; };
-		1918E05117AE89D10082AB83 /* AJNAuthenticationListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNAuthenticationListener.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListener.h; sourceTree = "<group>"; };
-		1918E05217AE89D10082AB83 /* AJNAuthenticationListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNAuthenticationListenerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListenerImpl.h; sourceTree = "<group>"; };
-		1918E05317AE89D10082AB83 /* AJNAuthenticationListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNAuthenticationListenerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListenerImpl.mm; sourceTree = "<group>"; };
-		1918E05417AE89D10082AB83 /* AJNBus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBus.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBus.h; sourceTree = "<group>"; };
-		1918E05517AE89D10082AB83 /* AJNBus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNBus.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBus.m; sourceTree = "<group>"; };
-		1918E05617AE89D10082AB83 /* AJNBusAttachment.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusAttachment.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusAttachment.h; sourceTree = "<group>"; };
-		1918E05717AE89D10082AB83 /* AJNBusAttachment.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusAttachment.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusAttachment.mm; sourceTree = "<group>"; };
-		1918E05817AE89D10082AB83 /* AJNBusController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusController.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusController.h; sourceTree = "<group>"; };
-		1918E05917AE89D10082AB83 /* AJNBusInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusInterface.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusInterface.h; sourceTree = "<group>"; };
-		1918E05A17AE89D10082AB83 /* AJNBusListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusListener.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListener.h; sourceTree = "<group>"; };
-		1918E05B17AE89D10082AB83 /* AJNBusListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusListenerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListenerImpl.h; sourceTree = "<group>"; };
-		1918E05C17AE89D10082AB83 /* AJNBusListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusListenerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListenerImpl.mm; sourceTree = "<group>"; };
-		1918E05D17AE89D10082AB83 /* AJNBusObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusObject.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObject.h; sourceTree = "<group>"; };
-		1918E05E17AE89D10082AB83 /* AJNBusObject.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusObject.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObject.mm; sourceTree = "<group>"; };
-		1918E05F17AE89D10082AB83 /* AJNBusObjectImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusObjectImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObjectImpl.h; sourceTree = "<group>"; };
-		1918E06017AE89D10082AB83 /* AJNBusObjectImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusObjectImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObjectImpl.mm; sourceTree = "<group>"; };
-		1918E06117AE89D10082AB83 /* AJNClientController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNClientController.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNClientController.h; sourceTree = "<group>"; };
-		1918E06217AE89D10082AB83 /* AJNClientController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNClientController.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNClientController.m; sourceTree = "<group>"; };
-		1918E06317AE89D10082AB83 /* AJNHandle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNHandle.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNHandle.h; sourceTree = "<group>"; };
-		1918E06417AE89D10082AB83 /* AJNInterfaceDescription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceDescription.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceDescription.h; sourceTree = "<group>"; };
-		1918E06517AE89D10082AB83 /* AJNInterfaceDescription.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceDescription.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceDescription.mm; sourceTree = "<group>"; };
-		1918E06617AE89D10082AB83 /* AJNInterfaceMember.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceMember.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceMember.h; sourceTree = "<group>"; };
-		1918E06717AE89D10082AB83 /* AJNInterfaceMember.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceMember.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceMember.mm; sourceTree = "<group>"; };
-		1918E06817AE89D10082AB83 /* AJNInterfaceProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceProperty.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceProperty.h; sourceTree = "<group>"; };
-		1918E06917AE89D10082AB83 /* AJNInterfaceProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceProperty.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceProperty.mm; sourceTree = "<group>"; };
-		1918E06A17AE89D10082AB83 /* AJNKeyStoreListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNKeyStoreListener.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListener.h; sourceTree = "<group>"; };
-		1918E06B17AE89D10082AB83 /* AJNKeyStoreListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNKeyStoreListenerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListenerImpl.h; sourceTree = "<group>"; };
-		1918E06C17AE89D10082AB83 /* AJNKeyStoreListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNKeyStoreListenerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListenerImpl.mm; sourceTree = "<group>"; };
-		1918E06D17AE89D10082AB83 /* AJNMessage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessage.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessage.h; sourceTree = "<group>"; };
-		1918E06E17AE89D10082AB83 /* AJNMessage.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessage.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessage.mm; sourceTree = "<group>"; };
-		1918E06F17AE89D10082AB83 /* AJNMessageArgument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessageArgument.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageArgument.h; sourceTree = "<group>"; };
-		1918E07017AE89D10082AB83 /* AJNMessageArgument.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessageArgument.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageArgument.mm; sourceTree = "<group>"; };
-		1918E07117AE89D10082AB83 /* AJNMessageHeaderFields.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessageHeaderFields.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageHeaderFields.h; sourceTree = "<group>"; };
-		1918E07217AE89D10082AB83 /* AJNMessageHeaderFields.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessageHeaderFields.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageHeaderFields.mm; sourceTree = "<group>"; };
-		1918E07317AE89D10082AB83 /* AJNObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNObject.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNObject.h; sourceTree = "<group>"; };
-		1918E07417AE89D10082AB83 /* AJNObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNObject.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNObject.m; sourceTree = "<group>"; };
-		1918E07517AE89D10082AB83 /* AJNProxyBusObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNProxyBusObject.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNProxyBusObject.h; sourceTree = "<group>"; };
-		1918E07617AE89D10082AB83 /* AJNProxyBusObject.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNProxyBusObject.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNProxyBusObject.mm; sourceTree = "<group>"; };
-		1918E07717AE89D10082AB83 /* AJNSecurityCredentials.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSecurityCredentials.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSecurityCredentials.h; sourceTree = "<group>"; };
-		1918E07817AE89D10082AB83 /* AJNSecurityCredentials.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSecurityCredentials.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSecurityCredentials.mm; sourceTree = "<group>"; };
-		1918E07917AE89D10082AB83 /* AJNServiceController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNServiceController.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNServiceController.h; sourceTree = "<group>"; };
-		1918E07A17AE89D10082AB83 /* AJNServiceController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNServiceController.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNServiceController.m; sourceTree = "<group>"; };
-		1918E07B17AE89D10082AB83 /* AJNSessionListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionListener.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListener.h; sourceTree = "<group>"; };
-		1918E07C17AE89D10082AB83 /* AJNSessionListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionListenerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListenerImpl.h; sourceTree = "<group>"; };
-		1918E07D17AE89D10082AB83 /* AJNSessionListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionListenerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListenerImpl.mm; sourceTree = "<group>"; };
-		1918E07E17AE89D10082AB83 /* AJNSessionOptions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionOptions.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionOptions.h; sourceTree = "<group>"; };
-		1918E07F17AE89D10082AB83 /* AJNSessionOptions.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionOptions.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionOptions.mm; sourceTree = "<group>"; };
-		1918E08017AE89D10082AB83 /* AJNSessionPortListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionPortListener.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListener.h; sourceTree = "<group>"; };
-		1918E08117AE89D10082AB83 /* AJNSessionPortListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionPortListenerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListenerImpl.h; sourceTree = "<group>"; };
-		1918E08217AE89D10082AB83 /* AJNSessionPortListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionPortListenerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListenerImpl.mm; sourceTree = "<group>"; };
-		1918E08317AE89D10082AB83 /* AJNSignalHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSignalHandler.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandler.h; sourceTree = "<group>"; };
-		1918E08417AE89D10082AB83 /* AJNSignalHandlerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSignalHandlerImpl.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandlerImpl.h; sourceTree = "<group>"; };
-		1918E08517AE89D10082AB83 /* AJNSignalHandlerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSignalHandlerImpl.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandlerImpl.mm; sourceTree = "<group>"; };
-		1918E08617AE89D10082AB83 /* AJNStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNStatus.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNStatus.h; sourceTree = "<group>"; };
-		1918E08717AE89D10082AB83 /* AJNStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNStatus.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNStatus.m; sourceTree = "<group>"; };
-		1918E08817AE89D10082AB83 /* AJNTransportMask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNTransportMask.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNTransportMask.h; sourceTree = "<group>"; };
-		1918E08917AE89D10082AB83 /* AJNTransportMask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNTransportMask.m; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNTransportMask.m; sourceTree = "<group>"; };
-		1918E08A17AE89D10082AB83 /* AJNType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNType.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNType.h; sourceTree = "<group>"; };
-		1918E08B17AE89D10082AB83 /* AJNVersion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNVersion.h; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNVersion.h; sourceTree = "<group>"; };
-		1918E08C17AE89D10082AB83 /* AJNVersion.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNVersion.mm; path = ../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNVersion.mm; sourceTree = "<group>"; };
 		1918E0A617AE8BFB0082AB83 /* libstdc++.6.0.9.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.6.0.9.dylib"; path = "usr/lib/libstdc++.6.0.9.dylib"; sourceTree = SDKROOT; };
 		1918E0A717AE8BFB0082AB83 /* libstdc++.6.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.6.dylib"; path = "usr/lib/libstdc++.6.dylib"; sourceTree = SDKROOT; };
-		1918E0B317AE91820082AB83 /* AboutClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutClient.h; sourceTree = "<group>"; };
-		1918E0B417AE91820082AB83 /* AboutIconClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutIconClient.h; sourceTree = "<group>"; };
-		1918E0B517AE91820082AB83 /* AboutIconService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutIconService.h; sourceTree = "<group>"; };
-		1918E0B617AE91820082AB83 /* AboutService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutService.h; sourceTree = "<group>"; };
-		1918E0B717AE91820082AB83 /* AboutServiceApi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutServiceApi.h; sourceTree = "<group>"; };
-		1918E0B817AE91820082AB83 /* AnnounceHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnounceHandler.h; sourceTree = "<group>"; };
-		1918E0B917AE91820082AB83 /* AnnouncementRegistrar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnouncementRegistrar.h; sourceTree = "<group>"; };
-		1918E0BA17AE91820082AB83 /* PropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PropertyStore.h; sourceTree = "<group>"; };
-		1918E0BC17AE91820082AB83 /* AboutClient.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutClient.cc; sourceTree = "<group>"; };
-		1918E0BD17AE91820082AB83 /* AboutIconClient.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutIconClient.cc; sourceTree = "<group>"; };
-		1918E0BE17AE91820082AB83 /* AboutIconService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutIconService.cc; sourceTree = "<group>"; };
-		1918E0BF17AE91820082AB83 /* AboutService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutService.cc; sourceTree = "<group>"; };
-		1918E0C017AE91820082AB83 /* AboutServiceApi.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutServiceApi.cc; sourceTree = "<group>"; };
-		1918E0C117AE91820082AB83 /* AnnounceHandler.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AnnounceHandler.cc; sourceTree = "<group>"; };
-		1918E0C217AE91820082AB83 /* AnnouncementRegistrar.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AnnouncementRegistrar.cc; sourceTree = "<group>"; };
-		1918E0D017AE91BE0082AB83 /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
-		1918E0D117AE91BE0082AB83 /* NotificationEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationEnums.h; sourceTree = "<group>"; };
-		1918E0D217AE91BE0082AB83 /* NotificationReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationReceiver.h; sourceTree = "<group>"; };
-		1918E0D317AE91BE0082AB83 /* NotificationSender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationSender.h; sourceTree = "<group>"; };
-		1918E0D417AE91BE0082AB83 /* NotificationService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationService.h; sourceTree = "<group>"; };
-		1918E0D517AE91BE0082AB83 /* NotificationText.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationText.h; sourceTree = "<group>"; };
-		1918E0D717AE91BE0082AB83 /* RichAudioUrl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RichAudioUrl.h; sourceTree = "<group>"; };
-		1918E0DB17AE91BE0082AB83 /* Notification.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Notification.cc; sourceTree = "<group>"; };
-		1918E0DC17AE91BE0082AB83 /* NotificationAnnounceListener.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationAnnounceListener.cc; sourceTree = "<group>"; };
-		1918E0DD17AE91BE0082AB83 /* NotificationAnnounceListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationAnnounceListener.h; sourceTree = "<group>"; };
-		1918E0DE17AE91BE0082AB83 /* NotificationConstants.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationConstants.cc; sourceTree = "<group>"; };
-		1918E0DF17AE91BE0082AB83 /* NotificationConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationConstants.h; sourceTree = "<group>"; };
-		1918E0E017AE91BE0082AB83 /* NotificationEnums.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationEnums.cc; sourceTree = "<group>"; };
-		1918E0E117AE91BE0082AB83 /* NotificationReceiver.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationReceiver.cc; sourceTree = "<group>"; };
-		1918E0E217AE91BE0082AB83 /* NotificationSender.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationSender.cc; sourceTree = "<group>"; };
-		1918E0E317AE91BE0082AB83 /* NotificationService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationService.cc; sourceTree = "<group>"; };
-		1918E0E417AE91BE0082AB83 /* NotificationText.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationText.cc; sourceTree = "<group>"; };
-		1918E0E517AE91BE0082AB83 /* NotificationTransport.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransport.cc; sourceTree = "<group>"; };
-		1918E0E617AE91BE0082AB83 /* NotificationTransport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransport.h; sourceTree = "<group>"; };
-		1918E0E717AE91BE0082AB83 /* NotificationTransportConsumer.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportConsumer.cc; sourceTree = "<group>"; };
-		1918E0E817AE91BE0082AB83 /* NotificationTransportConsumer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportConsumer.h; sourceTree = "<group>"; };
-		1918E0E917AE91BE0082AB83 /* NotificationTransportProducer.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportProducer.cc; sourceTree = "<group>"; };
-		1918E0EA17AE91BE0082AB83 /* NotificationTransportProducer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportProducer.h; sourceTree = "<group>"; };
-		1918E0EB17AE91BE0082AB83 /* NotificationTransportSuperAgent.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportSuperAgent.cc; sourceTree = "<group>"; };
-		1918E0EC17AE91BE0082AB83 /* NotificationTransportSuperAgent.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportSuperAgent.h; sourceTree = "<group>"; };
-		1918E0EE17AE91BE0082AB83 /* PayloadAdapter.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PayloadAdapter.cc; sourceTree = "<group>"; };
-		1918E0EF17AE91BE0082AB83 /* PayloadAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PayloadAdapter.h; sourceTree = "<group>"; };
-		1918E0F017AE91BE0082AB83 /* RichAudioUrl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = RichAudioUrl.cc; sourceTree = "<group>"; };
-		1918E0F217AE91BE0082AB83 /* Transport.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Transport.cc; sourceTree = "<group>"; };
-		1918E0F317AE91BE0082AB83 /* Transport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transport.h; sourceTree = "<group>"; };
-		1918E11317AF83DF0082AB83 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = ../../../../../git/services/notification/ios/samples/sampleApp/AppDelegate.m; sourceTree = "<group>"; };
-		1918E11417AF83DF0082AB83 /* PickerViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = PickerViewController.m; path = ../../../../../git/services/notification/ios/samples/sampleApp/PickerViewController.m; sourceTree = "<group>"; };
-		1918E11517AF83DF0082AB83 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ViewController.m; path = ../../../../../git/services/notification/ios/samples/sampleApp/ViewController.m; sourceTree = "<group>"; };
-		1918E11917AF84320082AB83 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = ../../../../../git/services/notification/ios/samples/sampleApp/AppDelegate.h; sourceTree = "<group>"; };
-		1918E11A17AF84320082AB83 /* MainStoryboard_iPhone.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = MainStoryboard_iPhone.storyboard; path = ../../../../../git/services/notification/ios/samples/sampleApp/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
-		1918E11B17AF84320082AB83 /* PickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PickerViewController.h; path = ../../../../../git/services/notification/ios/samples/sampleApp/PickerViewController.h; sourceTree = "<group>"; };
-		1918E11C17AF84320082AB83 /* ViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ViewController.h; path = ../../../../../git/services/notification/ios/samples/sampleApp/ViewController.h; sourceTree = "<group>"; };
-		1918E12917AF89710082AB83 /* NotificationReceiverAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = NotificationReceiverAdapter.mm; path = ../../../../../git/services/notification/ios/src/NotificationReceiverAdapter.mm; sourceTree = "<group>"; };
-		1918E12A17AF89710082AB83 /* QNSNotification.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotification.mm; path = ../../../../../git/services/notification/ios/src/QNSNotification.mm; sourceTree = "<group>"; };
-		1918E12B17AF89710082AB83 /* QNSNotificationSender.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotificationSender.mm; path = ../../../../../git/services/notification/ios/src/QNSNotificationSender.mm; sourceTree = "<group>"; };
-		1918E12C17AF89710082AB83 /* QNSNotificationService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotificationService.mm; path = ../../../../../git/services/notification/ios/src/QNSNotificationService.mm; sourceTree = "<group>"; };
-		1918E12D17AF89710082AB83 /* QNSNotificationText.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotificationText.mm; path = ../../../../../git/services/notification/ios/src/QNSNotificationText.mm; sourceTree = "<group>"; };
-		1918E12E17AF89710082AB83 /* QNSRichAudioUrl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSRichAudioUrl.mm; path = ../../../../../git/services/notification/ios/src/QNSRichAudioUrl.mm; sourceTree = "<group>"; };
-		1918E13517AF89860082AB83 /* QNSNotificationReceiverImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationReceiverImpl.h; path = ../../../../../git/services/notification/ios/samples/common/QNSNotificationReceiverImpl.h; sourceTree = "<group>"; };
-		1918E13617AF89860082AB83 /* QNSNotificationReceiverImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotificationReceiverImpl.mm; path = ../../../../../git/services/notification/ios/samples/common/QNSNotificationReceiverImpl.mm; sourceTree = "<group>"; };
-		1918E13E17AF899D0082AB83 /* NotificationReceiverAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = NotificationReceiverAdapter.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/NotificationReceiverAdapter.h; sourceTree = "<group>"; };
-		1918E13F17AF899D0082AB83 /* QNSNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotification.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotification.h; sourceTree = "<group>"; };
-		1918E14017AF899D0082AB83 /* QNSNotificationEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationEnums.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotificationEnums.h; sourceTree = "<group>"; };
-		1918E14117AF899D0082AB83 /* QNSNotificationReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationReceiver.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotificationReceiver.h; sourceTree = "<group>"; };
-		1918E14217AF899D0082AB83 /* QNSNotificationSender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationSender.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotificationSender.h; sourceTree = "<group>"; };
-		1918E14317AF899D0082AB83 /* QNSNotificationService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationService.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotificationService.h; sourceTree = "<group>"; };
-		1918E14417AF899D0082AB83 /* QNSNotificationText.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSNotificationText.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSNotificationText.h; sourceTree = "<group>"; };
-		1918E14517AF899D0082AB83 /* QNSPropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSPropertyStore.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSPropertyStore.h; sourceTree = "<group>"; };
-		1918E14617AF899D0082AB83 /* QNSRichAudioUrl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSRichAudioUrl.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSRichAudioUrl.h; sourceTree = "<group>"; };
-		1918E15317B0ED930082AB83 /* NotificationReceiverTestImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = NotificationReceiverTestImpl.cc; path = ../../../../../git/services/notification/cpp/samples/common/NotificationReceiverTestImpl.cc; sourceTree = "<group>"; };
-		1918E15417B0ED930082AB83 /* NotificationReceiverTestImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = NotificationReceiverTestImpl.h; path = ../../../../../git/services/notification/cpp/samples/common/NotificationReceiverTestImpl.h; sourceTree = "<group>"; };
-		1918E16717B105DC0082AB83 /* QNSConvertUtil.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSConvertUtil.mm; path = ../../../../../git/services/notification/ios/src/QNSConvertUtil.mm; sourceTree = "<group>"; };
-		1918E16917B106120082AB83 /* QNSConvertUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSConvertUtil.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSConvertUtil.h; sourceTree = "<group>"; };
-		1918E17017B8F9A40082AB83 /* QNSNotificationEnums.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSNotificationEnums.mm; path = ../../../../../git/services/notification/ios/src/QNSNotificationEnums.mm; sourceTree = "<group>"; };
-		192B9F2117D4C5FF00ED5BDC /* QNSPasswordManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QNSPasswordManager.mm; path = ../../../../../git/services/notification/ios/src/QNSPasswordManager.mm; sourceTree = "<group>"; };
-		192B9F2317D4C61A00ED5BDC /* QNSPasswordManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QNSPasswordManager.h; path = ../../../../../git/services/notification/ios/inc/alljoyn/notification/QNSPasswordManager.h; sourceTree = "<group>"; };
-		194C645B1826B2B00043D164 /* QAPCommonBusListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QAPCommonBusListener.h; path = ../../../../../git/applications/sample_apps/ios/samples_common/QAPCommonBusListener.h; sourceTree = "<group>"; };
-		194C645C1826B2B00043D164 /* QAPCommonBusListener.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QAPCommonBusListener.mm; path = ../../../../../git/applications/sample_apps/ios/samples_common/QAPCommonBusListener.mm; sourceTree = "<group>"; };
-		194C646E1828FD060043D164 /* GenericLogger.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = GenericLogger.cc; path = ../../../../../git/services/services_common/cpp/src/GenericLogger.cc; sourceTree = "<group>"; };
-		194C646F1828FD060043D164 /* ServicesLoggerImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ServicesLoggerImpl.cc; path = ../../../../../git/services/services_common/cpp/src/ServicesLoggerImpl.cc; sourceTree = "<group>"; };
-		194C64721828FD580043D164 /* GenericLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GenericLogger.h; path = ../../../../../git/services/services_common/cpp/inc/alljoyn/services_common/GenericLogger.h; sourceTree = "<group>"; };
-		194C64731828FD580043D164 /* ServicesLoggerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ServicesLoggerImpl.h; path = ../../../../../git/services/services_common/cpp/inc/alljoyn/services_common/ServicesLoggerImpl.h; sourceTree = "<group>"; };
 		1958161917C2670E00DC6AB4 /* libc++.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libc++.1.dylib"; path = "usr/lib/libc++.1.dylib"; sourceTree = SDKROOT; };
 		1958161A17C2670E00DC6AB4 /* libc++.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libc++.dylib"; path = "usr/lib/libc++.dylib"; sourceTree = SDKROOT; };
 		1958161B17C2670E00DC6AB4 /* libc++abi.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libc++abi.dylib"; path = "usr/lib/libc++abi.dylib"; sourceTree = SDKROOT; };
-		197E663F1826805D0045B408 /* QASAnnouncementListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAnnouncementListenerImpl.h; path = ../../../../../git/services/about/ios/samples/QASAnnouncementListenerImpl.h; sourceTree = "<group>"; };
-		197E66401826805D0045B408 /* QASAnnouncementListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAnnouncementListenerImpl.mm; path = ../../../../../git/services/about/ios/samples/QASAnnouncementListenerImpl.mm; sourceTree = "<group>"; };
-		197E66411826805D0045B408 /* QASProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASProperty.h; path = ../../../../../git/services/about/ios/samples/QASProperty.h; sourceTree = "<group>"; };
-		197E66421826805D0045B408 /* QASProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASProperty.mm; path = ../../../../../git/services/about/ios/samples/QASProperty.mm; sourceTree = "<group>"; };
-		197E66431826805D0045B408 /* QASPropertyStoreImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASPropertyStoreImpl.h; path = ../../../../../git/services/about/ios/samples/QASPropertyStoreImpl.h; sourceTree = "<group>"; };
-		197E66441826805D0045B408 /* QASPropertyStoreImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASPropertyStoreImpl.mm; path = ../../../../../git/services/about/ios/samples/QASPropertyStoreImpl.mm; sourceTree = "<group>"; };
-		197E665218268B750045B408 /* AnnounceHandlerAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AnnounceHandlerAdapter.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/AnnounceHandlerAdapter.h; sourceTree = "<group>"; };
-		197E665318268B750045B408 /* PropertyStoreAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PropertyStoreAdapter.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/PropertyStoreAdapter.h; sourceTree = "<group>"; };
-		197E665418268B750045B408 /* QASAboutClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAboutClient.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAboutClient.h; sourceTree = "<group>"; };
-		197E665518268B750045B408 /* QASAboutDataParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAboutDataParser.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAboutDataParser.h; sourceTree = "<group>"; };
-		197E665618268B750045B408 /* QASAboutIconService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAboutIconService.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAboutIconService.h; sourceTree = "<group>"; };
-		197E665718268B750045B408 /* QASAboutService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAboutService.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAboutService.h; sourceTree = "<group>"; };
-		197E665818268B750045B408 /* QASAboutServiceApi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAboutServiceApi.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAboutServiceApi.h; sourceTree = "<group>"; };
-		197E665A18268B750045B408 /* QASAnnouncement.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAnnouncement.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAnnouncement.h; sourceTree = "<group>"; };
-		197E665B18268B750045B408 /* QASAnnouncementListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAnnouncementListener.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAnnouncementListener.h; sourceTree = "<group>"; };
-		197E665C18268B750045B408 /* QASAnnouncementReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASAnnouncementReceiver.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASAnnouncementReceiver.h; sourceTree = "<group>"; };
-		197E665D18268B750045B408 /* QASPropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QASPropertyStore.h; path = ../../../../../git/services/about/ios/inc/alljoyn/about/QASPropertyStore.h; sourceTree = "<group>"; };
-		197E665E18268B980045B408 /* AnnounceHandlerAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AnnounceHandlerAdapter.mm; path = ../../../../../git/services/about/ios/src/AnnounceHandlerAdapter.mm; sourceTree = "<group>"; };
-		197E665F18268B980045B408 /* PropertyStoreAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = PropertyStoreAdapter.mm; path = ../../../../../git/services/about/ios/src/PropertyStoreAdapter.mm; sourceTree = "<group>"; };
-		197E666018268B980045B408 /* QASAboutClient.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAboutClient.mm; path = ../../../../../git/services/about/ios/src/QASAboutClient.mm; sourceTree = "<group>"; };
-		197E666118268B980045B408 /* QASAboutDataParser.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAboutDataParser.mm; path = ../../../../../git/services/about/ios/src/QASAboutDataParser.mm; sourceTree = "<group>"; };
-		197E666218268B980045B408 /* QASAboutIconService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAboutIconService.mm; path = ../../../../../git/services/about/ios/src/QASAboutIconService.mm; sourceTree = "<group>"; };
-		197E666318268B980045B408 /* QASAboutService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAboutService.mm; path = ../../../../../git/services/about/ios/src/QASAboutService.mm; sourceTree = "<group>"; };
-		197E666418268B980045B408 /* QASAboutServiceApi.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAboutServiceApi.mm; path = ../../../../../git/services/about/ios/src/QASAboutServiceApi.mm; sourceTree = "<group>"; };
-		197E666618268B980045B408 /* QASAnnouncement.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAnnouncement.mm; path = ../../../../../git/services/about/ios/src/QASAnnouncement.mm; sourceTree = "<group>"; };
-		197E666718268B980045B408 /* QASAnnouncementReceiver.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QASAnnouncementReceiver.mm; path = ../../../../../git/services/about/ios/src/QASAnnouncementReceiver.mm; sourceTree = "<group>"; };
-		19F666BF183375A200F90AE9 /* QAPCommonAJNMsgArgArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QAPCommonAJNMsgArgArray.h; sourceTree = "<group>"; };
-		19F666C0183375A200F90AE9 /* QAPCommonAJNMsgArgArray.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QAPCommonAJNMsgArgArray.mm; sourceTree = "<group>"; };
-		19F666C2183375DE00F90AE9 /* GenericLoggerAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GenericLoggerAdapter.h; sourceTree = "<group>"; };
-		19F666C3183375DE00F90AE9 /* QSCGenericLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLogger.h; sourceTree = "<group>"; };
-		19F666C4183375DE00F90AE9 /* QSCGenericLoggerDefaultImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLoggerDefaultImpl.h; sourceTree = "<group>"; };
-		19F666C5183375DE00F90AE9 /* QSCGenericLoggerUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLoggerUtil.h; sourceTree = "<group>"; };
-		19F666C6183375F600F90AE9 /* GenericLoggerAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = GenericLoggerAdapter.mm; sourceTree = "<group>"; };
-		19F666C7183375F600F90AE9 /* QSCGenericLoggerDefaultImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QSCGenericLoggerDefaultImpl.mm; sourceTree = "<group>"; };
-		19F666C8183375F600F90AE9 /* QSCGenericLoggerUtil.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QSCGenericLoggerUtil.mm; sourceTree = "<group>"; };
+		9A0566E118339CCE00A77A36 /* QAPCommonAJNMsgArgArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QAPCommonAJNMsgArgArray.h; path = ../../../../../applications/sample_apps/ios/samples_common/QAPCommonAJNMsgArgArray.h; sourceTree = "<group>"; };
+		9A0566E218339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QAPCommonAJNMsgArgArray.mm; path = ../../../../../applications/sample_apps/ios/samples_common/QAPCommonAJNMsgArgArray.mm; sourceTree = "<group>"; };
+		9A0566E318339CCE00A77A36 /* QAPCommonBusListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QAPCommonBusListener.h; path = ../../../../../applications/sample_apps/ios/samples_common/QAPCommonBusListener.h; sourceTree = "<group>"; };
+		9A0566E418339CCE00A77A36 /* QAPCommonBusListener.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QAPCommonBusListener.mm; path = ../../../../../applications/sample_apps/ios/samples_common/QAPCommonBusListener.mm; sourceTree = "<group>"; };
+		9A0566EB18339D1200A77A36 /* doxygen.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = doxygen.css; sourceTree = "<group>"; };
+		9A0566EC18339D1200A77A36 /* Doxygen_html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Doxygen_html; sourceTree = "<group>"; };
+		9A0566ED18339D1200A77A36 /* footer.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = footer.html; sourceTree = "<group>"; };
+		9A0566EE18339D1200A77A36 /* header.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = header.html; sourceTree = "<group>"; };
+		9A0566EF18339D1200A77A36 /* quic.sty */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = quic.sty; sourceTree = "<group>"; };
+		9A0566F018339D1200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A0566F418339D1200A77A36 /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
+		9A0566F518339D1200A77A36 /* NotificationEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationEnums.h; sourceTree = "<group>"; };
+		9A0566F618339D1200A77A36 /* NotificationReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationReceiver.h; sourceTree = "<group>"; };
+		9A0566F718339D1200A77A36 /* NotificationSender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationSender.h; sourceTree = "<group>"; };
+		9A0566F818339D1200A77A36 /* NotificationService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationService.h; sourceTree = "<group>"; };
+		9A0566F918339D1200A77A36 /* NotificationText.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationText.h; sourceTree = "<group>"; };
+		9A0566FA18339D1200A77A36 /* RichAudioUrl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RichAudioUrl.h; sourceTree = "<group>"; };
+		9A0566FB18339D1200A77A36 /* NOTICE.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = NOTICE.txt; sourceTree = "<group>"; };
+		9A05671818339D1200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A05671A18339D1200A77A36 /* .gitignore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		9A05671B18339D1200A77A36 /* Notification.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Notification.cc; sourceTree = "<group>"; };
+		9A05671C18339D1200A77A36 /* NotificationAnnounceListener.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationAnnounceListener.cc; sourceTree = "<group>"; };
+		9A05671D18339D1200A77A36 /* NotificationAnnounceListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationAnnounceListener.h; sourceTree = "<group>"; };
+		9A05671E18339D1200A77A36 /* NotificationConstants.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationConstants.cc; sourceTree = "<group>"; };
+		9A05671F18339D1200A77A36 /* NotificationConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationConstants.h; sourceTree = "<group>"; };
+		9A05672018339D1200A77A36 /* NotificationEnums.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationEnums.cc; sourceTree = "<group>"; };
+		9A05672118339D1200A77A36 /* NotificationReceiver.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationReceiver.cc; sourceTree = "<group>"; };
+		9A05672218339D1200A77A36 /* NotificationSender.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationSender.cc; sourceTree = "<group>"; };
+		9A05672318339D1200A77A36 /* NotificationService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationService.cc; sourceTree = "<group>"; };
+		9A05672418339D1200A77A36 /* NotificationText.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationText.cc; sourceTree = "<group>"; };
+		9A05672518339D1200A77A36 /* NotificationTransport.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransport.cc; sourceTree = "<group>"; };
+		9A05672618339D1200A77A36 /* NotificationTransport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransport.h; sourceTree = "<group>"; };
+		9A05672718339D1200A77A36 /* NotificationTransportConsumer.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportConsumer.cc; sourceTree = "<group>"; };
+		9A05672818339D1200A77A36 /* NotificationTransportConsumer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportConsumer.h; sourceTree = "<group>"; };
+		9A05672918339D1200A77A36 /* NotificationTransportProducer.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportProducer.cc; sourceTree = "<group>"; };
+		9A05672A18339D1200A77A36 /* NotificationTransportProducer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportProducer.h; sourceTree = "<group>"; };
+		9A05672B18339D1200A77A36 /* NotificationTransportSuperAgent.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = NotificationTransportSuperAgent.cc; sourceTree = "<group>"; };
+		9A05672C18339D1200A77A36 /* NotificationTransportSuperAgent.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationTransportSuperAgent.h; sourceTree = "<group>"; };
+		9A05672D18339D1200A77A36 /* PayloadAdapter.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PayloadAdapter.cc; sourceTree = "<group>"; };
+		9A05672E18339D1200A77A36 /* PayloadAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PayloadAdapter.h; sourceTree = "<group>"; };
+		9A05672F18339D1200A77A36 /* RichAudioUrl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = RichAudioUrl.cc; sourceTree = "<group>"; };
+		9A05673018339D1200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A05673118339D1200A77A36 /* Transport.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Transport.cc; sourceTree = "<group>"; };
+		9A05673218339D1200A77A36 /* Transport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transport.h; sourceTree = "<group>"; };
+		9A05673718339D1200A77A36 /* NotificationReceiverAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationReceiverAdapter.h; sourceTree = "<group>"; };
+		9A05673818339D1200A77A36 /* QNSConvertUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSConvertUtil.h; sourceTree = "<group>"; };
+		9A05673918339D1200A77A36 /* QNSNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotification.h; sourceTree = "<group>"; };
+		9A05673A18339D1200A77A36 /* QNSNotificationEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationEnums.h; sourceTree = "<group>"; };
+		9A05673B18339D1200A77A36 /* QNSNotificationReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationReceiver.h; sourceTree = "<group>"; };
+		9A05673C18339D1200A77A36 /* QNSNotificationSender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationSender.h; sourceTree = "<group>"; };
+		9A05673D18339D1200A77A36 /* QNSNotificationService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationService.h; sourceTree = "<group>"; };
+		9A05673E18339D1200A77A36 /* QNSNotificationText.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationText.h; sourceTree = "<group>"; };
+		9A05673F18339D1200A77A36 /* QNSPasswordManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSPasswordManager.h; sourceTree = "<group>"; };
+		9A05674018339D1200A77A36 /* QNSPropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSPropertyStore.h; sourceTree = "<group>"; };
+		9A05674118339D1200A77A36 /* QNSRichAudioUrl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSRichAudioUrl.h; sourceTree = "<group>"; };
+		9A05674418339D1200A77A36 /* QNSNotificationReceiverImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QNSNotificationReceiverImpl.h; sourceTree = "<group>"; };
+		9A05674518339D1200A77A36 /* QNSNotificationReceiverImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotificationReceiverImpl.mm; sourceTree = "<group>"; };
+		9A05676018339D1200A77A36 /* NotificationReceiverAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = NotificationReceiverAdapter.mm; sourceTree = "<group>"; };
+		9A05676118339D1200A77A36 /* QNSConvertUtil.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSConvertUtil.mm; sourceTree = "<group>"; };
+		9A05676218339D1200A77A36 /* QNSNotification.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotification.mm; sourceTree = "<group>"; };
+		9A05676318339D1200A77A36 /* QNSNotificationEnums.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotificationEnums.mm; sourceTree = "<group>"; };
+		9A05676418339D1200A77A36 /* QNSNotificationSender.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotificationSender.mm; sourceTree = "<group>"; };
+		9A05676518339D1200A77A36 /* QNSNotificationService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotificationService.mm; sourceTree = "<group>"; };
+		9A05676618339D1200A77A36 /* QNSNotificationText.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSNotificationText.mm; sourceTree = "<group>"; };
+		9A05676718339D1200A77A36 /* QNSPasswordManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSPasswordManager.mm; sourceTree = "<group>"; };
+		9A05676818339D1200A77A36 /* QNSRichAudioUrl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QNSRichAudioUrl.mm; sourceTree = "<group>"; };
+		9A0568DC18339D4200A77A36 /* doxygen.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = doxygen.css; sourceTree = "<group>"; };
+		9A0568DD18339D4200A77A36 /* Doxygen_html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Doxygen_html; sourceTree = "<group>"; };
+		9A0568DE18339D4200A77A36 /* footer.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = footer.html; sourceTree = "<group>"; };
+		9A0568DF18339D4200A77A36 /* header.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = header.html; sourceTree = "<group>"; };
+		9A0568E018339D4200A77A36 /* quic.sty */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = quic.sty; sourceTree = "<group>"; };
+		9A0568E118339D4200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A0568E518339D4200A77A36 /* AboutClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutClient.h; sourceTree = "<group>"; };
+		9A0568E618339D4200A77A36 /* AboutIconClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutIconClient.h; sourceTree = "<group>"; };
+		9A0568E718339D4200A77A36 /* AboutIconService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutIconService.h; sourceTree = "<group>"; };
+		9A0568E818339D4200A77A36 /* AboutPropertyStoreImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutPropertyStoreImpl.h; sourceTree = "<group>"; };
+		9A0568E918339D4200A77A36 /* AboutService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutService.h; sourceTree = "<group>"; };
+		9A0568EA18339D4200A77A36 /* AboutServiceApi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutServiceApi.h; sourceTree = "<group>"; };
+		9A0568EB18339D4200A77A36 /* AnnounceHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnounceHandler.h; sourceTree = "<group>"; };
+		9A0568EC18339D4200A77A36 /* AnnouncementRegistrar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnouncementRegistrar.h; sourceTree = "<group>"; };
+		9A0568ED18339D4200A77A36 /* PropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PropertyStore.h; sourceTree = "<group>"; };
+		9A0568EE18339D4200A77A36 /* PropertyStoreProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PropertyStoreProperty.h; sourceTree = "<group>"; };
+		9A0568EF18339D4200A77A36 /* NOTICE.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = NOTICE.txt; sourceTree = "<group>"; };
+		9A0568F018339D4200A77A36 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
+		9A05690318339D4200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A05690518339D4200A77A36 /* AboutClient.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutClient.cc; sourceTree = "<group>"; };
+		9A05690618339D4200A77A36 /* AboutIconClient.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutIconClient.cc; sourceTree = "<group>"; };
+		9A05690718339D4200A77A36 /* AboutIconService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutIconService.cc; sourceTree = "<group>"; };
+		9A05690818339D4200A77A36 /* AboutPropertyStoreImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutPropertyStoreImpl.cc; sourceTree = "<group>"; };
+		9A05690918339D4200A77A36 /* AboutService.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutService.cc; sourceTree = "<group>"; };
+		9A05690A18339D4200A77A36 /* AboutServiceApi.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AboutServiceApi.cc; sourceTree = "<group>"; };
+		9A05690B18339D4200A77A36 /* AnnounceHandler.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AnnounceHandler.cc; sourceTree = "<group>"; };
+		9A05690C18339D4200A77A36 /* AnnouncementRegistrar.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AnnouncementRegistrar.cc; sourceTree = "<group>"; };
+		9A05690D18339D4200A77A36 /* PropertyStoreProperty.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PropertyStoreProperty.cc; sourceTree = "<group>"; };
+		9A05690E18339D4200A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A05691318339D4200A77A36 /* AnnounceHandlerAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnounceHandlerAdapter.h; sourceTree = "<group>"; };
+		9A05691418339D4200A77A36 /* PropertyStoreAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PropertyStoreAdapter.h; sourceTree = "<group>"; };
+		9A05691518339D4200A77A36 /* QASAboutClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAboutClient.h; sourceTree = "<group>"; };
+		9A05691618339D4200A77A36 /* QASAboutDataParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAboutDataParser.h; sourceTree = "<group>"; };
+		9A05691718339D4200A77A36 /* QASAboutIconService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAboutIconService.h; sourceTree = "<group>"; };
+		9A05691818339D4200A77A36 /* QASAboutService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAboutService.h; sourceTree = "<group>"; };
+		9A05691918339D4200A77A36 /* QASAboutServiceApi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAboutServiceApi.h; sourceTree = "<group>"; };
+		9A05691A18339D4200A77A36 /* QASAnnouncement.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAnnouncement.h; sourceTree = "<group>"; };
+		9A05691B18339D4200A77A36 /* QASAnnouncementListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAnnouncementListener.h; sourceTree = "<group>"; };
+		9A05691C18339D4200A77A36 /* QASAnnouncementReceiver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAnnouncementReceiver.h; sourceTree = "<group>"; };
+		9A05691D18339D4200A77A36 /* QASPropertyStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASPropertyStore.h; sourceTree = "<group>"; };
+		9A05692C18339D4200A77A36 /* AnnounceHandlerAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AnnounceHandlerAdapter.mm; sourceTree = "<group>"; };
+		9A05692D18339D4200A77A36 /* PropertyStoreAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = PropertyStoreAdapter.mm; sourceTree = "<group>"; };
+		9A05692E18339D4200A77A36 /* QASAboutClient.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAboutClient.mm; sourceTree = "<group>"; };
+		9A05692F18339D4200A77A36 /* QASAboutDataParser.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAboutDataParser.mm; sourceTree = "<group>"; };
+		9A05693018339D4200A77A36 /* QASAboutIconService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAboutIconService.mm; sourceTree = "<group>"; };
+		9A05693118339D4200A77A36 /* QASAboutService.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAboutService.mm; sourceTree = "<group>"; };
+		9A05693218339D4200A77A36 /* QASAboutServiceApi.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAboutServiceApi.mm; sourceTree = "<group>"; };
+		9A05693318339D4200A77A36 /* QASAnnouncement.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAnnouncement.mm; sourceTree = "<group>"; };
+		9A05693418339D4200A77A36 /* QASAnnouncementReceiver.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAnnouncementReceiver.mm; sourceTree = "<group>"; };
+		9A056A3E18339D8D00A77A36 /* doxygen.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = doxygen.css; sourceTree = "<group>"; };
+		9A056A3F18339D8D00A77A36 /* Doxygen_html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Doxygen_html; sourceTree = "<group>"; };
+		9A056A4018339D8D00A77A36 /* footer.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = footer.html; sourceTree = "<group>"; };
+		9A056A4118339D8D00A77A36 /* header.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = header.html; sourceTree = "<group>"; };
+		9A056A4218339D8D00A77A36 /* quic.sty */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = quic.sty; sourceTree = "<group>"; };
+		9A056A4318339D8D00A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A056A4718339D8D00A77A36 /* GenericLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GenericLogger.h; sourceTree = "<group>"; };
+		9A056A4818339D8D00A77A36 /* ServicesLoggerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServicesLoggerImpl.h; sourceTree = "<group>"; };
+		9A056A4918339D8D00A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A056A4B18339D8D00A77A36 /* GenericLogger.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = GenericLogger.cc; sourceTree = "<group>"; };
+		9A056A4C18339D8D00A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A056A4D18339D8D00A77A36 /* ServicesLoggerImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ServicesLoggerImpl.cc; sourceTree = "<group>"; };
+		9A056A5218339D8D00A77A36 /* GenericLoggerAdapter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GenericLoggerAdapter.h; sourceTree = "<group>"; };
+		9A056A5318339D8D00A77A36 /* QSCGenericLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLogger.h; sourceTree = "<group>"; };
+		9A056A5418339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLoggerDefaultImpl.h; sourceTree = "<group>"; };
+		9A056A5518339D8D00A77A36 /* QSCGenericLoggerUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QSCGenericLoggerUtil.h; sourceTree = "<group>"; };
+		9A056A5718339D8D00A77A36 /* GenericLoggerAdapter.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = GenericLoggerAdapter.mm; sourceTree = "<group>"; };
+		9A056A5818339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QSCGenericLoggerDefaultImpl.mm; sourceTree = "<group>"; };
+		9A056A5918339D8D00A77A36 /* QSCGenericLoggerUtil.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QSCGenericLoggerUtil.mm; sourceTree = "<group>"; };
+		9A056A8D1833A0AF00A77A36 /* AJNAuthenticationListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNAuthenticationListener.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListener.h; sourceTree = "<group>"; };
+		9A056A8E1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNAuthenticationListenerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListenerImpl.h; sourceTree = "<group>"; };
+		9A056A8F1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNAuthenticationListenerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNAuthenticationListenerImpl.mm; sourceTree = "<group>"; };
+		9A056A901833A0AF00A77A36 /* AJNBus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBus.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBus.h; sourceTree = "<group>"; };
+		9A056A911833A0AF00A77A36 /* AJNBus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNBus.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBus.m; sourceTree = "<group>"; };
+		9A056A921833A0AF00A77A36 /* AJNBusAttachment.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusAttachment.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusAttachment.h; sourceTree = "<group>"; };
+		9A056A931833A0AF00A77A36 /* AJNBusAttachment.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusAttachment.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusAttachment.mm; sourceTree = "<group>"; };
+		9A056A941833A0AF00A77A36 /* AJNBusController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusController.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusController.h; sourceTree = "<group>"; };
+		9A056A951833A0AF00A77A36 /* AJNBusInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusInterface.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusInterface.h; sourceTree = "<group>"; };
+		9A056A961833A0AF00A77A36 /* AJNBusListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusListener.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListener.h; sourceTree = "<group>"; };
+		9A056A971833A0AF00A77A36 /* AJNBusListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusListenerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListenerImpl.h; sourceTree = "<group>"; };
+		9A056A981833A0AF00A77A36 /* AJNBusListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusListenerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusListenerImpl.mm; sourceTree = "<group>"; };
+		9A056A991833A0AF00A77A36 /* AJNBusObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusObject.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObject.h; sourceTree = "<group>"; };
+		9A056A9A1833A0AF00A77A36 /* AJNBusObject.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusObject.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObject.mm; sourceTree = "<group>"; };
+		9A056A9B1833A0AF00A77A36 /* AJNBusObjectImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNBusObjectImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObjectImpl.h; sourceTree = "<group>"; };
+		9A056A9C1833A0AF00A77A36 /* AJNBusObjectImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNBusObjectImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNBusObjectImpl.mm; sourceTree = "<group>"; };
+		9A056A9D1833A0AF00A77A36 /* AJNClientController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNClientController.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNClientController.h; sourceTree = "<group>"; };
+		9A056A9E1833A0AF00A77A36 /* AJNClientController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNClientController.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNClientController.m; sourceTree = "<group>"; };
+		9A056A9F1833A0AF00A77A36 /* AJNHandle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNHandle.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNHandle.h; sourceTree = "<group>"; };
+		9A056AA01833A0AF00A77A36 /* AJNInterfaceDescription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceDescription.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceDescription.h; sourceTree = "<group>"; };
+		9A056AA11833A0AF00A77A36 /* AJNInterfaceDescription.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceDescription.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceDescription.mm; sourceTree = "<group>"; };
+		9A056AA21833A0AF00A77A36 /* AJNInterfaceMember.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceMember.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceMember.h; sourceTree = "<group>"; };
+		9A056AA31833A0AF00A77A36 /* AJNInterfaceMember.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceMember.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceMember.mm; sourceTree = "<group>"; };
+		9A056AA41833A0AF00A77A36 /* AJNInterfaceProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNInterfaceProperty.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceProperty.h; sourceTree = "<group>"; };
+		9A056AA51833A0AF00A77A36 /* AJNInterfaceProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNInterfaceProperty.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNInterfaceProperty.mm; sourceTree = "<group>"; };
+		9A056AA61833A0AF00A77A36 /* AJNKeyStoreListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNKeyStoreListener.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListener.h; sourceTree = "<group>"; };
+		9A056AA71833A0AF00A77A36 /* AJNKeyStoreListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNKeyStoreListenerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListenerImpl.h; sourceTree = "<group>"; };
+		9A056AA81833A0AF00A77A36 /* AJNKeyStoreListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNKeyStoreListenerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNKeyStoreListenerImpl.mm; sourceTree = "<group>"; };
+		9A056AA91833A0AF00A77A36 /* AJNMessage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessage.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessage.h; sourceTree = "<group>"; };
+		9A056AAA1833A0AF00A77A36 /* AJNMessage.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessage.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessage.mm; sourceTree = "<group>"; };
+		9A056AAB1833A0AF00A77A36 /* AJNMessageArgument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessageArgument.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageArgument.h; sourceTree = "<group>"; };
+		9A056AAC1833A0AF00A77A36 /* AJNMessageArgument.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessageArgument.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageArgument.mm; sourceTree = "<group>"; };
+		9A056AAD1833A0AF00A77A36 /* AJNMessageHeaderFields.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNMessageHeaderFields.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageHeaderFields.h; sourceTree = "<group>"; };
+		9A056AAE1833A0AF00A77A36 /* AJNMessageHeaderFields.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNMessageHeaderFields.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNMessageHeaderFields.mm; sourceTree = "<group>"; };
+		9A056AAF1833A0AF00A77A36 /* AJNObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNObject.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNObject.h; sourceTree = "<group>"; };
+		9A056AB01833A0AF00A77A36 /* AJNObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNObject.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNObject.m; sourceTree = "<group>"; };
+		9A056AB11833A0AF00A77A36 /* AJNPasswordManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNPasswordManager.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNPasswordManager.h; sourceTree = "<group>"; };
+		9A056AB21833A0AF00A77A36 /* AJNPasswordManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNPasswordManager.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNPasswordManager.mm; sourceTree = "<group>"; };
+		9A056AB31833A0AF00A77A36 /* AJNProxyBusObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNProxyBusObject.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNProxyBusObject.h; sourceTree = "<group>"; };
+		9A056AB41833A0AF00A77A36 /* AJNProxyBusObject.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNProxyBusObject.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNProxyBusObject.mm; sourceTree = "<group>"; };
+		9A056AB51833A0AF00A77A36 /* AJNSecurityCredentials.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSecurityCredentials.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSecurityCredentials.h; sourceTree = "<group>"; };
+		9A056AB61833A0AF00A77A36 /* AJNSecurityCredentials.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSecurityCredentials.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSecurityCredentials.mm; sourceTree = "<group>"; };
+		9A056AB71833A0AF00A77A36 /* AJNServiceController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNServiceController.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNServiceController.h; sourceTree = "<group>"; };
+		9A056AB81833A0AF00A77A36 /* AJNServiceController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNServiceController.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNServiceController.m; sourceTree = "<group>"; };
+		9A056AB91833A0AF00A77A36 /* AJNSessionListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionListener.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListener.h; sourceTree = "<group>"; };
+		9A056ABA1833A0AF00A77A36 /* AJNSessionListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionListenerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListenerImpl.h; sourceTree = "<group>"; };
+		9A056ABB1833A0AF00A77A36 /* AJNSessionListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionListenerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionListenerImpl.mm; sourceTree = "<group>"; };
+		9A056ABC1833A0AF00A77A36 /* AJNSessionOptions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionOptions.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionOptions.h; sourceTree = "<group>"; };
+		9A056ABD1833A0AF00A77A36 /* AJNSessionOptions.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionOptions.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionOptions.mm; sourceTree = "<group>"; };
+		9A056ABE1833A0AF00A77A36 /* AJNSessionPortListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionPortListener.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListener.h; sourceTree = "<group>"; };
+		9A056ABF1833A0AF00A77A36 /* AJNSessionPortListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSessionPortListenerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListenerImpl.h; sourceTree = "<group>"; };
+		9A056AC01833A0AF00A77A36 /* AJNSessionPortListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSessionPortListenerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSessionPortListenerImpl.mm; sourceTree = "<group>"; };
+		9A056AC11833A0AF00A77A36 /* AJNSignalHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSignalHandler.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandler.h; sourceTree = "<group>"; };
+		9A056AC21833A0AF00A77A36 /* AJNSignalHandlerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNSignalHandlerImpl.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandlerImpl.h; sourceTree = "<group>"; };
+		9A056AC31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNSignalHandlerImpl.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNSignalHandlerImpl.mm; sourceTree = "<group>"; };
+		9A056AC41833A0AF00A77A36 /* AJNStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNStatus.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNStatus.h; sourceTree = "<group>"; };
+		9A056AC51833A0AF00A77A36 /* AJNStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNStatus.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNStatus.m; sourceTree = "<group>"; };
+		9A056AC61833A0AF00A77A36 /* AJNTransportMask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNTransportMask.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNTransportMask.h; sourceTree = "<group>"; };
+		9A056AC71833A0AF00A77A36 /* AJNTransportMask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AJNTransportMask.m; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNTransportMask.m; sourceTree = "<group>"; };
+		9A056AC81833A0AF00A77A36 /* AJNType.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNType.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNType.h; sourceTree = "<group>"; };
+		9A056AC91833A0AF00A77A36 /* AJNVersion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AJNVersion.h; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNVersion.h; sourceTree = "<group>"; };
+		9A056ACA1833A0AF00A77A36 /* AJNVersion.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AJNVersion.mm; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AJNVersion.mm; sourceTree = "<group>"; };
+		9A056ACB1833A0AF00A77A36 /* AllJoynFramework-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "AllJoynFramework-Prefix.pch"; path = "../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/AllJoynFramework-Prefix.pch"; sourceTree = "<group>"; };
+		9A056ACC1833A0AF00A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = SConscript; path = ../../../../../alljoyn_objc/AllJoynFramework/AllJoynFramework/SConscript; sourceTree = "<group>"; };
+		9A056B0A1833A28900A77A36 /* .gitignore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		9A056B0B1833A28900A77A36 /* AnnounceHandlerImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AnnounceHandlerImpl.cc; sourceTree = "<group>"; };
+		9A056B0C1833A28900A77A36 /* AnnounceHandlerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AnnounceHandlerImpl.h; sourceTree = "<group>"; };
+		9A056B0D1833A28900A77A36 /* AsyncSessionJoiner.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AsyncSessionJoiner.cc; sourceTree = "<group>"; };
+		9A056B0E1833A28900A77A36 /* AsyncSessionJoiner.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AsyncSessionJoiner.h; sourceTree = "<group>"; };
+		9A056B0F1833A28900A77A36 /* CommonBusListener.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = CommonBusListener.cc; sourceTree = "<group>"; };
+		9A056B101833A28900A77A36 /* CommonBusListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonBusListener.h; sourceTree = "<group>"; };
+		9A056B111833A28900A77A36 /* CommonSampleUtil.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = CommonSampleUtil.cc; sourceTree = "<group>"; };
+		9A056B121833A28900A77A36 /* CommonSampleUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonSampleUtil.h; sourceTree = "<group>"; };
+		9A056B131833A28900A77A36 /* config.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		9A056B141833A28900A77A36 /* IniParser.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = IniParser.cc; sourceTree = "<group>"; };
+		9A056B151833A28900A77A36 /* IniParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IniParser.h; sourceTree = "<group>"; };
+		9A056B161833A28900A77A36 /* PropertyStoreImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = PropertyStoreImpl.cc; sourceTree = "<group>"; };
+		9A056B171833A28900A77A36 /* PropertyStoreImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PropertyStoreImpl.h; sourceTree = "<group>"; };
+		9A056B181833A28900A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A056B191833A28900A77A36 /* SessionListenerImpl.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SessionListenerImpl.cc; sourceTree = "<group>"; };
+		9A056B1A1833A28900A77A36 /* SessionListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SessionListenerImpl.h; sourceTree = "<group>"; };
+		9A056B1B1833A28900A77A36 /* SrpKeyXListener.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SrpKeyXListener.cc; sourceTree = "<group>"; };
+		9A056B1C1833A28900A77A36 /* SrpKeyXListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SrpKeyXListener.h; sourceTree = "<group>"; };
+		9A056B1D1833A28900A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
+		9A056B3C1833B40000A77A36 /* docset-installed.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "docset-installed.txt"; sourceTree = "<group>"; };
+		9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
+		9A056B3F1833B40000A77A36 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		9A056B401833B40000A77A36 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		9A056B411833B40000A77A36 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		9A056B421833B40000A77A36 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		9A056B431833B40000A77A36 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		9A056B451833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9A056B471833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
+		9A056B491833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
+		9A056B4A1833B40000A77A36 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "NotificationService-Info.plist"; sourceTree = "<group>"; };
+		9A056B4C1833B40000A77A36 /* NotificationService-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NotificationService-Prefix.pch"; sourceTree = "<group>"; };
+		9A056B4D1833B40000A77A36 /* team1.developerprofile */ = {isa = PBXFileReference; lastKnownFileType = file; path = team1.developerprofile; sourceTree = "<group>"; };
+		9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = NotificationService.xcodeproj; sourceTree = "<group>"; };
+		9A056B511833B40000A77A36 /* PickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PickerViewController.h; sourceTree = "<group>"; };
+		9A056B521833B40000A77A36 /* PickerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PickerViewController.m; sourceTree = "<group>"; };
+		9A056B531833B40000A77A36 /* ViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		9A056B541833B40000A77A36 /* ViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
+		9A056B641833B44100A77A36 /* QASAnnouncementListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAnnouncementListenerImpl.h; sourceTree = "<group>"; };
+		9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAnnouncementListenerImpl.mm; sourceTree = "<group>"; };
+		9A056B661833B44100A77A36 /* QASProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASProperty.h; sourceTree = "<group>"; };
+		9A056B671833B44100A77A36 /* QASProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASProperty.mm; sourceTree = "<group>"; };
+		9A056B681833B44100A77A36 /* QASPropertyStoreImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASPropertyStoreImpl.h; sourceTree = "<group>"; };
+		9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASPropertyStoreImpl.mm; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -390,7 +507,6 @@
 			children = (
 				1918E02E17AE7C2D0082AB83 /* NotificationService-Info.plist */,
 				1918E02F17AE7C2D0082AB83 /* InfoPlist.strings */,
-				1918E03217AE7C2D0082AB83 /* main.m */,
 				1918E03417AE7C2D0082AB83 /* NotificationService-Prefix.pch */,
 				1918E03817AE7C2D0082AB83 /* Default.png */,
 				1918E03A17AE7C2D0082AB83 /* Default@2x.png */,
@@ -402,66 +518,70 @@
 		1918E05017AE89970082AB83 /* AllJoynFramework */ = {
 			isa = PBXGroup;
 			children = (
-				1918E05117AE89D10082AB83 /* AJNAuthenticationListener.h */,
-				1918E05217AE89D10082AB83 /* AJNAuthenticationListenerImpl.h */,
-				1918E05317AE89D10082AB83 /* AJNAuthenticationListenerImpl.mm */,
-				1918E05417AE89D10082AB83 /* AJNBus.h */,
-				1918E05517AE89D10082AB83 /* AJNBus.m */,
-				1918E05617AE89D10082AB83 /* AJNBusAttachment.h */,
-				1918E05717AE89D10082AB83 /* AJNBusAttachment.mm */,
-				1918E05817AE89D10082AB83 /* AJNBusController.h */,
-				1918E05917AE89D10082AB83 /* AJNBusInterface.h */,
-				1918E05A17AE89D10082AB83 /* AJNBusListener.h */,
-				1918E05B17AE89D10082AB83 /* AJNBusListenerImpl.h */,
-				1918E05C17AE89D10082AB83 /* AJNBusListenerImpl.mm */,
-				1918E05D17AE89D10082AB83 /* AJNBusObject.h */,
-				1918E05E17AE89D10082AB83 /* AJNBusObject.mm */,
-				1918E05F17AE89D10082AB83 /* AJNBusObjectImpl.h */,
-				1918E06017AE89D10082AB83 /* AJNBusObjectImpl.mm */,
-				1918E06117AE89D10082AB83 /* AJNClientController.h */,
-				1918E06217AE89D10082AB83 /* AJNClientController.m */,
-				1918E06317AE89D10082AB83 /* AJNHandle.h */,
-				1918E06417AE89D10082AB83 /* AJNInterfaceDescription.h */,
-				1918E06517AE89D10082AB83 /* AJNInterfaceDescription.mm */,
-				1918E06617AE89D10082AB83 /* AJNInterfaceMember.h */,
-				1918E06717AE89D10082AB83 /* AJNInterfaceMember.mm */,
-				1918E06817AE89D10082AB83 /* AJNInterfaceProperty.h */,
-				1918E06917AE89D10082AB83 /* AJNInterfaceProperty.mm */,
-				1918E06A17AE89D10082AB83 /* AJNKeyStoreListener.h */,
-				1918E06B17AE89D10082AB83 /* AJNKeyStoreListenerImpl.h */,
-				1918E06C17AE89D10082AB83 /* AJNKeyStoreListenerImpl.mm */,
-				1918E06D17AE89D10082AB83 /* AJNMessage.h */,
-				1918E06E17AE89D10082AB83 /* AJNMessage.mm */,
-				1918E06F17AE89D10082AB83 /* AJNMessageArgument.h */,
-				1918E07017AE89D10082AB83 /* AJNMessageArgument.mm */,
-				1918E07117AE89D10082AB83 /* AJNMessageHeaderFields.h */,
-				1918E07217AE89D10082AB83 /* AJNMessageHeaderFields.mm */,
-				1918E07317AE89D10082AB83 /* AJNObject.h */,
-				1918E07417AE89D10082AB83 /* AJNObject.m */,
-				1918E07517AE89D10082AB83 /* AJNProxyBusObject.h */,
-				1918E07617AE89D10082AB83 /* AJNProxyBusObject.mm */,
-				1918E07717AE89D10082AB83 /* AJNSecurityCredentials.h */,
-				1918E07817AE89D10082AB83 /* AJNSecurityCredentials.mm */,
-				1918E07917AE89D10082AB83 /* AJNServiceController.h */,
-				1918E07A17AE89D10082AB83 /* AJNServiceController.m */,
-				1918E07B17AE89D10082AB83 /* AJNSessionListener.h */,
-				1918E07C17AE89D10082AB83 /* AJNSessionListenerImpl.h */,
-				1918E07D17AE89D10082AB83 /* AJNSessionListenerImpl.mm */,
-				1918E07E17AE89D10082AB83 /* AJNSessionOptions.h */,
-				1918E07F17AE89D10082AB83 /* AJNSessionOptions.mm */,
-				1918E08017AE89D10082AB83 /* AJNSessionPortListener.h */,
-				1918E08117AE89D10082AB83 /* AJNSessionPortListenerImpl.h */,
-				1918E08217AE89D10082AB83 /* AJNSessionPortListenerImpl.mm */,
-				1918E08317AE89D10082AB83 /* AJNSignalHandler.h */,
-				1918E08417AE89D10082AB83 /* AJNSignalHandlerImpl.h */,
-				1918E08517AE89D10082AB83 /* AJNSignalHandlerImpl.mm */,
-				1918E08617AE89D10082AB83 /* AJNStatus.h */,
-				1918E08717AE89D10082AB83 /* AJNStatus.m */,
-				1918E08817AE89D10082AB83 /* AJNTransportMask.h */,
-				1918E08917AE89D10082AB83 /* AJNTransportMask.m */,
-				1918E08A17AE89D10082AB83 /* AJNType.h */,
-				1918E08B17AE89D10082AB83 /* AJNVersion.h */,
-				1918E08C17AE89D10082AB83 /* AJNVersion.mm */,
+				9A056A8D1833A0AF00A77A36 /* AJNAuthenticationListener.h */,
+				9A056A8E1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.h */,
+				9A056A8F1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.mm */,
+				9A056A901833A0AF00A77A36 /* AJNBus.h */,
+				9A056A911833A0AF00A77A36 /* AJNBus.m */,
+				9A056A921833A0AF00A77A36 /* AJNBusAttachment.h */,
+				9A056A931833A0AF00A77A36 /* AJNBusAttachment.mm */,
+				9A056A941833A0AF00A77A36 /* AJNBusController.h */,
+				9A056A951833A0AF00A77A36 /* AJNBusInterface.h */,
+				9A056A961833A0AF00A77A36 /* AJNBusListener.h */,
+				9A056A971833A0AF00A77A36 /* AJNBusListenerImpl.h */,
+				9A056A981833A0AF00A77A36 /* AJNBusListenerImpl.mm */,
+				9A056A991833A0AF00A77A36 /* AJNBusObject.h */,
+				9A056A9A1833A0AF00A77A36 /* AJNBusObject.mm */,
+				9A056A9B1833A0AF00A77A36 /* AJNBusObjectImpl.h */,
+				9A056A9C1833A0AF00A77A36 /* AJNBusObjectImpl.mm */,
+				9A056A9D1833A0AF00A77A36 /* AJNClientController.h */,
+				9A056A9E1833A0AF00A77A36 /* AJNClientController.m */,
+				9A056A9F1833A0AF00A77A36 /* AJNHandle.h */,
+				9A056AA01833A0AF00A77A36 /* AJNInterfaceDescription.h */,
+				9A056AA11833A0AF00A77A36 /* AJNInterfaceDescription.mm */,
+				9A056AA21833A0AF00A77A36 /* AJNInterfaceMember.h */,
+				9A056AA31833A0AF00A77A36 /* AJNInterfaceMember.mm */,
+				9A056AA41833A0AF00A77A36 /* AJNInterfaceProperty.h */,
+				9A056AA51833A0AF00A77A36 /* AJNInterfaceProperty.mm */,
+				9A056AA61833A0AF00A77A36 /* AJNKeyStoreListener.h */,
+				9A056AA71833A0AF00A77A36 /* AJNKeyStoreListenerImpl.h */,
+				9A056AA81833A0AF00A77A36 /* AJNKeyStoreListenerImpl.mm */,
+				9A056AA91833A0AF00A77A36 /* AJNMessage.h */,
+				9A056AAA1833A0AF00A77A36 /* AJNMessage.mm */,
+				9A056AAB1833A0AF00A77A36 /* AJNMessageArgument.h */,
+				9A056AAC1833A0AF00A77A36 /* AJNMessageArgument.mm */,
+				9A056AAD1833A0AF00A77A36 /* AJNMessageHeaderFields.h */,
+				9A056AAE1833A0AF00A77A36 /* AJNMessageHeaderFields.mm */,
+				9A056AAF1833A0AF00A77A36 /* AJNObject.h */,
+				9A056AB01833A0AF00A77A36 /* AJNObject.m */,
+				9A056AB11833A0AF00A77A36 /* AJNPasswordManager.h */,
+				9A056AB21833A0AF00A77A36 /* AJNPasswordManager.mm */,
+				9A056AB31833A0AF00A77A36 /* AJNProxyBusObject.h */,
+				9A056AB41833A0AF00A77A36 /* AJNProxyBusObject.mm */,
+				9A056AB51833A0AF00A77A36 /* AJNSecurityCredentials.h */,
+				9A056AB61833A0AF00A77A36 /* AJNSecurityCredentials.mm */,
+				9A056AB71833A0AF00A77A36 /* AJNServiceController.h */,
+				9A056AB81833A0AF00A77A36 /* AJNServiceController.m */,
+				9A056AB91833A0AF00A77A36 /* AJNSessionListener.h */,
+				9A056ABA1833A0AF00A77A36 /* AJNSessionListenerImpl.h */,
+				9A056ABB1833A0AF00A77A36 /* AJNSessionListenerImpl.mm */,
+				9A056ABC1833A0AF00A77A36 /* AJNSessionOptions.h */,
+				9A056ABD1833A0AF00A77A36 /* AJNSessionOptions.mm */,
+				9A056ABE1833A0AF00A77A36 /* AJNSessionPortListener.h */,
+				9A056ABF1833A0AF00A77A36 /* AJNSessionPortListenerImpl.h */,
+				9A056AC01833A0AF00A77A36 /* AJNSessionPortListenerImpl.mm */,
+				9A056AC11833A0AF00A77A36 /* AJNSignalHandler.h */,
+				9A056AC21833A0AF00A77A36 /* AJNSignalHandlerImpl.h */,
+				9A056AC31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm */,
+				9A056AC41833A0AF00A77A36 /* AJNStatus.h */,
+				9A056AC51833A0AF00A77A36 /* AJNStatus.m */,
+				9A056AC61833A0AF00A77A36 /* AJNTransportMask.h */,
+				9A056AC71833A0AF00A77A36 /* AJNTransportMask.m */,
+				9A056AC81833A0AF00A77A36 /* AJNType.h */,
+				9A056AC91833A0AF00A77A36 /* AJNVersion.h */,
+				9A056ACA1833A0AF00A77A36 /* AJNVersion.mm */,
+				9A056ACB1833A0AF00A77A36 /* AllJoynFramework-Prefix.pch */,
+				9A056ACC1833A0AF00A77A36 /* SConscript */,
 			);
 			name = AllJoynFramework;
 			sourceTree = "<group>";
@@ -478,367 +598,11 @@
 		1918E0AB17AE91110082AB83 /* services */ = {
 			isa = PBXGroup;
 			children = (
-				197E6648182685F10045B408 /* services_common */,
-				1918E0AD17AE91230082AB83 /* notification */,
-				1918E0AC17AE91160082AB83 /* about */,
+				9A056A3A18339D8D00A77A36 /* services_common */,
+				9A0568D818339D4200A77A36 /* about */,
+				9A0566E718339D1200A77A36 /* notification */,
 			);
 			name = services;
-			sourceTree = "<group>";
-		};
-		1918E0AC17AE91160082AB83 /* about */ = {
-			isa = PBXGroup;
-			children = (
-				197E6639182680120045B408 /* ios */,
-				1918E0AE17AE913E0082AB83 /* cpp */,
-			);
-			name = about;
-			sourceTree = "<group>";
-		};
-		1918E0AD17AE91230082AB83 /* notification */ = {
-			isa = PBXGroup;
-			children = (
-				1918E12517AF89310082AB83 /* ios */,
-				1918E0AF17AE914B0082AB83 /* cpp */,
-			);
-			name = notification;
-			sourceTree = "<group>";
-		};
-		1918E0AE17AE913E0082AB83 /* cpp */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0B017AE91820082AB83 /* inc */,
-				1918E0BB17AE91820082AB83 /* src */,
-			);
-			name = cpp;
-			sourceTree = "<group>";
-		};
-		1918E0AF17AE914B0082AB83 /* cpp */ = {
-			isa = PBXGroup;
-			children = (
-				1918E14F17B0ED450082AB83 /* samples */,
-				1918E0CC17AE91BE0082AB83 /* inc */,
-				1918E0D817AE91BE0082AB83 /* src */,
-			);
-			name = cpp;
-			sourceTree = "<group>";
-		};
-		1918E0B017AE91820082AB83 /* inc */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0B117AE91820082AB83 /* alljoyn */,
-			);
-			name = inc;
-			path = ../../../../../git/services/about/cpp/inc;
-			sourceTree = "<group>";
-		};
-		1918E0B117AE91820082AB83 /* alljoyn */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0B217AE91820082AB83 /* about */,
-			);
-			path = alljoyn;
-			sourceTree = "<group>";
-		};
-		1918E0B217AE91820082AB83 /* about */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0B317AE91820082AB83 /* AboutClient.h */,
-				1918E0B417AE91820082AB83 /* AboutIconClient.h */,
-				1918E0B517AE91820082AB83 /* AboutIconService.h */,
-				1918E0B617AE91820082AB83 /* AboutService.h */,
-				1918E0B717AE91820082AB83 /* AboutServiceApi.h */,
-				1918E0B817AE91820082AB83 /* AnnounceHandler.h */,
-				1918E0B917AE91820082AB83 /* AnnouncementRegistrar.h */,
-				1918E0BA17AE91820082AB83 /* PropertyStore.h */,
-			);
-			path = about;
-			sourceTree = "<group>";
-		};
-		1918E0BB17AE91820082AB83 /* src */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0BC17AE91820082AB83 /* AboutClient.cc */,
-				1918E0BD17AE91820082AB83 /* AboutIconClient.cc */,
-				1918E0BE17AE91820082AB83 /* AboutIconService.cc */,
-				1918E0BF17AE91820082AB83 /* AboutService.cc */,
-				1918E0C017AE91820082AB83 /* AboutServiceApi.cc */,
-				1918E0C117AE91820082AB83 /* AnnounceHandler.cc */,
-				1918E0C217AE91820082AB83 /* AnnouncementRegistrar.cc */,
-			);
-			name = src;
-			path = ../../../../../git/services/about/cpp/src;
-			sourceTree = "<group>";
-		};
-		1918E0CC17AE91BE0082AB83 /* inc */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0CD17AE91BE0082AB83 /* alljoyn */,
-			);
-			name = inc;
-			path = ../../../../../git/services/notification/cpp/inc;
-			sourceTree = "<group>";
-		};
-		1918E0CD17AE91BE0082AB83 /* alljoyn */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0CE17AE91BE0082AB83 /* notification */,
-			);
-			path = alljoyn;
-			sourceTree = "<group>";
-		};
-		1918E0CE17AE91BE0082AB83 /* notification */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0D017AE91BE0082AB83 /* Notification.h */,
-				1918E0D117AE91BE0082AB83 /* NotificationEnums.h */,
-				1918E0D217AE91BE0082AB83 /* NotificationReceiver.h */,
-				1918E0D317AE91BE0082AB83 /* NotificationSender.h */,
-				1918E0D417AE91BE0082AB83 /* NotificationService.h */,
-				1918E0D517AE91BE0082AB83 /* NotificationText.h */,
-				1918E0D717AE91BE0082AB83 /* RichAudioUrl.h */,
-			);
-			path = notification;
-			sourceTree = "<group>";
-		};
-		1918E0D817AE91BE0082AB83 /* src */ = {
-			isa = PBXGroup;
-			children = (
-				1918E0DB17AE91BE0082AB83 /* Notification.cc */,
-				1918E0DC17AE91BE0082AB83 /* NotificationAnnounceListener.cc */,
-				1918E0DD17AE91BE0082AB83 /* NotificationAnnounceListener.h */,
-				1918E0DE17AE91BE0082AB83 /* NotificationConstants.cc */,
-				1918E0DF17AE91BE0082AB83 /* NotificationConstants.h */,
-				1918E0E017AE91BE0082AB83 /* NotificationEnums.cc */,
-				1918E0E117AE91BE0082AB83 /* NotificationReceiver.cc */,
-				1918E0E217AE91BE0082AB83 /* NotificationSender.cc */,
-				1918E0E317AE91BE0082AB83 /* NotificationService.cc */,
-				1918E0E417AE91BE0082AB83 /* NotificationText.cc */,
-				1918E0E517AE91BE0082AB83 /* NotificationTransport.cc */,
-				1918E0E617AE91BE0082AB83 /* NotificationTransport.h */,
-				1918E0E717AE91BE0082AB83 /* NotificationTransportConsumer.cc */,
-				1918E0E817AE91BE0082AB83 /* NotificationTransportConsumer.h */,
-				1918E0E917AE91BE0082AB83 /* NotificationTransportProducer.cc */,
-				1918E0EA17AE91BE0082AB83 /* NotificationTransportProducer.h */,
-				1918E0EB17AE91BE0082AB83 /* NotificationTransportSuperAgent.cc */,
-				1918E0EC17AE91BE0082AB83 /* NotificationTransportSuperAgent.h */,
-				1918E0EE17AE91BE0082AB83 /* PayloadAdapter.cc */,
-				1918E0EF17AE91BE0082AB83 /* PayloadAdapter.h */,
-				1918E0F017AE91BE0082AB83 /* RichAudioUrl.cc */,
-				1918E0F217AE91BE0082AB83 /* Transport.cc */,
-				1918E0F317AE91BE0082AB83 /* Transport.h */,
-			);
-			name = src;
-			path = ../../../../../git/services/notification/cpp/src;
-			sourceTree = "<group>";
-		};
-		1918E12517AF89310082AB83 /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				1918E12817AF89570082AB83 /* src */,
-				1918E12717AF894F0082AB83 /* samples */,
-				1918E12617AF89390082AB83 /* inc */,
-			);
-			name = ios;
-			sourceTree = "<group>";
-		};
-		1918E12617AF89390082AB83 /* inc */ = {
-			isa = PBXGroup;
-			children = (
-				1918E13E17AF899D0082AB83 /* NotificationReceiverAdapter.h */,
-				1918E16917B106120082AB83 /* QNSConvertUtil.h */,
-				1918E13F17AF899D0082AB83 /* QNSNotification.h */,
-				1918E14017AF899D0082AB83 /* QNSNotificationEnums.h */,
-				1918E14117AF899D0082AB83 /* QNSNotificationReceiver.h */,
-				1918E14217AF899D0082AB83 /* QNSNotificationSender.h */,
-				1918E14317AF899D0082AB83 /* QNSNotificationService.h */,
-				1918E14417AF899D0082AB83 /* QNSNotificationText.h */,
-				192B9F2317D4C61A00ED5BDC /* QNSPasswordManager.h */,
-				1918E14517AF899D0082AB83 /* QNSPropertyStore.h */,
-				1918E14617AF899D0082AB83 /* QNSRichAudioUrl.h */,
-			);
-			name = inc;
-			sourceTree = "<group>";
-		};
-		1918E12717AF894F0082AB83 /* samples */ = {
-			isa = PBXGroup;
-			children = (
-				197E663818267FB50045B408 /* sampleApp */,
-				1918E13517AF89860082AB83 /* QNSNotificationReceiverImpl.h */,
-				1918E13617AF89860082AB83 /* QNSNotificationReceiverImpl.mm */,
-			);
-			name = samples;
-			sourceTree = "<group>";
-		};
-		1918E12817AF89570082AB83 /* src */ = {
-			isa = PBXGroup;
-			children = (
-				1918E12917AF89710082AB83 /* NotificationReceiverAdapter.mm */,
-				1918E16717B105DC0082AB83 /* QNSConvertUtil.mm */,
-				1918E12A17AF89710082AB83 /* QNSNotification.mm */,
-				1918E17017B8F9A40082AB83 /* QNSNotificationEnums.mm */,
-				1918E12B17AF89710082AB83 /* QNSNotificationSender.mm */,
-				1918E12C17AF89710082AB83 /* QNSNotificationService.mm */,
-				1918E12D17AF89710082AB83 /* QNSNotificationText.mm */,
-				192B9F2117D4C5FF00ED5BDC /* QNSPasswordManager.mm */,
-				1918E12E17AF89710082AB83 /* QNSRichAudioUrl.mm */,
-			);
-			name = src;
-			sourceTree = "<group>";
-		};
-		1918E14F17B0ED450082AB83 /* samples */ = {
-			isa = PBXGroup;
-			children = (
-				1918E15017B0ED4A0082AB83 /* common */,
-			);
-			name = samples;
-			sourceTree = "<group>";
-		};
-		1918E15017B0ED4A0082AB83 /* common */ = {
-			isa = PBXGroup;
-			children = (
-				1918E15317B0ED930082AB83 /* NotificationReceiverTestImpl.cc */,
-				1918E15417B0ED930082AB83 /* NotificationReceiverTestImpl.h */,
-			);
-			name = common;
-			sourceTree = "<group>";
-		};
-		194C646C1828FC350043D164 /* inc */ = {
-			isa = PBXGroup;
-			children = (
-				194C64741828FDD10043D164 /* alljoyn */,
-			);
-			name = inc;
-			sourceTree = "<group>";
-		};
-		194C646D1828FC3C0043D164 /* src */ = {
-			isa = PBXGroup;
-			children = (
-				194C646E1828FD060043D164 /* GenericLogger.cc */,
-				194C646F1828FD060043D164 /* ServicesLoggerImpl.cc */,
-			);
-			name = src;
-			sourceTree = "<group>";
-		};
-		194C64741828FDD10043D164 /* alljoyn */ = {
-			isa = PBXGroup;
-			children = (
-				194C64751828FDDA0043D164 /* services_common */,
-			);
-			name = alljoyn;
-			sourceTree = "<group>";
-		};
-		194C64751828FDDA0043D164 /* services_common */ = {
-			isa = PBXGroup;
-			children = (
-				194C64721828FD580043D164 /* GenericLogger.h */,
-				194C64731828FD580043D164 /* ServicesLoggerImpl.h */,
-			);
-			name = services_common;
-			sourceTree = "<group>";
-		};
-		197E663818267FB50045B408 /* sampleApp */ = {
-			isa = PBXGroup;
-			children = (
-				1918E11917AF84320082AB83 /* AppDelegate.h */,
-				1918E11A17AF84320082AB83 /* MainStoryboard_iPhone.storyboard */,
-				1918E11B17AF84320082AB83 /* PickerViewController.h */,
-				1918E11C17AF84320082AB83 /* ViewController.h */,
-				1918E11317AF83DF0082AB83 /* AppDelegate.m */,
-				1918E11417AF83DF0082AB83 /* PickerViewController.m */,
-				1918E11517AF83DF0082AB83 /* ViewController.m */,
-			);
-			name = sampleApp;
-			sourceTree = "<group>";
-		};
-		197E6639182680120045B408 /* ios */ = {
-			isa = PBXGroup;
-			children = (
-				197E664E18268AFE0045B408 /* src */,
-				197E664F18268B230045B408 /* inc */,
-				197E663E182680460045B408 /* Samples */,
-			);
-			name = ios;
-			sourceTree = "<group>";
-		};
-		197E663E182680460045B408 /* Samples */ = {
-			isa = PBXGroup;
-			children = (
-				197E663F1826805D0045B408 /* QASAnnouncementListenerImpl.h */,
-				197E66401826805D0045B408 /* QASAnnouncementListenerImpl.mm */,
-				197E66411826805D0045B408 /* QASProperty.h */,
-				197E66421826805D0045B408 /* QASProperty.mm */,
-				197E66431826805D0045B408 /* QASPropertyStoreImpl.h */,
-				197E66441826805D0045B408 /* QASPropertyStoreImpl.mm */,
-			);
-			name = Samples;
-			sourceTree = "<group>";
-		};
-		197E6648182685F10045B408 /* services_common */ = {
-			isa = PBXGroup;
-			children = (
-				19F666A8183362C100F90AE9 /* ios */,
-				197E6649182685F90045B408 /* cpp */,
-			);
-			name = services_common;
-			sourceTree = "<group>";
-		};
-		197E6649182685F90045B408 /* cpp */ = {
-			isa = PBXGroup;
-			children = (
-				194C646D1828FC3C0043D164 /* src */,
-				194C646C1828FC350043D164 /* inc */,
-			);
-			name = cpp;
-			sourceTree = "<group>";
-		};
-		197E664E18268AFE0045B408 /* src */ = {
-			isa = PBXGroup;
-			children = (
-				197E665E18268B980045B408 /* AnnounceHandlerAdapter.mm */,
-				197E665F18268B980045B408 /* PropertyStoreAdapter.mm */,
-				197E666018268B980045B408 /* QASAboutClient.mm */,
-				197E666118268B980045B408 /* QASAboutDataParser.mm */,
-				197E666218268B980045B408 /* QASAboutIconService.mm */,
-				197E666318268B980045B408 /* QASAboutService.mm */,
-				197E666418268B980045B408 /* QASAboutServiceApi.mm */,
-				197E666618268B980045B408 /* QASAnnouncement.mm */,
-				197E666718268B980045B408 /* QASAnnouncementReceiver.mm */,
-			);
-			name = src;
-			sourceTree = "<group>";
-		};
-		197E664F18268B230045B408 /* inc */ = {
-			isa = PBXGroup;
-			children = (
-				197E665018268B2D0045B408 /* alljoyn */,
-			);
-			name = inc;
-			sourceTree = "<group>";
-		};
-		197E665018268B2D0045B408 /* alljoyn */ = {
-			isa = PBXGroup;
-			children = (
-				197E665118268B390045B408 /* about */,
-			);
-			name = alljoyn;
-			sourceTree = "<group>";
-		};
-		197E665118268B390045B408 /* about */ = {
-			isa = PBXGroup;
-			children = (
-				197E665218268B750045B408 /* AnnounceHandlerAdapter.h */,
-				197E665318268B750045B408 /* PropertyStoreAdapter.h */,
-				197E665418268B750045B408 /* QASAboutClient.h */,
-				197E665518268B750045B408 /* QASAboutDataParser.h */,
-				197E665618268B750045B408 /* QASAboutIconService.h */,
-				197E665718268B750045B408 /* QASAboutService.h */,
-				197E665818268B750045B408 /* QASAboutServiceApi.h */,
-				197E665A18268B750045B408 /* QASAnnouncement.h */,
-				197E665B18268B750045B408 /* QASAnnouncementListener.h */,
-				197E665C18268B750045B408 /* QASAnnouncementReceiver.h */,
-				197E665D18268B750045B408 /* QASPropertyStore.h */,
-			);
-			name = about;
 			sourceTree = "<group>";
 		};
 		197E667218269EFF0045B408 /* applications */ = {
@@ -852,6 +616,7 @@
 		197E667318269F070045B408 /* sample_apps */ = {
 			isa = PBXGroup;
 			children = (
+				9A056AE81833A28900A77A36 /* cpp */,
 				197E667418269F100045B408 /* ios */,
 			);
 			name = sample_apps;
@@ -868,58 +633,536 @@
 		197E667518269F230045B408 /* samples_common */ = {
 			isa = PBXGroup;
 			children = (
-				194C645B1826B2B00043D164 /* QAPCommonBusListener.h */,
-				19F666C0183375A200F90AE9 /* QAPCommonAJNMsgArgArray.mm */,
-				19F666BF183375A200F90AE9 /* QAPCommonAJNMsgArgArray.h */,
-				194C645C1826B2B00043D164 /* QAPCommonBusListener.mm */,
+				9A0566E118339CCE00A77A36 /* QAPCommonAJNMsgArgArray.h */,
+				9A0566E218339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm */,
+				9A0566E318339CCE00A77A36 /* QAPCommonBusListener.h */,
+				9A0566E418339CCE00A77A36 /* QAPCommonBusListener.mm */,
 			);
 			name = samples_common;
 			sourceTree = "<group>";
 		};
-		19F666A8183362C100F90AE9 /* ios */ = {
+		9A0566E718339D1200A77A36 /* notification */ = {
 			isa = PBXGroup;
 			children = (
-				19F666AA183362D400F90AE9 /* inc */,
-				19F666A9183362C900F90AE9 /* src */,
+				9A0566E918339D1200A77A36 /* cpp */,
+				9A05673318339D1200A77A36 /* ios */,
 			);
-			name = ios;
+			name = notification;
+			path = ../../..;
 			sourceTree = "<group>";
 		};
-		19F666A9183362C900F90AE9 /* src */ = {
+		9A0566E918339D1200A77A36 /* cpp */ = {
 			isa = PBXGroup;
 			children = (
-				19F666C6183375F600F90AE9 /* GenericLoggerAdapter.mm */,
-				19F666C7183375F600F90AE9 /* QSCGenericLoggerDefaultImpl.mm */,
-				19F666C8183375F600F90AE9 /* QSCGenericLoggerUtil.mm */,
+				9A0566EA18339D1200A77A36 /* docs */,
+				9A0566F118339D1200A77A36 /* inc */,
+				9A0566FB18339D1200A77A36 /* NOTICE.txt */,
+				9A05671818339D1200A77A36 /* SConscript */,
+				9A05671918339D1200A77A36 /* src */,
 			);
-			name = src;
+			path = cpp;
 			sourceTree = "<group>";
 		};
-		19F666AA183362D400F90AE9 /* inc */ = {
+		9A0566EA18339D1200A77A36 /* docs */ = {
 			isa = PBXGroup;
 			children = (
-				19F666AB183362DB00F90AE9 /* alljoyn */,
+				9A0566EB18339D1200A77A36 /* doxygen.css */,
+				9A0566EC18339D1200A77A36 /* Doxygen_html */,
+				9A0566ED18339D1200A77A36 /* footer.html */,
+				9A0566EE18339D1200A77A36 /* header.html */,
+				9A0566EF18339D1200A77A36 /* quic.sty */,
+				9A0566F018339D1200A77A36 /* SConscript */,
 			);
-			name = inc;
+			path = docs;
 			sourceTree = "<group>";
 		};
-		19F666AB183362DB00F90AE9 /* alljoyn */ = {
+		9A0566F118339D1200A77A36 /* inc */ = {
 			isa = PBXGroup;
 			children = (
-				19F666AC183362F300F90AE9 /* services_common */,
+				9A0566F218339D1200A77A36 /* alljoyn */,
 			);
-			name = alljoyn;
+			path = inc;
 			sourceTree = "<group>";
 		};
-		19F666AC183362F300F90AE9 /* services_common */ = {
+		9A0566F218339D1200A77A36 /* alljoyn */ = {
 			isa = PBXGroup;
 			children = (
-				19F666C2183375DE00F90AE9 /* GenericLoggerAdapter.h */,
-				19F666C3183375DE00F90AE9 /* QSCGenericLogger.h */,
-				19F666C4183375DE00F90AE9 /* QSCGenericLoggerDefaultImpl.h */,
-				19F666C5183375DE00F90AE9 /* QSCGenericLoggerUtil.h */,
+				9A0566F318339D1200A77A36 /* notification */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A0566F318339D1200A77A36 /* notification */ = {
+			isa = PBXGroup;
+			children = (
+				9A0566F418339D1200A77A36 /* Notification.h */,
+				9A0566F518339D1200A77A36 /* NotificationEnums.h */,
+				9A0566F618339D1200A77A36 /* NotificationReceiver.h */,
+				9A0566F718339D1200A77A36 /* NotificationSender.h */,
+				9A0566F818339D1200A77A36 /* NotificationService.h */,
+				9A0566F918339D1200A77A36 /* NotificationText.h */,
+				9A0566FA18339D1200A77A36 /* RichAudioUrl.h */,
+			);
+			path = notification;
+			sourceTree = "<group>";
+		};
+		9A05671918339D1200A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A05671A18339D1200A77A36 /* .gitignore */,
+				9A05671B18339D1200A77A36 /* Notification.cc */,
+				9A05671C18339D1200A77A36 /* NotificationAnnounceListener.cc */,
+				9A05671D18339D1200A77A36 /* NotificationAnnounceListener.h */,
+				9A05671E18339D1200A77A36 /* NotificationConstants.cc */,
+				9A05671F18339D1200A77A36 /* NotificationConstants.h */,
+				9A05672018339D1200A77A36 /* NotificationEnums.cc */,
+				9A05672118339D1200A77A36 /* NotificationReceiver.cc */,
+				9A05672218339D1200A77A36 /* NotificationSender.cc */,
+				9A05672318339D1200A77A36 /* NotificationService.cc */,
+				9A05672418339D1200A77A36 /* NotificationText.cc */,
+				9A05672518339D1200A77A36 /* NotificationTransport.cc */,
+				9A05672618339D1200A77A36 /* NotificationTransport.h */,
+				9A05672718339D1200A77A36 /* NotificationTransportConsumer.cc */,
+				9A05672818339D1200A77A36 /* NotificationTransportConsumer.h */,
+				9A05672918339D1200A77A36 /* NotificationTransportProducer.cc */,
+				9A05672A18339D1200A77A36 /* NotificationTransportProducer.h */,
+				9A05672B18339D1200A77A36 /* NotificationTransportSuperAgent.cc */,
+				9A05672C18339D1200A77A36 /* NotificationTransportSuperAgent.h */,
+				9A05672D18339D1200A77A36 /* PayloadAdapter.cc */,
+				9A05672E18339D1200A77A36 /* PayloadAdapter.h */,
+				9A05672F18339D1200A77A36 /* RichAudioUrl.cc */,
+				9A05673018339D1200A77A36 /* SConscript */,
+				9A05673118339D1200A77A36 /* Transport.cc */,
+				9A05673218339D1200A77A36 /* Transport.h */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A05673318339D1200A77A36 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				9A05673418339D1200A77A36 /* inc */,
+				9A05674218339D1200A77A36 /* samples */,
+				9A05675F18339D1200A77A36 /* src */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		9A05673418339D1200A77A36 /* inc */ = {
+			isa = PBXGroup;
+			children = (
+				9A05673518339D1200A77A36 /* alljoyn */,
+			);
+			path = inc;
+			sourceTree = "<group>";
+		};
+		9A05673518339D1200A77A36 /* alljoyn */ = {
+			isa = PBXGroup;
+			children = (
+				9A05673618339D1200A77A36 /* notification */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A05673618339D1200A77A36 /* notification */ = {
+			isa = PBXGroup;
+			children = (
+				9A05673718339D1200A77A36 /* NotificationReceiverAdapter.h */,
+				9A05673818339D1200A77A36 /* QNSConvertUtil.h */,
+				9A05673918339D1200A77A36 /* QNSNotification.h */,
+				9A05673A18339D1200A77A36 /* QNSNotificationEnums.h */,
+				9A05673B18339D1200A77A36 /* QNSNotificationReceiver.h */,
+				9A05673C18339D1200A77A36 /* QNSNotificationSender.h */,
+				9A05673D18339D1200A77A36 /* QNSNotificationService.h */,
+				9A05673E18339D1200A77A36 /* QNSNotificationText.h */,
+				9A05673F18339D1200A77A36 /* QNSPasswordManager.h */,
+				9A05674018339D1200A77A36 /* QNSPropertyStore.h */,
+				9A05674118339D1200A77A36 /* QNSRichAudioUrl.h */,
+			);
+			path = notification;
+			sourceTree = "<group>";
+		};
+		9A05674218339D1200A77A36 /* samples */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B3B1833B40000A77A36 /* sampleApp */,
+				9A05674318339D1200A77A36 /* common */,
+			);
+			path = samples;
+			sourceTree = "<group>";
+		};
+		9A05674318339D1200A77A36 /* common */ = {
+			isa = PBXGroup;
+			children = (
+				9A05674418339D1200A77A36 /* QNSNotificationReceiverImpl.h */,
+				9A05674518339D1200A77A36 /* QNSNotificationReceiverImpl.mm */,
+			);
+			path = common;
+			sourceTree = "<group>";
+		};
+		9A05675F18339D1200A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A05676018339D1200A77A36 /* NotificationReceiverAdapter.mm */,
+				9A05676118339D1200A77A36 /* QNSConvertUtil.mm */,
+				9A05676218339D1200A77A36 /* QNSNotification.mm */,
+				9A05676318339D1200A77A36 /* QNSNotificationEnums.mm */,
+				9A05676418339D1200A77A36 /* QNSNotificationSender.mm */,
+				9A05676518339D1200A77A36 /* QNSNotificationService.mm */,
+				9A05676618339D1200A77A36 /* QNSNotificationText.mm */,
+				9A05676718339D1200A77A36 /* QNSPasswordManager.mm */,
+				9A05676818339D1200A77A36 /* QNSRichAudioUrl.mm */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A0568D818339D4200A77A36 /* about */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568DA18339D4200A77A36 /* cpp */,
+				9A05690F18339D4200A77A36 /* ios */,
+			);
+			name = about;
+			path = ../../../../about;
+			sourceTree = "<group>";
+		};
+		9A0568DA18339D4200A77A36 /* cpp */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568DB18339D4200A77A36 /* docs */,
+				9A0568E218339D4200A77A36 /* inc */,
+				9A0568EF18339D4200A77A36 /* NOTICE.txt */,
+				9A0568F018339D4200A77A36 /* README.md */,
+				9A05690318339D4200A77A36 /* SConscript */,
+				9A05690418339D4200A77A36 /* src */,
+			);
+			path = cpp;
+			sourceTree = "<group>";
+		};
+		9A0568DB18339D4200A77A36 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568DC18339D4200A77A36 /* doxygen.css */,
+				9A0568DD18339D4200A77A36 /* Doxygen_html */,
+				9A0568DE18339D4200A77A36 /* footer.html */,
+				9A0568DF18339D4200A77A36 /* header.html */,
+				9A0568E018339D4200A77A36 /* quic.sty */,
+				9A0568E118339D4200A77A36 /* SConscript */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		9A0568E218339D4200A77A36 /* inc */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568E318339D4200A77A36 /* alljoyn */,
+			);
+			path = inc;
+			sourceTree = "<group>";
+		};
+		9A0568E318339D4200A77A36 /* alljoyn */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568E418339D4200A77A36 /* about */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A0568E418339D4200A77A36 /* about */ = {
+			isa = PBXGroup;
+			children = (
+				9A0568E518339D4200A77A36 /* AboutClient.h */,
+				9A0568E618339D4200A77A36 /* AboutIconClient.h */,
+				9A0568E718339D4200A77A36 /* AboutIconService.h */,
+				9A0568E818339D4200A77A36 /* AboutPropertyStoreImpl.h */,
+				9A0568E918339D4200A77A36 /* AboutService.h */,
+				9A0568EA18339D4200A77A36 /* AboutServiceApi.h */,
+				9A0568EB18339D4200A77A36 /* AnnounceHandler.h */,
+				9A0568EC18339D4200A77A36 /* AnnouncementRegistrar.h */,
+				9A0568ED18339D4200A77A36 /* PropertyStore.h */,
+				9A0568EE18339D4200A77A36 /* PropertyStoreProperty.h */,
+			);
+			path = about;
+			sourceTree = "<group>";
+		};
+		9A05690418339D4200A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A05690518339D4200A77A36 /* AboutClient.cc */,
+				9A05690618339D4200A77A36 /* AboutIconClient.cc */,
+				9A05690718339D4200A77A36 /* AboutIconService.cc */,
+				9A05690818339D4200A77A36 /* AboutPropertyStoreImpl.cc */,
+				9A05690918339D4200A77A36 /* AboutService.cc */,
+				9A05690A18339D4200A77A36 /* AboutServiceApi.cc */,
+				9A05690B18339D4200A77A36 /* AnnounceHandler.cc */,
+				9A05690C18339D4200A77A36 /* AnnouncementRegistrar.cc */,
+				9A05690D18339D4200A77A36 /* PropertyStoreProperty.cc */,
+				9A05690E18339D4200A77A36 /* SConscript */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A05690F18339D4200A77A36 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B631833B44100A77A36 /* samples */,
+				9A05691018339D4200A77A36 /* inc */,
+				9A05692B18339D4200A77A36 /* src */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		9A05691018339D4200A77A36 /* inc */ = {
+			isa = PBXGroup;
+			children = (
+				9A05691118339D4200A77A36 /* alljoyn */,
+			);
+			path = inc;
+			sourceTree = "<group>";
+		};
+		9A05691118339D4200A77A36 /* alljoyn */ = {
+			isa = PBXGroup;
+			children = (
+				9A05691218339D4200A77A36 /* about */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A05691218339D4200A77A36 /* about */ = {
+			isa = PBXGroup;
+			children = (
+				9A05691318339D4200A77A36 /* AnnounceHandlerAdapter.h */,
+				9A05691418339D4200A77A36 /* PropertyStoreAdapter.h */,
+				9A05691518339D4200A77A36 /* QASAboutClient.h */,
+				9A05691618339D4200A77A36 /* QASAboutDataParser.h */,
+				9A05691718339D4200A77A36 /* QASAboutIconService.h */,
+				9A05691818339D4200A77A36 /* QASAboutService.h */,
+				9A05691918339D4200A77A36 /* QASAboutServiceApi.h */,
+				9A05691A18339D4200A77A36 /* QASAnnouncement.h */,
+				9A05691B18339D4200A77A36 /* QASAnnouncementListener.h */,
+				9A05691C18339D4200A77A36 /* QASAnnouncementReceiver.h */,
+				9A05691D18339D4200A77A36 /* QASPropertyStore.h */,
+			);
+			path = about;
+			sourceTree = "<group>";
+		};
+		9A05692B18339D4200A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A05692C18339D4200A77A36 /* AnnounceHandlerAdapter.mm */,
+				9A05692D18339D4200A77A36 /* PropertyStoreAdapter.mm */,
+				9A05692E18339D4200A77A36 /* QASAboutClient.mm */,
+				9A05692F18339D4200A77A36 /* QASAboutDataParser.mm */,
+				9A05693018339D4200A77A36 /* QASAboutIconService.mm */,
+				9A05693118339D4200A77A36 /* QASAboutService.mm */,
+				9A05693218339D4200A77A36 /* QASAboutServiceApi.mm */,
+				9A05693318339D4200A77A36 /* QASAnnouncement.mm */,
+				9A05693418339D4200A77A36 /* QASAnnouncementReceiver.mm */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A056A3A18339D8D00A77A36 /* services_common */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A3C18339D8D00A77A36 /* cpp */,
+				9A056A4E18339D8D00A77A36 /* ios */,
 			);
 			name = services_common;
+			path = ../../../../services_common;
+			sourceTree = "<group>";
+		};
+		9A056A3C18339D8D00A77A36 /* cpp */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A3D18339D8D00A77A36 /* docs */,
+				9A056A4418339D8D00A77A36 /* inc */,
+				9A056A4918339D8D00A77A36 /* SConscript */,
+				9A056A4A18339D8D00A77A36 /* src */,
+			);
+			path = cpp;
+			sourceTree = "<group>";
+		};
+		9A056A3D18339D8D00A77A36 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A3E18339D8D00A77A36 /* doxygen.css */,
+				9A056A3F18339D8D00A77A36 /* Doxygen_html */,
+				9A056A4018339D8D00A77A36 /* footer.html */,
+				9A056A4118339D8D00A77A36 /* header.html */,
+				9A056A4218339D8D00A77A36 /* quic.sty */,
+				9A056A4318339D8D00A77A36 /* SConscript */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		9A056A4418339D8D00A77A36 /* inc */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A4518339D8D00A77A36 /* alljoyn */,
+			);
+			path = inc;
+			sourceTree = "<group>";
+		};
+		9A056A4518339D8D00A77A36 /* alljoyn */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A4618339D8D00A77A36 /* services_common */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A056A4618339D8D00A77A36 /* services_common */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A4718339D8D00A77A36 /* GenericLogger.h */,
+				9A056A4818339D8D00A77A36 /* ServicesLoggerImpl.h */,
+			);
+			path = services_common;
+			sourceTree = "<group>";
+		};
+		9A056A4A18339D8D00A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A4B18339D8D00A77A36 /* GenericLogger.cc */,
+				9A056A4C18339D8D00A77A36 /* SConscript */,
+				9A056A4D18339D8D00A77A36 /* ServicesLoggerImpl.cc */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A056A4E18339D8D00A77A36 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A4F18339D8D00A77A36 /* inc */,
+				9A056A5618339D8D00A77A36 /* src */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		9A056A4F18339D8D00A77A36 /* inc */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A5018339D8D00A77A36 /* alljoyn */,
+			);
+			path = inc;
+			sourceTree = "<group>";
+		};
+		9A056A5018339D8D00A77A36 /* alljoyn */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A5118339D8D00A77A36 /* services_common */,
+			);
+			path = alljoyn;
+			sourceTree = "<group>";
+		};
+		9A056A5118339D8D00A77A36 /* services_common */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A5218339D8D00A77A36 /* GenericLoggerAdapter.h */,
+				9A056A5318339D8D00A77A36 /* QSCGenericLogger.h */,
+				9A056A5418339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.h */,
+				9A056A5518339D8D00A77A36 /* QSCGenericLoggerUtil.h */,
+			);
+			path = services_common;
+			sourceTree = "<group>";
+		};
+		9A056A5618339D8D00A77A36 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				9A056A5718339D8D00A77A36 /* GenericLoggerAdapter.mm */,
+				9A056A5818339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.mm */,
+				9A056A5918339D8D00A77A36 /* QSCGenericLoggerUtil.mm */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		9A056AE81833A28900A77A36 /* cpp */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B091833A28900A77A36 /* samples_common */,
+				9A056B1D1833A28900A77A36 /* SConscript */,
+			);
+			name = cpp;
+			path = ../../../../../applications/sample_apps/cpp;
+			sourceTree = "<group>";
+		};
+		9A056B091833A28900A77A36 /* samples_common */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B0A1833A28900A77A36 /* .gitignore */,
+				9A056B0B1833A28900A77A36 /* AnnounceHandlerImpl.cc */,
+				9A056B0C1833A28900A77A36 /* AnnounceHandlerImpl.h */,
+				9A056B0D1833A28900A77A36 /* AsyncSessionJoiner.cc */,
+				9A056B0E1833A28900A77A36 /* AsyncSessionJoiner.h */,
+				9A056B0F1833A28900A77A36 /* CommonBusListener.cc */,
+				9A056B101833A28900A77A36 /* CommonBusListener.h */,
+				9A056B111833A28900A77A36 /* CommonSampleUtil.cc */,
+				9A056B121833A28900A77A36 /* CommonSampleUtil.h */,
+				9A056B131833A28900A77A36 /* config.xml */,
+				9A056B141833A28900A77A36 /* IniParser.cc */,
+				9A056B151833A28900A77A36 /* IniParser.h */,
+				9A056B161833A28900A77A36 /* PropertyStoreImpl.cc */,
+				9A056B171833A28900A77A36 /* PropertyStoreImpl.h */,
+				9A056B181833A28900A77A36 /* SConscript */,
+				9A056B191833A28900A77A36 /* SessionListenerImpl.cc */,
+				9A056B1A1833A28900A77A36 /* SessionListenerImpl.h */,
+				9A056B1B1833A28900A77A36 /* SrpKeyXListener.cc */,
+				9A056B1C1833A28900A77A36 /* SrpKeyXListener.h */,
+			);
+			path = samples_common;
+			sourceTree = "<group>";
+		};
+		9A056B3B1833B40000A77A36 /* sampleApp */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B3C1833B40000A77A36 /* docset-installed.txt */,
+				9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
+				9A056B3E1833B40000A77A36 /* NotificationService */,
+				9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */,
+				9A056B511833B40000A77A36 /* PickerViewController.h */,
+				9A056B521833B40000A77A36 /* PickerViewController.m */,
+				9A056B531833B40000A77A36 /* ViewController.h */,
+				9A056B541833B40000A77A36 /* ViewController.m */,
+			);
+			path = sampleApp;
+			sourceTree = "<group>";
+		};
+		9A056B3E1833B40000A77A36 /* NotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B3F1833B40000A77A36 /* AppDelegate.h */,
+				9A056B401833B40000A77A36 /* AppDelegate.m */,
+				9A056B411833B40000A77A36 /* Default-568h@2x.png */,
+				9A056B421833B40000A77A36 /* Default.png */,
+				9A056B431833B40000A77A36 /* Default@2x.png */,
+				9A056B441833B40000A77A36 /* InfoPlist.strings */,
+				9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */,
+				9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
+				9A056B4A1833B40000A77A36 /* main.m */,
+				9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */,
+				9A056B4C1833B40000A77A36 /* NotificationService-Prefix.pch */,
+				9A056B4D1833B40000A77A36 /* team1.developerprofile */,
+			);
+			path = NotificationService;
+			sourceTree = "<group>";
+		};
+		9A056B4F1833B40000A77A36 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9A056B631833B44100A77A36 /* samples */ = {
+			isa = PBXGroup;
+			children = (
+				9A056B641833B44100A77A36 /* QASAnnouncementListenerImpl.h */,
+				9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */,
+				9A056B661833B44100A77A36 /* QASProperty.h */,
+				9A056B671833B44100A77A36 /* QASProperty.mm */,
+				9A056B681833B44100A77A36 /* QASPropertyStoreImpl.h */,
+				9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */,
+			);
+			path = samples;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -950,6 +1193,11 @@
 			attributes = {
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = Qualcomm;
+				TargetAttributes = {
+					1918E02217AE7C2C0082AB83 = {
+						DevelopmentTeam = CKX258TW87;
+					};
+				};
 			};
 			buildConfigurationList = 1918E01E17AE7C2C0082AB83 /* Build configuration list for PBXProject "NotificationService" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -961,6 +1209,12 @@
 			mainGroup = 1918E01A17AE7C2C0082AB83;
 			productRefGroup = 1918E02417AE7C2D0082AB83 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 9A056B4F1833B40000A77A36 /* Products */;
+					ProjectRef = 9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				1918E02217AE7C2C0082AB83 /* NotificationService */,
@@ -974,12 +1228,54 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A0569C018339D4200A77A36 /* NOTICE.txt in Resources */,
+				9A05683418339D1200A77A36 /* NOTICE.txt in Resources */,
+				9A05684818339D1200A77A36 /* SConscript in Resources */,
+				9A0569D618339D4200A77A36 /* SConscript in Resources */,
+				9A056B2F1833A28900A77A36 /* .gitignore in Resources */,
 				1918E03117AE7C2D0082AB83 /* InfoPlist.strings in Resources */,
+				9A056B371833A28900A77A36 /* SConscript in Resources */,
+				9A0569C118339D4200A77A36 /* README.md in Resources */,
+				9A0569BF18339D4200A77A36 /* SConscript in Resources */,
+				9A056B5B1833B40000A77A36 /* InfoPlist.strings in Resources */,
+				9A05683218339D1200A77A36 /* quic.sty in Resources */,
+				9A05684918339D1200A77A36 /* .gitignore in Resources */,
+				9A056B3A1833A28900A77A36 /* SConscript in Resources */,
+				9A056AE71833A0AF00A77A36 /* SConscript in Resources */,
+				9A056A7A18339D8D00A77A36 /* SConscript in Resources */,
+				9A056B551833B40000A77A36 /* docset-installed.txt in Resources */,
+				9A0569BC18339D4200A77A36 /* footer.html in Resources */,
+				9A05683118339D1200A77A36 /* header.html in Resources */,
+				9A056A7718339D8D00A77A36 /* SConscript in Resources */,
 				1918E03917AE7C2D0082AB83 /* Default.png in Resources */,
 				1918E03B17AE7C2D0082AB83 /* Default@2x.png in Resources */,
+				9A056A7518339D8D00A77A36 /* header.html in Resources */,
+				9A056B5A1833B40000A77A36 /* Default@2x.png in Resources */,
 				1918E03D17AE7C2D0082AB83 /* Default-568h@2x.png in Resources */,
+				9A056B5C1833B40000A77A36 /* MainStoryboard_iPad.storyboard in Resources */,
+				9A05683318339D1200A77A36 /* SConscript in Resources */,
+				9A056B5D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */,
+				9A056B5F1833B40000A77A36 /* NotificationService-Info.plist in Resources */,
+				9A056B341833A28900A77A36 /* config.xml in Resources */,
+				9A0569BB18339D4200A77A36 /* Doxygen_html in Resources */,
+				9A056B591833B40000A77A36 /* Default.png in Resources */,
+				9A056B581833B40000A77A36 /* Default-568h@2x.png in Resources */,
+				9A05685818339D1200A77A36 /* SConscript in Resources */,
+				9A056A7218339D8D00A77A36 /* doxygen.css in Resources */,
+				9A056A7418339D8D00A77A36 /* footer.html in Resources */,
+				9A056B601833B40000A77A36 /* team1.developerprofile in Resources */,
+				9A0569BE18339D4200A77A36 /* quic.sty in Resources */,
+				9A0569BD18339D4200A77A36 /* header.html in Resources */,
+				9A056B561833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */,
+				9A056A7318339D8D00A77A36 /* Doxygen_html in Resources */,
+				9A05682E18339D1200A77A36 /* doxygen.css in Resources */,
+				9A0569CC18339D4200A77A36 /* SConscript in Resources */,
+				9A05683018339D1200A77A36 /* footer.html in Resources */,
+				9A056A7618339D8D00A77A36 /* quic.sty in Resources */,
+				9A05682F18339D1200A77A36 /* Doxygen_html in Resources */,
+				9A056A7818339D8D00A77A36 /* SConscript in Resources */,
+				9A0569BA18339D4200A77A36 /* doxygen.css in Resources */,
 				1918E04317AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard in Resources */,
-				1918E11D17AF84320082AB83 /* MainStoryboard_iPhone.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1006,87 +1302,97 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1918E11617AF83DF0082AB83 /* AppDelegate.m in Sources */,
-				1918E11717AF83DF0082AB83 /* PickerViewController.m in Sources */,
-				1918E11817AF83DF0082AB83 /* ViewController.m in Sources */,
-				1918E03317AE7C2D0082AB83 /* main.m in Sources */,
-				1918E08D17AE89D10082AB83 /* AJNAuthenticationListenerImpl.mm in Sources */,
-				1918E08E17AE89D10082AB83 /* AJNBus.m in Sources */,
-				1918E08F17AE89D10082AB83 /* AJNBusAttachment.mm in Sources */,
-				1918E09017AE89D10082AB83 /* AJNBusListenerImpl.mm in Sources */,
-				1918E09117AE89D10082AB83 /* AJNBusObject.mm in Sources */,
-				1918E09217AE89D10082AB83 /* AJNBusObjectImpl.mm in Sources */,
-				1918E09317AE89D10082AB83 /* AJNClientController.m in Sources */,
-				1918E09417AE89D10082AB83 /* AJNInterfaceDescription.mm in Sources */,
-				1918E09517AE89D10082AB83 /* AJNInterfaceMember.mm in Sources */,
-				1918E09617AE89D10082AB83 /* AJNInterfaceProperty.mm in Sources */,
-				1918E09717AE89D10082AB83 /* AJNKeyStoreListenerImpl.mm in Sources */,
-				1918E09817AE89D10082AB83 /* AJNMessage.mm in Sources */,
-				1918E09917AE89D10082AB83 /* AJNMessageArgument.mm in Sources */,
-				1918E09A17AE89D10082AB83 /* AJNMessageHeaderFields.mm in Sources */,
-				1918E09B17AE89D10082AB83 /* AJNObject.m in Sources */,
-				1918E09C17AE89D10082AB83 /* AJNProxyBusObject.mm in Sources */,
-				1918E09D17AE89D10082AB83 /* AJNSecurityCredentials.mm in Sources */,
-				1918E09E17AE89D10082AB83 /* AJNServiceController.m in Sources */,
-				1918E09F17AE89D10082AB83 /* AJNSessionListenerImpl.mm in Sources */,
-				1918E0A017AE89D10082AB83 /* AJNSessionOptions.mm in Sources */,
-				1918E0A117AE89D10082AB83 /* AJNSessionPortListenerImpl.mm in Sources */,
-				1918E0A217AE89D10082AB83 /* AJNSignalHandlerImpl.mm in Sources */,
-				1918E0A317AE89D10082AB83 /* AJNStatus.m in Sources */,
-				1918E0A417AE89D10082AB83 /* AJNTransportMask.m in Sources */,
-				1918E0A517AE89D10082AB83 /* AJNVersion.mm in Sources */,
-				1918E0C417AE91820082AB83 /* AboutClient.cc in Sources */,
-				1918E0C517AE91820082AB83 /* AboutIconClient.cc in Sources */,
-				1918E0C617AE91820082AB83 /* AboutIconService.cc in Sources */,
-				1918E0C717AE91820082AB83 /* AboutService.cc in Sources */,
-				1918E0C817AE91820082AB83 /* AboutServiceApi.cc in Sources */,
-				1918E0C917AE91820082AB83 /* AnnounceHandler.cc in Sources */,
-				1918E0CA17AE91820082AB83 /* AnnouncementRegistrar.cc in Sources */,
-				1918E0F617AE91BE0082AB83 /* Notification.cc in Sources */,
-				1918E0F717AE91BE0082AB83 /* NotificationAnnounceListener.cc in Sources */,
-				1918E0F817AE91BE0082AB83 /* NotificationConstants.cc in Sources */,
-				1918E0F917AE91BE0082AB83 /* NotificationEnums.cc in Sources */,
-				1918E0FA17AE91BE0082AB83 /* NotificationReceiver.cc in Sources */,
-				1918E0FB17AE91BE0082AB83 /* NotificationSender.cc in Sources */,
-				1918E0FC17AE91BE0082AB83 /* NotificationService.cc in Sources */,
-				1918E0FD17AE91BE0082AB83 /* NotificationText.cc in Sources */,
-				1918E0FE17AE91BE0082AB83 /* NotificationTransport.cc in Sources */,
-				1918E0FF17AE91BE0082AB83 /* NotificationTransportConsumer.cc in Sources */,
-				1918E10017AE91BE0082AB83 /* NotificationTransportProducer.cc in Sources */,
-				1918E10117AE91BE0082AB83 /* NotificationTransportSuperAgent.cc in Sources */,
-				1918E10317AE91BE0082AB83 /* PayloadAdapter.cc in Sources */,
-				1918E10417AE91BE0082AB83 /* RichAudioUrl.cc in Sources */,
-				1918E10617AE91BE0082AB83 /* Transport.cc in Sources */,
-				1918E12F17AF89710082AB83 /* NotificationReceiverAdapter.mm in Sources */,
-				1918E13017AF89710082AB83 /* QNSNotification.mm in Sources */,
-				1918E13117AF89710082AB83 /* QNSNotificationSender.mm in Sources */,
-				1918E13217AF89710082AB83 /* QNSNotificationService.mm in Sources */,
-				1918E13317AF89710082AB83 /* QNSNotificationText.mm in Sources */,
-				1918E13417AF89710082AB83 /* QNSRichAudioUrl.mm in Sources */,
-				1918E13B17AF89860082AB83 /* QNSNotificationReceiverImpl.mm in Sources */,
-				1918E15E17B0ED930082AB83 /* NotificationReceiverTestImpl.cc in Sources */,
-				1918E16817B105DC0082AB83 /* QNSConvertUtil.mm in Sources */,
-				1918E17117B8F9A60082AB83 /* QNSNotificationEnums.mm in Sources */,
-				192B9F2217D4C5FF00ED5BDC /* QNSPasswordManager.mm in Sources */,
-				197E66451826805D0045B408 /* QASAnnouncementListenerImpl.mm in Sources */,
-				197E66461826805D0045B408 /* QASProperty.mm in Sources */,
-				197E66471826805D0045B408 /* QASPropertyStoreImpl.mm in Sources */,
-				197E666818268B980045B408 /* AnnounceHandlerAdapter.mm in Sources */,
-				197E666918268B980045B408 /* PropertyStoreAdapter.mm in Sources */,
-				197E666A18268B980045B408 /* QASAboutClient.mm in Sources */,
-				197E666B18268B980045B408 /* QASAboutDataParser.mm in Sources */,
-				197E666C18268B980045B408 /* QASAboutIconService.mm in Sources */,
-				197E666D18268B980045B408 /* QASAboutService.mm in Sources */,
-				197E666E18268B980045B408 /* QASAboutServiceApi.mm in Sources */,
-				197E667018268B980045B408 /* QASAnnouncement.mm in Sources */,
-				197E667118268B980045B408 /* QASAnnouncementReceiver.mm in Sources */,
-				194C645D1826B2B00043D164 /* QAPCommonBusListener.mm in Sources */,
-				194C64701828FD060043D164 /* GenericLogger.cc in Sources */,
-				194C64711828FD060043D164 /* ServicesLoggerImpl.cc in Sources */,
-				19F666C1183375A200F90AE9 /* QAPCommonAJNMsgArgArray.mm in Sources */,
-				19F666C9183375F600F90AE9 /* GenericLoggerAdapter.mm in Sources */,
-				19F666CA183375F600F90AE9 /* QSCGenericLoggerDefaultImpl.mm in Sources */,
-				19F666CB183375F600F90AE9 /* QSCGenericLoggerUtil.mm in Sources */,
+				9A0569E318339D4200A77A36 /* QASAboutServiceApi.mm in Sources */,
+				9A05684C18339D1200A77A36 /* NotificationConstants.cc in Sources */,
+				9A05686B18339D1200A77A36 /* QNSNotificationEnums.mm in Sources */,
+				9A05685318339D1200A77A36 /* NotificationTransportConsumer.cc in Sources */,
+				9A056ADB1833A0AF00A77A36 /* AJNObject.m in Sources */,
+				9A056B611833B40000A77A36 /* PickerViewController.m in Sources */,
+				9A0566E618339CCE00A77A36 /* QAPCommonBusListener.mm in Sources */,
+				9A056AD81833A0AF00A77A36 /* AJNMessage.mm in Sources */,
+				9A05686E18339D1200A77A36 /* QNSNotificationText.mm in Sources */,
+				9A0569D118339D4200A77A36 /* AboutService.cc in Sources */,
+				9A056ADC1833A0AF00A77A36 /* AJNPasswordManager.mm in Sources */,
+				9A056A7D18339D8D00A77A36 /* QSCGenericLoggerDefaultImpl.mm in Sources */,
+				9A0569D518339D4200A77A36 /* PropertyStoreProperty.cc in Sources */,
+				9A056ADD1833A0AF00A77A36 /* AJNProxyBusObject.mm in Sources */,
+				9A05685A18339D1200A77A36 /* QNSNotificationReceiverImpl.mm in Sources */,
+				9A056AE61833A0AF00A77A36 /* AJNVersion.mm in Sources */,
+				9A056AE01833A0AF00A77A36 /* AJNSessionListenerImpl.mm in Sources */,
+				9A05684D18339D1200A77A36 /* NotificationEnums.cc in Sources */,
+				9A0569D418339D4200A77A36 /* AnnouncementRegistrar.cc in Sources */,
+				9A05686F18339D1200A77A36 /* QNSPasswordManager.mm in Sources */,
+				9A056ADF1833A0AF00A77A36 /* AJNServiceController.m in Sources */,
+				9A0569DD18339D4200A77A36 /* AnnounceHandlerAdapter.mm in Sources */,
+				9A056AD01833A0AF00A77A36 /* AJNBusListenerImpl.mm in Sources */,
+				9A056AE21833A0AF00A77A36 /* AJNSessionPortListenerImpl.mm in Sources */,
+				9A0569E118339D4200A77A36 /* QASAboutIconService.mm in Sources */,
+				9A056AE41833A0AF00A77A36 /* AJNStatus.m in Sources */,
+				9A056B381833A28900A77A36 /* SessionListenerImpl.cc in Sources */,
+				9A056A7918339D8D00A77A36 /* GenericLogger.cc in Sources */,
+				9A05686918339D1200A77A36 /* QNSConvertUtil.mm in Sources */,
+				9A05684A18339D1200A77A36 /* Notification.cc in Sources */,
+				9A056ADE1833A0AF00A77A36 /* AJNSecurityCredentials.mm in Sources */,
+				9A056A7C18339D8D00A77A36 /* GenericLoggerAdapter.mm in Sources */,
+				9A056AD91833A0AF00A77A36 /* AJNMessageArgument.mm in Sources */,
+				9A056AD61833A0AF00A77A36 /* AJNInterfaceProperty.mm in Sources */,
+				9A056B5E1833B40000A77A36 /* main.m in Sources */,
+				9A05685418339D1200A77A36 /* NotificationTransportProducer.cc in Sources */,
+				9A056AE11833A0AF00A77A36 /* AJNSessionOptions.mm in Sources */,
+				9A056B301833A28900A77A36 /* AnnounceHandlerImpl.cc in Sources */,
+				9A05685118339D1200A77A36 /* NotificationText.cc in Sources */,
+				9A05685218339D1200A77A36 /* NotificationTransport.cc in Sources */,
+				9A05686D18339D1200A77A36 /* QNSNotificationService.mm in Sources */,
+				9A0569CE18339D4200A77A36 /* AboutIconClient.cc in Sources */,
+				9A05686818339D1200A77A36 /* NotificationReceiverAdapter.mm in Sources */,
+				9A0569D018339D4200A77A36 /* AboutPropertyStoreImpl.cc in Sources */,
+				9A0569D218339D4200A77A36 /* AboutServiceApi.cc in Sources */,
+				9A05686A18339D1200A77A36 /* QNSNotification.mm in Sources */,
+				9A056B331833A28900A77A36 /* CommonSampleUtil.cc in Sources */,
+				9A05684F18339D1200A77A36 /* NotificationSender.cc in Sources */,
+				9A056AD71833A0AF00A77A36 /* AJNKeyStoreListenerImpl.mm in Sources */,
+				9A05686C18339D1200A77A36 /* QNSNotificationSender.mm in Sources */,
+				9A056B321833A28900A77A36 /* CommonBusListener.cc in Sources */,
+				9A056B701833B44100A77A36 /* QASAnnouncementListenerImpl.mm in Sources */,
+				9A056B361833A28900A77A36 /* PropertyStoreImpl.cc in Sources */,
+				9A0569CF18339D4200A77A36 /* AboutIconService.cc in Sources */,
+				9A056AD21833A0AF00A77A36 /* AJNBusObjectImpl.mm in Sources */,
+				9A0569E218339D4200A77A36 /* QASAboutService.mm in Sources */,
+				9A056AD31833A0AF00A77A36 /* AJNClientController.m in Sources */,
+				9A056B351833A28900A77A36 /* IniParser.cc in Sources */,
+				9A05685718339D1200A77A36 /* RichAudioUrl.cc in Sources */,
+				9A056B721833B44100A77A36 /* QASPropertyStoreImpl.mm in Sources */,
+				9A056B391833A28900A77A36 /* SrpKeyXListener.cc in Sources */,
+				9A056AD11833A0AF00A77A36 /* AJNBusObject.mm in Sources */,
+				9A05684B18339D1200A77A36 /* NotificationAnnounceListener.cc in Sources */,
+				9A05685618339D1200A77A36 /* PayloadAdapter.cc in Sources */,
+				9A05685518339D1200A77A36 /* NotificationTransportSuperAgent.cc in Sources */,
+				9A056AE51833A0AF00A77A36 /* AJNTransportMask.m in Sources */,
+				9A056B311833A28900A77A36 /* AsyncSessionJoiner.cc in Sources */,
+				9A0569E418339D4200A77A36 /* QASAnnouncement.mm in Sources */,
+				9A056ADA1833A0AF00A77A36 /* AJNMessageHeaderFields.mm in Sources */,
+				9A056B571833B40000A77A36 /* AppDelegate.m in Sources */,
+				9A0569CD18339D4200A77A36 /* AboutClient.cc in Sources */,
+				9A0569DE18339D4200A77A36 /* PropertyStoreAdapter.mm in Sources */,
+				9A05687018339D1200A77A36 /* QNSRichAudioUrl.mm in Sources */,
+				9A05685018339D1200A77A36 /* NotificationService.cc in Sources */,
+				9A056ACF1833A0AF00A77A36 /* AJNBusAttachment.mm in Sources */,
+				9A0569D318339D4200A77A36 /* AnnounceHandler.cc in Sources */,
+				9A056B711833B44100A77A36 /* QASProperty.mm in Sources */,
+				9A0569E518339D4200A77A36 /* QASAnnouncementReceiver.mm in Sources */,
+				9A056AE31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm in Sources */,
+				9A05685918339D1200A77A36 /* Transport.cc in Sources */,
+				9A056ACD1833A0AF00A77A36 /* AJNAuthenticationListenerImpl.mm in Sources */,
+				9A0569DF18339D4200A77A36 /* QASAboutClient.mm in Sources */,
+				9A056A7B18339D8D00A77A36 /* ServicesLoggerImpl.cc in Sources */,
+				9A0569E018339D4200A77A36 /* QASAboutDataParser.mm in Sources */,
+				9A056AD41833A0AF00A77A36 /* AJNInterfaceDescription.mm in Sources */,
+				9A0566E518339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm in Sources */,
+				9A056AD51833A0AF00A77A36 /* AJNInterfaceMember.mm in Sources */,
+				9A056B621833B40000A77A36 /* ViewController.m in Sources */,
+				9A056A7E18339D8D00A77A36 /* QSCGenericLoggerUtil.mm in Sources */,
+				9A056ACE1833A0AF00A77A36 /* AJNBus.m in Sources */,
+				9A05684E18339D1200A77A36 /* NotificationReceiver.cc in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1107,6 +1413,30 @@
 				1918E04217AE7C2D0082AB83 /* en */,
 			);
 			name = MainStoryboard_iPad.storyboard;
+			sourceTree = "<group>";
+		};
+		9A056B441833B40000A77A36 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A056B451833B40000A77A36 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A056B471833B40000A77A36 /* en */,
+			);
+			name = MainStoryboard_iPad.storyboard;
+			sourceTree = "<group>";
+		};
+		9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A056B491833B40000A77A36 /* en */,
+			);
+			name = MainStoryboard_iPhone.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -1182,8 +1512,9 @@
 		1918E04A17AE7C2D0082AB83 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = armv7;
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_CPP_EXCEPTIONS = NO;
 				GCC_ENABLE_CPP_RTTI = NO;
@@ -1192,18 +1523,18 @@
 				GCC_PREFIX_HEADER = "NotificationService/NotificationService-Prefix.pch";
 				GCC_VERSION = "";
 				HEADER_SEARCH_PATHS = (
-					"\"$(SRCROOT)/../../../alljoyn-3.3.2-osx_ios-sdk/alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/inc\"",
-					"\"$(SRCROOT)/../../../alljoyn-3.3.2-osx_ios-sdk/alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/inc/alljoyn\"",
-					"\"$(SRCROOT)/../../../../../git/services\"/**",
-					"\"$(SRCROOT)/../../../../../git/common/inc\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/inc\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/inc/alljoyn\"",
+					"\"$(SRCROOT)/../../../../../services\"/**",
+					"\"$(SRCROOT)/../../../../../common/inc\"",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/NotificationService/NotificationService-Info.plist";
 				INSTALL_PATH = "$(LOCAL_APPS_DIR)";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../common/crypto/openssl/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
-					"\"$(SRCROOT)/../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
+					"\"$(OPENSSL_ROOT)/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
 				);
 				OTHER_CFLAGS = (
 					"-DQCC_OS_GROUP_POSIX",
@@ -1217,6 +1548,7 @@
 					"-lcrypto",
 				);
 				PRODUCT_NAME = NotificationService;
+				PROVISIONING_PROFILE = "B140D0FD-1531-4C61-9F6E-56A424B03EFA";
 				SKIP_INSTALL = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 				WRAPPER_EXTENSION = app;
@@ -1226,8 +1558,9 @@
 		1918E04B17AE7C2D0082AB83 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = armv7;
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_CPP_EXCEPTIONS = NO;
 				GCC_ENABLE_CPP_RTTI = NO;
@@ -1256,13 +1589,8 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"$(SRCROOT)/../../common/crypto/openssl/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
-					"\"$(SRCROOT)/../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
-				);
-				"LIBRARY_SEARCH_PATHS[arch=*]" = (
-					"$(inherited)",
-					"\"$(SRCROOT)/../../common/crypto/openssl/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
-					"\"$(SRCROOT)/../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
+					"\"$(OPENSSL_ROOT)/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = (
