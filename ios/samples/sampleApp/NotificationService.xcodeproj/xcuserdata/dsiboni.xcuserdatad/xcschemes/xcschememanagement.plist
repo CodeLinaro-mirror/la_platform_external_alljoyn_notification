@@ -4,15 +4,25 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
+		<key>AppleDoc.xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
 		<key>NotificationService.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>34</integer>
+			<integer>0</integer>
 		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>1972C99F1777075B00112785</key>
+		<key>1918E02217AE7C2C0082AB83</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>1944E67417BD092B0098639B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
