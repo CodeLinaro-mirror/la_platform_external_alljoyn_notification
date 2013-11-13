@@ -16,13 +16,13 @@
 
 #import "QNSNotificationService.h"
 #import "PropertyStoreAdapter.h"
-#import "QASGenericLogger.h"
-#import "QASGenericLoggerDefaultImpl.h"
+#import "QSCGenericLogger.h"
+#import "QSCGenericLoggerDefaultImpl.h"
 
 @interface QNSNotificationService ()
 
 @property GenericLoggerAdapter* genericLoggerAdapter;
-@property id<QASGenericLogger> currentLogger;
+@property id<QSCGenericLogger> currentLogger;
 @property GenericLoggerAdapter* prevLogger;
 //@property QLogLevel currentLogLevel;
 
@@ -50,7 +50,7 @@ QNSNotificationSender* qnsSender;
 {
     if(self = [super init]) {
         /* set a default logger with a default log level*/
-        id<QASGenericLogger> logger = [[QASGenericLoggerDefaultImpl alloc] init];
+        id<QSCGenericLogger> logger = [[QSCGenericLoggerDefaultImpl alloc] init];
         [self setLogger:logger];
     }
     return self;
@@ -146,7 +146,7 @@ QNSNotificationSender* qnsSender;
  * @param logger Implementation of GenericLogger
  */
 
-- (void)setLogger:(id<QASGenericLogger>) logger
+- (void)setLogger:(id<QSCGenericLogger>) logger
 {
     if (logger) {
         /* save curret logger */
@@ -166,7 +166,7 @@ QNSNotificationSender* qnsSender;
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-- (id<QASGenericLogger>)logger
+- (id<QSCGenericLogger>)logger
 {
     return self.currentLogger;
 }

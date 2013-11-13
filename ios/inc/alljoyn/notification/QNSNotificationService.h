@@ -82,13 +82,13 @@
  * Receive GenericLogger* to use for logging
  * @param logger Implementation of GenericLogger
  */
-- (void)setLogger:(id<QASGenericLogger>) logger;
+- (void)setLogger:(id<QSCGenericLogger>) logger;
 
 /**
  * Get the currently-configured logger implementation
  * @return logger Implementation of GenericLogger
  */
-- (id<QASGenericLogger>)logger;
+- (id<QSCGenericLogger>)logger;
 
 
 

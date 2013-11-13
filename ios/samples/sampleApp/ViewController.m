@@ -37,10 +37,8 @@
 #import "QASAnnouncementListenerImpl.h"
 #import "QASAnnouncementReceiver.h"
 
-#import "QASGenericLoggerUtil.h"
-
-
-#import "QASGenericLoggerDefaultImpl.h"
+#import "QSCGenericLoggerUtil.h"
+#import "QSCGenericLoggerDefaultImpl.h"
 #import "PickerViewController.h"
 
 #pragma mark About default parameters
@@ -115,9 +113,8 @@ QASPropertyStoreImpl* qasPropertyStoreImpl;
 QStatus status;
 UIAlertView* alert;
 int notificationCnt = 0;
-QASGenericLoggerDefaultImpl* consumerLogger;
-QASGenericLoggerDefaultImpl* producerLogger;
 
+QSCGenericLoggerDefaultImpl* logger;
 NSString* myTag;
 
 #pragma mark - Built In methods
@@ -298,7 +295,7 @@ NSString* myTag;
     //set audio
     if (self.audioSwitch.on == true && ([self textFieldIsValid:(self.audioTextField.text)]))
     {
-        NSLog(@"inserting %@ into the array", self.audioTextField.text);
+//        NSLog(@"inserting %@ into the array", self.audioTextField.text);
         QNSRichAudioUrl* richAudioUrlObj = [[QNSRichAudioUrl alloc] initRichAudioUrlWithLang:(@"en") andUrl:(self.audioTextField.text)];
         [richAudioUrlArray addObject:richAudioUrlObj];
     }
@@ -323,15 +320,19 @@ NSString* myTag;
          */
         
         //call send
-        bool sendStatus = [Sender send:(notification) :(nttl)];
-        if (sendStatus) {
-            NSLog(@"[%@] [%@] Send has failed", [[self class] description], NSStringFromSelector(_cmd));
+        QStatus sendStatus = [Sender send:(notification) :(nttl)];
+        if (sendStatus != ER_OK) {
+            if (logger) {
+                [logger infoTag:myTag text:([NSString stringWithFormat:@"Send has failed"])];
+            }
         }
-        
-        [self producerPostSendView];
+//        [self producerPostSendView];
     } else {
-        NSLog(@"[%@] [%@] Check your input:\n EnNotificationText=%u\n OtherLangNotificationText=%u\n ttlIsValid=%u\n hasMessageType=%u", [[self class] description], NSStringFromSelector(_cmd),hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType);
+        if (logger) {
+            [logger infoTag:myTag text:([NSString stringWithFormat:@"Invalid Notification input:\n EnNotificationText=%u\n OtherLangNotificationText=%u\n ttlIsValid=%u\n hasMessageType=%u",hasEnNotificationText, hasOtherLangNotificationText, ttlIsValid, messageType ])];
+        }
     }
+    [self producerPostSendView];
 } /* didTouchSendNotificationButton */
 
 /* clear the app Name input text and set color to gray */
@@ -353,7 +354,6 @@ NSString* myTag;
         hasAppName = false;
     }
     [self.appNameTextField setTextColor:[UIColor grayColor]];
-    NSLog(@"appNameDidEndEditing: appName is %@",appName);
 }
 
 - (IBAction)didChangeAudioSwitchValue:(id)sender {
@@ -367,10 +367,8 @@ NSString* myTag;
 #pragma mark - Delegate methods
 -(void)didSelectValue:(NSString *)value usingSegue:(NSString *)srcSegue
 {
-    //this method will be called by the segue destinationViewController and will attached the selected value
-    NSLog(@" selected value is %@ from seg: %@", value,srcSegue);
-    
-    if (value) // not nil
+    //this method will be called by the segue destinationViewController and will attached the selected value    
+    if (value)
     {
         if ([srcSegue isEqualToString:@"messageTypeSegue"]) {
             messageType =  [self convertMessageType:(value)];
@@ -389,7 +387,9 @@ NSString* myTag;
         }
         //( [[segue identifier] isEqualToString:@"consumerLangSegue)"])
     } else {
-        NSLog(@"Segue returned value is nil");
+        if (logger) {
+            [logger errorTag:myTag text:@"No value has been selected using Segue"];
+        }
     }
 }
 
@@ -433,16 +433,23 @@ NSString* myTag;
         //            NSLog(@"lang[%@]",[qnsRichAudioUrl getUrl]);
         //        }
         
-        NSLog(@"GOT NEW MESSAGE:\n %@", nstr);
+        if (logger) {
+            [logger debugTag:myTag text:([NSString stringWithFormat:@"GOT NEW MESSAGE:\n %@", nstr])];
+        }
+
         if (matchLangFlag) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self addUITextViewToScrollView:nstr];
             });
         }
     } else if (!matchLangFlag) {
-        NSLog(@"[%@] [%@] The received message lang does not match the cunsumer lang settings", [[self class] description], NSStringFromSelector(_cmd));
+        if (logger) {
+            [logger debugTag:myTag text:@"The received message lang does not match the cunsumer lang settings"];
+        }
     } else {
-        NSLog(@"[%@] [%@] got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@", [[self class] description], NSStringFromSelector(_cmd),appName,[qnsNotification getAppName]);
+        if (logger) {
+            [logger debugTag:myTag text:([NSString stringWithFormat:@"got a signal from app that is not is my list !(DISPLAY_ALL || appName), appName=%@, senderAppName=%@",appName,[qnsNotification getAppName]])];
+        }
     }
 }
 
@@ -457,14 +464,16 @@ NSString* myTag;
     prodService =  [[QNSNotificationService alloc] init];
     
     /* using the default Logger*/
-    [[prodService logger] fatalTag:myTag text:([NSString stringWithFormat:@"Producer default log level: %@", [QASGenericLoggerUtil toStringQLogLevel:[[prodService logger] logLevel]]])];
+    [[prodService logger] fatalTag:myTag text:([NSString stringWithFormat:@"Producer default log level: %@", [QSCGenericLoggerUtil toStringQLogLevel:[[prodService logger] logLevel]]])];
     
     /* Set Logger */
-    producerLogger = [[QASGenericLoggerDefaultImpl alloc] init];
-    [prodService setLogger:producerLogger];
-    [producerLogger setLogLevel:QLEVEL_DEBUG];
-    if (producerLogger) {
-        [producerLogger infoTag:myTag text:([NSString stringWithFormat:@"Producer Logger has started in %@ mode", [QASGenericLoggerUtil toStringQLogLevel:[producerLogger logLevel]]])];
+    if (!logger) {
+    logger = [[QSCGenericLoggerDefaultImpl alloc] init];
+    }
+    [prodService setLogger:logger];
+    [logger setLogLevel:QLEVEL_DEBUG];
+    if (logger) {
+        [logger infoTag:myTag text:([NSString stringWithFormat:@"Producer Logger has started in %@ mode", [QSCGenericLoggerUtil toStringQLogLevel:[logger logLevel]]])];
     }
 
     /* Set UI */
@@ -472,8 +481,8 @@ NSString* myTag;
     
     status = [QNSPasswordManager SetCredentialsWithAuthMechanism:(@"ALLJOYN_PIN_KEYX") andPassword:(@"000000")];
     if (status != ER_OK) {
-        if (producerLogger) {
-            [producerLogger errorTag:myTag text:@"Failed to SetCredentials"];
+        if (logger) {
+            [logger errorTag:myTag text:@"Failed to SetCredentials"];
         }
     }
         
@@ -488,15 +497,15 @@ NSString* myTag;
         
         if (self.busAttachment == nil)
         {
-            if (producerLogger) {
-                [producerLogger warnTag:myTag text:@"Could not initialize BusAttachment."];
+            if (logger) {
+                [logger warnTag:myTag text:@"Could not initialize BusAttachment."];
             }
             [self stopProducer];
             exit(1);
         }
     } else {
-        if (producerLogger) {
-            [producerLogger infoTag:myTag text:@"Bus already exist - using the existed one."];
+        if (logger) {
+            [logger infoTag:myTag text:@"Bus already exist - using the existed one."];
         }
     }
     
@@ -504,8 +513,8 @@ NSString* myTag;
     NSMutableDictionary* propertyStoreData = [[NSMutableDictionary alloc] init];
     status = [self preparePropertyStoreData:&propertyStoreData withAppId:APP_ID andAppName:APP_NAME andDeviceId:DEVICE_ID andDeviceName:DEVICE_NAME andDefaultLanguage:DEFAULT_LANG];
     if (status != ER_OK) {
-        if (producerLogger) {
-            [producerLogger errorTag:myTag text:@"Could not fill PropertyStore."];
+        if (logger) {
+            [logger errorTag:myTag text:@"Could not fill PropertyStore."];
         }
         [self stopProducer];
         exit(1);
@@ -525,8 +534,8 @@ NSString* myTag;
     /* prepareAboutService */
     status = [self prepareAboutServiceWithBus:self.busAttachment andAboutPropertyStore:qasPropertyStoreImpl andBusListener:commonBusListener andServicePort:SERVICE_PORT];
     if (status != ER_OK) {
-        if (producerLogger) {
-            [producerLogger fatalTag:myTag text:@"Could not register bus object - exiting application."];
+        if (logger) {
+            [logger fatalTag:myTag text:@"Could not register bus object - exiting application."];
         }
         exit(1);
     }
@@ -534,8 +543,8 @@ NSString* myTag;
     //    /* initSend */
     Sender = [prodService startSendWithBus:self.busAttachment andPropertyStore:qasPropertyStoreImpl];
     if (!Sender) {
-        if (producerLogger) {
-            [producerLogger fatalTag:myTag text:@"Could not initialize Sender - exiting application."];
+        if (logger) {
+            [logger fatalTag:myTag text:@"Could not initialize Sender - exiting application."];
         }
         exit(1);
     }
@@ -543,8 +552,8 @@ NSString* myTag;
     /* aboutServiceAnnounce */
     status = [self aboutServiceAnnounce];
     if (status != ER_OK) {
-        if (producerLogger) {
-            [producerLogger fatalTag:myTag text:@"Could not announce - exiting application."];
+        if (logger) {
+            [logger fatalTag:myTag text:@"Could not announce - exiting application."];
         }
         exit(1);
     }
@@ -559,8 +568,8 @@ NSString* myTag;
 
 - (void)stopProducer
 {
-    if (producerLogger) {
-        [producerLogger debugTag:myTag text:@"Stop Producer service"];
+    if (logger) {
+        [logger debugTag:myTag text:@"Stop Producer service"];
     }
     /* Clean Producer UI */
     [self showProducerElements:(false)];
@@ -704,14 +713,17 @@ NSString* myTag;
     conService = [QNSNotificationService sharedInstance];
     
     /* using the default Logger*/
-    [[conService logger] fatalTag:myTag text:([NSString stringWithFormat:@"Consumer default log level: %@", [QASGenericLoggerUtil toStringQLogLevel:[[conService logger] logLevel]]])];
+    [[conService logger] fatalTag:myTag text:([NSString stringWithFormat:@"Consumer default log level: %@", [QSCGenericLoggerUtil toStringQLogLevel:[[conService logger] logLevel]]])];
     
     /* Set Logger */
-    consumerLogger = [[QASGenericLoggerDefaultImpl alloc] init];
-    [conService setLogger:consumerLogger];
+    if (!logger) {
+        logger = [[QSCGenericLoggerDefaultImpl alloc] init];
+    }
+    logger = [[QSCGenericLoggerDefaultImpl alloc] init];
+    [conService setLogger:logger];
     [conService setLogLevel:QLEVEL_DEBUG];
-    if (consumerLogger) {
-        [consumerLogger debugTag:myTag text:([NSString stringWithFormat:@"Consumer Logger has started in %@ mode", [QASGenericLoggerUtil toStringQLogLevel:[consumerLogger logLevel]]])];
+    if (logger) {
+        [logger debugTag:myTag text:([NSString stringWithFormat:@"Consumer Logger has started in %@ mode", [QSCGenericLoggerUtil toStringQLogLevel:[logger logLevel]]])];
     }
 
     
@@ -727,9 +739,9 @@ NSString* myTag;
     }
     
     if (self.busAttachment == nil) {
-        if (consumerLogger)
+        if (logger)
         {
-            [consumerLogger fatalTag:myTag text:@"Could not initialize BusAttachment - exiting application"];
+            [logger fatalTag:myTag text:@"Could not initialize BusAttachment - exiting application"];
         }
         exit(1);
     }
@@ -742,35 +754,35 @@ NSString* myTag;
     // call "initReceive"
     status = [conService startReceive:self.busAttachment withReceiver:Receiver];
     if (status != ER_OK) {
-        if (consumerLogger)
+        if (logger)
         {
-            [consumerLogger fatalTag:myTag text:@"Could not initialize receiver - exiting application"];
+            [logger fatalTag:myTag text:@"Could not initialize receiver - exiting application"];
         }
         exit(1);
     }
     
     // call addSessionlessMatch
     if (!self.busAttachment) {
-            if (consumerLogger)
+            if (logger)
             {
-                [consumerLogger fatalTag:myTag text:@"No bus attachment - exiting application"];
+                [logger fatalTag:myTag text:@"No bus attachment - exiting application"];
             }
             exit(1);
         }
     status = [self.busAttachment addMatchRule:@"sessionless='t',type='error'"];
     if (status != ER_OK) {
-        if (consumerLogger)
+        if (logger)
         {
-            [consumerLogger fatalTag:myTag text:@"Could not add sessionless match - exiting application"];
+            [logger fatalTag:myTag text:@"Could not add sessionless match - exiting application"];
         }
         
         exit(1);
     }
     // Set UI
     [self showConsumerElements:(true)];
-    if (consumerLogger)
+    if (logger)
     {
-        [consumerLogger debugTag:myTag text:@"Waiting for notifications."];
+        [logger debugTag:myTag text:@"Waiting for notifications."];
     }
     // set isProducerOn flag
     isConsumerOn = true;
@@ -779,8 +791,8 @@ NSString* myTag;
 
 - (void)stopConsumer
 {
-    if (consumerLogger) {
-        [consumerLogger debugTag:myTag text:@"Stop Consumer service"];
+    if (logger) {
+        [logger debugTag:myTag text:@"Stop Consumer service"];
     }
 
     /* Clean Consumer UI */
@@ -878,7 +890,10 @@ NSString* myTag;
     /* Start the BusAttachment */
     QStatus pStatus = [bus start];
     if (status != ER_OK) {
-        NSLog(@"start failed");
+        if (logger) {
+            [logger errorTag:myTag text:([NSString stringWithFormat:@"Failed to start AJNBusAttachment"])];
+        }
+        
         [bus destroy];
         return nil;
     }
@@ -1000,7 +1015,9 @@ NSString* myTag;
     AJNSessionOptions* opt = [[AJNSessionOptions alloc ] initWithTrafficType:(kAJNTrafficMessages) supportsMultipoint:(false) proximity:(kAJNProximityAny) transportMask:(kAJNTransportMaskAny)];
     QStatus aboutStatus = [bus bindSessionOnPort:SERVICE_PORT withOptions:opt withDelegate:busListener];
     if (aboutStatus == ER_ALLJOYN_BINDSESSIONPORT_REPLY_ALREADY_EXISTS)
-        NSLog(@"bind status [ER_ALLJOYN_BINDSESSIONPORT_REPLY_ALREADY_EXISTS]");
+        if (logger) {
+            [logger infoTag:myTag text:([NSString stringWithFormat:@"bind status: ER_ALLJOYN_BINDSESSIONPORT_REPLY_ALREADY_EXISTS"])];
+        }
     if (aboutStatus != ER_OK)
         return aboutStatus;
     return [self.aboutService registerPort:(SERVICE_PORT)];
