@@ -288,7 +288,10 @@ bool getInput(qcc::String& device_id, qcc::String& device_name, qcc::String& app
             break;
 
         case SetTTL:
-            ttl = input.length() ? ((uint16_t)atoi(input.c_str())) : defaultTTL;
+            if (input.length())
+                ttl = atoi(input.c_str());
+            else
+                ttl = defaultTTL;
             std::cout << "Enter in sleep time between messages (in milliseconds) or press 'enter' to end notification:" << std::endl;
             state = SetSleepTime;
             break;
@@ -355,7 +358,7 @@ int main()
 #endif
 
     // change loglevel to debug:
-    //prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
+    prodService->getLogger()->setLogLevel(Log::LEVEL_DEBUG);
 
     std::cout << "Begin Producer Application. (Press CTRL+C to end application)" << std::endl;
 
@@ -430,7 +433,7 @@ int main()
         if (Sender->send(notification, ttl) != ER_OK) {
             std::cout << "Could not send the message successfully" << std::endl;
         } else {
-            std::cout << "Notification sent " << std::endl;
+            std::cout << "Notification sent with ttl of " << ttl << std::endl;
         }
 
         prodService->shutdownSender();
