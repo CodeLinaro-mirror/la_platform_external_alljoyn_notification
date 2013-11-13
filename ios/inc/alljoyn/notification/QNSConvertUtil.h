@@ -18,7 +18,7 @@
 #include "qcc/String.h"
 
 /**
- * QNSConvertUtil class includes string convert methods
+ * QNSConvertUtil class includes a string convert methods
  */
 @interface QNSConvertUtil : NSObject
 

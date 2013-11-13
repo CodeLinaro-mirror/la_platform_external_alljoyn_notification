@@ -41,9 +41,9 @@
 /**
  *  Initialize Producer side via Transport. Create and
  *  return NotificationSender.
-   @param bus ajn bus
-   @param store property store
-   @return NotificationSender instance
+ *  @param bus ajn bus
+ *  @param store property store
+ *  @return NotificationSender instance
  */
 
 - (QNSNotificationSender*)startSendWithBus:(AJNBusAttachment*)bus andPropertyStore:(id<QASPropertyStore>)store;
@@ -51,7 +51,7 @@
  * Initialize Consumer side via Transport.
  * Set NotificationReceiver to given receiver
  * @param bus ajn bus
- * @param notificationReceiver notification receiver
+ * @param qnsNotificationReceiver notification receiver
  * @return status
  */
 - (QStatus)startReceive:(AJNBusAttachment*)bus withReceiver:(id<QNSNotificationReceiver>)qnsNotificationReceiver;

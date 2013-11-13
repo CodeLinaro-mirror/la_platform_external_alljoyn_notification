@@ -56,7 +56,7 @@
  * @param ttl message ttl
  * @return status
  */
-- (QStatus)send:(QNSNotification*) qnsNotification :(uint16_t) ttl;
+- (QStatus)send:(QNSNotification*) qnsNotification ttl:(uint16_t) ttl;
 
 /**
  * Delete last message that was sent with given MessageType

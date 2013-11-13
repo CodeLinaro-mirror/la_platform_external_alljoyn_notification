@@ -42,7 +42,7 @@
  * @param ttl message ttl
  * @return status
  */
-- (QStatus)send:(QNSNotification*) qnsNotification :(uint16_t) ttl
+- (QStatus)send:(QNSNotification*) qnsNotification ttl:(uint16_t) ttl
 {
     NSLog(@"[%@] [%@]", [[self class] description], NSStringFromSelector(_cmd));
     return (self.senderHandler->send(*qnsNotification.notificationHandler, ttl));

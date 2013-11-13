@@ -32,7 +32,6 @@
  */
 - (void)setLanguage:(NSString*) language
 {
-    //    self.notificationTextHandler->setLanguage([QNSConvertUtil convertNSStringToQCCString:(language)]);
     _language = language; //TODO INIOS-13 remove
 }
 
@@ -42,7 +41,6 @@
  */
 - (NSString*)getLanguage
 {
-    //    return ([QNSConvertUtil  convertQCCStringtoNSString:(self.notificationTextHandler->getLanguage())]);
     return self.language;
 }
 

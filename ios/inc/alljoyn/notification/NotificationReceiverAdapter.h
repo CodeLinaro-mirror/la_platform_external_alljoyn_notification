@@ -24,8 +24,6 @@
    NotificationReceiverAdapter class
  */
 
-//This class is based on NotificationReceiverTestImpl
-
 class NotificationReceiverAdapter : public ajn::services::NotificationReceiver {
   public:
     ///---------------------

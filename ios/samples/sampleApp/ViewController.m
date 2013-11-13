@@ -320,7 +320,7 @@ NSString* myTag;
          */
         
         //call send
-        QStatus sendStatus = [Sender send:(notification) :(nttl)];
+        QStatus sendStatus = [Sender send:(notification) ttl:(nttl)];
         if (sendStatus != ER_OK) {
             if (logger) {
                 [logger infoTag:myTag text:([NSString stringWithFormat:@"Send has failed"])];
