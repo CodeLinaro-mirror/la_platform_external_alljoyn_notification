@@ -152,7 +152,6 @@
 		9A056B381833A28900A77A36 /* SessionListenerImpl.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B191833A28900A77A36 /* SessionListenerImpl.cc */; };
 		9A056B391833A28900A77A36 /* SrpKeyXListener.cc in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B1B1833A28900A77A36 /* SrpKeyXListener.cc */; };
 		9A056B3A1833A28900A77A36 /* SConscript in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B1D1833A28900A77A36 /* SConscript */; };
-		9A056B551833B40000A77A36 /* docset-installed.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B3C1833B40000A77A36 /* docset-installed.txt */; };
 		9A056B561833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */; };
 		9A056B571833B40000A77A36 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B401833B40000A77A36 /* AppDelegate.m */; };
 		9A056B581833B40000A77A36 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B411833B40000A77A36 /* Default-568h@2x.png */; };
@@ -406,7 +405,6 @@
 		9A056B1B1833A28900A77A36 /* SrpKeyXListener.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SrpKeyXListener.cc; sourceTree = "<group>"; };
 		9A056B1C1833A28900A77A36 /* SrpKeyXListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SrpKeyXListener.h; sourceTree = "<group>"; };
 		9A056B1D1833A28900A77A36 /* SConscript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SConscript; sourceTree = "<group>"; };
-		9A056B3C1833B40000A77A36 /* docset-installed.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "docset-installed.txt"; sourceTree = "<group>"; };
 		9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9A056B3F1833B40000A77A36 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		9A056B401833B40000A77A36 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
@@ -1111,7 +1109,6 @@
 		9A056B3B1833B40000A77A36 /* sampleApp */ = {
 			isa = PBXGroup;
 			children = (
-				9A056B3C1833B40000A77A36 /* docset-installed.txt */,
 				9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
 				9A056B3E1833B40000A77A36 /* NotificationService */,
 				9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */,
@@ -1237,7 +1234,6 @@
 				9A056B3A1833A28900A77A36 /* SConscript in Resources */,
 				9A056AE71833A0AF00A77A36 /* SConscript in Resources */,
 				9A056A7A18339D8D00A77A36 /* SConscript in Resources */,
-				9A056B551833B40000A77A36 /* docset-installed.txt in Resources */,
 				9A0569BC18339D4200A77A36 /* footer.html in Resources */,
 				9A05683118339D1200A77A36 /* header.html in Resources */,
 				9A056A7718339D8D00A77A36 /* SConscript in Resources */,
