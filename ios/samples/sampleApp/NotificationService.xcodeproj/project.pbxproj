@@ -28,7 +28,6 @@
 		1918E03917AE7C2D0082AB83 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03817AE7C2D0082AB83 /* Default.png */; };
 		1918E03B17AE7C2D0082AB83 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03A17AE7C2D0082AB83 /* Default@2x.png */; };
 		1918E03D17AE7C2D0082AB83 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1918E03C17AE7C2D0082AB83 /* Default-568h@2x.png */; };
-		1918E04317AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1918E04117AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard */; };
 		1918E04F17AE84C40082AB83 /* libstdc++.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E04E17AE84C40082AB83 /* libstdc++.dylib */; };
 		1918E0A817AE8BFB0082AB83 /* libstdc++.6.0.9.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E0A617AE8BFB0082AB83 /* libstdc++.6.0.9.dylib */; };
 		1918E0A917AE8BFB0082AB83 /* libstdc++.6.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1918E0A717AE8BFB0082AB83 /* libstdc++.6.dylib */; };
@@ -160,7 +159,6 @@
 		9A056B591833B40000A77A36 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B421833B40000A77A36 /* Default.png */; };
 		9A056B5A1833B40000A77A36 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B431833B40000A77A36 /* Default@2x.png */; };
 		9A056B5B1833B40000A77A36 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B441833B40000A77A36 /* InfoPlist.strings */; };
-		9A056B5C1833B40000A77A36 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */; };
 		9A056B5D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */; };
 		9A056B5E1833B40000A77A36 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B4A1833B40000A77A36 /* main.m */; };
 		9A056B5F1833B40000A77A36 /* NotificationService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */; };
@@ -183,7 +181,6 @@
 		1918E03817AE7C2D0082AB83 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		1918E03A17AE7C2D0082AB83 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		1918E03C17AE7C2D0082AB83 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
-		1918E04217AE7C2D0082AB83 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
 		1918E04C17AE84B60082AB83 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		1918E04E17AE84C40082AB83 /* libstdc++.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.dylib"; path = "usr/lib/libstdc++.dylib"; sourceTree = SDKROOT; };
 		1918E0A617AE8BFB0082AB83 /* libstdc++.6.0.9.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.6.0.9.dylib"; path = "usr/lib/libstdc++.6.0.9.dylib"; sourceTree = SDKROOT; };
@@ -417,7 +414,6 @@
 		9A056B421833B40000A77A36 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		9A056B431833B40000A77A36 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		9A056B451833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		9A056B471833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
 		9A056B491833B40000A77A36 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9A056B4A1833B40000A77A36 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "NotificationService-Info.plist"; sourceTree = "<group>"; };
@@ -496,7 +492,6 @@
 		1918E02C17AE7C2D0082AB83 /* NotificationService */ = {
 			isa = PBXGroup;
 			children = (
-				1918E04117AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard */,
 				1918E02D17AE7C2D0082AB83 /* Supporting Files */,
 			);
 			path = NotificationService;
@@ -1137,7 +1132,6 @@
 				9A056B421833B40000A77A36 /* Default.png */,
 				9A056B431833B40000A77A36 /* Default@2x.png */,
 				9A056B441833B40000A77A36 /* InfoPlist.strings */,
-				9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */,
 				9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
 				9A056B4A1833B40000A77A36 /* main.m */,
 				9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */,
@@ -1252,7 +1246,6 @@
 				9A056A7518339D8D00A77A36 /* header.html in Resources */,
 				9A056B5A1833B40000A77A36 /* Default@2x.png in Resources */,
 				1918E03D17AE7C2D0082AB83 /* Default-568h@2x.png in Resources */,
-				9A056B5C1833B40000A77A36 /* MainStoryboard_iPad.storyboard in Resources */,
 				9A05683318339D1200A77A36 /* SConscript in Resources */,
 				9A056B5D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9A056B5F1833B40000A77A36 /* NotificationService-Info.plist in Resources */,
@@ -1275,7 +1268,6 @@
 				9A05682F18339D1200A77A36 /* Doxygen_html in Resources */,
 				9A056A7818339D8D00A77A36 /* SConscript in Resources */,
 				9A0569BA18339D4200A77A36 /* doxygen.css in Resources */,
-				1918E04317AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1407,28 +1399,12 @@
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
-		1918E04117AE7C2D0082AB83 /* MainStoryboard_iPad.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				1918E04217AE7C2D0082AB83 /* en */,
-			);
-			name = MainStoryboard_iPad.storyboard;
-			sourceTree = "<group>";
-		};
 		9A056B441833B40000A77A36 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
 				9A056B451833B40000A77A36 /* en */,
 			);
 			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
-		9A056B461833B40000A77A36 /* MainStoryboard_iPad.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				9A056B471833B40000A77A36 /* en */,
-			);
-			name = MainStoryboard_iPad.storyboard;
 			sourceTree = "<group>";
 		};
 		9A056B481833B40000A77A36 /* MainStoryboard_iPhone.storyboard */ = {
@@ -1534,7 +1510,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(OPENSSL_ROOT)/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
-					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/$(CURRENT_ARCH)/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
 				);
 				OTHER_CFLAGS = (
 					"-DQCC_OS_GROUP_POSIX",
@@ -1548,7 +1524,7 @@
 					"-lcrypto",
 				);
 				PRODUCT_NAME = NotificationService;
-				PROVISIONING_PROFILE = "B140D0FD-1531-4C61-9F6E-56A424B03EFA";
+				PROVISIONING_PROFILE = "18EBD00B-A2B2-4DC6-AAF5-8D330AD67EAF";
 				SKIP_INSTALL = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 				WRAPPER_EXTENSION = app;
@@ -1590,7 +1566,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"\"$(OPENSSL_ROOT)/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
-					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/arm/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
+					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/$(CURRENT_ARCH)/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = (
@@ -1606,6 +1582,7 @@
 					"-lcrypto",
 				);
 				PRODUCT_NAME = NotificationService;
+				PROVISIONING_PROFILE = "18EBD00B-A2B2-4DC6-AAF5-8D330AD67EAF";
 				SKIP_INSTALL = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 				VALIDATE_PRODUCT = YES;
