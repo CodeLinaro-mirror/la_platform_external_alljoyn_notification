@@ -31,7 +31,8 @@
 
 #import "QAPCommonBusListener.h"
 #import "QAPCommonAJNMsgArgArray.h"
-#import "QASProperty.h"
+#import "QAPProperty.h"
+
 #import "QASPropertyStoreImpl.h"
 #import "QASAboutServiceApi.h"
 #import "QASAnnouncementListenerImpl.h"
@@ -1047,7 +1048,7 @@ NSString* myTag;
 -(QStatus)preparePropertyStoreData:(NSMutableDictionary**) data withAppId:(NSString*) applicationId andAppName:(NSString*) applicationName andDeviceId:(NSString*) deviceId andDeviceName:(NSString*) deviceName andDefaultLanguage:(NSString*) defaultLang
 {
     AJNMessageArgument* tajnMsgArg;
-    QASProperty* qasProperty;
+    QAPProperty* qasProperty;
     NSString* keyName;
     NSMutableDictionary* propertyDict = [[NSMutableDictionary alloc] init];
     tajnMsgArg = [[AJNMessageArgument alloc] init];
@@ -1057,7 +1058,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:defaultLang];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1069,7 +1070,7 @@ NSString* myTag;
     //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"Screen2.1"];
     
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:true isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1081,7 +1082,7 @@ NSString* myTag;
     tajnMsgArg = [self setAJNMsgArgValueWithString:deviceId];
     //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"1231232145667745675477"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1091,7 +1092,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"This is the best screen"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1101,7 +1102,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [QAPCommonAJNMsgArgArray  createAJNMsgArgByteArrayWithString:applicationId];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1112,14 +1113,14 @@ NSString* myTag;
     //    tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-default"];
     tajnMsgArg = [self setAJNMsgArgValueWithString:applicationName];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
     }
     
     //"AppName" EN
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"AboutConfig-EN"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@"en"];
     }
     
@@ -1132,7 +1133,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"Company"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1142,7 +1143,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"Wxfy388i" ];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];//TODO -set back isAnnouncable
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1154,7 +1155,7 @@ NSString* myTag;
     tajnMsgArg = [QAPCommonAJNMsgArgArray createAJNMsgArgStringArray:langArr];
     
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:true];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1164,7 +1165,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"10/1/2199"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1175,7 +1176,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"12.20.44 build 44454" ];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1186,7 +1187,7 @@ NSString* myTag;
     //    NSString* verInfo = [AJNVersion versionInformation];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"v3.3.2"];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1196,7 +1197,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"355.499. b" ];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
@@ -1206,7 +1207,7 @@ NSString* myTag;
     propertyDict = [NSMutableDictionary dictionary];
     tajnMsgArg = [self setAJNMsgArgValueWithString:@"http://www.alljoyn.org" ];
     if (tajnMsgArg != nil) {
-        qasProperty = [[QASProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
+        qasProperty = [[QAPProperty alloc] initWithKeyName:(keyName) andKeyValue:(tajnMsgArg) isPublic:true isWritable:false isAnnouncable:false];
         [propertyDict setValue:qasProperty forKey:@""];
         [*data setValue:propertyDict forKey:keyName];
     }
