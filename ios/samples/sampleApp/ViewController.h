@@ -18,14 +18,14 @@
 #import "PickerViewController.h"
 #import "QNSNotificationReceiverImpl.h"
 
-@interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate>
+@interface ViewController : UIViewController <UITextFieldDelegate, PickerViewControllerDelegate, QNSNotificationReceiverImplDelegate,UITextFieldDelegate>
 
-@property (weak, nonatomic) IBOutlet UITextField*appNameTextField;
-@property (weak, nonatomic) IBOutlet UISegmentedControl*appModeSegmentController;
-@property (weak, nonatomic) IBOutlet UITextField*notificationEnTextField;
-@property (weak, nonatomic) IBOutlet UILabel*defaultLangLabel;
-@property (weak, nonatomic) IBOutlet UITextField*notificationLangTextField;
-@property (weak, nonatomic) IBOutlet UILabel*ttlLabel;
+@property (weak, nonatomic) IBOutlet UITextField *appNameTextField;
+@property (weak, nonatomic) IBOutlet UISegmentedControl *appModeSegmentController;
+@property (weak, nonatomic) IBOutlet UITextField *notificationEnTextField;
+@property (weak, nonatomic) IBOutlet UILabel *defaultLangLabel;
+@property (weak, nonatomic) IBOutlet UITextField *notificationLangTextField;
+@property (weak, nonatomic) IBOutlet UILabel *ttlLabel;
 @property (weak, nonatomic) IBOutlet UITextField*ttlTextField;
 @property (weak, nonatomic) IBOutlet UIButton*langButton;
 @property (weak, nonatomic) IBOutlet UILabel*audioLabel;

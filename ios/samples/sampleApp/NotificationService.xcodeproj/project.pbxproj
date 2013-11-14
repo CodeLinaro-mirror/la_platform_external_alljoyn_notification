@@ -417,7 +417,6 @@
 		9A056B4B1833B40000A77A36 /* NotificationService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "NotificationService-Info.plist"; sourceTree = "<group>"; };
 		9A056B4C1833B40000A77A36 /* NotificationService-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NotificationService-Prefix.pch"; sourceTree = "<group>"; };
 		9A056B4D1833B40000A77A36 /* team1.developerprofile */ = {isa = PBXFileReference; lastKnownFileType = file; path = team1.developerprofile; sourceTree = "<group>"; };
-		9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = NotificationService.xcodeproj; sourceTree = "<group>"; };
 		9A056B511833B40000A77A36 /* PickerViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PickerViewController.h; sourceTree = "<group>"; };
 		9A056B521833B40000A77A36 /* PickerViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PickerViewController.m; sourceTree = "<group>"; };
 		9A056B531833B40000A77A36 /* ViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
@@ -1113,7 +1112,6 @@
 			children = (
 				9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
 				9A056B3E1833B40000A77A36 /* NotificationService */,
-				9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */,
 				9A056B511833B40000A77A36 /* PickerViewController.h */,
 				9A056B521833B40000A77A36 /* PickerViewController.m */,
 				9A056B531833B40000A77A36 /* ViewController.h */,
@@ -1138,11 +1136,6 @@
 				9A056B4D1833B40000A77A36 /* team1.developerprofile */,
 			);
 			path = NotificationService;
-			sourceTree = "<group>";
-		};
-		9A056B4F1833B40000A77A36 /* Products */ = {
-			isa = PBXGroup;
-			name = Products;
 			sourceTree = "<group>";
 		};
 		9A056B631833B44100A77A36 /* samples */ = {
@@ -1200,12 +1193,6 @@
 			mainGroup = 1918E01A17AE7C2C0082AB83;
 			productRefGroup = 1918E02417AE7C2D0082AB83 /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = 9A056B4F1833B40000A77A36 /* Products */;
-					ProjectRef = 9A056B4E1833B40000A77A36 /* NotificationService.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				1918E02217AE7C2C0082AB83 /* NotificationService */,

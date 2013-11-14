@@ -189,6 +189,13 @@ NSString* myTag;
     return YES;
 }
 
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+    [textField resignFirstResponder];
+    
+    return YES;
+}
+
 /* limit app rotation to portrait */
 -(NSInteger)supportedInterfaceOrientations{
     
@@ -283,11 +290,13 @@ NSString* myTag;
     }
     
     //set ttl
-    nttl = [[self.ttlTextField text] intValue];
-    if((nttl > TTL_MIN) && (nttl < TTL_MAX)){
+    unsigned long rcv_ttl;
+    rcv_ttl = [[self.ttlTextField text] intValue];
+    if((rcv_ttl > TTL_MIN) && (rcv_ttl < TTL_MAX)){
         ttlIsValid = true;
+        nttl = rcv_ttl;
     } else {
-        NSString *ttlErrReport = [NSString stringWithFormat: @"ttl range is %hu - %hu. %hu is invalid", TTL_MIN, TTL_MAX, nttl];
+        NSString *ttlErrReport = [NSString stringWithFormat: @"ttl range is %hu - %hu. %lu is invalid", TTL_MIN, TTL_MAX, rcv_ttl];
         alert = [[UIAlertView alloc] initWithTitle:@"Error" message:ttlErrReport delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles: nil];
         [alert show];
     }
@@ -926,10 +935,10 @@ NSString* myTag;
 {
     CGRect notificationFrame = self.notificationTextView.frame;
     CGRect consumerLangButtonFrame = self.consumerLangButton.frame;
-    notificationFrame.origin.y = 240; //in a producer/+consumer state
+    notificationFrame.origin.y = 260; //in a producer/+consumer state
     //if only consumer
     if ((isConsumerOn) && (!isProducerOn)) {
-        notificationFrame.origin.y = 40;
+        notificationFrame.origin.y = 60;
     }
     consumerLangButtonFrame.origin.y = (notificationFrame.origin.y + notificationFrame.size.height + 5);
     self.notificationTextView.frame = notificationFrame;
