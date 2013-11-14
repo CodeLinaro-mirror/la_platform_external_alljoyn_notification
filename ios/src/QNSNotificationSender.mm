@@ -30,7 +30,7 @@
     //TODO - INIOS-5: find a way to access the PropertyStore Handler of the Ipmlemented Object
     self.propertyStoreAdapter =  new PropertyStoreAdapter(propertyStore);
     if ( self.propertyStoreAdapter) {
-        self.senderHandler = new ajn::services::NotificationSender(self.propertyStoreAdapter);//TODO dalit
+        self.senderHandler = new ajn::services::NotificationSender(self.propertyStoreAdapter);//TODO
         return self;
     }
     return nil;
