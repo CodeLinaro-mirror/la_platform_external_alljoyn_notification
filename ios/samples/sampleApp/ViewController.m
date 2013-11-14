@@ -311,7 +311,7 @@ NSString* myTag;
     [customAttributesDictionary setValue:color forKey:@"color"];
     
     //set the Notification object
-    if (((hasEnNotificationText || hasOtherLangNotificationText)) && ttlIsValid && (messageType != UNSET))
+    if ((hasEnNotificationText ) && ttlIsValid && (messageType != UNSET))
     {
         notification = [[ QNSNotification alloc] initWithMessageId:(-1) messageType:messageType deviceId:device_id deviceName:device_name appId:app_id appName:appName sender:nsender customAttributes:customAttributesDictionary notificationText:notificationTextArr richIconUrl:richIconUrl richAudioUrl:richAudioUrlArray richIconObjectPath:(@"rich/Icon/Object/Path") richAudioObjectPath:@"rich/Audio/Object/Path" controlPanelServiceObjectPath:controlPanelServiceObjectPath];
         
@@ -486,14 +486,10 @@ NSString* myTag;
             [logger errorTag:myTag text:@"Failed to SetCredentials"];
         }
     }
-        
-    //TODO - 1. test default log level 2. test log level setting prior to setting log in prodService
-    
+
     /* Create a bus is not exists */
     if (self.busAttachment == nil)
     {
-        //        NSLog(@"[%@] [%@] create a bus", [[self class] description], NSStringFromSelector(_cmd));
-        
         self.busAttachment = [self prepareBusAttachment:nil];
         
         if (self.busAttachment == nil)
@@ -523,9 +519,6 @@ NSString* myTag;
     
     qasPropertyStoreImpl = [[QASPropertyStoreImpl alloc] initWithData:&propertyStoreData];
     
-    /* set port */
-    //    NSLog(@"[%@] [%@] using port %u.", [[self class] description], NSStringFromSelector(_cmd),SERVICE_PORT);
-    
     /* prepareQNSBusListener */
     commonBusListener = [[QAPCommonBusListener alloc] init];
     if (commonBusListener) {
@@ -541,7 +534,7 @@ NSString* myTag;
         exit(1);
     }
     
-    //    /* initSend */
+   /* initSend */
     Sender = [prodService startSendWithBus:self.busAttachment andPropertyStore:qasPropertyStoreImpl];
     if (!Sender) {
         if (logger) {
@@ -575,12 +568,29 @@ NSString* myTag;
     /* Clean Producer UI */
     [self showProducerElements:(false)];
     
-    [prodService shutdownSender];
+//    [prodService shutdownSender];
+    [prodService shutdown];
+
+    /* aboutServiceDestroy */
+    if (self.busAttachment && commonBusListener)
+    {
+        [self.busAttachment unregisterBusListener:commonBusListener];
+        [self.busAttachment unbindSessionFromPort:([commonBusListener sessionPort])];
+        commonBusListener = nil;
+    }
+
+    [self.aboutService destroyInstance];
+
+    //    if (propertyStoreImpl)
+//        delete (propertyStoreImpl);
+    
+    /* if only producer is running */
+    if ((!isConsumerOn) && self.busAttachment) {
+        self.busAttachment = nil;
+    }
     
     if (Sender) {
         Sender = nil;
-        //delete Sender;
-        //Sender = 0;
     }
     
     //    [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
@@ -593,6 +603,7 @@ NSString* myTag;
     }
     
     isProducerOn = false;
+
 }
 
 - (void)producerCleanup
@@ -606,6 +617,7 @@ NSString* myTag;
     
     if (Sender)
         Sender = nil;
+    
     if (self.busAttachment && commonBusListener)
         //        [qnsNSSUtil aboutServiceDestroy:self.busAttachment :commonBusListener ];
         if (commonBusListener)
