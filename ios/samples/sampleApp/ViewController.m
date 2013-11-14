@@ -113,7 +113,6 @@ bool hasOtherLangNotificationText;
 QASPropertyStoreImpl* qasPropertyStoreImpl;
 QStatus status;
 UIAlertView* alert;
-int notificationCnt = 0;
 
 QSCGenericLoggerDefaultImpl* logger;
 NSString* myTag;
@@ -397,7 +396,7 @@ NSString* myTag;
 /* parse QNSNotification into a string */
 - (void)showQNSNotification:(QNSNotification*)qnsNotification
 {
-    //show QNSNotification on self.notificationScrollView
+    //show QNSNotification on self.notificationTextView
     NSString* nstr = @"";
     NSString* lang;
     bool matchLangFlag = false;
@@ -439,6 +438,7 @@ NSString* myTag;
         }
 
         if (matchLangFlag) {
+            nstr = [nstr stringByAppendingString:@"\n"];
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self addUITextViewToScrollView:nstr];
             });
@@ -849,21 +849,19 @@ NSString* myTag;
     //set consumer off:
     if (!pFlag) {
         //clear scrollview
-        for (UIView *nsview in [self.notificationScrollView subviews]) {
+        for (UIView *nsview in [self.notificationTextView subviews]) {
             if([nsview isKindOfClass:[UITextView class]])
                 [nsview removeFromSuperview];
         }
         
-        //set notification counter to zero (affects scrollview new notification position)
-        notificationCnt = 0;
-        
+       
         //clear consumer selection
         consumerLang = nil;
         
         //set Button title to default
         [self.consumerLangButton setTitle:(defaultConsumerButtonLabel) forState:(UIControlStateNormal)];
     }
-    self.notificationScrollView.alpha = pFlag;
+    self.notificationTextView.alpha = pFlag;
     self.consumerLangButton.alpha = pFlag;
     //change visability mode of langButton
     //only if requst is on OR request is off and producer is off
@@ -878,21 +876,8 @@ NSString* myTag;
 /* add QNSNotification text to the scroll view*/
 - (void)addUITextViewToScrollView:(NSString*)ntext
 {
-    CGRect scrollViewFrame = self.notificationScrollView.frame;
-    CGFloat txtViewHeight = 15;
-    CGFloat txtViewSpace = 1;
-    CGFloat txtViewOriginX = 0;
-    CGFloat txtViewOriginY = 0;
-    
-    CGRect tvFrame = CGRectMake(txtViewOriginX, txtViewOriginY, scrollViewFrame.size.width, txtViewHeight);
-    tvFrame.origin.y = txtViewOriginY + (txtViewHeight + txtViewSpace) * notificationCnt;
-    UITextView *newView = [[UITextView alloc] initWithFrame:tvFrame];
-    [newView setBackgroundColor:[UIColor whiteColor]];
-    [newView setText:ntext];
-    newView.frame = tvFrame;
-    [newView setScrollEnabled:NO];
-    [self.notificationScrollView addSubview:newView];
-    notificationCnt++;
+    NSString *newText = [NSString stringWithFormat:@"%@%@",self.notificationTextView.text,ntext];
+    self.notificationTextView.text=newText;
 }
 
 #pragma mark - Application util methods
@@ -939,7 +924,7 @@ NSString* myTag;
  */
 - (void)setControllersUI
 {
-    CGRect notificationFrame = self.notificationScrollView.frame;
+    CGRect notificationFrame = self.notificationTextView.frame;
     CGRect consumerLangButtonFrame = self.consumerLangButton.frame;
     notificationFrame.origin.y = 240; //in a producer/+consumer state
     //if only consumer
@@ -947,12 +932,12 @@ NSString* myTag;
         notificationFrame.origin.y = 40;
     }
     consumerLangButtonFrame.origin.y = (notificationFrame.origin.y + notificationFrame.size.height + 5);
-    self.notificationScrollView.frame = notificationFrame;
+    self.notificationTextView.frame = notificationFrame;
     self.consumerLangButton.frame = consumerLangButtonFrame;
     
-    [self.notificationScrollView setScrollEnabled:YES];
-    self.notificationScrollView.contentSize = CGSizeMake(270,500);
-    [self.notificationScrollView setBackgroundColor:([UIColor lightGrayColor])];
+    [self.notificationTextView setScrollEnabled:YES];
+    self.notificationTextView.contentSize = CGSizeMake(270,500);
+    [self.notificationTextView setBackgroundColor:([UIColor lightGrayColor])];
 }
 
 - (void)setApplicationName
