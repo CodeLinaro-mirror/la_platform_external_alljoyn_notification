@@ -165,8 +165,8 @@
 		9A056B611833B40000A77A36 /* PickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B521833B40000A77A36 /* PickerViewController.m */; };
 		9A056B621833B40000A77A36 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B541833B40000A77A36 /* ViewController.m */; };
 		9A056B701833B44100A77A36 /* QASAnnouncementListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */; };
-		9A056B711833B44100A77A36 /* QASProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B671833B44100A77A36 /* QASProperty.mm */; };
 		9A056B721833B44100A77A36 /* QASPropertyStoreImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */; };
+		9A4D24EC1834BB080018F92F /* QAPProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A4D24EB1834BB080018F92F /* QAPProperty.mm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -424,10 +424,10 @@
 		9A056B541833B40000A77A36 /* ViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
 		9A056B641833B44100A77A36 /* QASAnnouncementListenerImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASAnnouncementListenerImpl.h; sourceTree = "<group>"; };
 		9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASAnnouncementListenerImpl.mm; sourceTree = "<group>"; };
-		9A056B661833B44100A77A36 /* QASProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASProperty.h; sourceTree = "<group>"; };
-		9A056B671833B44100A77A36 /* QASProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASProperty.mm; sourceTree = "<group>"; };
 		9A056B681833B44100A77A36 /* QASPropertyStoreImpl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QASPropertyStoreImpl.h; sourceTree = "<group>"; };
 		9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASPropertyStoreImpl.mm; sourceTree = "<group>"; };
+		9A4D24EA1834BB080018F92F /* QAPProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QAPProperty.h; path = ../../../../../applications/sample_apps/ios/samples_common/QAPProperty.h; sourceTree = "<group>"; };
+		9A4D24EB1834BB080018F92F /* QAPProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QAPProperty.mm; path = ../../../../../applications/sample_apps/ios/samples_common/QAPProperty.mm; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -626,6 +626,8 @@
 		197E667518269F230045B408 /* samples_common */ = {
 			isa = PBXGroup;
 			children = (
+				9A4D24EA1834BB080018F92F /* QAPProperty.h */,
+				9A4D24EB1834BB080018F92F /* QAPProperty.mm */,
 				9A0566E118339CCE00A77A36 /* QAPCommonAJNMsgArgArray.h */,
 				9A0566E218339CCE00A77A36 /* QAPCommonAJNMsgArgArray.mm */,
 				9A0566E318339CCE00A77A36 /* QAPCommonBusListener.h */,
@@ -1148,8 +1150,6 @@
 			children = (
 				9A056B641833B44100A77A36 /* QASAnnouncementListenerImpl.h */,
 				9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */,
-				9A056B661833B44100A77A36 /* QASProperty.h */,
-				9A056B671833B44100A77A36 /* QASProperty.mm */,
 				9A056B681833B44100A77A36 /* QASPropertyStoreImpl.h */,
 				9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */,
 			);
@@ -1326,6 +1326,7 @@
 				9A056AD61833A0AF00A77A36 /* AJNInterfaceProperty.mm in Sources */,
 				9A056B5E1833B40000A77A36 /* main.m in Sources */,
 				9A05685418339D1200A77A36 /* NotificationTransportProducer.cc in Sources */,
+				9A4D24EC1834BB080018F92F /* QAPProperty.mm in Sources */,
 				9A056AE11833A0AF00A77A36 /* AJNSessionOptions.mm in Sources */,
 				9A056B301833A28900A77A36 /* AnnounceHandlerImpl.cc in Sources */,
 				9A05685118339D1200A77A36 /* NotificationText.cc in Sources */,
@@ -1366,7 +1367,6 @@
 				9A05685018339D1200A77A36 /* NotificationService.cc in Sources */,
 				9A056ACF1833A0AF00A77A36 /* AJNBusAttachment.mm in Sources */,
 				9A0569D318339D4200A77A36 /* AnnounceHandler.cc in Sources */,
-				9A056B711833B44100A77A36 /* QASProperty.mm in Sources */,
 				9A0569E518339D4200A77A36 /* QASAnnouncementReceiver.mm in Sources */,
 				9A056AE31833A0AF00A77A36 /* AJNSignalHandlerImpl.mm in Sources */,
 				9A05685918339D1200A77A36 /* Transport.cc in Sources */,
