@@ -1492,7 +1492,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"/Users/dsiboni/Documents/Developer/openssl-1.0.1e/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
+					"\"$(OPENSSL_ROOT)/openssl-1.0.1e/build/$(CONFIGURATION)-$(PLATFORM_NAME)\"",
 					"\"$(SRCROOT)/../../../../../alljoyn_core/build/darwin/$(CURRENT_ARCH)/$(PLATFORM_NAME)/$(CONFIGURATION)/dist/cpp/lib\"",
 				);
 				OTHER_CFLAGS = (
