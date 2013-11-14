@@ -577,8 +577,8 @@ NSString* myTag;
     /* Clean Producer UI */
     [self showProducerElements:(false)];
     
-//    [prodService shutdownSender];
-    [prodService shutdown];
+    !isConsumerOn ?[prodService shutdown] : [prodService shutdownSender];
+    prodService = nil;
 
     /* aboutServiceDestroy */
     if (self.busAttachment && commonBusListener)
@@ -589,13 +589,12 @@ NSString* myTag;
     }
 
     [self.aboutService destroyInstance];
-
-    //    if (propertyStoreImpl)
-//        delete (propertyStoreImpl);
     
     /* if only producer is running */
     if ((!isConsumerOn) && self.busAttachment) {
+        [self.busAttachment stop];
         self.busAttachment = nil;
+        
     }
     
     if (Sender) {
