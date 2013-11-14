@@ -167,6 +167,12 @@
 		9A056B701833B44100A77A36 /* QASAnnouncementListenerImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B651833B44100A77A36 /* QASAnnouncementListenerImpl.mm */; };
 		9A056B721833B44100A77A36 /* QASPropertyStoreImpl.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */; };
 		9A4D24EC1834BB080018F92F /* QAPProperty.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9A4D24EB1834BB080018F92F /* QAPProperty.mm */; };
+		9A852E631834E99D008A7E10 /* NotificationServiceIcon29x29.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E5F1834E99D008A7E10 /* NotificationServiceIcon29x29.png */; };
+		9A852E641834E99D008A7E10 /* NotificationServiceIcon57x57.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E601834E99D008A7E10 /* NotificationServiceIcon57x57.png */; };
+		9A852E651834E99D008A7E10 /* NotificationServiceIcon114x114.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E611834E99D008A7E10 /* NotificationServiceIcon114x114.png */; };
+		9A852E661834E99D008A7E10 /* NotificationServiceIcon120x120.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E621834E99D008A7E10 /* NotificationServiceIcon120x120.png */; };
+		9A852E691834EDCD008A7E10 /* NotificationServiceIcon80x80.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E671834EDCD008A7E10 /* NotificationServiceIcon80x80.png */; };
+		9A852E6A1834EDCD008A7E10 /* NotificationServiceIcon58x58.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A852E681834EDCD008A7E10 /* NotificationServiceIcon58x58.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -427,6 +433,12 @@
 		9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = QASPropertyStoreImpl.mm; sourceTree = "<group>"; };
 		9A4D24EA1834BB080018F92F /* QAPProperty.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = QAPProperty.h; path = ../../../../../applications/sample_apps/ios/samples_common/QAPProperty.h; sourceTree = "<group>"; };
 		9A4D24EB1834BB080018F92F /* QAPProperty.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = QAPProperty.mm; path = ../../../../../applications/sample_apps/ios/samples_common/QAPProperty.mm; sourceTree = "<group>"; };
+		9A852E5F1834E99D008A7E10 /* NotificationServiceIcon29x29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon29x29.png; sourceTree = "<group>"; };
+		9A852E601834E99D008A7E10 /* NotificationServiceIcon57x57.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon57x57.png; sourceTree = "<group>"; };
+		9A852E611834E99D008A7E10 /* NotificationServiceIcon114x114.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon114x114.png; sourceTree = "<group>"; };
+		9A852E621834E99D008A7E10 /* NotificationServiceIcon120x120.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon120x120.png; sourceTree = "<group>"; };
+		9A852E671834EDCD008A7E10 /* NotificationServiceIcon80x80.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon80x80.png; sourceTree = "<group>"; };
+		9A852E681834EDCD008A7E10 /* NotificationServiceIcon58x58.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NotificationServiceIcon58x58.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1110,6 +1122,7 @@
 		9A056B3B1833B40000A77A36 /* sampleApp */ = {
 			isa = PBXGroup;
 			children = (
+				9A852E5E1834E988008A7E10 /* Resources */,
 				9A056B3D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard */,
 				9A056B3E1833B40000A77A36 /* NotificationService */,
 				9A056B511833B40000A77A36 /* PickerViewController.h */,
@@ -1147,6 +1160,19 @@
 				9A056B691833B44100A77A36 /* QASPropertyStoreImpl.mm */,
 			);
 			path = samples;
+			sourceTree = "<group>";
+		};
+		9A852E5E1834E988008A7E10 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9A852E671834EDCD008A7E10 /* NotificationServiceIcon80x80.png */,
+				9A852E681834EDCD008A7E10 /* NotificationServiceIcon58x58.png */,
+				9A852E5F1834E99D008A7E10 /* NotificationServiceIcon29x29.png */,
+				9A852E601834E99D008A7E10 /* NotificationServiceIcon57x57.png */,
+				9A852E611834E99D008A7E10 /* NotificationServiceIcon114x114.png */,
+				9A852E621834E99D008A7E10 /* NotificationServiceIcon120x120.png */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1208,6 +1234,7 @@
 			files = (
 				9A0569C018339D4200A77A36 /* NOTICE.txt in Resources */,
 				9A05683418339D1200A77A36 /* NOTICE.txt in Resources */,
+				9A852E631834E99D008A7E10 /* NotificationServiceIcon29x29.png in Resources */,
 				9A05684818339D1200A77A36 /* SConscript in Resources */,
 				9A0569D618339D4200A77A36 /* SConscript in Resources */,
 				9A056B2F1833A28900A77A36 /* .gitignore in Resources */,
@@ -1231,16 +1258,21 @@
 				1918E03D17AE7C2D0082AB83 /* Default-568h@2x.png in Resources */,
 				9A05683318339D1200A77A36 /* SConscript in Resources */,
 				9A056B5D1833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */,
+				9A852E691834EDCD008A7E10 /* NotificationServiceIcon80x80.png in Resources */,
 				9A056B5F1833B40000A77A36 /* NotificationService-Info.plist in Resources */,
 				9A056B341833A28900A77A36 /* config.xml in Resources */,
+				9A852E6A1834EDCD008A7E10 /* NotificationServiceIcon58x58.png in Resources */,
 				9A0569BB18339D4200A77A36 /* Doxygen_html in Resources */,
 				9A056B591833B40000A77A36 /* Default.png in Resources */,
+				9A852E661834E99D008A7E10 /* NotificationServiceIcon120x120.png in Resources */,
 				9A056B581833B40000A77A36 /* Default-568h@2x.png in Resources */,
 				9A05685818339D1200A77A36 /* SConscript in Resources */,
 				9A056A7218339D8D00A77A36 /* doxygen.css in Resources */,
 				9A056A7418339D8D00A77A36 /* footer.html in Resources */,
+				9A852E651834E99D008A7E10 /* NotificationServiceIcon114x114.png in Resources */,
 				9A056B601833B40000A77A36 /* team1.developerprofile in Resources */,
 				9A0569BE18339D4200A77A36 /* quic.sty in Resources */,
+				9A852E641834E99D008A7E10 /* NotificationServiceIcon57x57.png in Resources */,
 				9A0569BD18339D4200A77A36 /* header.html in Resources */,
 				9A056B561833B40000A77A36 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9A056A7318339D8D00A77A36 /* Doxygen_html in Resources */,
